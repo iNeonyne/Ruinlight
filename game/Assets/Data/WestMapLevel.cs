@@ -251,6 +251,7 @@ namespace Eclipsia.Data
             Prop(level, "signpost_banner_fork", 39.2f, 16.4f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
             Prop(level, "tree_road_e_a", 29f, 18.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_road_e_b", 36f, 7.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "bush_banner_road", 33.5f, 18.8f, 1.2f, 0.8f, 0, true, false, 1.6f, "bush");
             Prop(level, "banner_spine_n_a", 39f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_n_b", 45f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_mid_a", 39f, 6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
@@ -298,6 +299,12 @@ namespace Eclipsia.Data
             Prop(level, "rubble_briar_stall_b", 39f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "tree_briar_a", 50f, -25f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_briar_b", 35f, -41.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            // Ch1 HD PASS props (declared scale table in
+            // ProductionArt; Elyra 1.5u): village well on the plaza
+            // street centre (bypass both sides), briar bush by the
+            // gate signpost. Footprints are their collision.
+            Prop(level, "well_briarford", 38.6f, -30.8f, 1.8f, 1.8f, 0, true, true, 2.8f, "well");
+            Prop(level, "bush_briarford_gate", 36.2f, -23.8f, 1.2f, 0.8f, 0, true, false, 1.6f, "bush");
             Prop(level, "banner_briar_gate_a", 39.4f, -21f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_briar_gate_b", 44.4f, -21f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
 
@@ -377,6 +384,7 @@ namespace Eclipsia.Data
             Prop(level, "signpost_south_road", -17f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
             Prop(level, "tree_south_road_a", -28f, -33f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_south_road_b", 28f, -42.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "bush_south_road", 20f, -34.5f, 1.2f, 0.8f, 0, true, false, 1.6f, "bush");
 
             // ---- Battlefield graves (S, optional secret). Landmark:
             // graves shrine; secret glint crystal east of the road.
@@ -404,6 +412,10 @@ namespace Eclipsia.Data
             Prop(level, "tree_graves_b", 16f, -44.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "signpost_graves_w", -8f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
             Prop(level, "signpost_graves_e", 20f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            // War wagon HD landmark: abandoned supply wagon in the
+            // open south-centre of the graves field (off the road
+            // line, clear of grave rows/shrine/secret crystal).
+            Prop(level, "wagon_graves", 8f, -41.8f, 3f, 1.8f, 0, true, true, 3.2f, "wagon");
 
             // ---- North road (Millow -> corruption front, x=-42) ----
             Prop(level, "banner_north_road_a", -45.5f, -8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");

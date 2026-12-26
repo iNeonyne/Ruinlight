@@ -34,7 +34,7 @@ namespace Eclipsia.Gameplay
                 "Production/sanctuary_shrine_hd");
             if (tex == null)
             {
-                Debug.LogError("[FINAL] shrine HD MISSING - no placeholder fallback (Neonyne final-only scope)");
+                Debug.LogError("[CANDIDATE] shrine HD MISSING - no placeholder fallback (Neonyne final-only scope)");
                 return null;
             }
             tex.filterMode = FilterMode.Point;
@@ -90,7 +90,7 @@ namespace Eclipsia.Gameplay
                 "Production/ancient_tree_hd");
             if (tex == null)
             {
-                Debug.LogError("[FINAL] ancient tree HD MISSING - no placeholder fallback (Neonyne final-only scope)");
+                Debug.LogError("[CANDIDATE] ancient tree HD MISSING - no placeholder fallback (Neonyne final-only scope)");
                 return null;
             }
             tex.filterMode = FilterMode.Point;
@@ -109,7 +109,124 @@ namespace Eclipsia.Gameplay
             return new Vector3(s, s, 1f);
         }
 
-        // ---- Chapter 1 FINAL production environment (E-01..E-14,
+        // ---- Ch1 HD PASS props (2026-12-26, independent QC
+        // your_files/ch1-hd-team/QC-REPORT.md: 8/13 props PASS;
+        // FAIL tiles/VFX/props NOT integrated here) ----
+        // HD SCALE STANDARD (locked, supersedes PPU48 for HD props):
+        // HD props import at PPU 128, point filter, no compression,
+        // foot pivot (0.5, 0.02) exactly like shrine/tree above.
+        // Elyra is 1.5u tall. Each prop declares ONE world height
+        // (content height above the foot pivot, QC scale table);
+        // HdPropScale = declared / (heightAbovePivotPx / 128), so
+        // pixel density is uniform per prop and never per-instance.
+        // Footprint/collision/sorting are authored data, UNCHANGED
+        // for existing props; new wagon/bush/well props declare
+        // theirs in WestMapLevel (wagon 3.0x1.8 blocking/tall,
+        // bush 1.2x0.8 blocking, well 1.8x1.8 blocking/tall).
+        //   key                          file                        px      heightAbovePivot  worldH  footprint/collision (authored)
+        //   prop_wagon                   war_wagon_hd                488x512 496px=3.88u       3.2u    3.0x1.8 (new)
+        //   prop_white_crystal_cluster   white_crystal_cluster_hd    395x512 496px=3.88u       2.4u    0.7-1.2 sq (unchanged)
+        //   prop_tree_dead               dead_tree_grave_hd          437x512 499px=3.90u       3.6u    0.8x0.8 (unchanged)
+        //   prop_signpost                briarford_signpost_hd       214x448 435px=3.40u       2.2u    0.3x0.3 (unchanged)
+        //   prop_stall_market            briarford_market_stall_hd   435x512 498px=3.89u       3.2u    1.6x1.0 (unchanged)
+        //   prop_bush                    briar_bush_hd               370x384 372px=2.91u       1.6u    1.2x0.8 (new)
+        //   prop_well                    briarford_well_hd           377x512 498px=3.89u       2.8u    1.8x1.8 (new)
+        //   prop_house_briarford         briarford_house_hd          472x512 496px=3.88u       4.0u    4-5x2.8-3.5 (unchanged)
+        // Reference heights already in game: shrine 4.0u main
+        // (3.0-3.5 variants), living tree 3.0u authored.
+        // Millow/Veywatch houses, single prop_grave, purple
+        // corruption crystals and every FAIL asset keep their
+        // existing sprites. Source of truth:
+        // Assets/Presentation/Production/Environment/<file>.png;
+        // Resources/Production copies must stay byte-identical.
+        // Missing HD prop = loud error, no placeholder fallback.
+        private sealed class HdPropSpec
+        {
+            public string File;
+            public float HeightAbovePivotPx;
+            public float WorldHeightUnits;
+        }
+        private static readonly Dictionary<string, HdPropSpec> HdProps =
+            new Dictionary<string, HdPropSpec>
+        {
+            { "prop_wagon", new HdPropSpec { File = "war_wagon_hd",
+                HeightAbovePivotPx = 496f, WorldHeightUnits = 3.2f } },
+            { "prop_white_crystal_cluster", new HdPropSpec {
+                File = "white_crystal_cluster_hd",
+                HeightAbovePivotPx = 496f, WorldHeightUnits = 2.4f } },
+            { "prop_tree_dead", new HdPropSpec {
+                File = "dead_tree_grave_hd",
+                HeightAbovePivotPx = 499f, WorldHeightUnits = 3.6f } },
+            { "prop_signpost", new HdPropSpec {
+                File = "briarford_signpost_hd",
+                HeightAbovePivotPx = 435f, WorldHeightUnits = 2.2f } },
+            { "prop_stall_market", new HdPropSpec {
+                File = "briarford_market_stall_hd",
+                HeightAbovePivotPx = 498f, WorldHeightUnits = 3.2f } },
+            { "prop_bush", new HdPropSpec { File = "briar_bush_hd",
+                HeightAbovePivotPx = 372f, WorldHeightUnits = 1.6f } },
+            { "prop_well", new HdPropSpec { File = "briarford_well_hd",
+                HeightAbovePivotPx = 498f, WorldHeightUnits = 2.8f } },
+            { "prop_house_briarford", new HdPropSpec {
+                File = "briarford_house_hd",
+                HeightAbovePivotPx = 496f, WorldHeightUnits = 4.0f } },
+        };
+        private static readonly Dictionary<string, Sprite> _hdProps =
+            new Dictionary<string, Sprite>();
+
+        public static bool IsHdPropKey(string key)
+        {
+            return key != null && HdProps.ContainsKey(key);
+        }
+
+        /// <summary>Declared world height (units above foot pivot)
+        /// for an HD prop key, 0 if not an HD key.</summary>
+        public static float HdPropWorldHeight(string key)
+        {
+            HdPropSpec s;
+            return key != null && HdProps.TryGetValue(key, out s)
+                ? s.WorldHeightUnits : 0f;
+        }
+
+        /// <summary>Uniform scale mapping the HD sprite's height
+        /// above pivot to its declared world height (scale table
+        /// above). One scale per prop kind, never per instance.</summary>
+        public static Vector3 HdPropScale(string key)
+        {
+            HdPropSpec s;
+            if (key == null || !HdProps.TryGetValue(key, out s))
+                return Vector3.one;
+            float scale = s.WorldHeightUnits
+                / (s.HeightAbovePivotPx / 128f);
+            return new Vector3(scale, scale, 1f);
+        }
+
+        /// <summary>HD PASS prop sprite by key, PPU128, foot pivot
+        /// (0.5, 0.02), point filter. Null if not an HD key or the
+        /// file is missing (caller fails loudly, no fallback).</summary>
+        public static Sprite HdProp(string key)
+        {
+            HdPropSpec s;
+            if (key == null || !HdProps.TryGetValue(key, out s))
+                return null;
+            Sprite cached;
+            if (_hdProps.TryGetValue(key, out cached)) return cached;
+            var tex = Resources.Load<Texture2D>("Production/" + s.File);
+            Sprite sprite = null;
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                sprite = Sprite.Create(tex,
+                    new Rect(0, 0, tex.width, tex.height),
+                    new Vector2(0.5f, 0.02f), 128f);
+            }
+            else Debug.LogError("[CANDIDATE] HD prop MISSING: " + s.File
+                + " (" + key + ") - no placeholder fallback");
+            _hdProps[key] = sprite;
+            return sprite;
+        }
+
+        // ---- Chapter 1 candidate production environment (PPU48 set rejected by Neonyne; HD PPU128 props above supersede where integrated; strictly-final = 0) (E-01..E-14,
         // excl. E-04 shrine above / E-11 interior) ----
         // SCALE AUTHORITY (QC-ENVIRONMENT): authored size_px + pivot at
         // PPU 48 ARE the world size. Loaders create sprites at 48 PPU and
@@ -168,7 +285,7 @@ namespace Eclipsia.Gameplay
             return key != null && EnvPivots.ContainsKey(key);
         }
 
-        /// <summary>FINAL production env sprite by manifest id
+        /// <summary>Candidate production env sprite by manifest id
         /// (tile_*/prop_* incl. _b and _ne variants), native PPU48,
         /// authored pivot. Null if not a production key / missing file
         /// (caller falls back to placeholder, never grey-by-accident).</summary>
@@ -188,7 +305,7 @@ namespace Eclipsia.Gameplay
                 sprite = Sprite.Create(tex,
                     new Rect(0, 0, tex.width, tex.height), pivot, 48f);
             }
-            else Debug.LogError("[FINAL] env MISSING: " + key + " - no placeholder fallback");
+            else Debug.LogError("[CANDIDATE] env MISSING: " + key + " - no placeholder fallback");
             _env[key] = sprite;
             return sprite;
         }

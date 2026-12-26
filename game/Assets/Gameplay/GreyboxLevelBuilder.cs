@@ -470,7 +470,7 @@ namespace Eclipsia.Gameplay
                 string zoneId = PlaceholderVisualMap.ZoneIdAt(zones,
                     new Vec2(gx + 0.5f, gy + 0.5f));
                 string tileKey = PlaceholderVisualMap.TileKeyFor(zoneId, gx, gy);
-                // FINAL _b variants seeded by cell hash (deterministic
+                // Candidate _b variants seeded by cell hash (deterministic
                 // across streaming seams), ~1/3 of eligible tiles.
                 int vhash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
                 if ((vhash & 3) == 0
@@ -479,9 +479,9 @@ namespace Eclipsia.Gameplay
                 Sprite sprite = TileSpriteFor(tileKey);
                 if (sprite == null)
                 {
-                    // FINAL-only scope: missing final tile fails loudly
+                    // candidate-only scope: missing candidate tile fails loudly
                     // (magenta), never a placeholder/grey tile.
-                    Debug.LogError("[FINAL] tile missing: " + tileKey);
+                    Debug.LogError("[CANDIDATE] tile missing: " + tileKey);
                     ground.AddDiamond(new Rect2(gx, gy, 1f, 1f), 0f,
                         new Color(1f, 0f, 1f), -1000);
                     continue;
@@ -555,7 +555,7 @@ namespace Eclipsia.Gameplay
 
         private static Sprite TileSpriteForUncached(string key)
         {
-            // FINAL environment tiles (native PPU48, scale 1 in merger).
+            // Candidate environment tiles (native PPU48, scale 1 in merger).
             // No placeholder fallback for final keys (Neonyne scope).
             if (ProductionArt.IsProductionEnvironmentKey(key))
                 return ProductionArt.Environment(key);
@@ -660,7 +660,7 @@ namespace Eclipsia.Gameplay
 
             if (prop.Kind == "pool")
             {
-                // FINAL corruption pool at authored PPU48 size (scale 1)
+                // Candidate corruption pool at authored PPU48 size (scale 1)
                 // over the true-footprint diamond (drawn == blocking
                 // footprint read). Missing final = loud error, no
                 // placeholder pool.
@@ -668,7 +668,7 @@ namespace Eclipsia.Gameplay
                         new Color(0.35f, 0.10f, 0.55f, 0.85f), order - 300, job);
                 Sprite pool = ProductionArt.Environment("prop_corruption_pool");
                 if (pool == null)
-                    Debug.LogError("[FINAL] prop_corruption_pool missing");
+                    Debug.LogError("[CANDIDATE] prop_corruption_pool missing");
                 else
                 {
                     SpriteRenderer poolSr = CreateSpriteNode(
@@ -701,7 +701,7 @@ namespace Eclipsia.Gameplay
             // grey volume only if the sheet/key is missing.
             string zoneId = PlaceholderVisualMap.ZoneIdAt(zones, centre);
             string key = PlaceholderVisualMap.PropKeyFor(prop, zoneId);
-            // FINAL variants by deterministic id hash (battlefield wear):
+            // Candidate variants by deterministic id hash (battlefield wear):
             // torn banners / broken columns, stable across cell reloads.
             int idHash = 0;
             for (int i = 0; i < prop.Id.Length; i++)
@@ -719,7 +719,7 @@ namespace Eclipsia.Gameplay
             // card. Footprint/collision are authored and unchanged.
             if (placeholder != null && prop.Kind == "wall")
             {
-                // FINAL _ne variant for Y-axis (NE-running) walls/fences:
+                // Candidate _ne variant for Y-axis (NE-running) walls/fences:
                 // authored variant, never a rotated/stretched bitmap.
                 bool alongY = prop.Footprint.H > prop.Footprint.W;
                 Sprite wallSprite = placeholder;
@@ -727,7 +727,7 @@ namespace Eclipsia.Gameplay
                 {
                     Sprite ne = PropSpriteFor(key + "_ne");
                     if (ne != null) wallSprite = ne;
-                    else Debug.LogError("[FINAL] wall _ne missing: " + key);
+                    else Debug.LogError("[CANDIDATE] wall _ne missing: " + key);
                 }
                 BuildWallSegments(prop, parent, wallSprite, job,
                     ProductionArt.IsProductionEnvironmentKey(
@@ -746,7 +746,7 @@ namespace Eclipsia.Gameplay
             {
                 sr.sprite = placeholder;
                 sr.color = PropTint(prop);
-                // SCALE AUTHORITY: FINAL env/shrine sprites are authored
+                // SCALE AUTHORITY: Candidate env/shrine sprites are authored
                 // at world size PPU48 -> scale 1. PropScale is retired
                 // for final keys (kept only for out-of-scope character
                 // placeholders: cast/boss/marker). Shrine variants keep
@@ -765,12 +765,20 @@ namespace Eclipsia.Gameplay
                 else if (key == "prop_tree")
                 {
                     // Ancient tree HD (430x512 @ PPU128): scale to
-                    // authored HeightUnits like the shrine; dead
-                    // trees keep the PPU48 env sprite at scale 1.
+                    // authored HeightUnits like the shrine.
                     go.transform.localScale =
                         ProductionArt.AncientTree() != null
                             ? ProductionArt.TreeScale(prop.HeightUnits)
                             : Vector3.one;
+                }
+                else if (ProductionArt.IsHdPropKey(key))
+                {
+                    // Ch1 HD PASS props @ PPU128: one declared world
+                    // height per kind (ProductionArt scale table,
+                    // Elyra 1.5u). Footprint/collision/sorting are
+                    // authored data, unchanged.
+                    go.transform.localScale =
+                        ProductionArt.HdPropScale(key);
                 }
                 else if (ProductionArt.IsProductionEnvironmentKey(key))
                     go.transform.localScale = Vector3.one;
@@ -778,11 +786,12 @@ namespace Eclipsia.Gameplay
                     go.transform.localScale = PropScale(prop);
             }
             else if (ProductionArt.IsProductionEnvironmentKey(key)
+                     || ProductionArt.IsHdPropKey(key)
                      || key == "prop_sanctuary_shrine")
             {
-                // FINAL-only: missing final prop fails loudly (magenta
+                // Candidate-only: missing candidate prop fails loudly (magenta
                 // marker), never grey/placeholder volume.
-                Debug.LogError("[FINAL] prop missing: " + key
+                Debug.LogError("[CANDIDATE] prop missing: " + key
                     + " (" + prop.Id + ")");
                 sr.sprite = UnitSprite;
                 sr.color = new Color(1f, 0f, 1f);
@@ -828,7 +837,7 @@ namespace Eclipsia.Gameplay
         {
             bool alongX = prop.Footprint.W >= prop.Footprint.H;
             float length = alongX ? prop.Footprint.W : prop.Footprint.H;
-            // FINAL wall/fence segment is authored 96px = 2u wide at
+            // Candidate wall/fence segment is authored 96px = 2u wide at
             // PPU48, scale 1: one segment per 2u of footprint.
             float step = 2f;
             return Mathf.Max(1, Mathf.CeilToInt(length / step));
@@ -913,13 +922,18 @@ namespace Eclipsia.Gameplay
 
         private static Sprite PropSpriteForUncached(string key)
         {
-            // FINAL environment props first; no placeholder fallback
+            // Candidate environment props first; no placeholder fallback
             // for final keys. Character keys (cast/boss/marker) stay
             // placeholder - out of scope, flagged non-final.
             // Living trees use the ancient tree HD sprite (dead
             // trees keep prop_tree_dead); no placeholder fallback.
             if (key == "prop_tree")
                 return ProductionArt.AncientTree();
+            // Ch1 HD PASS props shadow their PPU48 env sprites
+            // (retained as replaced set); FAIL assets never enter
+            // the HD table, so they keep existing sprites.
+            if (ProductionArt.IsHdPropKey(key))
+                return ProductionArt.HdProp(key);
             if (ProductionArt.IsProductionEnvironmentKey(key))
                 return ProductionArt.Environment(key);
             switch (key)
@@ -930,7 +944,7 @@ namespace Eclipsia.Gameplay
                 case "prop_rubble": return PlaceholderArt.Environment(PlaceholderArt.PropRubble);
                 case "prop_grave": return PlaceholderArt.Environment(PlaceholderArt.PropGrave);
                 case "prop_sanctuary_shrine":
-                    // FINAL shrine HD (354x512 @ PPU128). No placeholder
+                    // Candidate shrine HD (354x512 @ PPU128). No placeholder
                     // fallback (Neonyne final-only scope).
                     return ProductionArt.SanctuaryShrine();
                 case "prop_corruption_pool": return PlaceholderArt.Environment(PlaceholderArt.PropPool);

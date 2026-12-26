@@ -161,6 +161,10 @@ namespace Eclipsia.Data
                 case "boss": return "boss_remnant";
                 case "grave": return "prop_grave";
                 case "signpost": return "prop_signpost";
+                // Ch1 HD PASS prop kinds (ProductionArt HD table).
+                case "wagon": return "prop_wagon";
+                case "bush": return "prop_bush";
+                case "well": return "prop_well";
                 case "gate": return "prop_gate_marble";
                 case "tree":
                     return zoneId == "graves" || zoneId == "corruption_front"

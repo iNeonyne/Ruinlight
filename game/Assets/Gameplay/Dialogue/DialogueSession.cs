@@ -89,7 +89,10 @@ namespace Eclipsia.Gameplay.Dialogue
     /// </summary>
     public static class Chapter1Dialogue
     {
-        public const string ResourcePath = "Dialogue/chapter1";
+        // Shipped asset is Resources/Dialogue/chapter1.json.txt;
+        // Resources.Load strips only the final extension, so the
+        // TextAsset name (and load path) keeps ".json".
+        public const string ResourcePath = "Dialogue/chapter1.json";
 
         public static readonly KeyValuePair<string, string>[] Triggers =
         {

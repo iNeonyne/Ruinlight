@@ -1,7 +1,7 @@
 # 3D reference only (Eclipsia merge graft E)
 
 > **REFERENCE ONLY for possible future use — NOT Eclipsia direction.** Eclipsia remains: **no 3D models, 2D
-> isometric pixel sprites, one PPU game-wide (48 PPU)**, fixed isometric dimetric camera, hero 48×72 px in a
+> isometric pixel sprites, two PPU tiers (48 characters/tiles/UI/VFX; 128 HD props, declared world heights)**, fixed isometric dimetric camera, hero 48×72 px in a
 > 96×128 cell with foot-centre pivot. Nothing in this file authorises a 3D pivot, a side/3D camera, 3D assets in
 > the project, or new packages. **No NavMesh or behaviour-tree adoption without a tool-evaluation decision**
 > (recorded, with licence, cost, POCO performance and exit plan). **No unapproved tools** — free-only rule and

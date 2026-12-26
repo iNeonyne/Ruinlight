@@ -167,7 +167,7 @@ does not replace it. Required fields:
 | Field group | Fields |
 |---|---|
 | Identity | stable asset ID, role/gameplay use, path, status (`planned` / `in production` / `production` / `replaced`), production vs placeholder label |
-| Technical | dimensions/cell, frame/direction count, anchor (foot-centre pivot), 48 PPU, alpha mode (binary for sprites), filtering/compression/mipmap policy, palette/style-reference version, sorting role, collision footprint if any |
+| Technical | dimensions/cell, frame/direction count, anchor (foot-centre pivot), declared PPU tier (48 / HD 128 + declared world height), alpha mode (binary for sprites), filtering/compression/mipmap policy, palette/style-reference version, sorting role, collision footprint if any |
 | Visual locks | identity-sheet reference, silhouette/proportions, palette hex ramps, light direction, outline treatment, mirror policy, do-not-change list |
 | Source/provenance | kind (authored / generated / licensed / CC0-reworked), creator or tool+version, source URL/order where applicable, date, licence name/version + terms location, attribution text/placement, restrictions (commercial use, modification, redistribution of raw source), edits/derivatives and by whom, prompt/reference record for generated work |
 | Verification | technical checks passed (exact size/frames, alpha present and not fully opaque, colour count within palette, no fake checkerboard/fringe), native-scale review, in-engine review, white/light/dark/battlefield presentation, contact-sheet review, approved by + date |
@@ -208,17 +208,23 @@ old/replaced sets, and source/tool files from the Space.
 
 ## Elyra — visual identity (Confirmed; production v2, Neonyne approved 2026-12-26)
 
-**Production design v2 (improved uploaded design, Neonyne: "Yes like
-this"):** short white bob, red eyes, gold halo circlet + red forehead
-gem, round gold ear units, black/gold segmented armour dress, purple
-lining, red chest gem, mechanical gloves/legs, **white** floating
-crystal shards (separate rig/VFX layer, never baked into body frames).
-Purple = lining only, red = eyes/gems only; crystals stay white so
-corruption stays distinct (gdd-canon §26). Production sprite v2
-integrated (`Assets/Presentation/Production/Elyra/elyra_production_sheet.png`,
-8 dirs idle/walk, 96x128 cell, 48 PPU, foot pivot 0.5/0.125; runtime
-copy hash-identical). Supersedes A3 Cloak Wanderer and porcelain-mourner
-identity (history/replaced sets only).
+**Production design v3 — colder, less gold (Neonyne approved
+2026-12-26; v2 improved-uploaded design retained as replaced set):**
+short white bob, half-lidded sharp red eyes, flat mouth, thin gold
+halo circlet + red forehead gem, round gold ear units, black
+segmented armour dress with matte gunmetal/silver trim (gold only as
+muted antique accents: halo/ears/belt clasp), purple lining, red
+chest gem, mechanical gloves/legs, **white** floating crystal shards
+(separate rig/VFX layer, never baked into body frames). Purple =
+lining only, red = eyes/gems only; crystals stay white so corruption
+stays distinct (gdd-canon §26). Production sprite v3 integrated
+(`Assets/Presentation/Production/Elyra/elyra_production_sheet.png`,
+48 frames, 8 dirs idle×2+walk×4, 96x128 cell, 48 PPU, foot pivot
+0.5/0.125; runtime copy hash-identical, md5 `9c3e6865…`).
+Human-look/low-health robot-reveal = concept candidate only, not
+integrated, not canon. Final-Assets entry still gated on cast-wide
+consistency + Neonyne verdict — v3 is a production candidate, and
+strictly-final asset count is currently 0.
 
 - Do not redesign without Neonyne's approval. Concept picture first,
   approval, fresh identity sheet/turnaround lock, then production batch.
@@ -266,8 +272,14 @@ the data format still supports 16.
 - Hero body **~48×72 px in a 96×128 px cell** (128×160 for wide
   skill/ultimate poses); NPCs ~44–56×68–80; small enemies 32–48 px tall;
   bosses scale by silhouette.
-- **One PPU game-wide: 48 PPU** (72 px = 1.5 world units). Pivot is
-  **foot centre**, stored in metadata, never eyeballed.
+- **Two locked PPU tiers (2026-12-26 HD detailed-pixel approval):**
+  characters/tiles/UI/VFX **48 PPU** (72 px = 1.5 world units);
+  HD props **128 PPU**, foot pivot (0.5, 0.02), one declared world
+  height per prop kind, scale = declared ÷ (heightAbovePivotPx ÷
+  128), never per-instance. Pivot is **foot centre**, stored in
+  metadata, never eyeballed. Known gap: Elyra (48) vs HD props
+  (128) pixel-density mismatch; Elyra ≈192 px re-author proposed by
+  QC, not done/approved — decide before next character batch.
 - Author/export 1× PNG, integer scale only, **point (nearest-neighbour)
   filtering, no compression** on pixel sprites. No bilinear smoothing, no
   arbitrary bitmap rotation, no JPEG, no gradients/blur/anti-aliasing inside
@@ -319,7 +331,8 @@ not just on a transparent checkerboard:
   navy merge — use faint warm rim/backing glow (stronger for boss). On
   battlefield, contact shadow is essential, selective ≤1-texel outline
   helps separation.
-- **Unity import settings:** Sprite (2D/UI), 48 PPU, foot pivots, Full
+- **Unity import settings:** Sprite (2D/UI), declared tier PPU
+  (48 characters/tiles/UI/VFX, 128 HD props), foot pivots, Full
   Rect, Alpha Is Transparency, sRGB on, Point filter, Compression None
   (ASTC only if forced + re-QA), mipmaps off for cast/portraits, atlas
   padding ≥4–8 px, shadow sprite below body, Y-sort by foot, Pixel

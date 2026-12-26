@@ -418,7 +418,7 @@ need tool-evaluation ticket + Neonyne go, free-only; paid ones out.
   share end-of-life window, so upgrade past 6.7 LTS is automatically
   a pipeline-migration ticket, never patch bump. Prefer pipeline-
   neutral new tech (data/sim/Addressables/input).
-- Perf residuals: one PPU 48, Point, uncompressed pixel pages (ASTC
+- Perf residuals: declared PPU tier (48 / HD 128), Point, uncompressed pixel pages (ASTC
   non-pixel only), whole-pixel foot pivot, judge shimmer in motion,
   A/B pixel-snap vs 120 FPS interpolation; 2D lights split batches
   by sorting layers (few layers, cost by fill); name bound first,

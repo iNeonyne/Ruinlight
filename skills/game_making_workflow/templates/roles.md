@@ -50,3 +50,43 @@ Guard the parked/scrapped list. Max 3 open decisions, with checked options.
 ## Improver
 From user feedback, sent-back tickets and repeated failures, propose
 concrete rule/skill/template updates. User approves before rules change.
+
+# Art team briefs (Neonyne, 2026-12-26)
+
+Seven roles per art batch, pipeline order: Descriptor → Concept →
+Makers → Consistency → QC → Integrator → Playtest. Canonical table:
+`game_making_workflow` SKILL.md §7. Independence: a maker never
+consistency-checks, QCs or playtests their own batch. Descriptor maps
+to Designer, Makers to Implementer, QC to Reviewer; the three briefs
+below are the art-specific additions.
+
+## Concept (art)
+Before any batch whose look is undecided: produce concept picture(s)
+from the Descriptor's spec — genuinely different variants following
+the lore/canon, not recolours or near-duplicates of one idea. Label
+every image concept, placeholder or production. Pilot 3 pieces for a
+set before batching the rest. Output is a sheet for the user's
+verdict; do not batch, integrate or call anything final before
+sign-off. Record which variant was approved and what must carry over
+(silhouette, palette, signature details) into the spec.
+
+## Consistency (art)
+Own the one style family across everything parallel makers produce.
+Check identity-sheet anchors, palette hexes/semantics, pixel
+density and declared PPU tier, outline, light direction,
+proportions/head size and face language — side by side at the same
+scale on white, light, dark and in-scene backgrounds, at actual
+phone size and enlarged. Per-character consistency and cast/set-wide
+consistency are separate checks; both must pass. Output pass, or an
+exact drift list (asset, anchor violated, required fix) sent back to
+the makers. Never fix drift yourself and then pass your own fix.
+
+## Playtest (art)
+Play the integrated assets in game context — this is not QC's static
+rubric check and not a contact-sheet review. Walk the area: sorting,
+occlusion and clipping, phone-size readability in motion and under
+HUD, contrast against real backgrounds, telegraph/element clarity,
+depth/volume feel. Evidence is real in-game screenshots/video only,
+labelled placeholder/candidate/production; never mock or composite
+substitutes. File bug tickets for broken, and separate feel notes
+for the user's verdict; do not declare look/feel passed yourself.

@@ -375,6 +375,28 @@ After each milestone (or on request), present in one short message:
 
 ## 7. Art and audio companions (adapted)
 
+### Art team (Neonyne, 2026-12-26 — seven roles, every art batch)
+
+Coordinator assigns these per batch; one agent may hold a role, but
+independence holds: a maker never consistency-checks, QCs or
+playtests their own batch. Pipeline order is the table order;
+failures loop back to the owning role, never silently fixed downstream.
+
+| # | Role | Job | Output / gate |
+|---|---|---|---|
+| 1 | **Descriptor** | Writes the detailed asset description/spec before anyone draws: purpose, lore/canon anchors, dimensions, PPU tier, pivot/footprint, palette semantics, states/frames, readability + QC acceptance, placeholder vs production label | Spec entry makers can build from without guessing; no spec, no batch |
+| 2 | **Concept** | Concept picture(s) first when look is undecided — genuinely different variants that follow the lore, not recolours of one idea; pilot 3 for a set | Concept sheet for user verdict; batching only after sign-off |
+| 3 | **Makers** | Produce the sprites/assets to spec + approved concept, disjoint files per maker, scripted/replayable generation where possible, source + licence recorded | Assets + metadata, labelled candidate until gates pass |
+| 4 | **Consistency** | Owns the one style family across parallel makers: identity sheets/anchors, palette, pixel density/PPU tier, outline, light direction, proportions; side-by-side at same scale on white/light/dark/in-scene, actual size + enlarged | Pass, or exact drift list sent back to makers; no set is production without this |
+| 5 | **QC** | Independent rubric grading (static): spec compliance, dimensions/pivot/import settings, palette rules, contrast/readability, file/metadata/licence completeness | Pass/fail per asset with evidence; fail = not final, not integrated as final |
+| 6 | **Integrator** | Wires QC-passed assets into the game (one integrator, disjoint ownership), compile + validators, sorting/collision/footprint unchanged unless ticketed, honest candidate/final labels in code and docs | Integrated build + real in-game screenshot |
+| 7 | **Playtest** | Plays the integrated result in context (distinct from QC's static check): phone-size readability in motion, sorting/occlusion/clipping walk-test, HUD overlap, telegraph clarity, feel; real screenshots/video only, never mock substitutes | Bug/feel tickets with evidence; user verdict still decides look/feel |
+
+Role briefs: `templates/roles.md` (Art team section). Small batches
+may merge Descriptor+Concept or QC+Playtest into one agent only when
+that agent made none of the assets; Consistency stays separate
+whenever more than one maker contributed.
+
 - Art: concept picture first when look is undecided; user sign-off from a
   render/contact sheet before modelling a set. State in the ticket whether
   the set is placeholder or production, and label every image shown as

@@ -68,6 +68,12 @@ namespace Eclipsia.Editor
                     FrameSanctuaryShrine();
                 else if (ArgValue("-screenshotFocus") == "tree")
                     FrameAncientTree();
+                else if (ArgValue("-screenshotFocus") == "hdprops")
+                    FrameHdProps(new Vec2(41f, -33f),
+                        new Vec2(68f, 5f));
+                else if (ArgValue("-screenshotFocus") == "hdgraves")
+                    FrameHdProps(new Vec2(6f, -37f),
+                        new Vec2(39f, -14f));
                 else
                     StageFinalAssetProof();
 
@@ -284,6 +290,63 @@ namespace Eclipsia.Editor
                 throw new InvalidOperationException("Camera.main missing");
             cam.transform.position =
                 new Vector3(at.x, at.y + 1.4f, -10f);
+        }
+
+        /// <summary>Capture-only Ch1 HD PASS prop framing: teleport
+        /// Elyra (real controller Teleport, no save touched) so
+        /// streaming loads the target cells, settle again, then
+        /// point the camera at the given render-space centre and
+        /// log every resident HD prop node (texture + scale) as
+        /// in-engine proof. Scene is never saved.</summary>
+        private static void FrameHdProps(Vec2 elyraGround,
+                                         Vec2 cameraRender)
+        {
+            ElyraController elyra =
+                UnityEngine.Object.FindFirstObjectByType<ElyraController>();
+            if (elyra == null)
+                throw new InvalidOperationException(
+                    "ElyraController missing for HD capture");
+            elyra.Teleport(elyraGround);
+            SettleStreamingForCapture();
+            string[] hdTextures =
+            {
+                "war_wagon_hd", "white_crystal_cluster_hd",
+                "dead_tree_grave_hd", "briarford_signpost_hd",
+                "briarford_market_stall_hd", "briar_bush_hd",
+                "briarford_well_hd", "briarford_house_hd",
+            };
+            SpriteRenderer[] renderers =
+                UnityEngine.Object.FindObjectsByType<SpriteRenderer>(
+                    FindObjectsSortMode.None);
+            int found = 0;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SpriteRenderer sr = renderers[i];
+                if (!sr.gameObject.activeInHierarchy
+                    || sr.sprite == null || sr.sprite.texture == null)
+                    continue;
+                if (Array.IndexOf(hdTextures,
+                        sr.sprite.texture.name) < 0) continue;
+                found++;
+                Debug.Log("[Gate1A] HD prop node: "
+                    + sr.gameObject.name + " texture="
+                    + sr.sprite.texture.name + " "
+                    + sr.sprite.texture.width + "x"
+                    + sr.sprite.texture.height + " scale="
+                    + sr.transform.localScale + " pos="
+                    + sr.transform.position);
+            }
+            if (found == 0)
+                throw new InvalidOperationException(
+                    "no resident HD prop nodes for capture");
+            Camera cam = Camera.main;
+            if (cam == null)
+                throw new InvalidOperationException("Camera.main missing");
+            cam.transform.position =
+                new Vector3(cameraRender.X, cameraRender.Y, -10f);
+            Debug.Log("[Gate1A] HD focus: " + found
+                + " HD prop nodes resident, Elyra ground="
+                + elyraGround.X + "," + elyraGround.Y);
         }
 
         private static string ArgValue(string flag)
