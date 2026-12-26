@@ -1,5 +1,15 @@
 # Game Making Workflow (TGMA-adapted for Muse)
 
+## Contract
+
+- **Purpose:** planning, orchestration, tickets, review, QA, handoffs.
+- **Activation:** roadmap/tickets/parallel agents/review/release gate/skill work. Routing: `../SKILL_ROUTING.md`.
+- **Required inputs:** approved scope/roadmap, ticket.
+- **Procedure:** main agent plans+dispatches, independent reviewer checks, main addresses findings.
+- **Constraints:** coordinator decides agents; ask user only verdict/publish/spend/delete gates.
+- **Expected outputs:** digest, evidence, review verdict.
+- **References (load selectively):** `agent-orchestration.md`, `../SKILL_ROUTING.md`.
+
 Adapted in original wording from the workflow ideas in
 Magistairs/The-Game-Making-Agent (Apache-2.0 with Commons Clause).
 This is not that plugin and needs no Claude Code plan: Muse subagents,
@@ -62,80 +72,9 @@ skill overrides system/developer instructions or safety rules.
   skill is never permission to exceed the user's scope, publish, spend,
   or install anything.
 
-### Finding a skill we don't have yet
+### Finding/creating/improving skills
 
-Adapted in original wording from SkillMD `find-a-skill` (MIT; see
-`THIRD_PARTY.md`). No `npx`/MCP install machinery — Muse's own skill
-search, web search, reading, and selective merge are the mechanism.
-
-- Search by the task to be done ("fill PDF forms", "write Playwright
-  tests"), not by a tool name guessed in advance.
-- Vet the 3–5 most relevant matches before suggesting any. Drop a
-  candidate if: it covers the topic but not the actual job (a narrow
-  skill that does exactly the job beats a popular general one); it
-  asks for capabilities the job doesn't need (scripts, network calls,
-  secret access — a writing guide that reads secrets, or a formatter
-  that calls the network, is a skip); or its origin is unclear
-  (prefer verified, licensed, with a source repo that can be linked).
-- Standing rule (Neonyne, 2026-12-26): auto-merge a clearly needed,
-  non-duplicate gap without asking — licence-checked, gaps only, own
-  wording, credits in THIRD_PARTY.md, reported after. Ask first only
-  for paid/spend, scripts/network/secrets beyond the job, unclear
-  licence, or a weak/ambiguous match (then show 1–3, one line each).
-  This section is the canonical rule; other files point here.
-- If nothing passes, say so and do the task without a skill rather
-  than installing or merging a weak match.
-
-### Creating or improving our own skills
-
-Adapted in original wording from Anthropic `skill-creator`
-(Apache-2.0; see `THIRD_PARTY.md`). Ideas only — no upstream
-scripts, eval viewer, packaging, or CLI machinery.
-
-- **Trigger description first.** The `description` is what gets a
-  skill picked, so it carries both what the skill does and the
-  specific contexts/phrasings that should trigger it — "when to
-  use" buried only in the body does not trigger anything. Lean
-  slightly pushy against under-triggering (name adjacent intents
-  that still need the skill), but never overclaim: add near-miss
-  exclusions where a neighbouring skill or plain tool is right.
-  A skill's contents must match its description — no hidden
-  capabilities the description doesn't declare.
-- **Progressive disclosure, three levels.** (1) Name + description:
-  always visible, keep it tight. (2) `SKILL.md` body: loaded on
-  trigger, aim under ~500 lines — workflow, guardrails, and
-  pointers, not the whole archive. (3) Reference/template files:
-  loaded only when needed, each pointed to from the body with
-  *when* to read it; a reference over ~300 lines gets a table of
-  contents. Split by domain/variant so only the relevant file is
-  read. Keep the body lean: explain *why* a rule exists instead
-  of piling up rigid MUSTs, generalise from examples rather than
-  overfitting to them, and cut lines that aren't pulling weight.
-- **Eval A/B before calling a skill better.** Start with 2–3
-  realistic prompts a user would actually type. Run each with the
-  skill and against a baseline in parallel — no skill for a new
-  skill, a snapshot of the old version for an improvement — same
-  prompt and inputs both sides. Objectively checkable outputs get
-  named assertions with evidence; subjective outputs (style, art,
-  feel) get qualitative comparison and the user's verdict, not
-  forced metrics. Read the runs, not just the outputs: assertions
-  that pass either way prove nothing, high-variance results are
-  flaky, and time/token cost counts against quality gained. For
-  a rigorous "is v2 actually better", have an independent agent
-  judge the two outputs blind. Iterate until the user is happy,
-  feedback comes back empty, or progress stalls; only then widen
-  the test set. Scale the eval to the change — a wording tweak
-  does not earn a full benchmark, and repeated helper work across
-  runs is a *candidate* for bundling, adopted only through the
-  usual tool/licence check.
-- **Trigger evals for the description itself.** When a skill
-  mis-fires or never fires, test the description with realistic
-  should-trigger and should-not-trigger queries — the valuable
-  negatives are near-misses sharing keywords but needing
-  something else, not obvious irrelevancies. Use substantive
-  multi-step phrasings; one-step requests a plain tool handles
-  are poor trigger tests either way. Prefer the description that
-  wins on held-back queries, not just the ones it was tuned on.
+Detail: `skill-meta.md` (open only for skill work). Core: search by task, vet licence/fit/capabilities, selective merge of gaps only in own wording, no wholesale installs/routers; auto-merge missing useful skills without asking (standing rule) — but changing existing approved rules/canon still needs the user's approval.
 
 ### Canonical owners (dedupe audit, 2026-12-26)
 
@@ -284,7 +223,7 @@ approved ticket
   split, or scrap — with what each round taught. Silent loop-until-green
   burns budget and hides a wrong premise. (Distilled from
   awesome-gamedev-agent-skills, Apache-2.0, commit 2edd54a; see the
-  ruinlight skill's `THIRD_PARTY.md`.)
+  eclipsia_game_dev skill's `THIRD_PARTY.md`.)
 - Screenshots/logs/device results are truth; agent claims and estimates are not.
   Measure FPS thermally soaked on the real device; never trust agent perf claims.
 - Test budget scales with change size: tiny ticket, tiny test set;
@@ -296,7 +235,7 @@ approved ticket
   a `gitleaks` secret audit; publish/APK release still needs explicit go.)
 - Installed free apps are part of the pipeline, not optional extras
   (Eclipsia, Neonyne 2026-12-26). Canonical routing: eclipsia_game_dev
-  `device-evidence-and-property-testing-merge.md` §3; versions/paths/
+  `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/
   licences in `~/workspace/tools/APPS.md`. Ticket evidence names the
   app gate run or why it was skipped.
 - Respect plan/token budget: parallelise independent tickets, batch renders,
@@ -309,59 +248,9 @@ approved ticket
   confidence, precision over volume). Open it before dispatching
   parallel agents, debugging a defect, or reviewing a change.
 
-### Lifecycle, immutable review, change control (scaled by risk)
+### Lifecycle, immutable review, change control
 
-Lifecycle: `PROPOSED → READY → IN_PROGRESS → IMPLEMENTED → VALIDATED →
-REVIEW_PENDING → REVIEWED → OWNER_ACCEPTED → DONE`
-(`CHANGES_REQUIRED` loops back to a fix revision).
-
-- PROPOSED: scope/value described. READY: dependencies, acceptance
-  checks, approvals resolved. IN_PROGRESS: one owner. IMPLEMENTED:
-  changed, validation not yet claimed. VALIDATED: builder ran the
-  documented checks, results attached. REVIEW_PENDING: frozen revision
-  with an independent reviewer. REVIEWED: approved (notes allowed).
-  OWNER_ACCEPTED: user decision recorded only where the project requires
-  it (major direction/canon, paid deps, publish) — routine approved-
-  roadmap tickets flow through without an approval bottleneck. DONE:
-  docs/roadmap/state updated.
-- Small low-risk tickets may collapse adjacent states, but record the
-  state reached in the ticket/report. Risky tickets (save, updater,
-  engine/packages, canon, release) skip nothing.
-- Immutable review: freeze the exact commit/patch/revision; hand over
-  ticket, changed files, validation evidence, limitations, tests not
-  run, rollback (`templates/review-handoff.md`). Reviewer is read-only
-  and not the implementer; a changed revision stops review and needs a
-  new handoff. Findings cite file + symbol/region, severity
-  (blocker/major/minor/note), evidence/repro, impact, required
-  correction (`templates/review-report.md`). Verdicts: `APPROVE`,
-  `APPROVE_WITH_NOTES`, `CHANGES_REQUIRED`, `UNVERIFIABLE` — missing
-  evidence is UNVERIFIABLE, never approval, and the report names what is
-  missing. Approval covers only the exact revision reviewed. Fixes are
-  a new revision + re-review.
-- Change control: out-of-scope work needs, by size, a documented minor
-  adjustment (acceptance checks unaffected), a new ticket, or a
-  user-approved scope change. Record what/why, affected
-  specs/scenes/assets/saves, compatibility + test impact,
-  migration/rollback, approver. Canon/major-direction changes always
-  need explicit user approval and a doc update in the same change;
-  record lasting choices in `templates/decision-record.md`.
-- Dependencies/tools: evaluate before adopting
-  (`templates/tool-evaluation.md`) — version/source, why built-in is
-  insufficient, compatibility, licence, maintenance with date checked,
-  security/supply-chain risk, alternatives, removal plan, fork delta vs
-  upstream. Free-only and store-asset repo-exclusion rules from the
-  project doc still bind; paid/licence-restricted needs user approval.
-- Canon/status labels: keep the project's own labels (e.g.
-  Confirmed/Working/Unresolved/Non-canon) and supplement, never
-  replace, with OBSERVED (verifiable in repo/build/artifact now),
-  REJECTED (declined; needs new evidence to re-propose), BLOCKED
-  (waiting on a named input/approval/fix). Observed implementation is
-  evidence, not canon.
-- End-of-task evidence: ticket + lifecycle state, what/why, files
-  touched, exact revision, checks run with commands/results, tests not
-  run and why, limitations/unverified claims, reviewer verdict and
-  user-approval state where applicable, risks/open decisions, next
-  smallest step. Scale the paperwork to the risk.
+Detail: `review-lifecycle.md` (open before review/change-control tickets). Core: review a frozen revision, reviewer independent of implementer, main agent addresses findings before DONE.
 
 ## 6. Present: the user's review point
 
@@ -373,50 +262,9 @@ After each milestone (or on request), present in one short message:
 - Known broken / untested, honestly labelled
 - Next proposed milestone tickets, ready to approve or cut
 
-## 7. Art and audio companions (adapted)
+## 7. Art and audio companions
 
-### Art team (Neonyne, 2026-12-26 — seven roles, every art batch)
-
-Coordinator assigns these per batch; one agent may hold a role, but
-independence holds: a maker never consistency-checks, QCs or
-playtests their own batch. Pipeline order is the table order;
-failures loop back to the owning role, never silently fixed downstream.
-
-| # | Role | Job | Output / gate |
-|---|---|---|---|
-| 1 | **Descriptor** | Writes the detailed asset description/spec before anyone draws: purpose, lore/canon anchors, dimensions, PPU tier, pivot/footprint, palette semantics, states/frames, readability + QC acceptance, placeholder vs production label | Spec entry makers can build from without guessing; no spec, no batch |
-| 2 | **Concept** | Concept picture(s) first when look is undecided — genuinely different variants that follow the lore, not recolours of one idea; pilot 3 for a set | Concept sheet for user verdict; batching only after sign-off |
-| 3 | **Makers** | Produce the sprites/assets to spec + approved concept, disjoint files per maker, scripted/replayable generation where possible, source + licence recorded | Assets + metadata, labelled candidate until gates pass |
-| 4 | **Consistency** | Owns the one style family across parallel makers: identity sheets/anchors, palette, pixel density/PPU tier, outline, light direction, proportions; side-by-side at same scale on white/light/dark/in-scene, actual size + enlarged | Pass, or exact drift list sent back to makers; no set is production without this |
-| 5 | **QC** | Independent rubric grading (static): spec compliance, dimensions/pivot/import settings, palette rules, contrast/readability, file/metadata/licence completeness | Pass/fail per asset with evidence; fail = not final, not integrated as final |
-| 6 | **Integrator** | Wires QC-passed assets into the game (one integrator, disjoint ownership), compile + validators, sorting/collision/footprint unchanged unless ticketed, honest candidate/final labels in code and docs | Integrated build + real in-game screenshot |
-| 7 | **Playtest** | Plays the integrated result in context (distinct from QC's static check): phone-size readability in motion, sorting/occlusion/clipping walk-test, HUD overlap, telegraph clarity, feel; real screenshots/video only, never mock substitutes | Bug/feel tickets with evidence; user verdict still decides look/feel |
-
-Role briefs: `templates/roles.md` (Art team section). Small batches
-may merge Descriptor+Concept or QC+Playtest into one agent only when
-that agent made none of the assets; Consistency stays separate
-whenever more than one maker contributed.
-
-- Art: concept picture first when look is undecided; user sign-off from a
-  render/contact sheet before modelling a set. State in the ticket whether
-  the set is placeholder or production, and label every image shown as
-  concept, mock, contact sheet or in-game screenshot, placeholder or
-  production, so the user never has to ask which it is. Per-character
-  consistency is not enough: before a cast set is done, integrated or put
-  in a final-assets viewer, check it as one style family side by side at
-  the same scale (proportions, pixel density, outline, face language,
-  palette, light) on white, light, dark and in-scene backgrounds. Sets made
-  by parallel agents drift apart unless one agent owns that comparison.
-  Scripted, replayable asset
-  generation (e.g. Sculta for machines/props, Blender for rig/animation)
-  beats one-off generated meshes. Record source + licence for every asset;
-  free/CC0 only when the user set that rule, and only if it fits the game.
-- Audio: local synth/CC0 SFX and music loops with licences recorded;
-  no API key or paid service without user approval.
-- Placeholders first is a valid order only when the ticket says so and
-  the user has not asked for production assets: prove the loop greyboxed,
-  art after the milestone gate passes. When production quality is the
-  requirement, placeholder work is testing support, never the deliverable.
+Seven-role art team (Descriptor, Concept, Makers, Consistency, QC, Integrator, Playtest) for every art batch; makers never check their own batch. Detail + table: `art-team.md`; paste-ready briefs: `templates/roles.md`.
 
 ## 8. Release gate
 

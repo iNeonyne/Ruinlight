@@ -1,10 +1,20 @@
 # Unity Android Game Builds
 
+## Contract
+
+- **Purpose:** Unity Android packaging, performance proof, device testing, release engineering.
+- **Activation:** APK/Gradle/signing/licence/IL2CPP/updater/demo ready. Routing: `../SKILL_ROUTING.md`.
+- **Required inputs:** frozen scope, build profile.
+- **Procedure:** packaging proof early, freeze, device test, truthful report.
+- **Constraints:** no publish/APK send without explicit go; secrets never in repo/logs.
+- **Expected outputs:** verified build state, FPS/thermal evidence.
+- **References (load selectively):** `../eclipsia_game_dev/performance-and-packages.md`, `../eclipsia_game_dev/unity-6000.3-notes.md`.
+
 ## Contents
 
 ## Fast route
 
-Index: `~/workspace/custom-skills/INDEX.md`. Gradle/licence/signing/APK → this file. Tickets/gates → `game_making_workflow`. Eclipsia budgets/packages → `eclipsia_game_dev` `performance-and-packages.md`. Map/camera → `level_design`.
+Index: `~/workspace/custom-skills/INDEX.md`. Gradle/licence/signing/APK → this file. Tickets/gates → `game_making_workflow`. Eclipsia budgets/packages → `eclipsia_game_dev` `../eclipsia_game_dev/performance-and-packages.md`. Map/camera → `level_design`.
 
 - [Lock the scope before building](#lock-the-scope-before-building)
 - [Run parallel agents without collisions](#run-parallel-agents-without-collisions)
@@ -13,7 +23,6 @@ Index: `~/workspace/custom-skills/INDEX.md`. Gradle/licence/signing/APK → this
 - [Prove the updater with a real two-version test](#prove-the-updater-with-a-real-two-version-test)
 - [Keep progress reporting truthful](#keep-progress-reporting-truthful)
 - [Present the finished build](#present-the-finished-build)
-- [Available connectors](#available-connectors)
 - [Alternatives for better results](#alternatives-for-better-results)
 - [Reference](#reference)
 
@@ -76,18 +85,18 @@ Release gate owned by `game_making_workflow` SKILL.md (§8). Build delta only: l
 ## Installed app gates (Eclipsia, 2026-12-26)
 
 Canonical routing: eclipsia_game_dev
-`device-evidence-and-property-testing-merge.md` §3; versions/paths/
+`../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/
 licences in `~/workspace/tools/APPS.md`. Build-relevant here:
 `gitleaks` before every GitHub push (auto-upload authorised;
 publish/APK still explicit go; findings never printed with values),
 `scrcpy` POCO recording separate from FPS/thermal verdict runs,
 `astcenc` non-pixel ASTC only, `spright` QA/web atlases only.
 
-## Available connectors
+## Procedure routing (detail lives with owners)
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- Gradle/JDK/NDK/licence/signing/keystore/thermal budgets: `../eclipsia_game_dev/performance-and-packages.md` + `../eclipsia_game_dev/unity-6000.3-notes.md` (open before build tickets; this skill owns packaging proof, freeze, updater test, presentation).
+- Device evidence/app gates: `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md`.
+- Release gate/tickets/review: `../game_making_workflow/SKILL.md` §5/§8.
 
 ## Alternatives for better results
 
@@ -101,4 +110,4 @@ publish/APK still explicit go; findings never printed with values),
 
 ## Reference
 
-- This skill has no detail files. Related skills are `game_making_workflow` for tickets, roles and milestone gates, and any project-specific skill for that game's canon, specs and budgets. Open a related skill with `muse.read` when a ticket needs its method.
+- This skill has no detail files yet (gap: no THIRD_PARTY.md/templates; procedure detail routes to eclipsia_game_dev references above). Connector/skill discovery boilerplate: see `../game_making_workflow/SKILL.md`. Related skills are `game_making_workflow` for tickets, roles and milestone gates, and any project-specific skill for that game's canon, specs and budgets. Open a related skill with `muse.read` when a ticket needs its method.
