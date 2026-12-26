@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Elyra PLACEHOLDER design A - porcelain mourner, WHITE crystals.
-Silver twin-tails, cracked porcelain pale face, black torn dress / dark red lining,
-white crystal core + white floating shards. No red/purple crystals, no halo/armour.
-Same layout as before: 48x72 char in 96x128 cell, 48 PPU, foot pivot (48,112).
-8 dirs rows S,SE,E,NE,N,NW,W,SW; cols idle0,idle1,walk0-3. Sheet 576x1024.
+"""DEPRECATED legacy generator — DO NOT RUN.
+This file outputs the superseded A3 porcelain-mourner/twin-tail placeholder.
+Current Elyra identity is production v3; see sibling README and Production/Elyra/README.md.
+The runtime Resources path already contains the production v3 base sheet.
 """
+raise SystemExit('Deprecated: this generator produces the superseded porcelain-mourner design. Use the approved production v3 sheet.')
+
 from PIL import Image, ImageDraw, ImageFont
 import os, json, shutil
 
