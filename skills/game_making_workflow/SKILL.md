@@ -345,7 +345,7 @@ paste-ready briefs: `templates/roles.md`.
 
 - Use `the available connector-discovery mechanism` to find other connectors and `the available skill-discovery mechanism` to find related skills.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with the connector setup documentation available in the current agent environment, or build a custom connector.
 
 ## Alternatives for better results
 
