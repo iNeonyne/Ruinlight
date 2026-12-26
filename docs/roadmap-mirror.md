@@ -1,6 +1,6 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
 
-- 2026-12-26 Ch1 FINAL integration: env/shrine/UI/audio FINAL wired (PPU48 scale 1, no placeholder fallback, shrine states, HUD final buttons, pooled audio+ducking); VFX structure wired NOT final (re-QC FAIL, fix running; telegraph drawn==true, slash flipbook). Screenshot your_files/ch1-integrated-screenshot.png. Characters remain placeholder (out of scope). Gate 1A not passed; no publish/APK/Final Assets.
+- 2026-12-26 repair audit: Elyra production v3 is the current approved identity; its integrated 48-frame 8-direction idle/walk sheet is a base set, not the 109-frame full-character target. Shrine runtime uses one static 354×512 HD sprite at 128 PPU; gameplay states are tracked but HD state art/flicker is deferred. Shrine v3 animated sheets are historical/replaced. Shrine validator and E-04 docs now target the HD asset. Gate 1A remains not passed; no POCO verdict or APK/publish.
 > **Canonical roadmap (Neonyne, 2026-12-26):** this handoff roadmap replaces
 > the previous roadmap. Canonical source:
 > `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`
@@ -12,8 +12,8 @@
 > **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
 > Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
 > §24 story fix-all 12; §25 story completion (12-chapter working outline,
-> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra redesign — Option A porcelain
-> mourner, white crystals; **§27 crystal forms (Dual Blades/Sword/
+> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra redesign — current production v3 colder/less-gold, white crystals
+> (A3 porcelain-mourner/twin-tail concept superseded); **§27 crystal forms (Dual Blades/Sword/
 > Scythe, Neonyne 2026-12-26) is the latest canon section** and
 > supersedes the old 3-skill/no-manual-switching loadout (see Crystal
 > forms tickets below; Gate 1A-Greybox scope unchanged). Mechanics decisions applied 2026-12-26 to
