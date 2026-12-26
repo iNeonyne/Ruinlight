@@ -4,84 +4,108 @@ using UnityEngine;
 namespace Eclipsia.Gameplay
 {
     /// <summary>
-    /// PRODUCTION prop loader (shrines only for now). Mirrors
+    /// PRODUCTION prop loader (HD shrine + ancient tree, env/UI/VFX). Mirrors
     /// PlaceholderArt's Resources pattern so GreyboxLevelBuilder can
     /// swap one prop kind at a time with a placeholder fallback.
-    /// Sanctuary shrine v3: 192x256 authored sprite at PPU 48
-    /// (QC-RUBRIC 10.2 rework of the v2 concept), pivot at the
-    /// footprint/base-diamond centre (0.5, 0.2266), height above
-    /// pivot 198px = 4.125u. Source of truth:
-    /// Assets/Presentation/Production/SanctuaryShrine/
-    /// sanctuary_shrine_v3.png (+ .json); the Resources copy must
-    /// stay byte-identical. Returns null if missing.
-    /// QC fix pass (QC-SHRINE.md): zero purple, slate-navy rim,
-    /// states idle (2/6 candles) / resonance (6/6, bright crystal)
-    /// / secured (6/6 steady + gold halo ring), 3-frame candle
-    /// flicker per state; footprint 2.4x1.6u on record (SPEC E-04).
+    /// Sanctuary shrine HD (2026-12-26, Neonyne: detailed pixel
+    /// look; v3 192x256 set retained as replaced set): 354x512
+    /// concept-first HD sprite at PPU 128, foot pivot (0.5, 0.02),
+    /// height above pivot ~497px = 3.88u (ShrineScale maps it to
+    /// each prop's authored HeightUnits; main shrine 4.0u).
+    /// Source of truth: Assets/Presentation/Production/
+    /// SanctuaryShrine/sanctuary_shrine_hd.png; the Resources copy
+    /// must stay byte-identical. Returns null if missing.
+    /// No state/flicker frames yet for HD: every state returns the
+    /// canonical HD sprite (never the replaced v3 frames).
+    /// Footprint/collision unchanged (2.4x1.6u, SPEC E-04).
     /// </summary>
     public static class ProductionArt
     {
-        public const float ShrineHeightAbovePivotUnits = 198f / 48f;
+        public const float ShrineHeightAbovePivotUnits = 497f / 128f;
 
         private static Sprite _shrine;
         private static bool _shrineTried;
-        private static readonly Dictionary<string, Sprite> _states =
-            new Dictionary<string, Sprite>();
 
         public static Sprite SanctuaryShrine()
         {
             if (_shrineTried) return _shrine;
             _shrineTried = true;
             var tex = Resources.Load<Texture2D>(
-                "Production/sanctuary_shrine_v3");
+                "Production/sanctuary_shrine_hd");
             if (tex == null)
             {
-                Debug.LogError("[FINAL] shrine v3 MISSING - no placeholder fallback (Neonyne final-only scope)");
+                Debug.LogError("[FINAL] shrine HD MISSING - no placeholder fallback (Neonyne final-only scope)");
                 return null;
             }
             tex.filterMode = FilterMode.Point;
             _shrine = Sprite.Create(tex,
                 new Rect(0, 0, tex.width, tex.height),
-                new Vector2(0.5f, 0.2266f), 48f);
+                new Vector2(0.5f, 0.02f), 128f);
             return _shrine;
         }
 
         /// <summary>State/frame variant: state in
-        /// {idle,resonance,secured}, frame 1..3 (flicker loop;
-        /// idle frame 2 is the canonical sprite). Falls back to
-        /// the canonical idle sprite, then null.</summary>
+        /// {idle,resonance,secured}, frame 1..3. HD shrine has no
+        /// state/flicker frames yet, so every state returns the
+        /// canonical HD sprite; the replaced v3 frames are never
+        /// swapped back in during play.</summary>
         public static Sprite SanctuaryShrine(string state, int frame)
         {
-            if (state != "idle" && state != "resonance" &&
-                state != "secured") state = "idle";
-            frame = frame < 1 ? 1 : (frame > 3 ? 3 : frame);
-            if (state == "idle" && frame == 2) return SanctuaryShrine();
-            string key = state + "_f" + frame;
-            Sprite cached;
-            if (_states.TryGetValue(key, out cached)) return cached;
-            var tex = Resources.Load<Texture2D>(
-                "Production/sanctuary_shrine_v3_" + key);
-            Sprite sprite = null;
-            if (tex != null)
-            {
-                tex.filterMode = FilterMode.Point;
-                sprite = Sprite.Create(tex,
-                    new Rect(0, 0, tex.width, tex.height),
-                    new Vector2(0.5f, 0.2266f), 48f);
-            }
-            else Debug.LogError("[FINAL] shrine v3 " + key +
-                    " MISSING - no placeholder/idle fallback");
-            _states[key] = sprite;
-            return sprite;
+            return SanctuaryShrine();
         }
 
         /// <summary>Uniform scale so the shrine's authored height
         /// matches the prop's HeightUnits (main/banner shrines:
-        /// 4.0/4.125 = 0.97, near-integer; smaller shrines scale
-        /// down). Footprint/collision are authored data, unchanged.</summary>
+        /// 4.0/3.88 = 1.03; smaller shrines scale down).
+        /// Footprint/collision are authored data, unchanged.</summary>
         public static Vector3 ShrineScale(float heightUnits)
         {
             float s = heightUnits / ShrineHeightAbovePivotUnits;
+            return new Vector3(s, s, 1f);
+        }
+
+        // ---- Ancient tree HD (2026-12-26, Neonyne: "Put the tree
+        // too"; detailed pixel look, concept-first extraction) ----
+        // 430x512 at PPU 128, foot pivot (0.5, 0.02), content top
+        // ~506px from bottom => height above pivot ~496px = 3.88u
+        // (TreeScale maps it to each prop's authored HeightUnits;
+        // living trees are authored 3.0u => scale ~0.77, canopy
+        // ~2.6u wide, matching the replaced prop_tree read).
+        // Source of truth: Assets/Presentation/Production/
+        // Environment/ancient_tree_hd.png; the Resources copy must
+        // stay byte-identical. Living trees only: prop_tree_dead
+        // (graves/corruption) keeps its own sprite. The replaced
+        // 128x192 prop_tree set is retained as replaced set.
+        // Footprint/collision unchanged (0.8x0.8u authored).
+        public const float TreeHeightAbovePivotUnits = 496f / 128f;
+
+        private static Sprite _tree;
+        private static bool _treeTried;
+
+        public static Sprite AncientTree()
+        {
+            if (_treeTried) return _tree;
+            _treeTried = true;
+            var tex = Resources.Load<Texture2D>(
+                "Production/ancient_tree_hd");
+            if (tex == null)
+            {
+                Debug.LogError("[FINAL] ancient tree HD MISSING - no placeholder fallback (Neonyne final-only scope)");
+                return null;
+            }
+            tex.filterMode = FilterMode.Point;
+            _tree = Sprite.Create(tex,
+                new Rect(0, 0, tex.width, tex.height),
+                new Vector2(0.5f, 0.02f), 128f);
+            return _tree;
+        }
+
+        /// <summary>Uniform scale so the tree's authored height
+        /// matches the prop's HeightUnits (3.0/3.88 = 0.77).
+        /// Footprint/collision are authored data, unchanged.</summary>
+        public static Vector3 TreeScale(float heightUnits)
+        {
+            float s = heightUnits / TreeHeightAbovePivotUnits;
             return new Vector3(s, s, 1f);
         }
 

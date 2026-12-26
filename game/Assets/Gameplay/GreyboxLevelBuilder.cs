@@ -762,6 +762,16 @@ namespace Eclipsia.Gameplay
                         && go.GetComponent<ShrineStateView>() == null)
                         go.AddComponent<ShrineStateView>();
                 }
+                else if (key == "prop_tree")
+                {
+                    // Ancient tree HD (430x512 @ PPU128): scale to
+                    // authored HeightUnits like the shrine; dead
+                    // trees keep the PPU48 env sprite at scale 1.
+                    go.transform.localScale =
+                        ProductionArt.AncientTree() != null
+                            ? ProductionArt.TreeScale(prop.HeightUnits)
+                            : Vector3.one;
+                }
                 else if (ProductionArt.IsProductionEnvironmentKey(key))
                     go.transform.localScale = Vector3.one;
                 else
@@ -906,6 +916,10 @@ namespace Eclipsia.Gameplay
             // FINAL environment props first; no placeholder fallback
             // for final keys. Character keys (cast/boss/marker) stay
             // placeholder - out of scope, flagged non-final.
+            // Living trees use the ancient tree HD sprite (dead
+            // trees keep prop_tree_dead); no placeholder fallback.
+            if (key == "prop_tree")
+                return ProductionArt.AncientTree();
             if (ProductionArt.IsProductionEnvironmentKey(key))
                 return ProductionArt.Environment(key);
             switch (key)
@@ -916,7 +930,7 @@ namespace Eclipsia.Gameplay
                 case "prop_rubble": return PlaceholderArt.Environment(PlaceholderArt.PropRubble);
                 case "prop_grave": return PlaceholderArt.Environment(PlaceholderArt.PropGrave);
                 case "prop_sanctuary_shrine":
-                    // FINAL shrine v3 (192x256 @ PPU48). No placeholder
+                    // FINAL shrine HD (354x512 @ PPU128). No placeholder
                     // fallback (Neonyne final-only scope).
                     return ProductionArt.SanctuaryShrine();
                 case "prop_corruption_pool": return PlaceholderArt.Environment(PlaceholderArt.PropPool);

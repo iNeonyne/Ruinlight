@@ -8,3 +8,8 @@
 *.apk
 *.aab
 *.keystore
+
+# Unity Asset Store raw files: never redistribute in public repo
+*.unitypackage
+/AssetStorePackages/
+/Assets/ThirdParty/AssetStore/

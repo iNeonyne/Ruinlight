@@ -60,7 +60,16 @@ namespace Eclipsia.Editor
                     throw new InvalidOperationException("GreyboxBootstrap.Awake missing");
                 awake.Invoke(bootstrap, null);
                 SettleStreamingForCapture();
-                StageFinalAssetProof();
+                // Optional sanctuary framing (-screenshotFocus shrine):
+                // camera on the first sanctuary shrine with Elyra
+                // repositioned beside it, capture-only. Default
+                // (progress job) keeps spawn framing + proof staging.
+                if (ArgValue("-screenshotFocus") == "shrine")
+                    FrameSanctuaryShrine();
+                else if (ArgValue("-screenshotFocus") == "tree")
+                    FrameAncientTree();
+                else
+                    StageFinalAssetProof();
 
                 Camera cam = Camera.main;
                 if (cam == null)
@@ -197,6 +206,84 @@ namespace Eclipsia.Editor
             Debug.Log("[Gate1A] Capture staging: telegraph+slash proof "
                 + "sprites placed at Elyra (VFX not final, re-QC FAIL); "
                 + "environment/shrine/UI/audio are FINAL wired.");
+        }
+
+        /// <summary>Capture-only sanctuary framing: point the camera
+        /// at the first sanctuary shrine prop node (the real in-game
+        /// HD shrine sprite as built by GreyboxLevelBuilder) and move
+        /// Elyra's visual beside it for scale. No gameplay/save state
+        /// is touched; the scene is never saved.</summary>
+        private static void FrameSanctuaryShrine()
+        {
+            GameObject shrine = GameObject.Find("shrine_placeholder");
+            if (shrine == null)
+                throw new InvalidOperationException(
+                    "shrine prop node not resident for capture");
+            var sr = shrine.GetComponent<SpriteRenderer>();
+            if (sr == null || sr.sprite == null)
+                throw new InvalidOperationException(
+                    "shrine prop node has no sprite");
+            Debug.Log("[Gate1A] Shrine focus: sprite="
+                + sr.sprite.name + " texture="
+                + sr.sprite.texture.name + " "
+                + sr.sprite.texture.width + "x"
+                + sr.sprite.texture.height
+                + " scale=" + shrine.transform.localScale);
+            Vector3 at = shrine.transform.position;
+            GameObject elyra = GameObject.Find("Elyra");
+            if (elyra != null)
+                elyra.transform.position =
+                    at + new Vector3(-2.2f, -3.2f, 0f);
+            Camera cam = Camera.main;
+            if (cam == null)
+                throw new InvalidOperationException("Camera.main missing");
+            cam.transform.position =
+                new Vector3(at.x, at.y + 1.4f, -10f);
+        }
+
+        /// <summary>Capture-only tree framing: point the camera at
+        /// the resident living-tree prop node nearest Elyra (the
+        /// real in-game ancient tree HD sprite as built by
+        /// GreyboxLevelBuilder) and move Elyra's visual beside it
+        /// for scale. No gameplay/save state is touched; the scene
+        /// is never saved.</summary>
+        private static void FrameAncientTree()
+        {
+            GameObject elyra = GameObject.Find("Elyra");
+            Vector3 from = elyra != null
+                ? elyra.transform.position : Vector3.zero;
+            SpriteRenderer best = null;
+            float bestDist = float.MaxValue;
+            SpriteRenderer[] renderers =
+                UnityEngine.Object.FindObjectsByType<SpriteRenderer>(
+                    FindObjectsSortMode.None);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SpriteRenderer sr = renderers[i];
+                if (!sr.gameObject.activeInHierarchy
+                    || sr.sprite == null || sr.sprite.texture == null
+                    || sr.sprite.texture.name != "ancient_tree_hd")
+                    continue;
+                float d = (sr.transform.position - from).sqrMagnitude;
+                if (d < bestDist) { bestDist = d; best = sr; }
+            }
+            if (best == null)
+                throw new InvalidOperationException(
+                    "no resident ancient tree HD prop node for capture");
+            Debug.Log("[Gate1A] Tree focus: node=" + best.gameObject.name
+                + " texture=" + best.sprite.texture.name + " "
+                + best.sprite.texture.width + "x"
+                + best.sprite.texture.height
+                + " scale=" + best.transform.localScale);
+            Vector3 at = best.transform.position;
+            if (elyra != null)
+                elyra.transform.position =
+                    at + new Vector3(-2.4f, -2.6f, 0f);
+            Camera cam = Camera.main;
+            if (cam == null)
+                throw new InvalidOperationException("Camera.main missing");
+            cam.transform.position =
+                new Vector3(at.x, at.y + 1.4f, -10f);
         }
 
         private static string ArgValue(string flag)

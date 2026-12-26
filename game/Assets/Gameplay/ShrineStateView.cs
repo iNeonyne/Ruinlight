@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Eclipsia.Gameplay
 {
     /// <summary>
-    /// FINAL sanctuary shrine v3 state/flicker view (E-04). States:
+    /// Sanctuary shrine state view (E-04; HD sprite, no state frames yet - ProductionArt returns the canonical HD sprite for every state). States:
     /// idle (2/6 candles) before resonance/rest, resonance (6/6 +
     /// bright crystal) while Elyra is in the sanctuary that just
     /// resonated, secured (6/6 + gold halo ring) after rest/secure.
