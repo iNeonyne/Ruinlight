@@ -19,7 +19,7 @@
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## STATE digest (2026-12-26 — Framework V2 built, next-gate docs cleanup; Gate 1A NOT passed)
+## STATE digest (2026-12-26 — Framework V2 built, next-gate docs cleanup; neither 1A-Greybox nor 1A-Production passed)
 
 Cold-start orientation; this digest supersedes the snapshot below where
 they conflict (snapshot retained as pre-Framework-V2 history). Live
@@ -32,9 +32,12 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   causeway → remnant clearing, exact iso footprints, Elyra controller
   60 Hz sim + interpolation, camera rig, touch HUD, Ch.1 enemy pack),
   Elyra white-crystal placeholder sprite set (placeholder, not
-  production art), and the mechanics modules below. Phase 1A Western
-  Awakening Battlefield remains the first playable gate; it is **not**
-  passed — no POCO verdict, no production art, no APK.
+  production art), and the mechanics modules below. Gate 1A (Western
+  Awakening Battlefield) is split into two sequential sub-gates —
+  **1A-Greybox** (playable proof, placeholder allowed) then
+  **1A-Production** (production art/audio, POCO verdict) — and
+  **neither is passed**: no playable-proof verdict, no POCO verdict,
+  no production art, no APK.
 - **Implemented in code [integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]:**
   - *Attack* — `Assets/Core/Combat/` (stats, fixed-element skill
     catalog + independent cooldowns, dash, telegraphs, TTK/balance,
@@ -58,7 +61,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
     scaffolding, not production content.
   Each module carries framework-free self-tests (`RunAll()`).
   **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
-  Headless proof only — not POCO, APK, production-art or Gate 1A proof.
+  Headless proof only — not POCO, APK, production-art, 1A-Greybox or
+  1A-Production proof.
 - **Ticket D docs/GitHub prep (2026-12-26):** folder READMEs stale-fixed
   (project README audit items 14–18: layout incl. HUD/Placeholder/Tools
   suite, touch-primary controls, full package pins, gate identity,
@@ -77,8 +81,9 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   enemy loop, boss and HUD wired; dash 3.6 u / 0.32 s with 200 ms input
   buffer; self-tests 9/9 suites, validators 65/65. Unity licence dead —
   no Play-mode proof. Placeholder environment set: 20 sprites, labelled
-  placeholder (not production art). Gate 1A still not passed; no POCO
-  verdict, no APK, no publish without Neonyne's explicit go.
+  placeholder (not production art). Neither 1A-Greybox nor
+  1A-Production is passed; no POCO verdict, no APK, no publish
+  without Neonyne's explicit go.
 - **Old project archived:** the previous Unity project was archived to
   recoverable trash `20261226-053205` (2026-12-26) and production/final
   assets were deleted earlier that day (recoverable trash). Neither is
@@ -101,23 +106,34 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   publish/APK release or sending a build, spending, and deletions
   beyond the already-approved old-asset cleanup. A new "stop" from
   Neonyne stops building at once, as before.
-- **Gate identity (audit item 4, settled for docs):** the current tree
-  is a greybox/feel-proof state — grey primitives, placeholder Elyra
-  sprites (labelled placeholder, not production), Nia/Maren markers,
-  **no dialogue**. That is **not** Gate 1A passed and cannot pass the
-  Gate 1A acceptance list below as written (production assets,
-  production screenshots, POCO verdict, APK). Placeholder art is
-  allowed only in labelled greybox/feel proof and must not ship in a
-  Gate 1A build; the old placeholder-dialogue demo exception is
-  superseded for Framework V2 — story is the 12-chapter working
-  outline with no dialogue for now.
+- **Gate identity (audit items 1+4, settled for docs):** Gate 1A is
+  two sequential sub-gates, never one blended verdict.
+  **1A-Greybox** is the playable proof of the Western slice —
+  layout/camera/collision/sorting, combat, sanctuary/death loop,
+  boss, touch layout — with placeholder art/audio **allowed** if
+  labelled placeholder wherever shown and listed in a placeholder
+  inventory. **1A-Production** fits production art/audio to that
+  proven greybox and is judged on the POCO (Neonyne's verdict).
+  The current tree is a 1A-Greybox *candidate* state — grey
+  primitives, placeholder Elyra sprites (labelled placeholder, not
+  production), Nia/Maren markers, **no dialogue**. That is **not**
+  1A-Greybox passed (no playable-proof evidence yet), **not**
+  1A-Production passed, and **not** C1 passed. Placeholder art/audio
+  must not ship in a 1A-Production build, be presented as production,
+  or enter the Final Assets Space; the old placeholder-dialogue demo
+  exception is superseded for Framework V2 — story is the 12-chapter
+  working outline with no dialogue for now. Passing 1A-Greybox
+  authorises production art/audio fitted to the proven layout; it
+  does not pass C1 and does not authorise content scale-up.
 - **Packaging proof sequencing (audit item 2):** R0 Android packaging
   proof has **not** been done in the fresh project and no waiver is
   recorded `[unproven: no APK built from ~/workspace/Eclipsia]`.
   Greybox/HUD/combat code landed ahead of it; that deferral is an open
   risk, not a pass. An installable-APK packaging proof is required
-  before any Gate 1A verdict — do not inherit the v0.1.3
-  packaging-surprise failure mode.
+  before a 1A-Greybox verdict (a packaging/smoke proof only — it is
+  not the POCO feel/thermal verdict, which belongs to
+  1A-Production) — do not inherit the v0.1.3 packaging-surprise
+  failure mode.
 - **Final Assets Space frozen:** slug `ruinlight-final-assets` is
   frozen/history until the Framework V2 art pipeline (greybox → style
   lock → pilot → batch) produces new final/production assets. Old
@@ -125,7 +141,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   or source/tool files, and do not treat its old contents/counts below
   as current.
 - **One roadmap:** sequencing is **C1–C12 chapter gates** (Chapter 1 =
-  Gate 1A slice first). The Phase 2–9 / arc-gate plan further down is
+  Gate 1A first, as 1A-Greybox → 1A-Production; C1 is complete only
+  when 1A-Production passes). The Phase 2–9 / arc-gate plan further down is
   demoted to history — its content/acceptance requirements survive as
   inputs to the chapter gates, but it is not a parallel roadmap and
   its phase numbers must not be cited as current sequencing.
@@ -138,20 +155,23 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   **difficulty presets still open** (not applied, needs Neonyne
   approval); remaining scope counts stay trimmable/deferred proposal.
   Canon revision: gdd §26 (Elyra redesign) is latest — see header. No side camera, Godot
-  production, gear/parry/stamina/lock-on, placeholder art in gate
-  builds, or dialogue drafting for now.
+  production, gear/parry/stamina/lock-on, placeholder art/audio in
+  1A-Production builds (labelled placeholder allowed only in
+  1A-Greybox), or dialogue drafting for now.
 - **Blockers / open:** Addressables streaming
   loader + persistent base scene; sanctuary respawn-point authoring;
   Elyra concept/identity sheet; Android packaging proof (not done, no
-  waiver — above) and POCO Gate 1A verdict still ahead; difficulty
+  waiver — above), 1A-Greybox playable proof and the 1A-Production
+  POCO verdict still ahead; difficulty
   presets open; movement-tune split to align before any feel verdict
   (live controller `ElyraMetrics`: walk 3.2 u/s, dash 2.6 u / 0.16 s;
   combat `DashRules`: dash 3.6 u / 0.32 s, input buffer 200 ms vs
   controller 120 ms — code discrepancy flagged in mechanics proposal
   §2, integrator to pick one tune).
 - **Next up:** next-gate tickets under the coordinator (code, art and
-  docs cleanup in parallel, disjoint files). Gate 1A remains **not
-  passed**: no POCO test, no APK, no publish, no production art yet.
+  docs cleanup in parallel, disjoint files). 1A-Greybox and
+  1A-Production both remain **not passed**: no playable-proof or
+  POCO verdict, no APK, no publish, no production art yet.
 
 ## Current status snapshot (2026-12-26, pre-Framework-V2 — history)
 
@@ -212,7 +232,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 project `~/workspace/Eclipsia`, greybox + mechanics built and
 integrator-proven headless (954/954 self-tests), Elyra Option A
 porcelain-mourner white-crystal placeholder, old project/assets
-deleted/archived, Gate 1A not passed, no POCO/APK/publish. (The
+deleted/archived, neither 1A-Greybox nor 1A-Production passed, no
+POCO/APK/publish. (The
 pre-V2 "current reality" paragraph that stood here — old
 `ruinlight-demo` project, production assets done — was deleted in the
 2026-12-26 next-gate docs cleanup as stale; it survives only in the
@@ -252,10 +273,36 @@ must not be invented as canon (creator is settled: Aevon, finale-only
 reveal; Story Q1–Q34 stand as recorded in doc 07). Assistant-proposed
 §20 ideas are not canon. Demo scope remains only the Western slice.
 
-## Current gate — Gate 1A (= C1; formerly Phase 1A): Western Awakening Battlefield slice
+## Current gate — Gate 1A (= C1; formerly Phase 1A): Western Awakening Battlefield slice, in two sub-gates
 
-The playable Unity opening of Chapter 1, *Ashes of the West*, before any
-content scale-up:
+Gate 1A is **split into two sequential sub-gates** (audit item 1).
+They are judged separately, in order, and neither verdict may be
+borrowed from the other:
+
+1. **1A-Greybox — playable proof, placeholder allowed.** Proves the
+   slice *plays*: layout, camera, collision/sorting, combat,
+   sanctuary/death loop, boss, touch layout. Placeholder art/audio
+   (grey primitives, placeholder sprites, markers, silence or temp
+   audio) is allowed here only, labelled placeholder wherever shown
+   and listed in a placeholder inventory attached to the build.
+2. **1A-Production — production art/audio, POCO verdict.** Fits
+   production art/audio to the proven greybox, ships no placeholder,
+   and is judged by Neonyne's playtest on the POCO X6 Pro 5G
+   (fluidity, controls, 120 FPS thermals, sanctuary/bestiary/death
+   loop). **C1 passes only when 1A-Production passes**; content
+   scale-up waits for that verdict.
+
+Passing 1A-Greybox authorises production art/audio production fitted
+to the proven layout (greybox → style lock → pilot → batch) and
+fixes; it does not pass C1, does not prove feel/thermals/readability
+of final art, and must never be reported as "Gate 1A passed" without
+the sub-gate name. Any layout/mechanics change after 1A-Greybox
+reopens the affected greybox checks, and 1A-Production re-runs the
+greybox acceptance on the production build — production dressing
+must not hide a layout, collision, sorting or telegraph regression.
+
+The playable Unity opening of Chapter 1, *Ashes of the West*, before
+any content scale-up:
 
 - Elyra awakens among soldier remains near the abandoned Western kingdom.
 - Meets Nia and travelling healer Maren; first sanctuary established.
@@ -263,71 +310,132 @@ content scale-up:
 - Basic enemy encounters with hit-to-reveal analysis; corrupted battlefield
   remnant boss encounter; Chapter 1 completion state.
 - Bounded exploration/combat only — do not build the full capital or region.
-- Built with fresh Framework V2 production assets (greybox → style lock
-  → pilot → batch; old production assets were deleted). Placeholder art
-  — including the current Elyra white-crystal placeholder set — is
-  greybox/testing-only, must be labelled placeholder wherever shown,
-  and must not define or ship in the Gate 1A build.
-  Dialogue: **none for now** (Framework V2 / gdd §25 — 12-chapter
-  working outline, no dialogue drafts). The pre-V2 placeholder-dialogue
-  demo exception is superseded and does not apply to the V2 gate build
+- Dialogue: **none for now** (Framework V2 / gdd §25 — 12-chapter
+  working outline, no dialogue drafts), in either sub-gate. The pre-V2
+  placeholder-dialogue demo exception is superseded and does not apply
   unless Neonyne re-decides.
 - Touch joystick + buttons (keyboard also supported), safe-area/punch-hole
   correct on the POCO X6 Pro 5G; 120 FPS render + 60 Hz combat simulation
   with interpolation and ~120 ms input buffering; thermal/dynamic-quality
-  ladder active.
+  ladder active. (Target in 1A-Greybox; proven on device only in
+  1A-Production.)
 
-Exact opening, naming dialogue, sanctuary flow, boss phases, Dawnbrand
+Exact opening, naming staging, sanctuary flow, boss phases, Dawnbrand
 unlock presentation, and layout/pacing are the open decisions in
-`07_DECISIONS_NEEDED.md` — build around them without inventing canon, and
-judge them from play at the gate.
+`07_DECISIONS_NEEDED.md` — build around them without inventing canon;
+judge layout/pacing/combat from 1A-Greybox play and final feel/art
+from the 1A-Production POCO verdict.
 
-### Gate 1A acceptance
+### 1A-Greybox acceptance (playable proof; placeholder allowed)
 
-All of the following, with evidence attached to the build:
+All of the following, with evidence attached to the build. Production
+art/audio, cast consistency, final readability, sustained FPS/
+thermals and Neonyne's feel verdict are **not** required here and
+must not be claimed from greybox evidence:
 
-- **Fresh-save playthrough** start → sanctuary → boss → sanctuary/completion
-  with no soft-locks, no blocking bugs, and death returning Elyra to the
-  last sanctuary.
-- **Skill elements immutable at runtime**: Dawnbrand Arc is always Radiance;
-  no manual weapon switching, no element swapping, no fourth skill slot.
-- **Independent resources**: individual skill cooldowns, crystal repair
-  energy, and ultimate gauge operate and display separately; ultimate
-  self-damage never drops Elyra below 1 HP; bestiary is closed during
-  combat; rare variants (if present) are unmarked with no sound sting.
+- **Fresh-save playthrough** start → sanctuary → boss →
+  sanctuary/completion with no soft-locks, no blocking bugs, and
+  death returning Elyra to the last sanctuary. Placeholder markers
+  for Nia/Maren and temp staging are acceptable; the beats and state
+  transitions must be real, not scripted past.
+- **Level/camera proof:** critical path legible at every fork, one
+  West landmark orienting the slice, foot-box collision and foot-Y
+  sorting walk-tested against every prop type (no clipping, no
+  invisible walls), camera follow/deadzone/lookahead/clamp tested in
+  all directions and at arena edges, room-graph gating/soft-lock
+  check (Dawnbrand resonance) passing.
+- **Skill elements immutable at runtime**: Dawnbrand Arc is always
+  Radiance; no manual weapon switching, no element swapping, no
+  fourth skill slot.
+- **Independent resources**: individual skill cooldowns, crystal
+  repair energy, and ultimate gauge operate and display separately;
+  ultimate self-damage never drops Elyra below 1 HP; bestiary is
+  closed during combat; rare variants (if present) are unmarked with
+  no sound sting. Telegraphs readable by shape/value/motion at phone
+  size in placeholder form — final-art readability is re-judged in
+  1A-Production, and no telegraph may rely on placeholder audio.
 - **Compile + autotest**: clean Unity compile; automated tests pass,
-  including cooldown independence, resource separation, analysis, save/load,
-  and sanctuary behaviour; same input script at 30/60/120 render FPS gives
-  the same combat outcomes.
-- **Screenshots**: in-game captures at phone size showing production assets,
-  HUD, dialogue, and touch controls inside the safe area, clear of the
-  punch-hole.
-- **APK**: installable Android build (ARM64/IL2CPP) with version/build
-  identity recorded; published vs local labelled honestly; no publish
-  without explicit go.
-- **POCO proof**: on the POCO X6 Pro 5G, after a 15–20 minute thermal soak
-  in representative combat — sustained 120 FPS render target (median/p95/
-  worst frame reported), 60 Hz tick within budget, quality-ladder steps and
-  render scale logged, temperature/battery drain recorded. A sustained miss
-  after the ladder is a gate failure to fix, not a silent retarget.
-- **Touch**: joystick walk/run bands, dash/attack/skill/ultimate buttons,
-  and interact all reachable and responsive with buffering; touch zones
-  never hide telegraphs; left-handed mirror works.
-- **Readability**: Elyra/Nia/Maren/enemy/boss identities consistent
-  per-character and cross-character; white/light/dark/battlefield
-  presentation checks pass; contact shadows ground every actor; binary
-  alpha edges; telegraphs readable at phone size in bright and low light.
-- **Known issues** documented with the build, honestly labelled (including
-  anything not yet POCO-proven), with no claim presented as verified that
-  was only checked in the Editor.
+  including cooldown independence, resource separation, analysis,
+  save/load, and sanctuary behaviour; same input script at 30/60/120
+  render FPS gives the same combat outcomes.
+- **APK packaging proof**: installable Android build (ARM64/IL2CPP)
+  with version/build identity recorded and install/smoke-launch
+  evidenced, labelled a greybox/placeholder build; published vs local
+  labelled honestly; no publish/send without explicit go. This
+  proves packaging only — it is not a POCO feel, touch or thermal
+  verdict.
+- **Touch layout**: joystick walk/run bands, dash/attack/skill/
+  ultimate buttons, and interact reachable and responsive with
+  buffering (Editor/simulated input acceptable evidence here);
+  phone-size screenshots showing HUD and touch controls inside the
+  safe area, clear of the punch-hole; touch zones never hide
+  telegraphs; left-handed mirror works. Final touch feel is judged
+  on the POCO in 1A-Production.
+- **Placeholder inventory**: every placeholder asset, marker, temp
+  sound and missing system listed with its 1A-Production replacement;
+  every screenshot/video labelled greybox/placeholder. No placeholder
+  enters the Final Assets Space or is presented as production.
+- **Known issues** documented with the build, honestly labelled
+  (including everything not yet POCO-proven), with no claim presented
+  as verified that was only checked headless or in the Editor.
 
-Gate verdict (fluidity, controls, 120 FPS thermals, sanctuary/bestiary/death
-loop) comes from Neonyne's playtest of this slice before content scale-up.
+### 1A-Production acceptance (production art/audio; POCO verdict)
+
+All of the following, with evidence attached to the build.
+1A-Greybox must already have passed, and its acceptance is re-run on
+the production build (playthrough, resources, compile/autotest,
+save/load, sanctuary, camera/collision/sorting) — a production
+regression reopens the affected greybox check:
+
+- **Production art, no placeholder shipped**: fresh Framework V2
+  production assets (greybox → style lock → pilot → batch; old
+  production assets were deleted) for Elyra, Nia, Maren, enemies,
+  boss, environment, VFX and UI, fitted to the proven greybox.
+  Placeholder inventory audited to zero in the shipped build.
+- **Production audio**: music/ambience/SFX/UI audio per the audio
+  acceptance below (mixer routing, loudness, telegraph cues with
+  visual counterparts), listened to on POCO speaker and headphones.
+  No temp/silence placeholders remain.
+- **Screenshots**: in-game captures at phone size showing production
+  assets, HUD, and touch controls inside the safe area, clear of the
+  punch-hole, labelled production with build version.
+- **Readability**: Elyra/Nia/Maren/enemy/boss identities consistent
+  per-character and cross-character (one sprite style family);
+  white/light/dark/battlefield presentation checks pass; contact
+  shadows ground every actor; binary alpha edges; telegraphs
+  readable at phone size in bright and low light.
+- **APK**: installable Android build (ARM64/IL2CPP) with
+  version/build identity and checksum recorded; published vs local
+  labelled honestly; no publish/send without Neonyne's explicit go
+  for that build.
+- **POCO proof**: on the POCO X6 Pro 5G, after a 15–20 minute thermal
+  soak in representative combat — sustained 120 FPS render target
+  (median/p95/worst frame reported), 60 Hz tick within budget,
+  quality-ladder steps and render scale logged, temperature/battery
+  drain recorded. A sustained miss after the ladder is a gate
+  failure to fix, not a silent retarget.
+- **Touch verdict**: joystick walk/run bands, dash/attack/skill/
+  ultimate buttons, and interact all reachable and responsive with
+  buffering on the POCO; touch zones never hide telegraphs;
+  left-handed mirror works.
+- **Known issues** documented with the build, honestly labelled,
+  with no claim presented as verified that was only checked in the
+  Editor.
+
+Gate verdict (fluidity, controls, 120 FPS thermals,
+sanctuary/bestiary/death loop, production readability) comes from
+Neonyne's POCO playtest of the 1A-Production build, before content
+scale-up. Only then is Gate 1A / C1 passed.
 
 ## Cross-discipline acceptance and evidence matrix
 
 A gate or phase does not pass because the project compiles, an autotest is
-green, or a screenshot looks right in isolation. Each area below needs its
+green, or a screenshot looks right in isolation. For Gate 1A, evidence is
+split by sub-gate: 1A-Greybox evidence covers gameplay/combat mechanics,
+level/camera/collision/sorting, save, compile/autotest, APK packaging and
+touch layout in placeholder form; 1A-Production adds art, animation/VFX,
+audio, readability and POCO evidence on the production build. Evidence
+from one sub-gate never substitutes for the other. Each area below needs its
 own evidence attached to the build/report; evidence states what was
 actually checked, on what build, and where (Editor, Linux autotest, or
 POCO). A check that was **skipped is not a pass** — record it as skipped
@@ -408,7 +516,10 @@ Design budgets live in doc 05; this is the evidence bar. These are
 criteria — no performance/audio result is claimed here until measured
 on the POCO.
 
-**Performance — measure, fix one bottleneck, re-measure:**
+**Performance — measure, fix one bottleneck, re-measure:** (POCO
+performance evidence is a 1A-Production requirement; 1A-Greybox may
+record headless/sim-cost regression numbers only and must not claim
+sustained FPS, thermals or touch feel.)
 
 - Repeatable worst-case route saved (fixed seed/input script:
   sanctuary → exploration → multi-enemy combat → combo/ultimate →
@@ -434,7 +545,9 @@ on the POCO.
   cost only; they cannot establish GPU time, thermals, touch, or
   pacing — those claims need the POCO run, labelled as such.
 
-**Audio — routed, measured, listened to:**
+**Audio — routed, measured, listened to:** (production-audio
+acceptance for 1A-Production; 1A-Greybox may use labelled temp audio
+or silence, and no telegraph may rely on it.)
 
 - Inventory evidence: every AudioSource routes to a named mixer group
   (Master/Music/MusicDuck/SFX/Ambience/UI/Voice); none bypasses
@@ -458,7 +571,10 @@ on the POCO.
 
 - Scope is the approved scope for that build; known issues listed and
   honestly labelled, including any placeholder content and anything not
-  POCO-proven; no known blocker shipped silently.
+  POCO-proven; no known blocker shipped silently. A 1A-Greybox build
+  leaving the workspace is labelled greybox/placeholder in its name,
+  notes and screenshots, never as the demo or a production build; a
+  1A-Production build ships no placeholder (inventory audited to zero).
 - **Privacy/permissions:** Android permissions are the minimum the build
   needs, each justified; any data collection or external service is
   disclosed and approved before release, not after.
@@ -487,7 +603,8 @@ One playable increment per chapter, story order, tracing gdd §23–§24 /
 doc 02 outline; invents no canon. **Chapter count is not a hard limit
 (Neonyne, 2026-12-26)** — 12 chapters / 3 arcs (I 1–4, II 5–8, III 9–12)
 is the current working outline. **Delivery is C1–C12 chapter gates**
-(one gate per chapter, in story order; C1 = the Gate 1A Western slice).
+(one gate per chapter, in story order; C1 = Gate 1A, delivered as
+1A-Greybox → 1A-Production and complete only when 1A-Production passes).
 Foundation work (streaming, progression, packaging proof) is ticketed
 inside/before the chapter gate that needs it, not as separate arc
 phases. The old Phase 2–9 arc-gate sequencing is history (see "Later
@@ -496,8 +613,10 @@ Inland Sea Ch.8 → West grave + church lands Ch.9 (church lands on the old
 exodus road between North and East) → East return Ch.10 only when
 Kaizhar's dragon terms reopen the high pass, closed to a god-killer after
 Morvain (visible, explained, reopened by story — never an invisible wall)
-→ Center Ch.11–12. Every chapter inherits the Gate 1A
-acceptance bar/evidence matrix above; Acceptance below is the
+→ Center Ch.11–12. Every chapter is built greybox-first, but its
+gate verdict inherits the **1A-Production** acceptance bar/evidence
+matrix above (production art/audio, POCO verdict) — a chapter greybox
+alone never passes its gate. Acceptance below is the
 chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 
 ### Arc I — Awakening (Chapters 1–4)
@@ -507,28 +626,28 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 - **Player goal:** wake, meet Nia/Maren, first sanctuary, Dawnbrand.
 - **Boss:** corrupted battlefield remnant. **Ability:** Dawnbrand Arc.
 - **Story beat:** Nia names her; Alba first meal; recipe want begins.
-- **Acceptance:** greybox-first seamless slice; camera follow/clipping/sorting proven; Nia/Alba/Maren voice cards pass blind test; inherited Gate 1A bar applies.
+- **Acceptance:** 1A-Greybox playable proof first (seamless slice; camera follow/clipping/sorting proven; placeholder allowed, labelled), then 1A-Production (production art/audio, POCO verdict); Nia/Alba/Maren voice cards pass blind test before dialogue authoring; C1 passes only at 1A-Production.
 
 #### C2 — Chapter 2 — The Marble Ruin (West)
 
 - **Player goal:** explore Aldenmere/villages, protect Nia.
 - **Boss:** Gate-Widow of Aldenmere (corrupted gate-warden statue; Cinder shields Nia from falling masonry). **Ability:** Cinder Halo (succeeds).
 - **Story beat:** ordinary life; Nia's Briarford place.
-- **Acceptance:** Cinder shield readable, brief/local limit taught in play; inherited Gate 1A bar applies.
+- **Acceptance:** Cinder shield readable, brief/local limit taught in play; inherited 1A-Production bar applies.
 
 #### C3 — Chapter 3 — What the Dead Leave (West)
 
 - **Player goal:** scouts, cleanse sanctuary, survive dragon-like monster.
 - **Boss:** Ashwing, corrupted grave-wyvern (Nia dies shielding Elyra; survives, optional Ch.9-return boss). **Ability:** Corruption Severance (limit shown).
 - **Story beat:** Vey accusation doubted; Maren silent; entity notices.
-- **Acceptance:** Severance limit playable before death; accusation staging never confirms creator; inherited Gate 1A bar applies.
+- **Acceptance:** Severance limit playable before death; accusation staging never confirms creator; inherited 1A-Production bar applies.
 
 #### C4 — Chapter 4 — Kingdom of Dust (South)
 
 - **Player goal:** cross badlands, beastfolk clans.
 - **Boss:** Thornmother (sever corruption tethers; she lives scarred). **Ability:** Umbral Lance.
 - **Story beat:** Pip refusal; Maren leaves; soup attempt.
-- **Acceptance:** South side quests 2 only; Pip not Nia replacement in voice/art; inherited Gate 1A bar applies.
+- **Acceptance:** South side quests 2 only; Pip not Nia replacement in voice/art; inherited 1A-Production bar applies.
 
 ### Arc II — Revelation (Chapters 5–8)
 
@@ -537,28 +656,28 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 - **Player goal:** Ashkar remnant, stabilise corruption.
 - **Boss:** Ashkar remnant. **Ability:** Aegis Bloom.
 - **Story beat:** made to kill a god; Seraphine clue.
-- **Acceptance:** remnant never Ashkar himself; clue noticeable, deniable; inherited Gate 1A bar applies.
+- **Acceptance:** remnant never Ashkar himself; clue noticeable, deniable; inherited 1A-Production bar applies.
 
 #### C6 — Chapter 6 — Fortresses of Stone (East)
 
 - **Player goal:** fortresses, lifts, dragon sighting.
 - **Boss:** Drowned Counterweight (corrupted lift-engine; hold platform, then rift-wind gallery). **Ability:** Stoneheart Guard + Stormstep.
 - **Story beat:** Selene dead-drop; Maren unsent letter.
-- **Acceptance:** two unlocks spaced by play, not stacked cutscene; inherited Gate 1A bar applies.
+- **Acceptance:** two unlocks spaced by play, not stacked cutscene; inherited 1A-Production bar applies.
 
 #### C7 — Chapter 7 — The Frozen Archive (North)
 
 - **Player goal:** archive, thaw routes.
 - **Boss:** corrupted Morvain (killed, mercy). **Ability:** Frostveil.
 - **Story beat:** world reaction to first god death; missing page.
-- **Acceptance:** thaw/world-state change visible; church/elf/god reactions in barks/quests; inherited Gate 1A bar applies.
+- **Acceptance:** thaw/world-state change visible; church/elf/god reactions in barks/quests; inherited 1A-Production bar applies.
 
 #### C8 — Chapter 8 — The Inland Sea / Eclipse Memory (North shore)
 
 - **Player goal:** Tide shrine, memory dive.
 - **Boss:** none by design — Echo of Aurelith memory trial. **Ability:** Tidebound Recall + Eclipse Requiem climax.
 - **Story beat:** Aurelith fragment; Nia-voice mimicry refused.
-- **Acceptance:** Eclipse alone as climax; mimicry wrong in voice-card terms; inherited Gate 1A bar applies.
+- **Acceptance:** Eclipse alone as climax; mimicry wrong in voice-card terms; inherited 1A-Production bar applies.
 
 ### Arc III — Truth (Chapters 9–12)
 
@@ -567,28 +686,28 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 - **Player goal:** grave choice, church stronghold.
 - **Boss:** Father Corvin (defeated, lives confined to waystation service; Vey refuses hunt order, becomes road-warden). **Ability:** —.
 - **Story beat:** name chosen again; Maren confession; Selene power; Seraphine recognised.
-- **Acceptance:** grave quiet beat separate from boss; Maren cause traceable to Ch.6–7 clues; inherited Gate 1A bar applies.
+- **Acceptance:** grave quiet beat separate from boss; Maren cause traceable to Ch.6–7 clues; inherited 1A-Production bar applies.
 
 #### C10 — Chapter 10 — The Dragon's Terms (East return)
 
 - **Player goal:** reopen pass, defend Emberstep/Karadun.
 - **Boss:** Ashkar (normal god, killed defending people). **Ability:** —.
 - **Story beat:** Nia-shape refused; forges colder, fear.
-- **Acceptance:** Ashkar open challenge, no chosen massacre; cold-forge world state; inherited Gate 1A bar applies.
+- **Acceptance:** Ashkar open challenge, no chosen massacre; cold-forge world state; inherited 1A-Production bar applies.
 
 #### C11 — Chapter 11 — Capital of Ruin (Center)
 
 - **Player goal:** storm-rift gate, ruined capital.
 - **Boss:** corrupted Thalor (killed). **Ability:** —.
 - **Story beat:** Vexara refused; free choice earned.
-- **Acceptance:** free-choice verbs serve-then-open (cook/serve soup, eat, open Threnos gate herself), not cutscene/menu; inherited Gate 1A bar applies.
+- **Acceptance:** free-choice verbs serve-then-open (cook/serve soup, eat, open Threnos gate herself), not cutscene/menu; inherited 1A-Production bar applies.
 
 #### C12 — Chapter 12 — Corpse of God / Eclipsia (Center → epilogue)
 
 - **Player goal:** refuse mimic, free Aevon, absorb, go home.
 - **Boss:** Aevon's corpse (entity-controlled). **Ability:** — (powers lost).
 - **Story beat:** creator revealed by Aevon; quiet meal/garden.
-- **Acceptance:** finale verbs playable in order; absorption cost visible; no travelling-alone epilogue; inherited Gate 1A bar applies.
+- **Acceptance:** finale verbs playable in order; absorption cost visible; no travelling-alone epilogue; inherited 1A-Production bar applies.
 
 ## Later phases (HISTORY — superseded sequencing, requirements retained)
 
@@ -708,15 +827,20 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
   powers never return, no post-credits retcon, entity return remains
   unresolved unless Neonyne decides, side camera only on explicit go.
 
-Each chapter gate (C1–C12) inherits the Gate 1A acceptance bar: fresh-save playthrough of
-its slice, immutable elements, independent resources, clean compile and
-autotest, phone-size screenshots, installable APK, POCO FPS/thermal/touch/
-readability evidence, and documented known issues.
+Each chapter gate (C1–C12) inherits the 1A-Production acceptance bar
+(each chapter greybox-first internally, placeholder labelled, but the
+gate verdict is production + POCO): fresh-save playthrough of its slice,
+immutable elements, independent resources, clean compile and autotest,
+phone-size production screenshots, installable APK, production art/audio
+with no placeholder shipped, POCO FPS/thermal/touch/readability evidence
+and Neonyne's verdict, and documented known issues.
 
 ## Scope discipline
 
 The full game spans five regions. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.** The current demo gate
-is only the small Western slice. Do not expand demo scope to all regions or
+is only the small Western slice, judged as 1A-Greybox (playable proof,
+placeholder allowed) then 1A-Production (production art/audio, POCO
+verdict); do not scale content on a greybox pass alone. Do not expand demo scope to all regions or
 chapters, do not confuse full-game GDD scope with current-gate scope, and do
 not build side-camera content. Free assets/packages only, with licence and
 provenance recorded; Asset Store restricted files stay out of the repo;
@@ -727,7 +851,7 @@ no gameplay rules.
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

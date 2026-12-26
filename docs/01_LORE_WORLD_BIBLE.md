@@ -15,7 +15,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 - **Engine/platform:** Unity + C#, POCO Android (POCO X6 Pro 5G), touch + keyboard. Godot material is stopped/reference/reusable-assets only.
 - **Camera:** isometric dimetric only for now; side camera parked as a later authored option, outside demo/first-area scope.
 - **Performance:** 120 FPS render + 60 Hz combat simulation, interpolation, input buffering.
-- **Current gate:** Phase 1A — Chapter 1, *Ashes of the West*, Western Awakening Battlefield slice, production assets (not placeholder), UI/audio done for the slice.
+- **Current gate:** Gate 1A (formerly Phase 1A) — Chapter 1, *Ashes of the West*, Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, placeholder allowed if labelled) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
 - **Development/release:** agents-only development; Neonyne directs/decides/playtests; publishing only on Neonyne's explicit go. Repo: `iNeonyne/Eclipsia`.
 
 ## Concept, themes, tone
@@ -282,7 +282,7 @@ cleansing and god deaths; they are not static.
 - The ruined capital is mostly peaceful, but dangerous pockets remain hidden throughout.
 - Small scavenger/explorer groups inhabit parts of it, searching for ancient divine relics/artifacts, valuable materials/resources, and forgotten knowledge/historical documents.
 
-**Confirmed first slice (Chapter 1, *Ashes of the West*, Phase 1A gate):** a small reusable slice of this battlefield — awakening spot, first sanctuary, route marker toward the ruined kingdom, Dawnbrand Arc unlock beat, Nia and Maren's introduction, corrupted battlefield remnant boss arena. War remains, non-graphic reusable soldier-remain clusters, nature reclaiming the field, distant ruined-kingdom silhouettes as background layers (do not build the whole capital yet); readable paths and combat space. Approved style reference locked 2026-12-26: warm cracked stone, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among remains, green reclaiming grass, purple corruption pools distinct from Elyra's white crystal core/shards.
+**Confirmed first slice (Chapter 1, *Ashes of the West*, Gate 1A — 1A-Greybox → 1A-Production):** a small reusable slice of this battlefield — awakening spot, first sanctuary, route marker toward the ruined kingdom, Dawnbrand Arc unlock beat, Nia and Maren's introduction, corrupted battlefield remnant boss arena. War remains, non-graphic reusable soldier-remain clusters, nature reclaiming the field, distant ruined-kingdom silhouettes as background layers (do not build the whole capital yet); readable paths and combat space. Approved style reference locked 2026-12-26: warm cracked stone, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among remains, green reclaiming grass, purple corruption pools distinct from Elyra's white crystal core/shards.
 
 **Western identity (delegated small-detail canon, Neonyne, 2026-12-26; §7.3.1):** the West is grief held alongside ordinary life. Warm cracked stone, white marble, navy banners, and green reclaim frame human villages and scavengers living among the ruins; bread and herb soup — Elyra's first meal with Sister Alba, Seraphine's warm non-political village priestess — is ordinary care before loss. Corruption shows as purple pools (never Elyra's white crystals) and remnant soldiers replaying the war; Seraphine's secret protection leaves clues the player can notice before Elyra does. Play stays readable: open plains, ruin pockets, Dawnbrand resonance points. After cleansing, grass and flowers return through the cracked stone. The West is human-concentrated, never human-exclusive: rooted beastfolk, elf, and artificial-being families live in its villages alongside travellers and scavengers; artificial-being repairers mend tools, carts, and scavenged finds.
 
@@ -606,7 +606,7 @@ mourner, white crystals — old bob/halo/red-core is history only.
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

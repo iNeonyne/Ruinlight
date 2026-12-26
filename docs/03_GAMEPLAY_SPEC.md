@@ -15,8 +15,8 @@
 - **Engine/platform:** Unity + C#, targeting POCO Android (POCO X6 Pro 5G) with touch controls and keyboard support. Both input routes feed the same semantic actions; neither is a lesser control scheme.
 - **Camera/movement:** isometric dimetric camera with free isometric movement for now, across exploration, traversal, combat, dungeons, sanctuaries, bosses, story, and dialogue. A side camera is parked as a possible later authored option, outside current first-area/demo scope; do not design or implement side-camera segments, transitions, or profile art for current phases.
 - **Performance target:** 120 FPS rendering with a fixed 60 Hz combat simulation. Presentation interpolates between simulation states; input is timestamped and buffered, then consumed on the next simulation tick. The simulation alone decides hits, cooldowns, AI, gauges, and telegraph timers.
-- **Current gate:** the Dawnbrand first slice — Chapter 1, *Ashes of the West*, in the Western Awakening Battlefield, introducing Elyra, Nia, and Maren, unlocking Dawnbrand Arc, and ending in the corrupted battlefield remnant boss.
-- **Assets/UI/audio:** the first slice uses production assets, not placeholder art. UI and audio for the current slice are done.
+- **Current gate:** Gate 1A, the Dawnbrand first slice — Chapter 1, *Ashes of the West*, in the Western Awakening Battlefield, introducing Elyra, Nia, and Maren, unlocking Dawnbrand Arc, and ending in the corrupted battlefield remnant boss. Judged as **1A-Greybox** (playable proof, placeholder allowed if labelled) then **1A-Production** (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
+- **Assets/UI/audio:** placeholder art/audio is allowed only in 1A-Greybox, labelled and inventoried; 1A-Production uses production assets/UI/audio and ships no placeholder. Current state: doc 06 STATE digest.
 - **Development/release:** development is agents-only, with Neonyne directing, deciding, and playtesting. Publishing requires Neonyne's explicit go. **Building is stopped (Neonyne, 2026-12-26) until Neonyne says to resume** — this spec is planning reference while stopped.
 
 ## Core combat loop
@@ -262,7 +262,7 @@ game feel (e.g. shake, flash, aim assist) without that decision.
 
 ## First playable slice scope (Dawnbrand first slice)
 
-The current gate is the Chapter 1 *Ashes of the West* opening in the Western Awakening Battlefield, built in Unity + C# with production assets, not placeholder art, and with UI and audio done. It must demonstrate, end to end:
+The current gate (Gate 1A) is the Chapter 1 *Ashes of the West* opening in the Western Awakening Battlefield, built in Unity + C#. It is judged in two sub-gates: **1A-Greybox** must demonstrate the following end to end in placeholder form (labelled, inventoried), and **1A-Production** must then demonstrate the same slice with production art/UI/audio, no placeholder shipped, judged on the POCO:
 
 - Elyra's awakening and free isometric movement, dash, soft auto-aim, and melee crystal-shard combat on touch and keyboard.
 - One small battlefield exploration space with Nia and Maren introduced.
@@ -273,13 +273,13 @@ The current gate is the Chapter 1 *Ashes of the West* opening in the Western Awa
 - Exodus/gods scope guardrail: the slice stays bounded to the Western battlefield — do not build Aldenmere or the ring, do not dump Exodus history early, and placeholder dialogue must not confirm Elyra's creator or Aevon's trapped consciousness (finale-only reveals) or imply the West is an original, humans-only homeland.
 - The three resource systems kept separate, with ultimate self-damage never taking Elyra below 1 HP (verified wherever the ultimate is testable).
 
-Do not implement the whole 12-chapter game (finale Ch.12) in the first slice, and do not expand content scale before this gate is judged in play on the POCO target at 120 FPS render / 60 Hz simulation. Publishing any build requires Neonyne's explicit go.
+Do not implement the whole 12-chapter game (finale Ch.12) in the first slice. Passing 1A-Greybox authorises production art/audio fitted to the proven layout only; do not expand content scale before 1A-Production is judged in play on the POCO target at 120 FPS render / 60 Hz simulation. Publishing any build requires Neonyne's explicit go.
 
 ## Rework applied (Neonyne approved 2026-12-26)
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

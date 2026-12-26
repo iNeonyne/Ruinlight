@@ -29,8 +29,11 @@ reference/reusable-assets only **[Confirmed, 2026-12-26]**.
 keyboard fallback. **Performance target:** 120 FPS render + 60 Hz combat
 simulation, interpolation, ~120 ms input buffering **[Confirmed]** — target,
 not yet POCO-proven.
-**Current gate:** Phase 1A, Chapter 1 *Ashes of the West*, Western Awakening
-Battlefield slice. Full-game GDD scope does not inflate the demo; demo scope
+**Current gate:** Gate 1A (formerly Phase 1A), Chapter 1 *Ashes of the
+West*, Western Awakening Battlefield slice — split into **1A-Greybox**
+(playable proof, placeholder allowed if labelled) then
+**1A-Production** (production art/audio, POCO verdict); C1 passes only
+at 1A-Production (doc 06). Full-game GDD scope does not inflate the demo; demo scope
 does not shrink the GDD **[Confirmed]**.
 
 ---
@@ -792,7 +795,7 @@ threshold, scaling, reward tables are validated dungeon-profile data,
 reproducible from seed, completable with deepest room/boss reachable and no
 soft-locks. Death loses dungeon progress, returns to last sanctuary.
 
-## 14. First area / Phase 1A gate **[Confirmed]**
+## 14. First area / Gate 1A (1A-Greybox → 1A-Production) **[Confirmed]**
 
 Playable Western Awakening Battlefield slice of Chapter 1 *Ashes of the West*:
 awakening spot, Nia/Maren introduction, first sanctuary, route marker,
@@ -800,10 +803,14 @@ Dawnbrand Arc unlock (sanctuary/relic/remnant resonance, Neonyne
 2026-12-26), bounded exploration/combat, corrupted battlefield
 remnant boss arena. War remains, non-graphic reusable soldier-remain clusters,
 nature reclaiming field, distant ruined-kingdom background layers; readable
-paths and combat space; do not build whole capital/region. Production assets
-(Elyra, Nia, Maren, enemy, boss, environment, VFX, UI, audio) are done; Unity
-integration/demo build in progress; nothing POCO-proven until run/profiled on
-device. Still open: exact layout/dimensions, sanctuary appearance/placement,
+paths and combat space; do not build whole capital/region. Judged in two
+sub-gates (doc 06): **1A-Greybox** proves the slice plays (layout/camera/
+collision/sorting, combat, sanctuary/death loop, boss, touch layout) with
+placeholder art/audio allowed if labelled and inventoried;
+**1A-Production** then fits production assets (Elyra, Nia, Maren, enemy,
+boss, environment, VFX, UI, audio) to the proven greybox, ships no
+placeholder, and is judged by Neonyne's POCO playtest. Current state is
+doc 06's STATE digest; nothing is POCO-proven until run/profiled on device. Still open: exact layout/dimensions, sanctuary appearance/placement,
 boss design/attacks, Dawnbrand unlock staging/tutorial (trigger settled:
 resonance, not protecting Nia), weather/time/final
 palette, landmark placement, naming-scene dialogue, opening/dialogue
@@ -811,7 +818,8 @@ presentation details (see `07_DECISIONS_NEEDED.md`).
 
 Agents continue along the roadmap without per-milestone approval stops.
 Publishing/sending an APK and major direction changes need Neonyne's explicit
-go. Agents-only development; production assets not placeholders; free assets
+go. Agents-only development; production assets not placeholders in
+1A-Production (labelled placeholders allowed only in 1A-Greybox); free assets
 only with licence/provenance; Asset Store files out of public repo; keep
 Eclipsia Final Assets Space organised with new final assets.
 
@@ -864,7 +872,9 @@ creator-god domain guesses and earlier chapter-route suggestion.
 
 ## 17. Implementation priorities **[Confirmed guidance]**
 
-Phase 1A first, before content scale/other regions/final art batches:
+Gate 1A first — 1A-Greybox playable proof before final art batches,
+1A-Production (production art/audio, POCO verdict) before content
+scale/other regions:
 movement/basic combat, crystal transformations, fixed-element skills,
 individual cooldowns, crystal repair, ultimate gauge/transformation, enemy
 analysis/bestiary data, enemy scaling/regional limits, sanctuary functions,
@@ -1014,7 +1024,7 @@ Full text gdd-canon §24 (wins on conflict). This document's body and appendix w
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

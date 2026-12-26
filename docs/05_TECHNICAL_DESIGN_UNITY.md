@@ -186,7 +186,8 @@ capped glow area, no large soft transparent stacks.
   previous public version.
 - Streaming (persistent scene + streamed chunks / Addressables or asset
   bundles, region/chapter/dungeon packs) is introduced where profiling
-  proves need — it is not a Gate 1A blocker.
+  proves need — it is not a blocker for either Gate 1A sub-gate
+  (1A-Greybox or 1A-Production).
 
 ## Canon data model
 
@@ -651,8 +652,8 @@ icon; audio 4 loops + 24 SFX — see `04_ART_ASSET_BIBLE.md`). The current
 work is **Unity integration and demo assembly**, which is in progress and
 **not yet POCO-proven**: import settings, sorting, animation timing,
 readability, touch layout, FPS, and thermals all still require on-device
-evidence. Placeholder art is testing-only and must not ship in the gate
-build. New final assets are added to the Final Assets Space (slug
+evidence. Placeholder art is allowed only in 1A-Greybox (labelled,
+inventoried) and must not ship in the 1A-Production build. New final assets are added to the Final Assets Space (slug
 `ruinlight-final-assets`), kept organized, with placeholders/old sets/source
 files excluded.
 
@@ -718,7 +719,7 @@ commit 2edd54a); credit/rejections in the skill's `THIRD_PARTY.md`.
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

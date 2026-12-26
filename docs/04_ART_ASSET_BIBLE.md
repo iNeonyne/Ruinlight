@@ -100,9 +100,11 @@ stay concept-first with Neonyne approval.
 
 ## Production assets — done
 
-The following production sets are complete and are the assets Gate 1A must
-use. Placeholder art is testing-only (e.g. layout blockouts) and must never
-define or ship in the gate build.
+The following production sets are complete and are the assets
+1A-Production must use. Placeholder art is allowed only in 1A-Greybox
+(playable proof; labelled wherever shown, listed in the placeholder
+inventory) and must never define, ship in, or be presented as the
+1A-Production build.
 
 Source folders under `~/workspace/ruinlight-godot/assets_final/` (folder
 name historical; assets are Unity inputs). Unity `FinalArt` held 742 PNGs
@@ -380,8 +382,9 @@ not just on a transparent checkerboard:
   new serialisation/tooling without a demonstrated need and approval —
   external level/art tools are not approved by being mentioned anywhere.
 - **Production, not placeholder:** first-area sets above are production
-  assets; placeholder art is testing-only and must be labelled as such
-  wherever it appears, never presented or shipped as final. New cast
+  assets; placeholder art belongs only to 1A-Greybox, must be labelled as
+  such wherever it appears, and is never presented or shipped as final
+  or in the 1A-Production build. New cast
   members join the **one shared sprite style family** (same scale system,
   outline, light, palette discipline, pixel density as Elyra and the
   unified supporting set) and pass the presentation gates above.
@@ -427,7 +430,7 @@ only those in `07_DECISIONS_NEEDED.md`.
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

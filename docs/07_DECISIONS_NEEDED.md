@@ -33,7 +33,7 @@ eight gods' domains and Protector/Purist philosophy labels (god names
 themselves are confirmed, delegated Q26; the labels are philosophies, not
 blocs — Q29), 8-element roster,
 Dawnbrand Arc/Cinder Halo/Umbral Lance/Eclipse Requiem, six major abilities,
-chapter titles/beats/route, plus delegated lore/story fix-alls gdd §23–§25 (12-chapter outline Arcs I 1–4 / II 5–8 / III 9–12, finale Ch.12; Ch.3 accusation not confirmation; Selene/Corvin bounded knowledge; concealment private canon §23.4; unlocks Dawnbrand 1, Cinder 2, Severance 3, Umbral 4, Aegis Bloom 5, Stoneheart+Stormstep 6, Frostveil 7, Tidebound+Eclipse 8, grave prologue 9; god deaths Morvain 7 / Ashkar 10 / Thalor 11; route/gating §24.8; demoted six + 10 side quests §24.10; no journey-begins ending §24.12). Elyra/Aurelith, Eclipsia title, and names **Nia**, **Maren Holt**, and **Aevon** (Supreme God) are confirmed canon (Neonyne, 2026-12-26). Review kit at Gate 1A and chapter beats before Arc I authoring;
+chapter titles/beats/route, plus delegated lore/story fix-alls gdd §23–§25 (12-chapter outline Arcs I 1–4 / II 5–8 / III 9–12, finale Ch.12; Ch.3 accusation not confirmation; Selene/Corvin bounded knowledge; concealment private canon §23.4; unlocks Dawnbrand 1, Cinder 2, Severance 3, Umbral 4, Aegis Bloom 5, Stoneheart+Stormstep 6, Frostveil 7, Tidebound+Eclipse 8, grave prologue 9; god deaths Morvain 7 / Ashkar 10 / Thalor 11; route/gating §24.8; demoted six + 10 side quests §24.10; no journey-begins ending §24.12). Elyra/Aurelith, Eclipsia title, and names **Nia**, **Maren Holt**, and **Aevon** (Supreme God) are confirmed canon (Neonyne, 2026-12-26). Review kit at 1A-Production (mechanics at 1A-Greybox) and chapter beats before Arc I authoring;
 the final chapter is Ch.12 “Corpse of God / Eclipsia” (gdd §24); the old Chapter 15 “Ruinlight” title is retired after the
 game became Eclipsia. Assistant-proposed §20 ideas remain non-canon.
 
@@ -70,7 +70,14 @@ game became Eclipsia. Assistant-proposed §20 ideas remain non-canon.
   Relentless naming, and whether Ticket B's numbers become the
   approved bundles. Until then the OPEN status above stands.
 
-## Decide for Phase 1A / Gate 1A
+## Decide for Gate 1A (1A-Greybox → 1A-Production)
+
+Gate 1A is two sequential sub-gates (doc 06): **1A-Greybox** (playable
+proof, placeholder allowed if labelled) then **1A-Production**
+(production art/audio, POCO verdict). Layout/pacing/combat decisions
+below are judged from 1A-Greybox play; art/audio/accessibility-default
+and feel decisions from the 1A-Production POCO verdict. C1 passes only
+at 1A-Production.
 
 1. **Final Chapter 1 dialogue — later, not demo.** Neonyne decided
    2026-12-26: keep placeholder dialogue beats for the demo. Chapter 1
@@ -101,7 +108,7 @@ game became Eclipsia. Assistant-proposed §20 ideas remain non-canon.
    gaps to prototype, not canon decisions unless they change direction.
 9. **Audio/accessibility defaults — open decision.** Judge existing
    loops/SFX on POCO, and decide, against the accessibility checklist in
-   `03_GAMEPLAY_SPEC.md`: which options ship in the Gate 1A demo vs later
+   `03_GAMEPLAY_SPEC.md`: which options ship in the 1A-Production build vs later
    phases (input remapping, hold/toggle, scalable UI/text range,
    subtitles/speaker IDs, reduced shake/flashes/VFX, visual alternatives
    to audio cues, contrast/colour-vision support, damage numbers/VFX
@@ -473,7 +480,7 @@ Full text gdd-canon §24 (wins on conflict): 12-chapter sync done; Severance lim
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

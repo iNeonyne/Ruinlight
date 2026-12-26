@@ -13,7 +13,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 ## Current production reality (implementation, not story)
 
 - Unity + C#, POCO Android, touch + keyboard; isometric dimetric only for now, side camera parked outside demo/first-area scope — do not write side-camera story segments for the current slice.
-- 120 FPS render + 60 Hz combat simulation. Current gate: Phase 1A, Chapter 1 *Ashes of the West* Western Awakening Battlefield slice, production assets, UI/audio done for the slice.
+- 120 FPS render + 60 Hz combat simulation. Current gate: Gate 1A (formerly Phase 1A), Chapter 1 *Ashes of the West* Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, placeholder allowed if labelled) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
 - Agents-only development; Neonyne directs/decides/playtests; publishing only on explicit go. Repo `iNeonyne/Eclipsia`.
 - Chapter 1 draft v2 (`~/workspace/ruinlight-design/content/chapter1-ashes-of-the-west-draft.md`) stays a draft (Neonyne, 2026-12-26): lore may change, it is not locked canon or final dialogue, and its dialogue must not be integrated into the demo yet — demo placeholder dialogue stays.
 
@@ -615,7 +615,7 @@ functions before dialogue. Elyra appearance per §26.
 
 Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
 applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
 gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 (undrafted until Neonyne says), APK proof every gate, greybox/camera/
 collision/sorting contracts before art, validators before APK. Framework:

@@ -31,12 +31,15 @@ assumptions. Do not follow those parts.
   buffering (~120 ms). This is a target to prove on the POCO, not a proven
   result yet.
 - **Full-game scope:** five regions, all planned systems. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon; the superseded 15-chapter outline must not be authored from.**
-  **Current gate:** Phase 1A — a playable Chapter 1 slice in the
-  Western Awakening Battlefield (awakening, Nia and Maren, one sanctuary,
-  bounded exploration/combat, Dawnbrand Arc, corrupted battlefield remnant
-  boss).
+  **Current gate:** Gate 1A (formerly Phase 1A) — a playable Chapter 1
+  slice in the Western Awakening Battlefield (awakening, Nia and Maren,
+  one sanctuary, bounded exploration/combat, Dawnbrand Arc, corrupted
+  battlefield remnant boss), split into two sequential sub-gates:
+  **1A-Greybox** (playable proof, placeholder allowed if labelled) then
+  **1A-Production** (production art/audio, POCO verdict). C1 passes only
+  when 1A-Production passes; acceptance in doc 06.
 - **Assets/code state (2026-12-26):** earlier production/final assets were
-  deleted (recoverable trash); current tree is Gate 1A greybox + Elyra
+  deleted (recoverable trash); current tree is a 1A-Greybox candidate (greybox + Elyra
   white-crystal placeholder sprites (placeholder, not production) + touch
   HUD + enemy pack, plus labelled placeholder cast/enemy/environment
   sprites (environment: 20 sprites). Attack, save, sanctuary and
@@ -44,7 +47,8 @@ assumptions. Do not follow those parts.
   integrator wiring then landed (combat/enemy/boss/HUD wired, dash
   3.6 u / 0.32 s, buffer 200 ms, self-tests 9/9 suites, validators
   65/65; Unity licence dead, no Play proof). Headless only. Nothing is
-  POCO-proven, Gate 1A not passed, no APK, no publish without
+  POCO-proven, neither 1A-Greybox nor 1A-Production passed, no APK,
+  no publish without
   Neonyne's explicit go. Difficulty presets are still open pending
   Neonyne (doc 07 / mechanics §11.4). Detail: doc 06 STATE digest.
 - **Development model:** agents-only. Agents do all development work — code,
@@ -138,8 +142,11 @@ Detail: docs 01–07. Unresolved/non-canon lists: master §§15–16.
   anywhere) and for **major direction changes** (engine, camera, canon,
   scope, monetisation/distribution). Everything inside the approved direction
   is the agents' job to execute and verify.
-- Production assets, not placeholders: placeholders may support internal
-  testing only and must never define, ship in, or be presented as the demo.
+- Production assets, not placeholders — with one named exception:
+  placeholders are allowed in **1A-Greybox** (playable proof) if labelled
+  placeholder wherever shown and listed in its placeholder inventory.
+  They must never ship in, define, or be presented as the 1A-Production
+  build/demo, and never enter the Final Assets Space.
 - **Eclipsia Final Assets Space** (slug `ruinlight-final-assets`) is
   **frozen/history** until the Framework V2 art pipeline (greybox →
   style lock → pilot → batch) produces new final/production assets;

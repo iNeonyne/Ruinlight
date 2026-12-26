@@ -179,13 +179,18 @@ itself to [Confirmed] canon.
 
 ## 7. Art and asset rules
 
-- Production assets, not placeholders. Current state (2026-12-26): the
+- Production assets, not placeholders — except in **1A-Greybox**, the
+  playable-proof sub-gate of Gate 1A, where placeholder art/audio is
+  allowed if labelled placeholder wherever shown and listed in the
+  placeholder inventory (doc 06). Current state (2026-12-26): the
   earlier production/final asset sets were deleted (recoverable trash) and
-  are not current; the Framework V2 tree is Gate 1A greybox + Elyra
-  white-crystal placeholder sprites (placeholder, not production). Fresh
+  are not current; the Framework V2 tree is a 1A-Greybox candidate
+  (greybox + Elyra white-crystal placeholder sprites, placeholder not
+  production); neither 1A-Greybox nor 1A-Production is passed. Fresh
   production assets come only through the Framework V2 pipeline when
-  ticketed. Placeholders may support internal testing only, must be visibly
-  identified, and must never define or ship in the demo.
+  ticketed, fitted to the proven greybox. Placeholders must be visibly
+  identified and must never define, ship in, or be presented as the
+  1A-Production build/demo.
 - **Per-character consistency (hard rule):** same face, hair, outfit, colours,
   and proportions across directions, expressions, animations, concept, sprite,
   and UI portrait. A character is one construction — reuse parts/cels; never
@@ -273,7 +278,10 @@ A change is done only with evidence:
   or interactive;
 - POCO FPS/thermal/control evidence for feel or performance claims;
 - canon, camera, identity-consistency, and licensing checks above pass;
-- roadmap/docs updated, with published vs local versions labelled honestly.
+- roadmap/docs updated, with published vs local versions labelled honestly;
+- Gate 1A work reported by sub-gate name — 1A-Greybox (playable proof,
+  placeholder labelled/inventoried) vs 1A-Production (production
+  art/audio, POCO verdict) — never as a blended "Gate 1A passed".
 
 Report changed files, behaviour, test results, known issues, and what remains
 unverified. Never claim a feature works, is integrated, or is POCO-proven
