@@ -59,6 +59,12 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   Each module carries framework-free self-tests (`RunAll()`).
   **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
   Headless proof only — not POCO, APK, production-art or Gate 1A proof.
+- **Integrator wiring done (2026-12-26, next gate):** combat loop,
+  enemy loop, boss and HUD wired; dash 3.6 u / 0.32 s with 200 ms input
+  buffer; self-tests 9/9 suites, validators 65/65. Unity licence dead —
+  no Play-mode proof. Placeholder environment set: 20 sprites, labelled
+  placeholder (not production art). Gate 1A still not passed; no POCO
+  verdict, no APK, no publish without Neonyne's explicit go.
 - **Old project archived:** the previous Unity project was archived to
   recoverable trash `20261226-053205` (2026-12-26) and production/final
   assets were deleted earlier that day (recoverable trash). Neither is
