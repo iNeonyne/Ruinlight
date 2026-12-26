@@ -215,7 +215,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   grid/cell/foot row, palette hex ramps, face module coordinates, 1–3
   signature details + side/mirror policy — plus do-not-change vs
   allowed-variation lists. Approve cardinal turnaround (S/E/N/W) before diagonals; shared guide rows every view; back view has no face.
-- Pixel/rig detail: `pixel-rig-spec.md` (identity sheets, cell/pivot/light/outline, 16-direction rig, parts/sockets, frame budgets, readability gates — open before any sprite batch). Always-loaded core: hero 48x72px in 96x128 cell; **two PPU tiers — 48 characters/tiles/UI/VFX, 128 HD detailed props** (declared height, foot pivot 0.5/0.02, HD painterly-gradient exception per QC rubric, palette semantics hard); Elyra-vs-HD density gap open (approx.192px proposed, not approved); concept first, cast side-by-side before production/final claims; label placeholder vs production/candidate/final on every image.
+- Pixel/rig detail: `pixel-rig-spec.md` (identity sheets, cell/pivot/light/outline, 16-direction rig, parts/sockets, frame budgets, readability gates — open before any sprite batch). Always-loaded core: **256 PPU for new world-space pixel art**, 512×256 px for the 2×1 world-unit ground diamond; UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs, not new production tiers. Preserve world dimensions, foot pivots, identity and palette semantics during re-authoring; never blindly upscale. Concept first, cast side-by-side before production/final claims; label placeholder vs production/candidate/final on every image.
 
 ## Combat, level and performance invariants
 
