@@ -1,3 +1,5 @@
+# Eclipsia production authority: `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md` defines the current pure 2D art direction. This file is the supplemental pixel-craft technique reference and must not be used to reintroduce 3D workflows, new PPU tiers, or palette changes.
+
 # 2D pixel design — deep selective merge (2026-12-26)
 
 > **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.

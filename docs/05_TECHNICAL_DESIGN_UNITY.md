@@ -141,8 +141,7 @@ capped glow area, no large soft transparent stacks.
 
 ## Pixel-art rendering and sorting
 
-- Hero ~48×72 px in a 96×128 px cell; **one PPU game-wide: 48**; pivot =
-  foot centre from metadata. Import policy is centralised: **point
+- Hero ~48×72 px in a 96×128 px cell; **two declared 2D raster tiers: 48 PPU for characters/tiles/UI/VFX and HD 128 PPU for approved detailed props only** (see Art Bible §6; the existing HD ground-tile exception remains separately unresolved); pivot = foot centre from metadata. All final source art is authored directly in 2D; no 3D renders or 3D-to-sprite pipeline. Import policy is centralised: **point
   (nearest-neighbour) filtering, no compression** on pixel sprites, integer
   scaling, no arbitrary bitmap rotation. Verify identity colours and
   render-scale shimmer on device per character.
@@ -727,9 +726,10 @@ collision/sorting contracts before art, validators before APK. Framework:
 3 layers (pure-C# rules/presentation/validated data), persistent base +
 Addressables cells cut from authored greybox, dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
-licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
-icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
+licences/paths: `tools/APPS.md`): LibreSprite for directly authored 2D pixel art,
+Tiled maps (LDtk cut), Inkscape icons, LMMS music, Audacity clean,
+ffmpeg capture, PIL validator/packer. Blender is optional spatial-reference-only
+and never renders production sprites; Sculta is not in the active art pipeline.
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Unity
 import (compiler readiness only — no dialogue drafting until Neonyne says),

@@ -1,4 +1,8 @@
-# Ruinlight — Pixel Character Design Playbook
+# ARCHIVED RESEARCH — NOT CURRENT ECLIPSIA CANON (2026-12-26)
+
+This playbook predates the current Elyra production-v3 identity, palette semantics, and pure 2D art direction. Do not copy its old character colours, outfit details, density rules, or prior protagonist descriptions into new work. Current authority: `docs/gdd-canon.md`, `docs/04_ART_ASSET_BIBLE.md`, `docs/PIXEL_ART_PRODUCTION_BIBLE.md`, and `skills/eclipsia_game_dev/pixel-rig-spec.md`.
+
+# Historical Pixel Character Design Playbook
 
 Status: actionable production playbook, 2026-12-26. Scope: consistency **per character**, 16-direction sprite parts/rig, mobile readability, palette/outline/shading, animation poses.
 

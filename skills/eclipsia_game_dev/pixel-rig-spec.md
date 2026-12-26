@@ -48,9 +48,5 @@
   version). Readability gates: actual POCO size + HUD, 50%/25% shrink,
   silhouette, grayscale, busy background, 0.7 s glance, colour-vision sim,
   low/bright light, 16-direction turn, thermal/FPS with full VFX.
-- Props/environment have 3D-like volume/depth inside isometric pixel
-  sprites (Neonyne: "doesn't feel flat"); 3D behind the scenes to make
-  sprites, sprites in game, no real 3D in game unless Neonyne changes
-  direction. Sculta first always for props, Blender fallback only if
-  Sculta is blocked; pilot 3 props for review before batching.
+- Props/environment have painted volume directly in 2D pixel art: top/front/side planes, thickness, bevels, folds, stepped shading, overlap, and separate contact shadows. No 3D models, renders, bakes, or 3D-to-sprite workflows. Blender may be used only as optional spatial reference; Sculta is not part of production art. See `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`.
 

@@ -1,5 +1,9 @@
 # Eclipsia Game Development
 
+## Pure 2D art rule (2026-12-26)
+
+All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. The existing 48 PPU and declared HD prop exception remain unchanged.
+
 ## Contract
 
 - **Purpose:** Eclipsia canon, gameplay, story, art direction, project constraints.
@@ -40,7 +44,7 @@ file before acting; never work from this summary or memory alone.
 
 ## Fast route (read first, 10 seconds)
 
-Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `character-design-merge.md` + `pixel-design-deep-merge.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
+Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md` + `pixel-rig-spec.md` + `pixel-design-deep-merge.md`; Unity integration → `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
 
 ## Non-negotiable invariants
 
@@ -276,7 +280,7 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
 | Encounters, bosses, dungeons, balance/TTK, slice ladder | `encounters-balance-merge.md` |
 | Boss selector, combat generosity/latency, POCO playtest method, probes, narrative craft | `gap-skills-merge.md` |
 | Character/concept/cast design, silhouette, lineup, identity sheets | `character-design-merge.md` |
-| Sprite/model production, 3D-to-pixel, sheets/metadata, props 3D-pixel style | `model-pixel-merge.md` |
+| Historical 3D-to-pixel/model workflow notes — superseded; do not use for production | `model-pixel-merge.md` (read its 2D-only supersession notice) |
 | Pixel craft: clusters, AA/selout, palettes, materials, dither, tilesets, pixel UI/animation | `pixel-design-deep-merge.md` |
 | 2D sweep: parallax, fake lighting, masks, Animator, sheet audit, Tiled/RuleTile, fonts | `2d-skills-merge.md` |
 | Vegetation construction/wind/placement; isometric math, sorting, footprints, terrain, pathfinding, streaming | `vegetation-merge.md`, `isometric-merge.md` |

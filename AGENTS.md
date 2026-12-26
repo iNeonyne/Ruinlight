@@ -15,7 +15,12 @@
 - Continuous improvement: look for better tools/methods, A/B same slice, remember declined.
 
 ## Apps
-- Unity, LibreSprite sprites, Sculta-first props (Blender fallback), Tiled maps, Inkscape icons, LMMS/Audacity audio, ffmpeg, Git LFS, oxipng. See `tools/APPS.md`.
+- Unity, LibreSprite for directly authored 2D sprites, Tiled for 2D maps, Inkscape icons, LMMS/Audacity audio, ffmpeg, Git LFS, oxipng. Blender is optional spatial-reference-only; never render production sprites. Sculta is not part of the production art pipeline. See `tools/APPS.md`.
+
+## Visual-art invariant
+- Eclipsia production art is pure 2D isometric pixel art, authored directly on the approved pixel grid. No 3D runtime assets, 3D renders, bakes, or 3D-to-sprite workflows. Blender is reference-only and optional.
+- Before art work, read `docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity asset integration, read `game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. The 512×256@256 PPU ground-tile standard is the new production target; 256 PPU is the sole new authoring density. Treat 48/128 PPU content as legacy pending controlled migration, and never blindly upscale.
+- Do not produce visibly repetitive scenery by stamping the same distinctive assets around the map. Follow `game/Docs/WALL-CONNECTIVITY-AND-VARIATION.md`; wall topology, connector coverage, collision, sorting, and streamed-boundary joins must be validated before wall art is accepted. A disconnected wall is a blocking defect, not polish.
 
 ## Workflow
 - Greybox before art; verdict pilot before batch; placeholder labelled, never final.
