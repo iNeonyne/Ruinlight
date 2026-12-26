@@ -18,7 +18,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INST = os.path.join(ROOT, "Assets/Presentation/Production/SanctuaryShrine")
 RES = os.path.join(ROOT, "Assets/Resources/Production")
-SPEC = os.path.join(ROOT, "..", "..", "docs", "chapter1-assets", "SPEC.md")
+SPEC = os.path.join(ROOT, "..", "docs", "chapter1-assets", "SPEC.md")
 MANIFEST = os.path.join(INST, "sanctuary_shrine.json")
 PRODUCTION_CODE = os.path.join(ROOT, "Assets/Gameplay/ProductionArt.cs")
 STATE_CODE = os.path.join(ROOT, "Assets/Gameplay/ShrineStateView.cs")
@@ -106,8 +106,9 @@ else:
 
 if os.path.isfile(PRODUCTION_CODE):
     code = read(PRODUCTION_CODE)
-    check('Resources.Load<Texture2D>("Production/sanctuary_shrine_hd")'
-          in code, "runtime loads the HD shrine resource")
+    check(re.search(r'Resources\\.Load<Texture2D>\\(\\s*"Production/sanctuary_shrine_hd"\\s*\\)',
+                    code) is not None,
+          "runtime loads the HD shrine resource")
     check("SanctuaryShrine(string state, int frame)" not in code,
           "runtime has no misleading state/frame overload")
 else:
