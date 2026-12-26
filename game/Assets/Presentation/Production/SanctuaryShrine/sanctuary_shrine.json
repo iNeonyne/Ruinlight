@@ -16,12 +16,17 @@
     1.6
   ],
   "interact_radius_units": 2.5,
-  "production_art": "HD static sprite",
-  "state_visuals": "static_hd_pending_variants",
+  "production_art": "HD sprite with state variants (final-candidates)",
+  "state_visuals": "hd_state_variants_candidate",
   "gameplay_states": [
     "idle",
     "resonance",
     "secured"
   ],
-  "notes": "Current runtime asset. The former 192x256 v3 animated set is historical/replaced and is not loaded. Gameplay state is tracked, but HD state-specific artwork and candle flicker are deferred; do not claim visual state animation until a complete HD variant set passes QC."
+  "notes": "Current runtime asset set. The former 192x256 v3 animated set is historical/replaced and is not loaded. Idle/resonance/secured HD variants (354x512, PPU 128, pivot 0.5/0.02) delivered 2026-12-26 as final-candidates pending Neonyne verdict/device gates; candle flicker is a scale/alpha pulse in ShrineStateView. Strictly-final count remains 0.",
+  "state_files": [
+    "sanctuary_shrine_hd_idle.png",
+    "sanctuary_shrine_hd_resonance.png",
+    "sanctuary_shrine_hd_secured.png"
+  ]
 }

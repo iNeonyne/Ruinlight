@@ -40,9 +40,13 @@ and environment. Before any set is called production, view the whole
 cast side by side at the same scale (§5 backgrounds, actual size and
 enlarged) and check:
 
-- [ ] Same pixel density: authored 1× at PPU 48 game-wide. No asset
-      authored at 2× detail and shrunk, no PPU exceptions (a 384×512
-      prop at "PPU 96" is a different style family, however pretty).
+- [ ] Same pixel density **within its tier** (two locked standards,
+      2026-12-26 HD approval): characters/tiles/UI/VFX authored 1× at
+      PPU 48; HD detailed-pixel props at PPU 128 with one declared
+      world height per kind (scale = declared ÷ (pxAbovePivot ÷ 128),
+      never per-instance). No third density, no arbitrary shrink.
+      Known open gap: Elyra PPU 48 vs HD props PPU 128 density
+      mismatch (QC proposed Elyra ≈192 px; not done/approved).
 - [ ] Same proportion system: hero body 48×72 px in a 96×128 cell
       (128×160 wide skill/ult poses); NPCs 44–56×68–80; small enemies
       32–48 tall; bosses scale by silhouette. Head size, eye height and
@@ -163,7 +167,7 @@ enlarged, on: white, light marble, dark, and the battlefield.
 - [ ] Naming + metadata JSON per set: `char_elyra_walk_se_03_*.png`
       style names; cell, PPU, pivot, palette, direction/mirror policy,
       parts, layer order, sockets, timings, identity version.
-- [ ] One PPU game-wide: 48 (72 px = 1.5 u), centralised pixel import
+- [ ] Declared PPU tier: 48 (characters/tiles/UI/VFX, 72 px = 1.5 u) or 128 (HD props, declared world height), centralised pixel import
       policy (point filter, no compression).
 
 ## 8. Animation consistency
@@ -197,7 +201,7 @@ enlarged, on: white, light marble, dark, and the battlefield.
 1. Wrong crystal colour, or a non-white shape that reads as a crystal.
 2. Purple used outside corruption / Elyra lining; red used outside
    eyes/gems/telegraph/heraldic cross.
-3. Pixel-density break: authored above 1×, PPU exception, downscaled
+3. Pixel-density break: third/undeclared density, per-instance scaling, downscaled
    painting (thousands of colours, gradients, AA edges, semi-alpha).
 4. Missing/non-dark-plum outline where the silhouette needs it;
    white-on-white or black-on-black disappearance (§5).

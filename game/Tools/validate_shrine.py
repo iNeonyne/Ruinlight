@@ -2,8 +2,9 @@
 """Validate the current HD sanctuary shrine contract.
 
 The v3 192x256 animated set is historical/replaced. Runtime loads the
-single 354x512 HD sprite at 128 PPU; gameplay state is tracked separately
-until a complete HD state-variant set is authored and validated.
+354x512 HD sprite at 128 PPU plus idle/resonance/secured state variants
+(final-candidates, same canvas/pivot/PPU); candle flicker is a
+scale/alpha pulse in ShrineStateView, not per-frame files.
 """
 from __future__ import annotations
 
@@ -18,7 +19,10 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INST = os.path.join(ROOT, "Assets/Presentation/Production/SanctuaryShrine")
 RES = os.path.join(ROOT, "Assets/Resources/Production")
-SPEC = os.path.join(ROOT, "..", "docs", "chapter1-assets", "SPEC.md")
+SPEC = next((c for c in (
+    os.path.join(ROOT, "..", "docs", "chapter1-assets", "SPEC.md"),
+    os.path.expanduser("~/workspace/ruinlight-design/chapter1-assets/SPEC.md"),
+) if os.path.isfile(c)), os.path.join(ROOT, "..", "docs", "chapter1-assets", "SPEC.md"))
 MANIFEST = os.path.join(INST, "sanctuary_shrine.json")
 PRODUCTION_CODE = os.path.join(ROOT, "Assets/Gameplay/ProductionArt.cs")
 STATE_CODE = os.path.join(ROOT, "Assets/Gameplay/ShrineStateView.cs")
@@ -68,8 +72,14 @@ def meta_check(path: str, label: str) -> None:
           f"{label} uncompressed on every declared platform")
 
 
-for path, label in ((SOURCE_PNG, "Production HD PNG"),
-                    (RESOURCE_PNG, "Resources HD PNG")):
+_paths = [(SOURCE_PNG, "Production HD PNG"),
+          (RESOURCE_PNG, "Resources HD PNG")]
+for _state in ("idle", "resonance", "secured"):
+    _paths.append((os.path.join(INST, f"sanctuary_shrine_hd_{_state}.png"),
+                   f"Production HD {_state} PNG"))
+    _paths.append((os.path.join(RES, f"sanctuary_shrine_hd_{_state}.png"),
+                   f"Resources HD {_state} PNG"))
+for path, label in _paths:
     check(os.path.isfile(path), f"{label} exists")
     if os.path.isfile(path):
         try:
@@ -80,12 +90,21 @@ for path, label in ((SOURCE_PNG, "Production HD PNG"),
         except Exception as exc:
             check(False, f"{label} decodes ({exc})")
 
-if os.path.isfile(SOURCE_PNG) and os.path.isfile(RESOURCE_PNG):
-    check(digest(SOURCE_PNG) == digest(RESOURCE_PNG),
-          "Production and Resources HD PNGs are byte-identical")
+for _name in ("sanctuary_shrine_hd.png", "sanctuary_shrine_hd_idle.png",
+              "sanctuary_shrine_hd_resonance.png",
+              "sanctuary_shrine_hd_secured.png"):
+    _a, _b = os.path.join(INST, _name), os.path.join(RES, _name)
+    if os.path.isfile(_a) and os.path.isfile(_b):
+        check(digest(_a) == digest(_b),
+              f"{_name} Production==Resources byte-identical")
 
 meta_check(SOURCE_META, "Production")
 meta_check(RESOURCE_META, "Resources")
+for _state in ("idle", "resonance", "secured"):
+    meta_check(os.path.join(INST, f"sanctuary_shrine_hd_{_state}.png.meta"),
+               f"Production {_state}")
+    meta_check(os.path.join(RES, f"sanctuary_shrine_hd_{_state}.png.meta"),
+               f"Resources {_state}")
 
 if os.path.isfile(MANIFEST):
     manifest = json.loads(read(MANIFEST))
@@ -99,8 +118,8 @@ if os.path.isfile(MANIFEST):
           "manifest foot pivot is 0.5/0.02")
     check(manifest.get("footprint_units") == [2.4, 1.6],
           "manifest footprint is 2.4x1.6 units")
-    check(manifest.get("state_visuals") == "static_hd_pending_variants",
-          "manifest explicitly marks state visuals as pending")
+    check(manifest.get("state_visuals") == "hd_state_variants_candidate",
+          "manifest marks state variants as final-candidates")
 else:
     check(False, "HD shrine manifest exists")
 
@@ -109,17 +128,23 @@ if os.path.isfile(PRODUCTION_CODE):
     compact = "".join(code.split())
     check('Resources.Load<Texture2D>("Production/sanctuary_shrine_hd")'
           in compact, "runtime loads the HD shrine resource")
-    check("SanctuaryShrine(string state, int frame)" not in code,
-          "runtime has no misleading state/frame overload")
+    check("SanctuaryShrine(string state, int frame)" in code,
+          "runtime loads HD state variants via state/frame overload")
+    check('"Production/sanctuary_shrine_hd_" + state' in code,
+          "state loader reads sanctuary_shrine_hd_{state} resources")
+    check("[FINAL]" not in code,
+          "ProductionArt has no stale [FINAL] label")
 else:
     check(False, "ProductionArt.cs exists")
 
 if os.path.isfile(STATE_CODE):
     code = read(STATE_CODE)
-    check("ProductionArt.SanctuaryShrine()" in code,
-          "shrine view applies the static HD sprite")
-    check("private void Update()" not in code,
-          "shrine view does not run a fake identical-frame animation")
+    check("ProductionArt.SanctuaryShrine(_state, frame)" in code,
+          "shrine view applies the HD state-variant sprite")
+    check("private void Update()" in code and "pulse" in code,
+          "shrine view flicker is a scale/alpha pulse")
+    check("[FINAL]" not in code and "[CANDIDATE]" in code,
+          "shrine view log label is [CANDIDATE], not [FINAL]")
     check('state != "idle"' in code and 'state != "resonance"' in code
           and 'state != "secured"' in code,
           "idle/resonance/secured gameplay states remain accepted")
@@ -132,8 +157,8 @@ if os.path.isfile(SPEC):
                 if "**E-04 Sanctuary shrine" in line), "")
     check("354×512" in row and "128 PPU" in row,
           "SPEC E-04 records HD dimensions and PPU")
-    check("state-specific visuals deferred" in row,
-          "SPEC E-04 states that visual variants are deferred")
+    check("state-specific HD visuals delivered as final-candidates" in row,
+          "SPEC E-04 states HD state variants delivered as candidates")
 else:
     check(False, "repository SPEC E-04 exists")
 

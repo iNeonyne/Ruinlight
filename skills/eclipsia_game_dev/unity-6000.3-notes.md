@@ -191,7 +191,7 @@ Map data); sorting layers are the canonical list there too.
   canonical sorting layers in `isometric-merge.md`), each
   `TilemapRenderer` with explicit Sorting Layer and Order. Choose Isometric vs Isometric Z As Y once, with the sorting
   design, and prove tall props sort correctly in front of and behind Elyra.
-- Scale is locked to the pixel spec: 48 PPU game-wide, foot-centre pivot for actors and props, tile
+- Scale is locked to the pixel spec: two PPU tiers — 48 PPU characters/tiles/UI/VFX, 128 PPU HD detailed props (declared world height per kind, foot pivot 0.5/0.02; Elyra-vs-HD density gap open), foot-centre pivot for actors and props, tile
   anchor/pivot consistent across a set, cell size derived from the approved tile art at 48 PPU and
   recorded in the tile spec rather than defaulted blindly. Import: point (nearest) filtering, no
   compression, mipmaps off for pixel sprites and tiles; check for shimmer under dynamic resolution and

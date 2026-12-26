@@ -168,7 +168,8 @@ check(len(edge_segments) == 16,
 
 PROP_KINDS = {"wall", "column", "shrine", "banner", "pool", "rubble",
               "crystal", "marker", "boss", "gate",
-              "house", "tree", "grave", "signpost"}
+              "house", "tree", "grave", "signpost",
+              "wagon", "bush", "well"}
 bad_kinds = sorted({p["kind"] for p in props} - PROP_KINDS)
 check(not bad_kinds, f"prop kinds supported: bad={bad_kinds}")
 outside = [p["id"] for p in props

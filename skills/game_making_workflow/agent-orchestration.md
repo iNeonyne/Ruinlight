@@ -26,6 +26,12 @@ to manage the team.
   downloads, licences); playtester for playable milestones; designer
   for roadmap/canon sync; gardener/improver in background batches,
   never blocking the critical path.
+- **Art batches use the seven-role art team** (Neonyne, 2026-12-26):
+  Descriptor → Concept → Makers → Consistency → QC → Integrator →
+  Playtest (canonical table `SKILL.md` §7, briefs
+  `templates/roles.md`). Concept verdict gates batching; consistency,
+  QC and playtest are independent of the makers; coordinator assigns
+  roles without asking Neonyne.
 - **One integrator** merges, compiles, resolves conflicts, owns the
   status digest. Parallel writers get disjoint files; overlapping
   code gets branches/worktrees or sequencing, decided by coordinator.

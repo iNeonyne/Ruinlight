@@ -68,6 +68,10 @@ namespace Eclipsia.Data
             ExpectProp(failures, west, "west_edge_n_0", "prop_wall_marble");
             ExpectProp(failures, west, "rubble_briar_stall_a",
                 "prop_stall_market");
+            // Ch1 HD PASS prop kinds.
+            ExpectProp(failures, west, "wagon_graves", "prop_wagon");
+            ExpectProp(failures, west, "well_briarford", "prop_well");
+            ExpectProp(failures, west, "bush_briarford_gate", "prop_bush");
             ExpectProp(failures, west, "marker_alba", "prop_marker_villager");
             ExpectProp(failures, west, "marker_vey", "prop_marker_villager");
             ExpectProp(failures, west, "marker_tomas", "prop_marker_villager");

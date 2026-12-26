@@ -4,13 +4,16 @@ using UnityEngine;
 namespace Eclipsia.Gameplay
 {
     /// <summary>
-    /// Tracks the gameplay state of every sanctuary shrine (E-04).
-    /// The current HD shrine is one static 354x512 sprite; it has no
-    /// authored idle/resonance/secured variants or candle-flicker frames.
-    /// State changes are retained for gameplay/UI consumers, but this
-    /// component deliberately does not pretend to animate an identical
-    /// sprite. Add state-specific visuals only with a complete, validated
-    /// HD variant set. The shrine never falls back to placeholder art.
+    /// Sanctuary shrine state view (E-04; HD sprite - ProductionArt loads sanctuary_shrine_hd_{state} when present, else the canonical HD sprite, never v3). States:
+    /// idle (2/6 candles) before resonance/rest, resonance (6/6 +
+    /// bright crystal) while Elyra is in the sanctuary that just
+    /// resonated, secured (6/6 + gold halo ring) after rest/secure.
+    /// 3-frame candle flicker at ~6 fps: state-file swap plus a
+    /// subtle scale/alpha pulse around the builder-authored base
+    /// scale (pivot/footprint never change). No placeholder fallback:
+    /// a missing frame logs an error and leaves the last candidate frame.
+    /// GreyboxLevelBuilder attaches this to every shrine prop;
+    /// GreyboxBootstrap drives SetAllState from sanctuary gameplay.
     /// </summary>
     public sealed class ShrineStateView : MonoBehaviour
     {
@@ -18,6 +21,9 @@ namespace Eclipsia.Gameplay
             new List<ShrineStateView>();
         private SpriteRenderer _sr;
         private string _state = "idle";
+        private float _timer;
+        private Vector3 _baseScale;
+        private bool _baseScaleCaptured;
 
         public string State { get { return _state; } }
 
@@ -34,26 +40,51 @@ namespace Eclipsia.Gameplay
                 && state != "secured") state = "idle";
             if (_state == state) return;
             _state = state;
-            Apply();
+            Apply(1);
         }
 
         private void OnEnable()
         {
             _sr = GetComponent<SpriteRenderer>();
             if (!All.Contains(this)) All.Add(this);
-            Apply();
+            Apply(2);
         }
 
         private void OnDisable() { All.Remove(this); }
 
-        private void Apply()
+        private void Update()
+        {
+            _timer += Time.unscaledDeltaTime;
+            if (_timer < 0.16f) return;
+            _timer = 0f;
+            int frame = 1 + (Mathf.FloorToInt(
+                Time.unscaledTime / 0.16f) % 3);
+            Apply(frame);
+        }
+
+        private void Apply(int frame)
         {
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
             if (_sr == null) return;
-            Sprite sprite = ProductionArt.SanctuaryShrine();
+            if (!_baseScaleCaptured)
+            {
+                // Builder sets ShrineScale(HeightUnits) before
+                // attaching this view; pulse around that base.
+                _baseScale = transform.localScale;
+                _baseScaleCaptured = true;
+            }
+            Sprite sprite = ProductionArt.SanctuaryShrine(_state, frame);
             if (sprite != null) _sr.sprite = sprite;
-            else Debug.LogError("[FINAL] HD shrine sprite missing; "
-                + "retaining the current renderer sprite.");
+            else Debug.LogError("[CANDIDATE] shrine state frame missing: "
+                + _state + "_f" + frame);
+            // Candle flicker: +-1% scale, alpha 0.97..1.0 by frame.
+            float pulse = frame == 2 ? 1.01f : frame == 3 ? 0.995f : 1f;
+            transform.localScale = new Vector3(
+                _baseScale.x * pulse, _baseScale.y * pulse,
+                _baseScale.z);
+            Color c = _sr.color;
+            c.a = frame == 2 ? 1f : frame == 3 ? 0.98f : 0.97f;
+            _sr.color = c;
         }
     }
 }

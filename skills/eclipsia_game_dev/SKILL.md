@@ -200,7 +200,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   turnaround): fixed isometric dimetric angle, 2:1 ground-diamond
   logic; hero body **48×72 px in 96×128 px cell** (128×160 wide
   skill/ult poses), NPCs 44–56×68–80, small enemies 32–48 tall, bosses
-  scale by silhouette; **one PPU game-wide: 48** (72 px = 1.5 u);
+  scale by silhouette; **two locked PPU tiers (2026-12-26 HD approval): 48 characters/tiles/UI/VFX** (72 px = 1.5 u) **and 128 HD detailed props** (foot pivot 0.5/0.02, one declared world height per kind, scale = declared ÷ (pxAbovePivot ÷ 128), never per-instance; Elyra-vs-HD density gap open — Elyra ≈192 px proposed, not done/approved);
   pivot = foot centre, stored in metadata, never eyeballed; author/
   export 1× PNG, integer scale only, nearest-neighbour, no bilinear,
   no arbitrary bitmap rotation, no JPEG; one locked light
@@ -305,6 +305,9 @@ coordinator, neither is broken quietly.
 ## Workflow, evidence and architecture invariants
 - Parallel subagents, disjoint files, one integrator, reviewer + playtester; coordinator decides
   count/roles/tickets (Neonyne does not control agents); one status digest, no per-agent spam;
+  art batches run the seven-role art team (Neonyne, 2026-12-26): Descriptor → Concept
+  (Neonyne verdict before batching) → Makers → Consistency → QC → Integrator → Playtest,
+  makers never checking their own batch (`game_making_workflow` SKILL.md §7);
   review code up front, no whack-a-mole fix cycles. Small approved tickets: goal in player
   terms, acceptance checks, files in/out of scope, canon/performance constraints,
   build/test/screenshot commands, risk flags
@@ -335,7 +338,7 @@ coordinator, neither is broken quietly.
   logic in generic systems; semantic Input System actions only; C# events/interfaces at module
   boundaries; versioned saves resilient to added/missing fields (atomic writes + backup, refuse-
   newer/migrate-older, plain-data stable IDs validated before applying, autosave separate file
-  at safe boundaries); centralised pixel import policy (PPU 48, point, no compression);
+  at safe boundaries); centralised pixel import policy (declared PPU tier 48/128, point, no compression);
   reproducible tests for cooldown independence, resource separation, save/load and sanctuary
   behaviour. No DI container/router/DOTS/URP migration, second dialogue system, FMOD/Wwise or
   NavMesh/behaviour-tree adoption without a tool-evaluation decision.
@@ -349,7 +352,7 @@ coordinator, neither is broken quietly.
       check vs `canon-guardrails.md` (Elyra/Nia/Maren, Dawnbrand, remnant
       boss, corruption ≠ element ≠ white crystals, forms/resources/no
       gear/scaling/death/bestiary).
-- [ ] Camera/scale: isometric only, hero 48×72 in 96×128 cell, PPU 48,
+- [ ] Camera/scale: isometric only, hero 48×72 in 96×128 cell, declared PPU tier (48 / HD props 128),
       foot-centre pivot, Gate 1A greybox-then-production; identity sheet
       anchors/palette/mirror policy; cast side-by-side on light and dark.
 - [ ] Feel numbers (200 ms buffer/dash/aim/hitstop/telegraphs) from

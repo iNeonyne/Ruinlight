@@ -1,5 +1,42 @@
 # Chapter 1 integration audit — 2026-12-26 ~09:15 UTC
 
+> **SUPERSEDED SNAPSHOT — corrected 2026-12-26 (production-art/docs
+> consistency audit).** The body below is the 09:15 UTC state and is
+> retained as history only; do not quote it as current. Current truth:
+> - **Elyra production v3** (colder, less gold; Neonyne approved),
+>   48 frames 8-dir idle×2+walk×4, 96×128 @ **PPU 48**, foot pivot
+>   0.5/0.125, integrated, runtime copy hash-identical
+>   (md5 `9c3e6865…`). v2/A3 = replaced sets. Human-look/low-health
+>   robot-reveal = concept candidate only, **not integrated, not canon**.
+> - **Two PPU standards, both locked:** characters/tiles/UI/VFX at
+>   **PPU 48** (Elyra 48×72 px = 1.5 u); HD detailed-pixel props at
+>   **PPU 128**, point/no-compression, foot pivot (0.5, 0.02), one
+>   declared world height per prop kind, scale =
+>   declared ÷ (heightAbovePivotPx ÷ 128) — never per-instance.
+>   Known inconsistency: Elyra's pixel density (PPU 48) differs from
+>   HD props (PPU 128); re-authoring Elyra ≈192 px tall was proposed
+>   by QC and has **not** been done or approved. Decide before the
+>   next character batch; do not claim one density game-wide.
+> - **HD props integrated (final-candidates, pending Neonyne verdict,
+>   sorting/collision walk-test, device check):** shrine
+>   (354×512, single sprite — **no idle/resonance/secured state
+>   frames**; v3 state set is a replaced set, never swapped in),
+>   ancient tree, Briarford house, war wagon, white crystal cluster,
+>   dead-tree/grave, signpost, market stall, briar bush, well
+>   (8 QC-PASS props + shrine/tree/house).
+> - **Not final, honestly:** strictly-final (QC-passed + verdict +
+>   Final-Assets-eligible) count is **0**. The PPU-48 environment set
+>   wired earlier was rejected by Neonyne ("way too bad") — it is a
+>   rejected/candidate set still rendering where HD props don't cover
+>   (tiles, walls, columns, banners, corruption pool, Millow/Veywatch
+>   houses, graves), **not** "FINAL wired". HD tiles FAIL 12/12 and
+>   VFX FAIL all sets (independent QC 9/31 PASS); gate/banner/column
+>   FAIL (clipped), corruption pool/rubble FAIL (purple crystal
+>   shapes), fence FAIL (no join system) — none integrated as HD.
+> - UI (113) + audio are production **candidates** conditional on
+>   verdict/listening/device. Cast/enemies/boss remain placeholder.
+> - Gate 1A not passed; no publish/APK/Final Assets entry.
+
 Snapshot audit only (parallel agents were landing files; shrine v2 landed
 09:13 UTC during the audit). No code/art edited. Skills read:
 `eclipsia_game_dev`, `unity_android_game_builds` (fast routes).
