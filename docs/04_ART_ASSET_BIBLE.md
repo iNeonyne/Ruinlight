@@ -195,49 +195,43 @@ don't layer them.
   (corrupted arm/hand, lost healing magic, plant/herbal healing) will
   be needed — flagged, scheduled by ticket, not silently assumed done.
 
-## 6. Two-tier PPU and sprite/import specs (locked)
+## 6. Pixel density and migration (current production standard)
 
-All new world-space art uses the 256 PPU authoring standard in `docs/PIXEL_ART_PRODUCTION_BIBLE.md`. Existing 48/128 PPU artwork is legacy migration input; it remains in use only while explicitly tracked and must not be used as the specification for new production work. UI layout and scaling use independent screen-space rules. All tiers and legacy assets are **2D raster artwork**; no 3D production exception exists.
+**New world-space production art: 256 PPU.** This applies to characters,
+terrain, architecture, props, vegetation, enemies, crystal shards and
+world-space VFX. A standard 2×1 world-unit ground diamond is 512×256 px.
+UI layout, icons and HUD composition use independent screen-space scaling;
+do not force UI canvases or screen-space atlases to 256 PPU.
 
-**Two locked PPU tiers (Neonyne HD detailed-pixel approval,
-2026-12-26). Never claim one PPU game-wide; every asset declares its
-tier in metadata (§8).**
+| Asset class | Current rule |
+|---|---|
+| New world-space pixel art | 256 PPU, point filtering, no compression, no mipmaps |
+| Standard 2×1 ground diamond | 512×256 px at 256 PPU |
+| UI / HUD / screen-space graphics | Independent reference resolution, canvas scaling and safe-area rules; sprite PPU is not a universal UI scale |
+| Existing 48 PPU assets | Legacy; preserve approved world dimensions, pivots, identity and status until controlled replacement passes review |
+| Existing 128 PPU assets | Legacy; same migration requirements; no new HD exception |
 
-| | PPU 48 tier | HD detailed-pixel tier |
-|---|---|---|
-| Applies to | Characters, tiles, UI, VFX | Declared HD props only — the exception does not extend to characters, tiles, UI, VFX, or any undeclared/third density |
-| Scale | Hero 48×72 px in 96×128 cell (128×160 wide skill/ult poses) = 1.5 world units; NPCs ~44–56×68–80; small enemies 32–48 px tall; bosses scale by silhouette | PPU 128, foot pivot (0.5, 0.02), one declared world height per prop kind; scale = declared ÷ (heightAbovePivotPx ÷ 128), never per-instance |
-| Rendering | 3–4-value hue-shifted ramps per material (shadow→base→highlight); selective 1 px dark-plum outline on outer silhouette/major overlaps, inner seams material shadow not pure black; no gradients/blur/anti-aliasing/pillow shading inside sprites | Painterly detailed-pixel gradients/many colours allowed, no colour-count cap (QC-RUBRIC §2.1), **only if all of:** binary alpha (0 semi-transparent px), point/no-compression import, declared world height, effective density (pxAbovePivot ÷ declared height) in **110–240 px/unit**, deliberate dark edge/value separation, §4 palette semantics, readability and side-by-side gates |
-| Pivot | Foot centre, stored in metadata, never eyeballed (Elyra v3: 0.5/0.125) | Foot centre (0.5, 0.02), stored in metadata, never eyeballed |
+- **No new 48/128 PPU production tiers or exceptions.** Existing files remain
+  usable only while explicitly tracked in the asset inventory with source PPU,
+  world dimensions, pivot, status, target replacement and verification.
+- Re-author from source at 256 PPU. Never merely upscale a low-resolution
+  export and label it high-detail. Preserve world-space size, foot-centre
+  pivot, silhouette, palette semantics and animation timing.
+- For each asset, calculate target source dimensions from declared world
+  dimensions × 256. Where this yields non-integer frame/cell dimensions,
+  resolve the shared animation-cell grid explicitly in the asset spec; do
+  not silently round pivots or alter world size.
+- Camera pixel mapping, orthographic size, snapping, sprite import, atlases,
+  sorting, overdraw and texture memory require a coordinated Unity migration
+  and representative Android profiling. The 256 PPU decision alone is not
+  proof of acceptable or unacceptable performance.
+- All new pixel sprites use point filtering, no compression and no mipmaps
+  unless a documented, measured exception is approved. UI may use a separate
+  rendering/scaling policy appropriate to screen-space assets.
 
-- **Known open gap:** Elyra/cast at PPU 48 vs HD props at PPU 128 is a
-  visible pixel-density mismatch. Re-authoring Elyra ≈192 px was
-  proposed by QC — **not done, not approved**. Decide before the next
-  character batch; do not silently change either tier in a ticket.
-  HD cast/enemy/boss candidates (§9) do not by themselves approve a
-  character-density change.
-- Author/export 1× PNG, integer scale only, **point (nearest-neighbour)
-  filtering, no compression** on pixel sprites. No bilinear smoothing,
-  no arbitrary bitmap rotation, no JPEG.
-- One locked light (above/front-left), both tiers. Lock hexes on the
-  identity sheet.
-- Directional pixel sprite parts on a rig: cape/cloth back, far/near
-  leg/boot, torso, skirt panels, belt, far/near arm/glove, head, hair
-  back/front, face, ear units, halo, hanging crystal, core glow
-  overlay, shards, per-form weapon, damage overlay. Shards/halo/cloth/
-  core pulse procedurally, pixel-snapped, with 1–2 frame follow-through
-  lag. Contact shadows are a separate element, never baked into body
-  frames.
-- Naming/metadata: e.g. `char_elyra_walk_se_03_cape_back.png` plus
-  metadata (cell, declared PPU tier, pivot, declared world height for
-  HD, palette version, direction order, mirror policy, parts, layer
-  order, sockets, timings, identity version).
-- **Unity import:** Sprite (2D/UI), declared tier PPU, foot pivots,
-  Full Rect, Alpha Is Transparency, sRGB on, Point filter, Compression
-  None (ASTC only if forced + re-QA), mipmaps off for cast/portraits,
-  atlas padding ≥4–8 px, shadow sprite below body, Y-sort by foot,
-  Pixel Perfect integer scaling/snap.
-
+The former 48 PPU character/tile/UI/VFX tier and 128 PPU detailed-prop tier
+are historical policy. They describe some existing integrated assets only;
+they do not authorize new production work.
 ## 7. Presentation and readability gates
 
 Every character/asset batch passes these before approval — not just on
