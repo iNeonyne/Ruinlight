@@ -2,7 +2,7 @@
 
 ## Pure 2D art rule (2026-12-26)
 
-All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. The existing 48 PPU and declared HD prop exception remain unchanged.
+All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. New world-space production art uses 256 PPU; the standard 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs only. Never blindly upscale them. Read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` when planning environment art, wall kits, area composition or level improvements.
 
 ## Contract
 
@@ -100,7 +100,7 @@ combat timing, save format or gates; unapproved plugins need a
 tool-evaluation ticket first. Reject paid generation routes named in
 the routed art files.
 
-**Story freedom, bounded:** dark fantasy is locked. Muse may change
+**Story freedom, bounded:** dark fantasy is locked. The custom agent may change
 the story as it sees fit, records changes in canon/docs, and tells
 Neonyne when done, without batch-asking — but locked invariants and
 Neonyne's decisions are never silently broken; craft never creates canon.
@@ -303,5 +303,5 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
 | Scope caps/ledger | `scope-budget.md` |
 | Workflow/evidence deltas | `workflow-deltas.md` |
 
-Beyond this: `muse.connector_search` / `muse.skill_search`; if nothing
+Beyond this: use the agent's available repository search and skill-discovery tools; if nothing
 fits, set up a maintained API/MCP via the custom-connector skill.
