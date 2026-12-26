@@ -285,12 +285,25 @@ gates (not arc gates), region packs just-in-time, dialogue one arc ahead
 collision/sorting contracts before art, validators before APK. Framework:
 3 layers (pure-C# rules/presentation/validated data), persistent base +
 Addressables cells cut from authored greybox, dedicated camera rig,
-foot-box collision + foot-Y sorting. Apps one-per-job: LibreSprite sprites,
+foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
+licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
 Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
-icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer.
+icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
+oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
+wired into the workflow (Neonyne): inklecate Ink compile gate before Unity
+import (compiler readiness only — no dialogue drafting until Neonyne says),
+gitleaks secret audit before every GitHub push, scrcpy POCO mirror/record
+for playtest evidence (separate from FPS/thermal verdict runs), spright
+QA/web/external atlas sheets only (Unity SpriteAtlas stays in-engine),
+astcenc ASTC encode/QA for non-pixel textures only unless a ticket proves
+otherwise on device, jsfxr deterministic SFX synth (record seed+params,
+clean in Audacity/ffmpeg), uv/uvx agent Python scripts on demand.
 Cut/park: scatter-as-design, invisible walls, URP/DOTS/DI/NavMesh/FMOD
 (ticket+go), multiplayer/live-ops, Play/press spend until channel chosen,
-optional content cap 1/arc until C8. Building remains stopped; publish/APK
+optional content cap 1/arc until C8. Building authorisation is as in
+the STATE digest (Framework V2 building authorised under coordinator
+tickets; the pre-V2 "building stopped" is superseded history);
+publish/APK
 explicit go each time. Outline decision: selective 1px dark-plum outline
 wins (2px chunk grid rejected for outline; chunky clusters still allowed).
 No-parry: Stoneheart/Frostveil are modifiers, not parry/perfect-dodge verbs.

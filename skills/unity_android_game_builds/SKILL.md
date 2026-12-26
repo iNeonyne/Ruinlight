@@ -87,6 +87,19 @@
 
 - Name what was deliberately left out because it is parked, so an absent feature reads as a decision rather than an oversight.
 
+## Installed app gates (Eclipsia, 2026-12-26)
+
+Versions/paths/licences: `~/workspace/tools/APPS.md`. `gitleaks` secret
+audit before every GitHub push (auto-upload authorised; publish/APK still
+explicit go; findings never printed with values). `scrcpy` (+bundled adb)
+mirrors/records the POCO for playtest evidence — recording runs stay
+separate from FPS/thermal verdict runs because capture perturbs both.
+`astcenc` encodes/QAs ASTC for non-pixel textures only; pixel sprites stay
+uncompressed at 48 PPU unless a ticket proves otherwise on device.
+`spright` is QA/web atlas packing only; Unity SpriteAtlas is in-engine.
+`inklecate` compile-gates Ink before import; `jsfxr` makes deterministic
+SFX (seed recorded); `uv`/`uvx` runs agent Python build/QA scripts.
+
 ## Available connectors
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.

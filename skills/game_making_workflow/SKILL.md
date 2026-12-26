@@ -270,7 +270,24 @@ approved ticket
 - Test budget scales with change size: tiny ticket, tiny test set;
   save/updater/engine changes get the full gate.
 - Publishing, uploads, payments and store actions always need explicit
-  user go, even when ticket work is pre-approved.
+  user go, even when ticket work is pre-approved. (Eclipsia exception,
+  Neonyne 2026-12-26: GitHub auto-upload of game/docs/skills/story/tools
+  to `iNeonyne/Eclipsia` hourly + after milestones without asking, after
+  a `gitleaks` secret audit; publish/APK release still needs explicit go.)
+- Installed free apps are part of the pipeline, not optional extras
+  (Eclipsia, Neonyne 2026-12-26; versions/paths/licences in
+  `~/workspace/tools/APPS.md`, routing detail in eclipsia_game_dev
+  `device-evidence-and-property-testing-merge.md` §3): `gitleaks` before
+  every GitHub push (findings reported without secret values);
+  `inklecate` compile-gates `.ink` → JSON before Unity import (never
+  dialogue-drafting permission); `scrcpy` records POCO playtest evidence
+  in runs separate from FPS/thermal verdict runs; `spright` packs
+  QA/web/external atlas sheets only (Unity SpriteAtlas in-engine);
+  `astcenc` encodes/QAs non-pixel ASTC textures only unless a ticket
+  proves pixel use on device; `jsfxr` synthesises deterministic SFX
+  (seed+params recorded, cleaned in Audacity/ffmpeg); `uv`/`uvx` runs
+  agent Python scripts on demand. A ticket that skips its app gate
+  states why in its evidence.
 - Respect plan/token budget: parallelise independent tickets, batch renders,
   low-sample previews first, no polling loops, no progress spam —
   milestone updates and blockers only, plus any live status page the user asked for.

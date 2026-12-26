@@ -256,6 +256,18 @@ package owns canon, combat timing, save format or gates.
 - Asset tools: Sculta props/environment, Blender/BoneDry rig/animation, Hullyeah
   decimate/UV, RootCause decimated background flora; pin tool versions,
   Sculta standalone GPL tool only, never vendor its code.
+- App pipeline (one app per job; versions/paths/licences in
+  `~/workspace/tools/APPS.md`): LibreSprite sprites, Sculta-first props
+  (Blender fallback), Tiled maps (LDtk cut), Inkscape icons, LMMS music,
+  Audacity clean, ffmpeg capture, PIL validator/packer, oxipng PNG shrink,
+  Git LFS large binaries. New apps wired in 2026-12-26 (Neonyne): inklecate
+  Ink compile gate (no dialogue drafting until Neonyne says), gitleaks
+  secret audit before every GitHub push, scrcpy POCO playtest recording
+  (separate from FPS/thermal verdict runs), spright QA/web atlases only,
+  astcenc non-pixel ASTC only, jsfxr deterministic SFX (seed recorded),
+  uv/uvx agent Python on demand. Routing detail:
+  `device-evidence-and-property-testing-merge.md` §3; ticket evidence
+  names the app gate run or why it was skipped.
 - Roadmap order after the current Phase 1A gate and its POCO verdict:
   Phase 2 open-world foundation, Phase 3 progression, Phases 4 to 6
   Arcs I to III, Phase 7 art, audio and UI, Phase 8 release plumbing,
