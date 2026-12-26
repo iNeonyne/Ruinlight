@@ -109,7 +109,16 @@ Visual quality is not an excuse to abandon mobile performance.
 - POCO claims require a real device capture/trace and thermal soak. Editor screenshots prove composition and import, not device performance.
 - Do not report a device FPS, thermal, or touch result that was not measured.
 
-## 10. Verification checklist
+## 10. Architectural wall connectivity
+
+Walls are not independent decorative sprites. The logical wall graph, connection ports, sprite resolution, collision, sorting, and streaming-boundary behaviour must remain consistent. Follow `WALL-CONNECTIVITY-AND-VARIATION.md` for the required module matrix, automated topology validator, editor debug overlay, and acceptance tests.
+
+- Do not accept a wall family from isolated sprite previews. Require a Unity assembly fixture containing long runs, corners, ends, junctions, gates/openings, height steps, and terrain joins as applicable.
+- The wall topology validator must fail on unintended dangling ports, missing supported modules, non-reciprocal joins, or boundary disagreement between streamed cells.
+- The same resolved topology must drive both rendering and collision. No hand-painted cover-up for a missing connector.
+- Require an in-game screenshot and a walk-test. An art sheet alone cannot prove that walls connect.
+
+## 11. Verification checklist
 
 For every changed asset family or rendering path, attach:
 
