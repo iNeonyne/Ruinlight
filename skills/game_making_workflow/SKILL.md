@@ -446,3 +446,4 @@ After each milestone (or on request), present in one short message:
 - `batch1-community-merge.md`: trailer production pipeline, community/Discord operating rules, devlog/social rhythm. Open it before trailer capture/edit, opening a community, or devlog/social prep (also §8 storefront pointer).
 - `THIRD_PARTY.md`: sources/licences for the adaptations above. Open it when crediting or re-checking a source.
 - `final-gap-story-workflow.md`: localization process, exploratory QA charters, post-launch support. Open before localization, QA charter, or support planning.
+- `agent-orchestration.md`: coordinator owns agent count/roles/parallelism/tickets; Neonyne gates only verdict/publish/spend/delete; status digest, no spam. Open before dispatching agents or reporting status.

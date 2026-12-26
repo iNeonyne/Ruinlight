@@ -11,6 +11,7 @@ Add an entry whenever you work something out worth keeping, for example:
 It starts empty and is meant to grow slowly. Don't pad it; a short, accurate file beats a long, stale one.
 
 - Working style (user, 2026-12-25): always try to use subagents and work in parallel where tasks are independent; prioritise speed.
+- Agent orchestration (user, 2026-12-26): Neonyne does not control agents — coordinator decides count/roles/parallel/tickets per `game_making_workflow/agent-orchestration.md`; ask Neonyne only for verdict/publish/spend/delete gates; one status digest, no per-agent spam.
 - NeoCube build progress: user wants a live, detailed progress page for future builds (space slug `neocube-build-progress`). During any NeoCube build, keep `~/workspace/neocube-build-status.json` fresh (helper: `~/workspace/tools/neocube-build-status.py [stage] [stage_pct] [detail] [state]`) and/or call the space's `update_status` action with the same shape; do not ping chat for progress once the page exists (user, 2026-12-25); still deliver finished APKs/files in chat.
 - Eclipsia Final Assets Space (slug `ruinlight-final-assets`): keep it organized and add any new final/production assets there when they finish (user, 2026-12-26); exclude placeholders, old replaced sets, source/tool files.
 - Eclipsia skills (user, 2026-12-26): always read/use relevant custom skills before Eclipsia work — eclipsia_game_dev, level_design for map/camera/clipping/open-world, game_making_workflow, unity_android_game_builds; name them in subagent briefs.
