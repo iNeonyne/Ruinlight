@@ -7,7 +7,7 @@
   turnaround): fixed isometric dimetric angle, 2:1 ground-diamond
   logic; hero body **48×72 px in 96×128 px cell** (128×160 wide
   skill/ult poses), NPCs 44–56×68–80, small enemies 32–48 tall, bosses
-  scale by silhouette; **two locked PPU tiers (2026-12-26 HD approval): 48 characters/tiles/UI/VFX** (72 px = 1.5 u) **and 128 HD detailed props** (foot pivot 0.5/0.02, one declared world height per kind, scale = declared ÷ (pxAbovePivot ÷ 128), never per-instance; Elyra-vs-HD density gap open — Elyra ≈192 px proposed, not done/approved);
+  scale by silhouette; **new production standard: 256 PPU for all world-space sprites** (characters, terrain, architecture, props, vegetation, enemies, VFX); UI uses independent screen-space scaling. The former 48 PPU character/tile/VFX set and 128 PPU HD prop/tile set are legacy migration inputs, not new production tiers. Preserve approved world-space dimensions, foot-centre pivot and silhouette; calculate replacement source dimensions from declared world size × 256, then resolve integer-cell rounding explicitly in the asset spec. Never blindly upscale.
   pivot = foot centre, stored in metadata, never eyeballed; author/
   export 1× PNG, integer scale only, nearest-neighbour, no bilinear,
   no arbitrary bitmap rotation, no JPEG; one locked light
