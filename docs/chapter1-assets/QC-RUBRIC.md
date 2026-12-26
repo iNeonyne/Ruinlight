@@ -12,9 +12,17 @@ detailed-pixel look is kept. For HD props only (PPU 128, §2.1) the
 colour-count cap and no-gradients rule no longer hard-fail an asset;
 they are replaced by the measured checks in §2.1/§6/§7/§9.3. Palette
 semantics (§3) stay hard for every tier. This amendment does **not**
-make any asset final: the 10 HD props listed in §12 still owe re-QC
-under this rubric, Neonyne's verdict, and device/playtest gates.
-**Strictly-final assets = 0** until re-QC + verdict pass.
+make any asset final by itself. **Promotion rule (Neonyne, 2026-12-26;
+verdict gate removed):** final = independent QC pass (checker ≠ maker)
+covering Consistency side-by-side + this rubric measured + in-engine
+Playtest (sorting/collision/readability in context, real screenshots),
+plus device proof where applicable (touch/HUD, audio mix/speaker,
+VFX/combat perf/telegraphs, animation feel, streaming/thermal).
+Static props/tiles with editor playtest at phone resolution + sorting
+walk-test owe no per-asset device proof; POCO remains the
+scene/Gate 1A-Production gate. Neonyne is informed, may reject/reopen,
+but no verdict is awaited. Publish/APK/spend/delete/canon-identity
+remain Neonyne gates. Regrade: §13. **Strictly-final = 10** (HD-10).
 
 Inspected 2026-12-26:
 
@@ -33,13 +41,13 @@ Every asset gets exactly one verdict, recorded with reasons:
 
 | Verdict | Meaning |
 |---|---|
-| **PASS (production)** | May enter the game and the Final Assets Space. Zero hard fails (§9), all §2–§8 checks pass or have a written, approved exception. |
+| **PASS (final/production)** | May enter the game and the Final Assets Space. Zero hard fails (§9), Consistency + measured QC + Playtest pass by an independent checker, device proof where applicable (header rule). No Neonyne verdict required. |
 | **PASS (placeholder)** | Greybox use only. Readable role/scale, labelled placeholder, in the placeholder inventory, never in Final Assets. Palette/style hard fails are tolerated only if listed as known placeholder debt. |
 | **FAIL** | Do not integrate as the claimed class. Rework list required; re-QC from §2, not just the fixed item. |
 
 A concept/preview image can PASS as *concept* while the sprite derived
 from it FAILs as *production*. Always state which class is being graded,
-and label every image shown to Neonyne: concept / contact sheet / in-game
+and label every image shown: concept / contact sheet / in-game
 screenshot, placeholder or production.
 
 ## 2. Style family consistency (cast-wide gate)
@@ -432,7 +440,7 @@ the concept reference only. Do not add v2 to Final Assets as production.
 PPU-density fails above are superseded **only** for a declared HD
 (PPU 128) shrine judged under §2.1/§3.1/§9.3. The purple-curtain
 fail (§3.1: 0% non-corruption saturated purple on HD props), detail-
-noise/readability checks, and verdict/device gates are **not**
+noise/readability checks, and playtest/device-where-applicable gates are **not**
 superseded. This note does not pass the shrine; re-QC is owed (§12).
 
 ### 10.3 Placeholder cast sheet (Nia + Maren) — **PASS (placeholder)**
@@ -496,7 +504,7 @@ HD tier and keeping the approved HD detailed-pixel look, rather than
 re-authoring the HD props down to the PPU-48 colour/gradient caps.
 §2.1, §3.1, §6, §7, §9.3 and §11 above are that amendment.
 
-Assets in scope (all remain **candidates, not final**):
+Assets in scope (candidates at decision time; promoted in §13):
 `ancient_tree`, `briar_bush`, `briarford_house`,
 `briarford_market_stall`, `briarford_signpost`, `briarford_well`,
 `dead_tree_grave`, `sanctuary_shrine`, `war_wagon`,
@@ -527,7 +535,58 @@ Fix / re-QC list — every item owed before any of the 10 is final:
    white/light/dark/battlefield, actual size + enlarged (§2/§5),
    including the open Elyra PPU-48 vs HD density gap.
 4. Integrator + Playtest gates (sorting/occlusion/clipping walk-test,
-   phone-size readability) and Neonyne's verdict on the set.
+   phone-size readability). No Neonyne verdict (gate removed
+   2026-12-26); device proof only where applicable (header rule).
 5. Only after 1–4 pass may an asset enter the Final Assets Space as
-   final. Until then **strictly-final = 0**, however good an asset
-   looks alone.
+   final. **Update 2026-12-26: 1–4 are now evidenced for the 10 —
+   see §13 regrade; strictly-final = 10.**
+
+## 13. Regrade under independent-QC promotion (2026-12-26)
+
+Neonyne verdict gate removed (header rule). Regraded from existing
+independent evidence only — no new device proof, none claimed.
+Checker ≠ maker throughout: HD-10 integrator re-QC of maker fixes
+(`your_files/hd-10-fix/RE-QC.md`), shrine independent re-QC
+(`QC-SHRINE.md`), level walk-test audit (`Eclipsia/Docs/CH1-LEVEL-QC.md`).
+
+### FINAL — promoted (10 kinds)
+
+`ancient_tree`, `briar_bush`, `briarford_house`,
+`briarford_market_stall`, `briarford_signpost`, `briarford_well`,
+`dead_tree_grave`, `sanctuary_shrine` (idle/resonance/secured),
+`war_wagon`, `white_crystal_cluster`.
+
+- **QC (measured):** 10/10 PASS under §2.1/§3.1 — semi-alpha 0,
+  density 124–231 px/unit (band 110–240), bright-red ≤0.76%,
+  vivid-purple ≤0.03%, vivid-navy ≤9.76%, white crystals only,
+  declared heights/footprints wired, point/no-compression.
+- **Consistency:** before/after + shrine-variant contact sheets and
+  in-game side-by-side at declared scale (`hd-10-fix/contact_sheet_*.png`,
+  `hdprops-after-ingame.png` 2400×1080); one HD style family.
+  Elyra PPU-48-vs-HD density gap remains open for the character set
+  (below) — it does not fail these props' own tier consistency.
+- **Playtest:** sorting/collision walk-test on authored West data
+  (`validate_level_walk.py` 10/10; face probe passes all 197 tall
+  props after footprint-centre sorting fix), real Unity screenshots
+  (house front sorting, shrine, Briarford, graves), self-tests 20/20,
+  `validate_west_map` ALL PASS.
+- **Device:** not per-asset applicable (static props; no touch, audio,
+  telegraph, animation-feel or perf claim per asset). **No POCO proof
+  exists or is claimed** — POCO FPS/thermal/touch remains the
+  scene/Gate 1A-Production gate, which is **not passed**.
+- Final Assets-eligible; adding to the Space is a coordinator action.
+
+### FAIL final — remain candidates (honest list)
+
+| Set | Why not final |
+|---|---|
+| Elyra v3 base (48 frames) | Incomplete: 48 of 109-frame target, no attack/dash/hit/death body frames; cast-wide consistency + Elyra-vs-HD density decision open |
+| HD tiles/env sweep (72) + cast/enemies/boss/forms | Independent re-QC still owed (maker QC only), placement/wiring + variant tails open; cast/enemies/boss single south pose, no 8-dir/walk; forms placeholder-rule still applies |
+| UI (113 sprites) | Device-applicable: POCO touch/readability/safe-area screenshot owed |
+| Audio (music + SFX sets) | Device-applicable: speaker/headphone mix + in-game ducking playtest owed |
+| VFX V-01..V-04 | FAIL final grading (re-QC #2) + telegraph measurement + POCO FPS/thermal owed |
+| PPU-48 environment set | Rejected-but-retained replaced set; never final |
+| Human-look Elyra | Concept only, not integrated/canon; Neonyne identity decision, not QC |
+| Environment families E-01..E-14 as sets | Variant/completeness tails open (QC-ENVIRONMENT/CH1-ART-SWEEP); individual HD-10 kinds above are final, families are not |
+
+**Strictly-final = 10. Gate 1A not passed. No publish/APK.**
