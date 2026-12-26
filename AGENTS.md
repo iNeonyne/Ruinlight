@@ -2,7 +2,7 @@
 
 ## Overview
 - Dark-fantasy isometric pixel action RPG, Unity 6000.3.31f1 C#, Android-first, 120 FPS render / 60 Hz sim.
-- Story-driven 12 chapters. Start: `README.md`, then `docs/`, `story/`, `skills/`.
+- Story-driven 12-chapter working outline (not a hard limit). Start: `README.md`, then `docs/`, `story/`, `skills/`.
 
 ## Authority
 - User explicit instruction > skills > defaults. Canon: `docs/gdd-canon.md`; roadmap: `docs/06_ROADMAP_AND_ACCEPTANCE.md`.
@@ -23,7 +23,7 @@
 - Exact commands only in docs; verify before claiming done. File-scoped tests before full builds.
 
 ## Verify
-- Greybox geometry: `python3 Tools/validate_gate1a_geometry.py` (in Unity project).
+- Greybox/validators: `python3 Tools/run_validators.py` and `bash Tools/run_self_tests.sh` (in Unity project `game/`).
 - Unity: EditMode tests + compile + screenshot; POCO proof for perf/touch claims.
 
 ## Security
@@ -32,5 +32,5 @@
 
 ## Conventions
 - Consistent art per character + one cast style family; strong contrast; white+dark+battlefield checks.
-- Never mirror Elyra. Corruption purple, distinct from Elyra red/coral core.
+- Never mirror Elyra. Corruption purple, distinct from Elyra's white crystal core/shards (§26 porcelain mourner; dark red is dress lining only).
 - Stable IDs never reused; removed items tombstoned.

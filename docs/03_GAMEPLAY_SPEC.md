@@ -115,8 +115,12 @@ Working mechanics canon; numbers are tuning data for playtest.
    story ≈40% of XP, farming never required. Materials only (Shards /
    Resonant Cores / Divine Filaments-never-required); Integrity I–V,
    Form 1–3 per skill, Ultimate 1–3; CDR cap 35%.
-4. **Difficulty presets** Story/Standard/Relentless as slider bundles;
+4. **Difficulty presets — STILL OPEN (2026-12-26, mechanics §11.4):**
+   Story/Standard/Relentless as slider bundles is the working proposal
+   only; it needs Neonyne approval, is **not applied and not canon**,
+   and must not be built as decided. Proposed principles if approved:
    assists never lock story/rewards; no hidden rubber-banding.
+   Decision note: doc 07 / `DECISIONS_NEEDED.md` (difficulty).
 5. **Death penalty: time/position only** — no XP/material loss, ult
    gauge 0, dungeon run lost, collected rewards/analysis kept.
 6. **Free respec at sanctuaries; crystal ranks permanent.**

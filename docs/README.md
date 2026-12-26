@@ -3,9 +3,10 @@
 Implementation handoff for **Eclipsia** (formerly Ruinlight), a dark-fantasy
 pixel-art action RPG. This README, `AGENT.md`, and `docs/00`–`07` were
 rewritten on 2026-12-26 to current reality and override older material where
-they conflict. Everything under `docs/source/` is unchanged source material:
-useful for canon detail, but it may still contain superseded engine, camera,
-and process assumptions. Do not follow those parts.
+they conflict. Everything under `docs/source/` (handoff package only; not copied into
+the GitHub repo `docs/`) is unchanged source material: useful for canon
+detail, but it may still contain superseded engine, camera, and process
+assumptions. Do not follow those parts.
 
 ## Current reality
 
@@ -37,10 +38,15 @@ and process assumptions. Do not follow those parts.
 - **Assets/code state (2026-12-26):** earlier production/final assets were
   deleted (recoverable trash); current tree is Gate 1A greybox + Elyra
   white-crystal placeholder sprites (placeholder, not production) + touch
-  HUD + enemy pack. Attack, save, sanctuary and streaming modules are
-  implemented in code — **[integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**
-  (headless only). Nothing is POCO-proven, Gate 1A not passed, no APK,
-  no publish without Neonyne's explicit go. Detail: doc 06 STATE digest.
+  HUD + enemy pack, plus labelled placeholder cast/enemy/environment
+  sprites (environment: 20 sprites). Attack, save, sanctuary and
+  streaming modules are implemented in code — **[integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**;
+  integrator wiring then landed (combat/enemy/boss/HUD wired, dash
+  3.6 u / 0.32 s, buffer 200 ms, self-tests 9/9 suites, validators
+  65/65; Unity licence dead, no Play proof). Headless only. Nothing is
+  POCO-proven, Gate 1A not passed, no APK, no publish without
+  Neonyne's explicit go. Difficulty presets are still open pending
+  Neonyne (doc 07 / mechanics §11.4). Detail: doc 06 STATE digest.
 - **Development model:** agents-only. Agents do all development work — code,
   scenes, art, builds, tests, screenshots, docs, release preparation.
   Neonyne is director, decider, playtester, and gives publish go/no-go. Never
@@ -134,9 +140,11 @@ Detail: docs 01–07. Unresolved/non-canon lists: master §§15–16.
   is the agents' job to execute and verify.
 - Production assets, not placeholders: placeholders may support internal
   testing only and must never define, ship in, or be presented as the demo.
-- Keep the **Eclipsia Final Assets Space** (slug `ruinlight-final-assets`)
-  organised: add new final/production assets there as they finish; exclude
-  placeholders, old replaced sets, and source/tool files.
+- **Eclipsia Final Assets Space** (slug `ruinlight-final-assets`) is
+  **frozen/history** until the Framework V2 art pipeline (greybox →
+  style lock → pilot → batch) produces new final/production assets;
+  then keep it organised and exclude placeholders, old replaced sets,
+  and source/tool files.
 - Free assets only, each with recorded licence and provenance. Unity Asset
   Store files stay out of the public repository.
 

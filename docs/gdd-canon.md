@@ -570,9 +570,15 @@ canon (tuning data, playtest-revisable; no story canon changed):
   Interrupt points, not a poise bar, break enemy channels (proposal
   §11.8); clean dodge grants gauge only — no perfect-dodge slow-mo,
   parry or lock-on verb is added.
-- **Difficulty presets** Story / Standard / Relentless are slider
-  bundles (proposal §5/§11.4, adopted as working direction): assists
-  never lock story or rewards, and there is no hidden rubber-banding.
+- **Difficulty presets — STILL OPEN, pending Neonyne (2026-12-26):**
+  Story / Standard / Relentless slider bundles (proposal §5/§11.4) are
+  a working proposal only, **not applied and not canon**; the earlier
+  "adopted as working direction" wording here overstated it and is
+  corrected by this note. Do not build presets as decided. Proposed
+  principles if Neonyne approves: assists never lock story or rewards,
+  and there is no hidden rubber-banding. Recorded in doc 07 /
+  `DECISIONS_NEEDED.md`; approval, deferral, or rejection reopens/
+  closes this line.
 - Boss order/answers per proposal §5 (Ch.1 Remnant … Ch.12 Aevon corpse;
   finale order refuse → free → absorb → lose powers, §24.11–12).
   Eclipse Requiem unlocks Ch.8 (fixing the old Ch.9 table entry).

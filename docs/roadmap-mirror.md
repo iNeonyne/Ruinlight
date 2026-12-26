@@ -59,6 +59,20 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   Each module carries framework-free self-tests (`RunAll()`).
   **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
   Headless proof only — not POCO, APK, production-art or Gate 1A proof.
+- **Ticket D docs/GitHub prep (2026-12-26):** folder READMEs stale-fixed
+  (project README audit items 14–18: layout incl. HUD/Placeholder/Tools
+  suite, touch-primary controls, full package pins, gate identity,
+  integrator-wiring status; root/AGENTS/docs READMEs: 12-chapter working
+  outline not a lock, §26 white-crystal Elyra, Final Assets frozen;
+  story arc1–3 packs banner-labelled superseded §22/15-chapter history,
+  not to author from). Difficulty presets reconciled to **OPEN pending
+  Neonyne** in gdd §5.7, doc 03, doc 07 and `DECISIONS_NEEDED.md`
+  (decision note with options; no agent decision taken). Validators
+  `[ran: python3 Tools/run_validators.py → PASS 65/65]`; game code and
+  skills were already identical to the repo staging, so this push is
+  docs-only (WIP-safe while parallel tickets edit code). Docs Space
+  `eclipsia-docs` refresh (seed 17) is a parent action — depth-2
+  subagent cannot edit the Space; refresh notes in PROGRESS.
 - **Integrator wiring done (2026-12-26, next gate):** combat loop,
   enemy loop, boss and HUD wired; dash 3.6 u / 0.32 s with 200 ms input
   buffer; self-tests 9/9 suites, validators 65/65. Unity licence dead —

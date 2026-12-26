@@ -37,6 +37,39 @@ chapter titles/beats/route, plus delegated lore/story fix-alls gdd §23–§25 (
 the final chapter is Ch.12 “Corpse of God / Eclipsia” (gdd §24); the old Chapter 15 “Ruinlight” title is retired after the
 game became Eclipsia. Assistant-proposed §20 ideas remain non-canon.
 
+## Open — mechanics difficulty presets (decision note, 2026-12-26)
+
+- **Status: OPEN / Unresolved — needs Neonyne approval.** Proposal
+  (mechanics-plan §5/§11.4): Story / Standard / Relentless presets as
+  slider bundles; assists never lock story or rewards; no hidden
+  rubber-banding. The other §11 mechanics decisions were applied
+  2026-12-26 (repair-energy healing, neutral basic shards, level cap
+  50, free sanctuary respec, time-only death penalty, ult Ch.8);
+  difficulty was explicitly **not** in that applied set.
+- **Why a note was needed:** gdd §5.7 and doc 03 listed presets
+  alongside applied decisions ("adopted as working direction"),
+  while the proposal and doc 06 STATE say still open / not canon.
+  Ticket D reconciled the wording to OPEN everywhere; no decision
+  was taken by agents.
+- **Options for Neonyne (one-by-one, at a gate with playtest feel):**
+  approve presets as proposed; approve principles only (assists
+  never lock story/rewards, no rubber-banding) and defer preset
+  names/numbers; or reject presets in favour of a single tuned
+  difficulty + granular assists. Until then: build/tune the single
+  Standard baseline, keep numbers data-driven so presets remain
+  possible, and do not ship preset UI or claim difficulty options.
+- **Parallel implementation observed (2026-12-26, Ticket B):**
+  `Assets/Core/Difficulty/DifficultyPresets.cs` landed in
+  `~/workspace/Eclipsia` during this docs ticket (Story / Standard /
+  **Hard** + Custom sliders; assists never lock story/rewards, no
+  hidden dynamic difficulty, balance tuned at Standard). That is
+  proposal-in-code, **not** Neonyne approval and not canon; it also
+  renames Relentless→Hard. It was deliberately **not** included in
+  Ticket D's docs-only GitHub push (WIP parallel code). Coordinator/
+  Neonyne verdict still needed on: presets at all, Hard vs
+  Relentless naming, and whether Ticket B's numbers become the
+  approved bundles. Until then the OPEN status above stands.
+
 ## Decide for Phase 1A / Gate 1A
 
 1. **Final Chapter 1 dialogue — later, not demo.** Neonyne decided

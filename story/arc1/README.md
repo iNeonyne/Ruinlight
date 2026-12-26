@@ -1,3 +1,12 @@
+> **SUPERSEDED — history only (2026-12-26 ticket D).** This pack was
+> authored for the old Ruinlight §22 / 15-chapter outline and contradicts
+> current canon (gdd §23–§26: 12-chapter working outline Arcs I 1–4 /
+> II 5–8 / III 9–12, Nia dies end of Ch.3, Aevon created Elyra revealed
+> only in the finale, Elyra porcelain-mourner white crystals). Do not
+> author, gate, or build from this pack; stable IDs are retained as
+> history/tombstones only. Current story: `docs/02_STORY_BIBLE.md`,
+> `story/chapter-outlines-detail.md`, gdd-canon §23–§26.
+
 # Ruinlight — Arc I Content Pack (Chapters 1–5: Awakening)
 
 Data-driven content pack for Arc I only. Source of truth for canon:
