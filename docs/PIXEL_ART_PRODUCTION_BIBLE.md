@@ -315,7 +315,11 @@ The slice must prove, together:
 
 Do not scale up art production until this slice reads as one game at target phone size.
 
-## 17. Final rule
+## 17. Repetition and architectural connectivity
+
+The game must not look assembled from a small handful of visibly repeated props. Follow `game/Docs/WALL-CONNECTIVITY-AND-VARIATION.md` for the required wall graph, connector coverage, variation rules, automated checks, and acceptance tests. Distinctive props/landmarks must not repeat visibly within one camera view; structural connector repetition is permitted only where function requires it and must use approved variants and composition breaks.
+
+## 18. Final rule
 
 **If it looks impressive only when enlarged, it is not done. If it only works on a transparent checkerboard, it is not done. If it required a 3D render to create, it is not Eclipsia production art.**
 
