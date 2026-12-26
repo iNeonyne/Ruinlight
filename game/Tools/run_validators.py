@@ -39,6 +39,14 @@ EXTRA_VALIDATORS = [
     "validate_shrine.py",
     "validate_west_map.py",
     "validate_west_placeholder.py",
+    "validate_candidate_integration.py",
+    "validate_material_env.py",
+    "validate_architecture_kit.py",
+    "validate_modular_walls.py",
+    "validate_no_placeholders.py",
+    "validate_iso_tiles.py",
+    "validate_pixel_perfect_camera.py",
+    "validate_asset_naming.py",
 ]
 
 

@@ -13,6 +13,7 @@
 // advances. Keyboard: Space/Enter/E advance, 1-3 choose, Esc skip.
 using System;
 using Eclipsia.Core;
+using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Presentation.Hud;
 using UnityEngine;
@@ -103,6 +104,7 @@ namespace Eclipsia.Presentation.Dialogue
                 return;
             }
             _session.Advance();
+            ProductionAudio.Play("sfx_dialogue_advance", 0.5f);
             TrackLine();
         }
 
@@ -112,14 +114,15 @@ namespace Eclipsia.Presentation.Dialogue
             if (kb == null) return;
             if (kb.escapeKey.wasPressedThisFrame)
             {
+                ProductionAudio.Play("sfx_ui_skip", 0.6f);
                 _session.SkipScene();
                 return;
             }
             if (_session.AwaitingChoice)
             {
-                if (kb.digit1Key.wasPressedThisFrame) _session.Choose(0);
-                else if (kb.digit2Key.wasPressedThisFrame) _session.Choose(1);
-                else if (kb.digit3Key.wasPressedThisFrame) _session.Choose(2);
+                if (kb.digit1Key.wasPressedThisFrame) { _session.Choose(0); ProductionAudio.Play("sfx_ui_choice", 0.6f); }
+                else if (kb.digit2Key.wasPressedThisFrame) { _session.Choose(1); ProductionAudio.Play("sfx_ui_choice", 0.6f); }
+                else if (kb.digit3Key.wasPressedThisFrame) { _session.Choose(2); ProductionAudio.Play("sfx_ui_choice", 0.6f); }
                 TrackLine();
                 return;
             }
@@ -157,6 +160,7 @@ namespace Eclipsia.Presentation.Dialogue
             Rect box = BoxRect();
             if (SkipRect(box).Contains(tap.Value))
             {
+                ProductionAudio.Play("sfx_ui_skip", 0.6f);
                 _session.SkipScene();
                 return;
             }
@@ -166,6 +170,7 @@ namespace Eclipsia.Presentation.Dialogue
                     if (ChoiceRect(box, i).Contains(tap.Value))
                     {
                         _session.Choose(i);
+                        ProductionAudio.Play("sfx_ui_choice", 0.6f);
                         TrackLine();
                         return;
                     }
@@ -231,16 +236,34 @@ namespace Eclipsia.Presentation.Dialogue
             Rect box = BoxRect();
             DialogueLine line = _session.Current;
 
-            DrawRect(new Rect(box.x - 3f * s, box.y - 3f * s,
-                box.width + 6f * s, box.height + 6f * s),
-                WithAlpha(Gold, 0.75f));
-            DrawRect(box, WithAlpha(Panel, 0.94f));
+            // Candidate UI plates (114 loadable; wired here).
+            Texture2D plateTex =
+                ProductionArt.UiTexture("dialogue_plate");
+            if (plateTex != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(box, plateTex);
+            }
+            else
+            {
+                DrawRect(new Rect(box.x - 3f * s, box.y - 3f * s,
+                    box.width + 6f * s, box.height + 6f * s),
+                    WithAlpha(Gold, 0.75f));
+                DrawRect(box, WithAlpha(Panel, 0.94f));
+            }
 
             if (!line.IsStage)
             {
                 var plate = new Rect(box.x + 28f * s, box.y + 16f * s,
                     360f * s, 44f * s);
-                DrawRect(plate, WithAlpha(Gold, 0.92f));
+                Texture2D nameTex =
+                    ProductionArt.UiTexture("dialogue_name_plate");
+                if (nameTex != null)
+                {
+                    GUI.color = Color.white;
+                    GUI.DrawTexture(plate, nameTex);
+                }
+                else DrawRect(plate, WithAlpha(Gold, 0.92f));
                 GUI.color = WithAlpha(Ink, 1f);
                 GUI.Label(new Rect(plate.x + 16f * s, plate.y,
                     plate.width, plate.height),
@@ -249,6 +272,13 @@ namespace Eclipsia.Presentation.Dialogue
 
             Rect skip = SkipRect(box);
             DrawRect(skip, WithAlpha(Ink, 0.85f));
+            Texture2D skipIcon = ProductionArt.UiTexture("icon_skip");
+            if (skipIcon != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect(skip.x + 6f * s,
+                    skip.y + 6f * s, 40f * s, 40f * s), skipIcon);
+            }
             GUI.color = WithAlpha(Pale, 1f);
             GUI.Label(skip, "Skip >>", _hintStyle);
 
@@ -263,10 +293,21 @@ namespace Eclipsia.Presentation.Dialogue
                 for (int i = 0; i < _session.Choices.Count; i++)
                 {
                     Rect choice = ChoiceRect(box, i);
-                    DrawRect(new Rect(choice.x - 3f * s, choice.y - 3f * s,
-                        choice.width + 6f * s, choice.height + 6f * s),
-                        WithAlpha(Gold, 0.85f));
-                    DrawRect(choice, WithAlpha(Panel, 0.96f));
+                    Texture2D choiceTex = ProductionArt.UiTexture(
+                        "dialogue_choice_plate");
+                    if (choiceTex != null)
+                    {
+                        GUI.color = Color.white;
+                        GUI.DrawTexture(choice, choiceTex);
+                    }
+                    else
+                    {
+                        DrawRect(new Rect(choice.x - 3f * s,
+                            choice.y - 3f * s, choice.width + 6f * s,
+                            choice.height + 6f * s),
+                            WithAlpha(Gold, 0.85f));
+                        DrawRect(choice, WithAlpha(Panel, 0.96f));
+                    }
                     GUI.color = WithAlpha(Pale, 1f);
                     GUI.Label(choice, _session.Choices[i], _choiceStyle);
                 }
@@ -276,8 +317,20 @@ namespace Eclipsia.Presentation.Dialogue
                 var hint = new Rect(box.xMax - 300f * s,
                     box.yMax - 44f * s, 264f * s, 34f * s);
                 GUI.color = WithAlpha(Muted, 1f);
-                GUI.Label(hint, LineFullyShown ? "Tap to continue v"
+                GUI.Label(hint, LineFullyShown ? "Tap to continue"
                     : "Tap to show all", _hintStyle);
+                if (LineFullyShown)
+                {
+                    Texture2D chevron = ProductionArt.UiTexture(
+                        "dialogue_advance_chevron");
+                    if (chevron != null)
+                    {
+                        GUI.color = Color.white;
+                        GUI.DrawTexture(new Rect(box.xMax - 52f * s,
+                            box.yMax - 46f * s, 36f * s, 36f * s),
+                            chevron);
+                    }
+                }
             }
 
             GUI.color = previous;

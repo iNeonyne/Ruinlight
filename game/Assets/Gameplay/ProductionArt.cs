@@ -250,6 +250,64 @@ namespace Eclipsia.Gameplay
             { "prop_fence_wood_ne", new HdPropSpec {
                 File = "wood_fence_hd_ne",
                 HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            // Modular-wall junction post, cropped from wood_fence_hd
+            // centre post (same art family/palette).
+            { "prop_fence_post", new HdPropSpec {
+                File = "fence_post_hd",
+                HeightAbovePivotPx = 171f, WorldHeightUnits = 1.05f } },
+            // Wall/fence variation set (2026-12-26, Neonyne: walls
+            // repeat too much): v2 clean, v3 mossy, v4 repaired/
+            // broken, v5 weathered. Derived from the base segment
+            // by Tools/make_wall_variants.py; candidate, not final.
+            // Builder picks per segment, no adjacent repeats.
+            { "prop_wall_marble_v2", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV2",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_ne_v2", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV2_NE",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_v3", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV3",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_ne_v3", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV3_NE",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_v4", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV4",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_ne_v4", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV4_NE",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_v5", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV5",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_ne_v5", new HdPropSpec {
+                File = "Props/PROP_MarbleWallV5_NE",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_fence_wood_v2", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV2",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_ne_v2", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV2_NE",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_v3", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV3",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_ne_v3", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV3_NE",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_v4", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV4",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_ne_v4", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV4_NE",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_v5", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV5",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_ne_v5", new HdPropSpec {
+                File = "Props/PROP_WoodFenceV5_NE",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
             { "prop_crystal_corruption", new HdPropSpec {
                 File = "corruption_crystal_hd",
                 HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },

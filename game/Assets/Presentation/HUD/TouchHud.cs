@@ -468,13 +468,14 @@ namespace Eclipsia.Presentation.Hud
             float s = _layout.Scale;
             // HP (+ shield overlay, low-HP pulse + LOW label: never colour alone)
             Rect2 hp = _layout.HpBar;
-            DrawBarFrame(hp);
+            DrawBarFrame(hp, _state.LowHp
+                ? "bar_hp_low_pulse_frame" : "bar_hp_frame");
             Color hpColor = _state.LowHp
                 ? Color.Lerp(CoreRed, Coral, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f))
                 : CoreRed;
             if (_hpGhost > _state.HpFraction)
-                FillBar(hp, _hpGhost, WithAlpha(Pale, 0.55f));
-            FillBar(hp, _state.HpFraction, hpColor);
+                FillBar(hp, _hpGhost, WithAlpha(Pale, 0.55f), "bar_hp_ghost");
+            FillBar(hp, _state.HpFraction, hpColor, "bar_hp_fill");
             if (_state.Shield > 0f)
             {
                 float x = hp.X + hp.W * _state.HpFraction;
@@ -494,9 +495,10 @@ namespace Eclipsia.Presentation.Hud
 
             // Repair energy (separate pool; gold tick = 25-energy cost)
             Rect2 repair = _layout.RepairBar;
-            DrawBarFrame(repair);
+            DrawBarFrame(repair, "bar_repair_frame");
             FillBar(repair, _state.RepairFraction,
-                _state.RepairAffordable ? Crystal : VoidViolet);
+                _state.RepairAffordable ? Crystal : VoidViolet,
+                "bar_repair_fill");
             float tickX = repair.X + repair.W * _state.RepairCostFraction;
             DrawRect(new Rect(tickX - 1.5f * s, repair.Y - 2f * s, 3f * s, repair.H + 4f * s),
                 WithAlpha(Gold, 0.95f));
@@ -513,9 +515,11 @@ namespace Eclipsia.Presentation.Hud
 
             // Ultimate gauge (separate pool; full/active stated in text)
             Rect2 ult = _layout.UltBar;
-            DrawBarFrame(ult);
+            DrawBarFrame(ult, "bar_ult_frame");
             FillBar(ult, _state.UltimateActive ? 1f : _state.UltimateFraction,
-                _state.UltimateFull || _state.UltimateActive ? Gold : Grey);
+                _state.UltimateFull || _state.UltimateActive ? Gold : Grey,
+                _state.UltimateFull || _state.UltimateActive
+                    ? "bar_ult_fill" : "bar_ult_locked_fill");
             int ultKey = _state.UltimateActive
                 ? 100000 + Mathf.CeilToInt(_state.UltimateActiveRemaining * 10f)
                 : Mathf.FloorToInt(_state.UltimateGauge) * 10 + (_state.UltimateFull ? 1 : 0);
@@ -536,11 +540,34 @@ namespace Eclipsia.Presentation.Hud
             if (string.IsNullOrEmpty(_state.Objective)) return;
             Rect2 rect = _layout.ObjectiveLine;
             float s = _layout.Scale;
-            DrawRect(new Rect(rect.X - 6f * s, rect.Y - 2f * s,
-                rect.W + 12f * s, rect.H + 4f * s), WithAlpha(Ink, 0.55f));
-            DrawRect(new Rect(rect.X - 6f * s, rect.Y - 2f * s, 4f * s, rect.H + 4f * s),
-                WithAlpha(Gold, 0.95f));
-            var textRect = new Rect(rect.X + 8f * s, rect.Y, rect.W, rect.H);
+            Texture2D objectivePlate =
+                ProductionArt.UiTexture("objective_line_plate");
+            if (objectivePlate != null)
+            {
+                GUI.color = WithAlpha(Color.white, 0.95f);
+                GUI.DrawTexture(new Rect(rect.X - 6f * s,
+                    rect.Y - 2f * s, rect.W + 12f * s,
+                    rect.H + 4f * s), objectivePlate);
+            }
+            else
+            {
+                DrawRect(new Rect(rect.X - 6f * s, rect.Y - 2f * s,
+                    rect.W + 12f * s, rect.H + 4f * s),
+                    WithAlpha(Ink, 0.55f));
+                DrawRect(new Rect(rect.X - 6f * s, rect.Y - 2f * s,
+                    4f * s, rect.H + 4f * s), WithAlpha(Gold, 0.95f));
+            }
+            Texture2D objectiveIcon =
+                ProductionArt.UiTexture("icon_objective");
+            if (objectiveIcon != null)
+            {
+                GUI.color = WithAlpha(Color.white, 1f);
+                GUI.DrawTexture(new Rect(rect.X + 2f * s,
+                    rect.Y + 2f * s, rect.H - 4f * s,
+                    rect.H - 4f * s), objectiveIcon);
+            }
+            var textRect = new Rect(rect.X + 8f * s + rect.H,
+                rect.Y, rect.W - rect.H, rect.H);
             GUI.color = WithAlpha(Ink, 0.9f);
             GUI.Label(new Rect(textRect.x + 1f, textRect.y + 1f,
                 textRect.width, textRect.height), _state.Objective, _barStyle);
@@ -557,8 +584,8 @@ namespace Eclipsia.Presentation.Hud
             // Corruption purple fill + phase ticks at 66%/33%: shape and
             // label carry the phase, colour never alone.
             if (_bossGhost > _state.BossFraction)
-                FillBar(bar, _bossGhost, WithAlpha(Coral, 0.65f));
-            FillBar(bar, _state.BossFraction, VoidViolet);
+                FillBar(bar, _bossGhost, WithAlpha(Coral, 0.65f), "bar_boss_ghost");
+            FillBar(bar, _state.BossFraction, VoidViolet, "bar_boss_fill");
             float[] ticks = { 0.66f, 0.33f };
             for (int i = 0; i < ticks.Length; i++)
             {
@@ -583,8 +610,19 @@ namespace Eclipsia.Presentation.Hud
         {
             Vec2 origin = StickActive ? _stickOrigin : _layout.StickBase.Center;
             float r = _layout.StickBase.Radius;
-            DrawDisc(origin, r, WithAlpha(Ink, 0.45f));
-            DrawDisc(origin, r * 0.94f, WithAlpha(Panel, 0.45f));
+            Texture2D stickBase =
+                ProductionArt.UiTexture("stick_base");
+            if (stickBase != null)
+            {
+                GUI.color = WithAlpha(Color.white, 0.9f);
+                GUI.DrawTexture(new Rect(origin.X - r, origin.Y - r,
+                    r * 2f, r * 2f), stickBase);
+            }
+            else
+            {
+                DrawDisc(origin, r, WithAlpha(Ink, 0.45f));
+                DrawDisc(origin, r * 0.94f, WithAlpha(Panel, 0.45f));
+            }
             Vec2 knob = origin;
             if (StickActive)
             {
@@ -594,8 +632,20 @@ namespace Eclipsia.Presentation.Hud
                 knob = new Vec2(origin.X + delta.X, origin.Y + delta.Y);
             }
             bool run = HudStick.IsRun(MoveScreen);
-            DrawDisc(knob, _layout.StickKnobRadius, WithAlpha(run ? Gold : Pale, 0.85f));
-            DrawDisc(knob, _layout.StickKnobRadius * 0.72f, WithAlpha(Panel, 0.9f));
+            Texture2D stickKnob =
+                ProductionArt.UiTexture("stick_knob");
+            if (stickKnob != null)
+            {
+                float kr = _layout.StickKnobRadius;
+                GUI.color = WithAlpha(run ? Gold : Color.white, 0.95f);
+                GUI.DrawTexture(new Rect(knob.X - kr, knob.Y - kr,
+                    kr * 2f, kr * 2f), stickKnob);
+            }
+            else
+            {
+                DrawDisc(knob, _layout.StickKnobRadius, WithAlpha(run ? Gold : Pale, 0.85f));
+                DrawDisc(knob, _layout.StickKnobRadius * 0.72f, WithAlpha(Panel, 0.9f));
+            }
             if (run)
                 DrawCenteredText(
                     new Rect2(origin.X - r, origin.Y + r + 4f * _layout.Scale, r * 2f, 30f * _layout.Scale),
@@ -782,10 +832,11 @@ namespace Eclipsia.Presentation.Hud
                 case HudAction.Form: baseName = "btn_form"; break;
                 default: baseName = "btn_basic"; break;
             }
-            if (locked && action == HudAction.Attack)
-                return "btn_basic_locked";
-            if (held && action == HudAction.Attack)
-                return "btn_basic_pressed";
+            // Candidate UI: locked/pressed variants exist for
+            // every button; fall back to base if a file is absent
+            // (UiTexture returns null, disc drawing takes over).
+            if (locked) return baseName + "_locked";
+            if (held) return baseName + "_pressed";
             return baseName;
         }
 
@@ -826,7 +877,23 @@ namespace Eclipsia.Presentation.Hud
 
         private void DrawBarFrame(Rect2 bar)
         {
+            DrawBarFrame(bar, null);
+        }
+
+        // Candidate UI bar frame texture (bar_*_frame) when named.
+        private void DrawBarFrame(Rect2 bar, string textureName)
+        {
             float s = _layout.Scale;
+            Texture2D frame = textureName != null
+                ? ProductionArt.UiTexture(textureName) : null;
+            if (frame != null)
+            {
+                GUI.color = WithAlpha(Color.white, 1f);
+                GUI.DrawTexture(new Rect(bar.X - 2f * s,
+                    bar.Y - 2f * s, bar.W + 4f * s, bar.H + 4f * s),
+                    frame);
+                return;
+            }
             DrawRect(new Rect(bar.X - 2f * s, bar.Y - 2f * s, bar.W + 4f * s, bar.H + 4f * s),
                 WithAlpha(Gold, 0.55f));
             DrawRect(ToRect(bar), WithAlpha(Ink, 0.82f));
@@ -834,7 +901,26 @@ namespace Eclipsia.Presentation.Hud
 
         private void FillBar(Rect2 bar, float fraction, Color color)
         {
+            FillBar(bar, fraction, color, null);
+        }
+
+        // Candidate UI bar fill texture, clipped by fraction via
+        // DrawTextureWithTexCoords so the authored gradient does
+        // not squash as the bar drains.
+        private void FillBar(Rect2 bar, float fraction, Color color,
+            string textureName)
+        {
             if (fraction <= 0f) return;
+            Texture2D fill = textureName != null
+                ? ProductionArt.UiTexture(textureName) : null;
+            if (fill != null)
+            {
+                GUI.color = WithAlpha(Color.white, 0.95f);
+                GUI.DrawTextureWithTexCoords(
+                    new Rect(bar.X, bar.Y, bar.W * fraction, bar.H),
+                    fill, new Rect(0f, 0f, fraction, 1f));
+                return;
+            }
             DrawRect(new Rect(bar.X, bar.Y, bar.W * fraction, bar.H), WithAlpha(color, 0.92f));
         }
 

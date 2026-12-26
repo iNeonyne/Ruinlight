@@ -315,6 +315,12 @@ namespace Eclipsia.Presentation
             // occluders, parallax) so the greybox never reads flat.
             if (GetComponent<DepthLayers>() == null)
                 gameObject.AddComponent<DepthLayers>();
+            // Ch1 candidate integrator: HD candidate placements,
+            // Alba interior cutaway + night close, ambient VFX,
+            // map/card UI, zone/footstep audio hooks (candidates,
+            // QC decides final; see Docs/CH1-CANDIDATE-INTEGRATION.md).
+            if (GetComponent<CandidateIntegrationView>() == null)
+                gameObject.AddComponent<CandidateIntegrationView>();
         }
 
         /// <summary>Performance budgets/pooling/frame-stats/ladder

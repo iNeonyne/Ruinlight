@@ -1,0 +1,68 @@
+{
+  "$comment": "TEMPLATE ONLY - copy to update-manifest.json per release, replace every REPLACE_ME / example value, validate JSON + hashes before attaching to a GitHub release. Never ship this template as a live manifest. Example values below are the actual v0.1.1 actuals (verified 2026-12-26 against Ruinlight-Demo-v0.1.1.apk); pack/patch entries are placeholders only - no pack or delta patch is shipped for v0.1.1. See release-plumbing-plan.md. Repo renamed iNeonyne/Ruinlight -> iNeonyne/Eclipsia 2026-12-26 (old URL redirects; v0.1.0 release carried over); example asset filenames keep their historical Ruinlight names. Publishing still needs explicit go; nothing here is published.",
+  "buildId": "v0.1.1+REPLACE_ME_short_git_sha",
+  "channel": "demo",
+  "fullApk": {
+    "abi": "arm64-v8a",
+    "fileName": "Ruinlight-Demo-v0.1.1.apk",
+    "requiresExplicitConsent": true,
+    "sha256": "8b20ea7d9f1fb908c8fab2e7142349126e07f051a8c0deabdbc54731a1e74314",
+    "sizeBytes": 18675284,
+    "url": "https://github.com/iNeonyne/Eclipsia/releases/download/v0.1.1/Ruinlight-Demo-v0.1.1.apk"
+  },
+  "game": "Eclipsia",
+  "gitCommit": "REPLACE_ME_full_commit_sha",
+  "gitTag": "v0.1.1",
+  "knownIssues": [],
+  "mandatory": false,
+  "manifestRevision": 2,
+  "manifestSchemaVersion": 1,
+  "minAndroidSdk": "REPLACE_ME_min_android_sdk_int",
+  "minSupportedVersion": "0.1.0",
+  "packageId": "REPLACE_ME_unity_android_package_id",
+  "packs": [
+    {
+      "$comment": "PLACEHOLDER ONLY - no content pack shipped yet. Do not offer this entry to players; replace sha256/sizeBytes/url with real pack actuals (and bump manifestRevision) when the first pack is published, or ship packs as an empty array until then.",
+      "fileName": "pack_ch01-vREPLACE_ME_pack_version.bundle",
+      "minGameVersion": "0.1.1",
+      "name": "pack_ch01",
+      "packVersion": "REPLACE_ME_pack_version",
+      "required": true,
+      "sha256": "REPLACE_ME_64_hex_chars_sha256_of_pack_NOT_SHIPPED",
+      "sizeBytes": 0,
+      "url": "REPLACE_ME_pack_download_url_NOT_SHIPPED"
+    }
+  ],
+  "patches": [
+    {
+      "$comment": "PLACEHOLDER ONLY - no delta patch generated/verified for v0.1.1 yet. Ship patches as an empty array until a patch is generated and proven to reproduce resultApkSha256 from the exact fromApkSha256 source (plan section 4.5).",
+      "fileName": "Ruinlight-v0.1.0-to-v0.1.1.patch",
+      "fromApkSha256": "ec98714f334c8a9141f1b89612c74372382acf50ca17797de31dafd77d929662",
+      "fromVersion": "0.1.0",
+      "fromVersionCode": 1,
+      "resultApkSha256": "8b20ea7d9f1fb908c8fab2e7142349126e07f051a8c0deabdbc54731a1e74314",
+      "sha256": "REPLACE_ME_64_hex_chars_sha256_of_patch_NOT_SHIPPED",
+      "sizeBytes": 0,
+      "toVersion": "0.1.1",
+      "url": "REPLACE_ME_patch_download_url_NOT_SHIPPED"
+    }
+  ],
+  "publishedAt": "REPLACE_ME_iso8601_utc_set_at_publish_time_not_yet_published",
+  "releaseNotesUrl": "https://github.com/iNeonyne/Eclipsia/releases/tag/v0.1.1",
+  "releaseUrl": "https://github.com/iNeonyne/Eclipsia/releases/tag/v0.1.1",
+  "rollback": false,
+  "saveCompatibility": {
+    "migratesFromSchemaVersions": [
+      1
+    ],
+    "notes": "REPLACE_ME_save_compat_statement_for_release_notes",
+    "schemaVersion": 1,
+    "wipeRequired": false
+  },
+  "targetAndroidSdk": "REPLACE_ME_target_android_sdk_int",
+  "updateStrategy": "pack-first",
+  "updateStrategyReason": "Pack-first ordering (plan section 3): content pack(s) first, then a verified delta patch against the exact installed APK, full APK only with explicit player consent showing size - never auto-download the full APK and never silently escalate. For v0.1.1 no pack and no verified delta exist yet, so the only available path is the full APK with explicit consent.",
+  "version": "0.1.1",
+  "versionCode": 2,
+  "versionCodeFormula": "Anchored monotonic sequence: v0.1.0 = 1, v0.1.1 = 2; every subsequent published build (PATCH, MINOR, rc/beta, or respin) takes previous published versionCode + 1. Never reuse, never decrease, never derive from MAJOR/MINOR/PATCH digits. Record the assigned code in the manifest and version file before building."
+}

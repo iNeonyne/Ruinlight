@@ -106,6 +106,7 @@ fi
 cat > "$TMP/Program.cs" <<'CS'
 using System;
 using System.Collections.Generic;
+using Eclipsia.Core;
 using Eclipsia.Core.Combat;
 using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
@@ -117,8 +118,11 @@ using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Data;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Performance;
+using Eclipsia.Gameplay.Environment;
 using Eclipsia.Gameplay.Streaming;
 using Eclipsia.Presentation.Hud;
+using Eclipsia.Core.Terrain;
+using Eclipsia.Gameplay;
 internal static class Program
 {
     private static int Main(string[] args)
@@ -146,6 +150,11 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("PerformanceSelfTests", PerformanceSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AddressableCellLoaderSelfTests", AddressableCellLoaderSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("GameFeelSelfTests", GameFeelSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("CandidateIntegrationSelfTests", CandidateIntegrationSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("MaterialEnvSelfTests", MaterialEnvSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("ArchitectureKitSelfTests", ArchitectureKitSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("TerrainTransitionSelfTests", TerrainTransitionSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("PixelPerfectCameraSelfTests", PixelPerfectCameraSelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)

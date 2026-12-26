@@ -1,0 +1,155 @@
+# Briarford house - 3D version of the HD sprite, same art style
+# cream timber-frame walls, terracotta shingle roof, warm windows, ivy + flowers
+# Axes: ridge along Y, front wall +X, visible gable -Y, Z up, metres-ish
+
+def bx(sx, sy, sz, x, y, z) = box(sx, sy, sz) | move(x, y, z)
+def sph(r, x, y, z) = sphere(r, segs=14, rings=10) | move(x, y, z)
+
+# --- foundation + walls ---
+foundation = union([
+  bx(4.05, 4.85, 0.42, 0, 0, 0.21),
+  bx(0.9, 0.55, 0.16, 2.45, 1.25, 0.08),
+  bx(0.65, 0.55, 0.16, 2.32, 1.25, 0.24),
+  bx(0.42, 0.55, 0.16, 2.2, 1.25, 0.4)
+]) | mat("stone", color=(0.42, 0.44, 0.48), roughness=0.95)
+
+walls = union([
+  bx(3.8, 4.6, 2.5, 0, 0, 1.6),
+  extrude2d([(-1.9, 2.82), (1.9, 2.82), (0, 4.82)], -2.3, -2.02, plane="xz"),
+  extrude2d([(-1.9, 2.82), (1.9, 2.82), (0, 4.82)], 2.02, 2.3, plane="xz"),
+  bx(1.05, 1.2, 1.2, 1.5, 0.55, 3.72)
+]) | mat("cream_plaster", color=(0.93, 0.89, 0.79), roughness=0.9)
+
+# --- roof: two steep slabs + ridge + shingle rows ---
+roof = union([
+  box(3.4, 5.35, 0.17) | rot(0, 45, 0) | move(1.13, 0, 3.9),
+  box(3.4, 5.35, 0.17) | rot(0, -45, 0) | move(-1.13, 0, 3.9),
+  bx(0.26, 5.4, 0.2, 0, 0, 5.04),
+  box(1.3, 0.9, 0.13) | rot(42, 0, 0) | move(1.52, 0.24, 4.58),
+  box(1.3, 0.9, 0.13) | rot(-42, 0, 0) | move(1.52, 0.86, 4.58)
+]) | mat("terracotta_shingle", color=(0.43, 0.17, 0.13), roughness=0.85)
+
+shingles = union(
+  [box(0.3, 5.37, 0.055) | rot(0, 45, 0) | move(2.12 - i * 0.28, 0, 2.98 + i * 0.28) for i in range(8)] +
+  [box(0.3, 5.37, 0.055) | rot(0, -45, 0) | move(-2.12 + i * 0.28, 0, 2.98 + i * 0.28) for i in range(8)]
+) | mat("shingle_shadow", color=(0.31, 0.11, 0.09), roughness=0.9)
+
+# --- timber framing ---
+timber = union([
+  # front wall posts + rails (x = +1.93)
+  bx(0.12, 0.24, 2.55, 1.93, -2.2, 1.6), bx(0.12, 0.24, 2.55, 1.93, -0.75, 1.6),
+  bx(0.12, 0.24, 2.55, 1.93, 0.75, 1.6), bx(0.12, 0.24, 2.55, 1.93, 2.2, 1.6),
+  bx(0.12, 4.7, 0.22, 1.93, 0, 0.52), bx(0.12, 4.7, 0.22, 1.93, 0, 1.78),
+  bx(0.12, 4.7, 0.24, 1.93, 0, 2.78),
+  # gable wall posts + rails (y = -2.33)
+  bx(0.24, 0.12, 2.55, -1.8, -2.33, 1.6), bx(0.24, 0.12, 2.55, 1.8, -2.33, 1.6),
+  bx(0.22, 0.12, 3.6, 0, -2.33, 2.15),
+  bx(3.85, 0.12, 0.22, 0, -2.33, 0.52), bx(3.85, 0.12, 0.22, 0, -2.33, 1.98),
+  bx(3.85, 0.12, 0.24, 0, -2.33, 2.82),
+  box(1.55, 0.12, 0.2) | rot(0, 38, 0) | move(-1.05, -2.33, 2.42),
+  box(1.55, 0.12, 0.2) | rot(0, -38, 0) | move(1.05, -2.33, 2.42),
+  # bargeboards on visible gable
+  box(3.45, 0.14, 0.24) | rot(0, 45, 0) | move(1.13, -2.7, 3.9),
+  box(3.45, 0.14, 0.24) | rot(0, -45, 0) | move(-1.13, -2.7, 3.9),
+  # back + far end corner posts
+  bx(0.12, 0.24, 2.55, -1.93, -2.2, 1.6), bx(0.12, 0.24, 2.55, -1.93, 2.2, 1.6),
+  bx(0.24, 0.12, 2.55, -1.8, 2.33, 1.6), bx(0.24, 0.12, 2.55, 1.8, 2.33, 1.6)
+]) | mat("dark_timber", color=(0.32, 0.19, 0.11), roughness=0.85)
+
+# --- door (front, toward +Y) ---
+door = union([
+  bx(0.16, 1.12, 1.85, 1.94, 1.28, 1.28),
+  cyl(0.56, 0.16, segs=24, axis=x) | move(1.94, 1.28, 2.2)
+]) | mat("door_frame", color=(0.26, 0.15, 0.09), roughness=0.85)
+
+door_panel = union([
+  bx(0.12, 0.92, 1.68, 2.0, 1.28, 1.2),
+  cyl(0.46, 0.12, segs=24, axis=x) | move(2.0, 1.28, 2.04),
+  bx(0.05, 0.06, 1.6, 2.07, 1.05, 1.2), bx(0.05, 0.06, 1.6, 2.07, 1.28, 1.2),
+  bx(0.05, 0.06, 1.6, 2.07, 1.51, 1.2)
+]) | mat("door_wood", color=(0.42, 0.26, 0.15), roughness=0.8)
+
+iron = union([
+  bx(0.06, 0.9, 0.1, 2.08, 1.28, 0.75), bx(0.06, 0.9, 0.1, 2.08, 1.28, 1.65),
+  sph(0.07, 2.12, 1.62, 1.2),
+  bx(0.24, 0.24, 0.06, 2.14, 0.52, 2.12), bx(0.24, 0.24, 0.06, 2.14, 0.52, 1.78)
+]) | mat("iron", color=(0.13, 0.13, 0.15), metallic=0.6, roughness=0.5)
+
+# --- windows: frames + warm glowing panes ---
+window_frames = union([
+  bx(1.0, 0.14, 1.1, -0.55, -2.34, 1.32),
+  bx(0.14, 0.95, 1.05, 1.94, -1.35, 1.35),
+  bx(0.14, 0.72, 0.85, 2.04, 0.55, 3.78),
+  bx(0.14, 0.8, 0.9, -1.94, 0.6, 1.4),
+  bx(0.85, 0.14, 0.95, 0.4, 2.34, 1.4)
+]) | mat("window_frame", color=(0.3, 0.18, 0.1), roughness=0.85)
+
+window_glow = union([
+  bx(0.82, 0.08, 0.92, -0.55, -2.4, 1.32),
+  bx(0.08, 0.77, 0.87, 2.0, -1.35, 1.35),
+  bx(0.08, 0.56, 0.69, 2.1, 0.55, 3.78),
+  bx(0.08, 0.62, 0.72, -2.0, 0.6, 1.4),
+  bx(0.68, 0.08, 0.78, 0.4, 2.4, 1.4),
+  bx(0.18, 0.18, 0.28, 2.14, 0.52, 1.95)
+]) | mat("warm_window", color=(1.0, 0.72, 0.32), emissive=(1.0, 0.55, 0.18), emissive_strength=1.6, roughness=0.4)
+
+mullions = union([
+  bx(0.07, 0.06, 0.92, -0.55, -2.45, 1.32), bx(0.82, 0.06, 0.07, -0.55, -2.45, 1.32),
+  bx(0.06, 0.07, 0.87, 2.05, -1.35, 1.35), bx(0.06, 0.77, 0.07, 2.05, -1.35, 1.35),
+  bx(0.06, 0.07, 0.69, 2.15, 0.55, 3.78), bx(0.06, 0.56, 0.07, 2.15, 0.55, 3.78)
+]) | mat("mullion", color=(0.24, 0.14, 0.08), roughness=0.85)
+
+# --- chimney ---
+chimney = union([
+  bx(0.78, 0.78, 2.4, -0.85, 1.62, 4.55),
+  bx(0.98, 0.98, 0.2, -0.85, 1.62, 5.8),
+  bx(0.86, 0.86, 0.14, -0.85, 1.62, 5.35)
+]) | mat("chimney_stone", color=(0.48, 0.5, 0.54), roughness=0.95)
+
+chimney_top = bx(0.52, 0.52, 0.12, -0.85, 1.62, 5.93) | mat("soot", color=(0.1, 0.1, 0.11), roughness=1.0)
+
+# --- flower boxes, ivy, logs, pot ---
+flower_boxes = union([
+  bx(1.15, 0.3, 0.28, -0.55, -2.52, 0.72),
+  bx(0.3, 1.05, 0.28, 2.12, -1.35, 0.75),
+  bx(0.3, 0.85, 0.26, 2.2, 0.55, 3.28)
+]) | mat("planter_wood", color=(0.36, 0.22, 0.13), roughness=0.85)
+
+greenery = union(
+  [sph(0.17, -0.95 + i * 0.2, -2.55, 0.92) for i in range(5)] +
+  [sph(0.16, 2.15, -1.72 + i * 0.19, 0.95) for i in range(5)] +
+  [sph(0.15, 2.24, 0.28 + i * 0.18, 3.46) for i in range(4)] +
+  [sph(0.24, 1.95, -2.3, 0.5), sph(0.2, 2.0, -2.25, 1.0), sph(0.17, 1.98, -2.28, 1.45), sph(0.15, 1.9, -2.35, 0.85),
+   sph(0.22, 2.02, 2.28, 0.55), sph(0.19, 2.0, 2.3, 1.1), sph(0.16, 1.98, 2.26, 1.6), sph(0.14, 2.05, 2.2, 0.9),
+   sph(0.17, -0.48, 1.32, 5.1), sph(0.14, -0.44, 1.9, 4.75), sph(0.12, -0.5, 1.5, 4.65), sph(0.26, -1.85, -2.32, 0.5),
+   sph(0.24, 2.32, 0.5, 0.55), sph(0.18, 2.2, 0.38, 0.68)]
+) | mat("ivy_green", color=(0.2, 0.38, 0.18), roughness=0.95)
+
+flowers = union(
+  [sph(0.075, -0.9 + i * 0.18, -2.62, 1.0) for i in range(5)] +
+  [sph(0.07, 2.24, -1.65 + i * 0.17, 1.03) for i in range(5)] +
+  [sph(0.065, 2.32, 0.32 + i * 0.16, 3.54) for i in range(4)]
+) | mat("flowers_pink", color=(0.92, 0.62, 0.66), roughness=0.8)
+
+logs = union([
+  cyl(0.15, 1.0, segs=14, axis=y) | move(2.22, 2.0, 0.16),
+  cyl(0.15, 1.0, segs=14, axis=y) | move(2.22, 2.32, 0.16),
+  cyl(0.15, 1.0, segs=14, axis=y) | move(2.22, 2.16, 0.42)]) | mat("firewood", color=(0.45, 0.3, 0.18), roughness=0.9)
+
+# --- pass 2 detail: stone blocks, eave trim, dormer trim, pot plant ---
+stone_detail = union(
+  [bx(0.06, 0.62, 0.3, 2.04, -2.0 + i * 0.8, 0.21) for i in range(6)] +
+  [bx(0.62, 0.06, 0.3, -1.6 + i * 0.8, -2.44, 0.21) for i in range(5)] +
+  [bx(0.84, 0.84, 0.07, -0.85, 1.62, 4.15 + i * 0.42) for i in range(3)]
+) | mat("stone_shadow", color=(0.34, 0.36, 0.4), roughness=0.95)
+
+trim = union([
+  bx(0.16, 5.4, 0.18, 2.32, 0, 2.72),
+  bx(0.14, 1.3, 0.16, 2.06, 0.55, 4.32),
+  bx(0.12, 0.14, 1.2, 2.04, -0.02, 3.72),
+  bx(0.12, 0.14, 1.2, 2.04, 1.12, 3.72)
+]) | mat("eave_timber", color=(0.3, 0.18, 0.1), roughness=0.85)
+
+pot = union([
+  cone(0.24, 0.32, 0.42, segs=16) | move(2.32, 0.5, 0.21)
+]) | mat("terracotta_pot", color=(0.55, 0.3, 0.18), roughness=0.9)

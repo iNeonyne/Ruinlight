@@ -413,6 +413,19 @@ namespace Eclipsia.Gameplay
                 job.AddStep(PropWorkEstimate(prop, sourceZones),
                     delegate { BuildProp(prop, parent, sourceZones, job); });
             }
+            // Modular-wall junctions: where a wall run end meets a
+            // perpendicular run of the same family, place one corner
+            // module (marble) or junction post (fence) so corners
+            // connect instead of leaving a notch/gap.
+            var junctions = WallJunctions(cellLevel);
+            for (int i = 0; i < junctions.Count; i++)
+            {
+                var junction = junctions[i];
+                job.AddStep(2, delegate
+                {
+                    BuildWallJunction(junction, parent, job);
+                });
+            }
             return job;
         }
 
@@ -768,11 +781,20 @@ namespace Eclipsia.Gameplay
             // card. Footprint/collision are authored and unchanged.
             if (placeholder != null && prop.Kind == "wall")
             {
-                // HD wall/fence segments; _ne = mirrored segment for
-                // NE-running runs. Segment step = sprite content width
-                // at declared HD height so runs join without gaps.
+                // MODULAR WALLS (2026-12-26): straight modules repeat
+                // along the footprint axis; corner modules are added
+                // at perpendicular junctions in BeginCellVisuals.
+                // Native sprite axes differ per family (measured from
+                // alpha slope): marble_wall_hd runs along ground Y
+                // (face slopes down-right) and its _ne mirror along
+                // ground X; wood_fence_hd runs along ground X and
+                // its _ne mirror along ground Y. Using one mapping
+                // for both made marble runs zigzag with gaps.
                 bool alongY = prop.Footprint.H > prop.Footprint.W;
-                string segKey = alongY ? key + "_ne" : key;
+                bool marble = key == "prop_wall_marble";
+                string segKey = marble
+                    ? (alongY ? key : key + "_ne")
+                    : (alongY ? key + "_ne" : key);
                 Sprite wallSprite = PropSpriteFor(segKey);
                 if (wallSprite == null)
                 {
@@ -781,9 +803,12 @@ namespace Eclipsia.Gameplay
                     return;
                 }
                 float segScale = ProductionArt.HdPropScale(segKey).x;
+                // Module step <= ~half the rendered module width so
+                // neighbouring modules overlap along their own axis
+                // and the run reads as one connected wall/fence.
                 float step = Mathf.Max(0.5f,
-                    wallSprite.rect.width / 128f * segScale * 0.58f);
-                BuildWallSegments(prop, parent, wallSprite, job,
+                    wallSprite.rect.width / 128f * segScale * 0.56f);
+                BuildWallSegments(prop, parent, segKey, job,
                     segScale, step);
                 return;
             }
@@ -883,33 +908,101 @@ namespace Eclipsia.Gameplay
         /// Segments overlap ~half a sprite width so the boundary is
         /// continuous; each sorts by its own foot point (front segments
         /// draw in front), matching the foot-Y rule for tall props.</summary>
+        // Wall/fence variation (2026-12-26): 5 segment variants per
+        // family/orientation (base + _v2.._v5 in ProductionArt).
+        // Weighted so the original ivy motif is not the most common;
+        // deterministic per prop+segment (stable across cell
+        // reloads), never the same variant twice in a row.
+        private static readonly int[] WallVariantWeights =
+            { 2, 3, 2, 3, 2 };
+
+        private static int WallVariantIndex(PropDef prop, int i,
+                                            Vec2 ground, int prev,
+                                            int prev2)
+        {
+            uint hash = 2166136261u;
+            for (int c = 0; c < prop.Id.Length; c++)
+                hash = (hash ^ prop.Id[c]) * 16777619u;
+            hash ^= (uint)(i * 2654435761u);
+            hash ^= (uint)(Mathf.RoundToInt(ground.X * 2f) * 73856093);
+            hash ^= (uint)(Mathf.RoundToInt(ground.Y * 2f) * 19349663);
+            hash *= 16777619u;
+            int total = 0;
+            for (int v = 0; v < WallVariantWeights.Length; v++)
+                total += WallVariantWeights[v];
+            int roll = (int)(hash % (uint)total);
+            int idx = 0;
+            while (roll >= WallVariantWeights[idx])
+                roll -= WallVariantWeights[idx++];
+            if (idx == prev) idx = (idx + 1) % 5;
+            if (idx == prev2) idx = (idx + 2) % 5;
+            if (idx == prev) idx = (idx + 1) % 5;
+            return idx;
+        }
+
         private static void BuildWallSegments(PropDef prop, Transform parent,
-                                              Sprite sprite,
+                                              string segKey,
                                               CellVisualBuildJob job,
                                               float scale, float step)
         {
             bool alongX = prop.Footprint.W >= prop.Footprint.H;
             float length = alongX ? prop.Footprint.W : prop.Footprint.H;
-            int count = Mathf.Max(1, Mathf.CeilToInt(length / step));
+            // Endpoint-anchored modules: first/last module centres
+            // sit half a step inside the authored ends so the run
+            // covers the full footprint and meets corner modules /
+            // perpendicular runs instead of stopping short.
+            int count = length <= step
+                ? 1
+                : Mathf.CeilToInt((length - step) / step) + 1;
+            int prevVariant = -1, prev2Variant = -1;
             for (int i = 0; i < count; i++)
             {
-                float t = count == 1 ? 0.5f : (i + 0.5f) / count;
+                float along = count == 1
+                    ? length * 0.5f
+                    : step * 0.5f
+                      + (length - step) * i / (count - 1);
                 Vec2 ground = alongX
-                    ? new Vec2(prop.Footprint.X + prop.Footprint.W * t,
+                    ? new Vec2(prop.Footprint.X + along,
                                prop.Footprint.Center.Y)
                     : new Vec2(prop.Footprint.Center.X,
-                               prop.Footprint.Y + prop.Footprint.H * t);
+                               prop.Footprint.Y + along);
+                int variant = WallVariantIndex(prop, i, ground,
+                    prevVariant, prev2Variant);
+                prev2Variant = prevVariant;
+                prevVariant = variant;
+                string variantKey = variant == 0
+                    ? segKey : segKey + "_v" + (variant + 1);
+                Sprite sprite = PropSpriteFor(variantKey);
+                if (sprite == null)
+                {
+                    Debug.LogError("[CANDIDATE] wall variant missing: "
+                        + variantKey);
+                    continue;
+                }
                 SpriteRenderer sr = CreateSpriteNode(
                     parent, prop.Id + "_hd_seg" + i, job);
                 Vec2 foot = IsoMath.GroundToRender(ground, prop.Band);
                 sr.transform.position = new Vector3(foot.X, foot.Y, 0f);
-                sr.transform.localScale = new Vector3(scale, scale, 1f);
+                // Slight per-segment height jitter (foot pivot keeps
+                // the base planted) so the top line is not a stamp.
+                int hHash = (int)(ground.X * 83492791f)
+                    ^ (int)(ground.Y * 2971215073f) ^ (i * 31);
+                float heightJitter = 0.97f
+                    + ((hHash & 0xff) / 255f) * 0.045f;
+                sr.transform.localScale = new Vector3(
+                    scale, scale * heightJitter, 1f);
                 sr.sprite = sprite;
+                // Near-uniform tint: strong per-segment value jumps
+                // made one run read as disconnected chunks. Face
+                // shading is per-orientation only (locked light).
                 int segHash = (int)(ground.X * 73856093f)
                     ^ (int)(ground.Y * 19349663f);
-                float segV = (0.86f + ((segHash & 0xff) / 255f) * 0.14f)
-                    * (alongX ? 1f : 0.82f);
-                sr.color = new Color(segV, segV * 0.985f, segV * 0.95f);
+                float segV = (0.94f + ((segHash & 0xff) / 255f) * 0.06f)
+                    * (alongX ? 1f : 0.88f);
+                float warm = 0.99f
+                    + (((segHash >> 8) & 0xff) / 255f) * 0.02f;
+                sr.color = new Color(segV * warm, segV * 0.985f,
+                    segV * 0.95f / warm);
                 // Segment centre, same centre-sort rule as BuildProp:
                 // actor against the segment's front face draws in
                 // front of it, behind the back face draws behind.
@@ -917,7 +1010,102 @@ namespace Eclipsia.Gameplay
             }
         }
 
+        private struct WallJunction
+        {
+            public Vec2 Ground;
+            public int Band;
+            public bool Fence;
+        }
 
+        /// <summary>Perpendicular same-family wall junctions in this
+        /// cell (run end within 0.75u of a perpendicular run).
+        /// Deduplicated by rounded ground point + family.</summary>
+        private static List<WallJunction> WallJunctions(LevelDef level)
+        {
+            var result = new List<WallJunction>();
+            var seen = new HashSet<string>();
+            for (int i = 0; i < level.Props.Count; i++)
+            {
+                PropDef a = level.Props[i];
+                if (a.Kind != "wall") continue;
+                bool aAlongX = a.Footprint.W >= a.Footprint.H;
+                bool aFence = a.Id.IndexOf("fence",
+                    StringComparison.Ordinal) >= 0;
+                Vec2[] ends = aAlongX
+                    ? new[]
+                    {
+                        new Vec2(a.Footprint.X, a.Footprint.Center.Y),
+                        new Vec2(a.Footprint.MaxX, a.Footprint.Center.Y)
+                    }
+                    : new[]
+                    {
+                        new Vec2(a.Footprint.Center.X, a.Footprint.Y),
+                        new Vec2(a.Footprint.Center.X, a.Footprint.MaxY)
+                    };
+                for (int e = 0; e < ends.Length; e++)
+                for (int j = 0; j < level.Props.Count; j++)
+                {
+                    if (j == i) continue;
+                    PropDef b = level.Props[j];
+                    if (b.Kind != "wall" || b.Band != a.Band) continue;
+                    bool bAlongX = b.Footprint.W >= b.Footprint.H;
+                    if (bAlongX == aAlongX) continue;
+                    bool bFence = b.Id.IndexOf("fence",
+                        StringComparison.Ordinal) >= 0;
+                    if (bFence != aFence) continue;
+                    if (!b.Footprint.Expanded(0.75f, 0.75f)
+                            .Contains(ends[e]))
+                        continue;
+                    string key = (aFence ? "f" : "m")
+                        + Mathf.RoundToInt(ends[e].X * 2f) + ":"
+                        + Mathf.RoundToInt(ends[e].Y * 2f) + ":"
+                        + a.Band;
+                    if (!seen.Add(key)) continue;
+                    result.Add(new WallJunction
+                    {
+                        Ground = ends[e], Band = a.Band, Fence = aFence
+                    });
+                }
+            }
+            return result;
+        }
+
+        private static void BuildWallJunction(WallJunction junction,
+                                              Transform parent,
+                                              CellVisualBuildJob job)
+        {
+            Sprite sprite;
+            float scale;
+            string name;
+            if (junction.Fence)
+            {
+                sprite = ProductionArt.HdProp("prop_fence_post");
+                scale = ProductionArt.HdPropScale("prop_fence_post").x;
+                name = "fence_junction_post";
+            }
+            else
+            {
+                // Existing HD terrace corner, scaled from its 2.0u
+                // declared height to the 1.55u marble wall height.
+                sprite = ArtSweepArt.Sprite("terrace_wall_corner_hd");
+                scale = ArtSweepArt.Scale("terrace_wall_corner_hd").x
+                    * (1.55f / 2.0f);
+                name = "wall_junction_corner";
+            }
+            if (sprite == null)
+            {
+                Debug.LogError("[CANDIDATE] wall junction module missing");
+                return;
+            }
+            SpriteRenderer sr = CreateSpriteNode(parent, name, job);
+            Vec2 foot = IsoMath.GroundToRender(
+                junction.Ground, junction.Band);
+            sr.transform.position = new Vector3(foot.X, foot.Y, 0f);
+            sr.transform.localScale = new Vector3(scale, scale, 1f);
+            sr.sprite = sprite;
+            sr.sortingOrder = IsoMath.SortingOrder(
+                junction.Ground, junction.Band) + 1;
+        }
 
 
 
