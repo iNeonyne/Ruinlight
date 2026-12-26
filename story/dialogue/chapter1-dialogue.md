@@ -2,6 +2,7 @@
 
 **Status: first dialogue draft, authorised by Neonyne 2026-12-26 ("Write chapter 1 dialog first"). Text only, no voice acting. Fixed authored story.**
 Source of truth for lines/IDs: `chapter1.ink` (compiled with inklecate 1.2.1 to `chapter1.json`). This file is generated from it for reading; edit the .ink, not this file.
+Game format (box length, choices, triggers): `GAME-FORMAT.md`; gate: `Eclipsia/Tools/validate_dialogue.py`. Each knot is one triggered scene ending DONE.
 Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resonance + Dual Blades assemble → naming (§25.7, no "El" in Ch.1) → remnant boss → Alba's first meal/register → quiet close. Hint tier only; no creator/purpose/entity reveal; no respawn reference.
 
 
@@ -141,9 +142,11 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **NIA:** It fits your face. Say it back, so it is yours.
 
+> Choice: Accept the name
+
 **ELYRA:** Elyra.
 
-**NIA:** Good. Elyra, the causeway. Maren, stop looking like that.
+**NIA:** - Good. Elyra, the causeway. Maren, stop looking like that.
 
 **MAREN:** Like what? I am counting exits, that is all I am doing.
 
@@ -152,7 +155,7 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 **NIA:** Names are not kept safe, they are used. Use it. Fight.
 
 
-## ch1_boss
+## ch1_boss_intro
 
 *The remnant wears a banner for a shroud. It remembers a war.*
 
@@ -163,6 +166,9 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 **ELYRA:** Where it gathers. Understood.
 
 *The blades sing white. The purple in it does not.*
+
+
+## ch1_boss_outro
 
 *It falls. The shrine light steadies, and stays.*
 
