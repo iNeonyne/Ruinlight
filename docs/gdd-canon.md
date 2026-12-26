@@ -58,11 +58,11 @@
 > stored in metadata. Performance target: **120 FPS render + 60 Hz combat
 > simulation** with interpolation/input buffering. Corruption is **not an
 > element**; it is an outside influence and must stay visually distinct from
-> Elyra's red/coral core and crystal effects. Per-character art consistency
+> Elyra's white crystal core/shards and crystal effects (§26). Per-character art consistency
 > is a hard rule (§2.2). This integration closes only name/camera/scale;
 > every other open decision stays open (§19), including exact battlefield
 > layout/dimensions, sanctuary appearance, boss design/attack set,
-> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's red/coral core); Elyra in black/purple/gold with red/purple floating shards. Implement consistently to this reference; per-character consistency still governs.
+> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra as porcelain mourner — silver twin-tails, cracked porcelain face, black torn dress/dark-red lining, white floating shards (§26 supersedes the old reference design). per-character consistency still governs.
 
 > **Camera now / side parked (updated 2026-12-26, Neonyne: "keep
 > isometric for now"):** **Isometric dimetric is the only current camera**
@@ -113,9 +113,9 @@ The main story is fixed and authored. There are no player-choice branching story
 
 **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.**
 
-Current working outline: 15 major chapters divided into three arcs:
+Current working outline: 12 major chapters divided into three arcs:
 
-1. Awakening — Chapters 1–5.
+1. Awakening — Chapters 1–4.
 2. Revelation — Chapters 5–8.
 3. Truth — Chapters 9–12.
 
@@ -227,13 +227,11 @@ The crystals are not ordinary equipment. They are integrated into her body.
 
 ## 3.2 Weapon transformations
 
-Weapon transformations happen automatically through skill animations.
-
-The player does not manually switch weapons.
-
-Each skill determines its own weapon form.
-
-Each weapon form has an associated element.
+White crystal shards assemble into weapon forms (§27): Dual Blades
+(Radiance, Ch.1), Sword (Ember, Ch.2), Scythe (Void, Ch.4). The player
+switches forms with the Form button; each form has 3 fixed-element
+skills + 1 form-enhancing ultimate (Ch.8). No other manual weapon or
+element switching.
 
 ## 3.3 Damage and repair
 
@@ -295,10 +293,11 @@ Ember, Storm, Frost, Void (associated with gods later labelled
 Purist-leaning). Those labels are post-Aevon philosophies, not blocs the
 elements or gods belonged to while they worked under Aevon. Corruption/the Outside is **not** an element and must
 never be presented as one; Void (divine absence/ending) is distinct from it.
-Corruption effects must also stay visually distinct from Elyra's red/coral
-core and crystal effects — red/coral reads as *her*, never as corruption.
-The three normal skills carry Radiance, Ember, and Void — matching her
-gold/red/purple palette and spanning individual gods' domains from early on. The other
+Corruption effects must also stay visually distinct from Elyra's white
+crystal core/shards and crystal effects (§26) — white crystal reads as
+*her*, never as corruption; dark red is dress lining only.
+The three crystal forms carry Radiance, Ember, and Void (§27), spanning
+individual gods' domains from early on. The other
 five elements reach the player through the major abilities (§4.6, §22.5) as
 combo finishers, dash/guard echoes, and status effects, so enemy
 weaknesses/resistances can span all eight without adding skill buttons.
@@ -925,7 +924,7 @@ its peoples, and it does not confine that god (or any species) there.
   ruins; simple bread and herb soup, including Elyra's first meal with
   Sister Alba — ordinary life and being fed/cared for before loss.
 - **Corruption:** purple corruption pools (visually distinct from Elyra's
-  red/coral core) and remnant soldiers endlessly replaying the war.
+  white crystals, §26) and remnant soldiers endlessly replaying the war.
 - **God and cast:** Seraphine's secret protection leaves clues the player
   can notice before Elyra does (form/motive/reveal timing still open);
   Sister Alba is her warm, non-political village priestess.
@@ -1369,7 +1368,7 @@ Corruption manifests through:
 Corruption is not an element and must not look like a normal elemental
 effect. Its visual language (darkened/distorted ground, unnatural growth,
 environmental distortion, stronger effect reserved for boss encounters) must
-stay distinct from Elyra's red/coral core and crystal effects.
+stay distinct from Elyra's white crystal core/shards and crystal effects (§26).
 - Monstrous transformations.
 - Reality-breaking phenomena.
 
@@ -1411,7 +1410,7 @@ Its appearance is constantly changing:
 
 # 12. STORY STRUCTURE
 
-## Arc 1 — Awakening (Chapters 1–5)
+## Arc 1 — Awakening (Chapters 1–4)
 
 Main subjects:
 
@@ -1501,7 +1500,7 @@ Over time:
 
 The healer recognizes the crystal system's divine connection.
 
-**Maren only suspects Elyra's identity (Neonyne, 2026-12-26):** forbidden religious texts describing an ultimate divine weapon make him suspect she is that weapon, but he is not certain and does not lie about knowing. Confirmation comes when church scouts (captain vey, ch.3 working outline) name elyra as the supreme god's weapon (neonyne, 2026-12-26, q22).
+**Maren only suspects Elyra's identity (Neonyne, 2026-12-26):** forbidden religious texts describing an ultimate divine weapon make him suspect she is that weapon, but he is not certain and does not lie about knowing. In Ch.3 Captain Vey's scouts *accuse* her as a divine weapon/abomination under orders — a claim Elyra can doubt, never confirmation to her; Maren privately confirms only his own suspicion and says nothing (§23.1).
 
 These texts are preserved:
 
@@ -1514,17 +1513,21 @@ The healer has a mission connected to divine ruins and studies ancient texts to 
 
 He discovers that corruption is worse than expected.
 
-The healer joins the religious organization to gain forbidden knowledge, disappears for a long time, and returns at a critical chapter partially corrupted but physically healthy.
+Maren leaves in Ch.4 to chase the records, hoping for proof that could
+protect Elyra from the hunt (or a way to heal corruption); the trail runs
+Ch.6 unsent letter → Ch.7 missing archive page → a sealed Corvin reliquary
+he opens with his healing hand. He returns in Ch.9 partially corrupted,
+with the permanent cost below — never physically healthy, never cured.
 
 **Maren lives (Neonyne, 2026-12-26):** his partial corruption leaves a permanent visible cost — **a corrupted arm/hand and the loss of his healing magic; he starts learning healing via plants/herbal medicine** — and he is present in the epilogue. The cost stays visible/permanent so partial corruption never reads as a cure or loophole in full-corruption irreversibility. A future post-corruption Maren sprite/portrait variant (corrupted arm/hand) will be needed; flagged only, no art/build now (building stopped).
 
 Initially, the healer lies about what happened, then confesses.
 
-He discovered records revealing the true cause of corruption.
+He discovered no true cause: the records trace only the reliquary trap. His confession (Ch.9) owns his Ch.3 silence, his choice, and his guilt — Corvin owns the trap. Bounded knowledge holds (§23.2).
 
-**Cast expansion (delegated decision, 2026-12-26):** Neonyne asked for more characters and delegated the choice ("You decide for me"). Target cast size is **25–35 named characters** (core + gods + 2–3 per region + recurring figures), added region by region. **West cast added:** **Tomas Reed**, a funny cowardly scavenger and recurring merchant who sells relics/maps and knows battlefield secrets; **Sister Alba**, a warm village priestess of Seraphine (not church-political) who gives Elyra her first meal; and **Captain Vey**, a church scout hunting Elyra in Chapter 3 who is not evil, follows orders, and later doubts. No art/build for these characters yet (building stopped).
+**Cast expansion (delegated decision, 2026-12-26; scope superseded by §24.10):** named cast ≈30 (29 named incl. Aevon + the unnamed entity); speaking production cast is core five + Alba, Vey, Runa, Pip, Branka, Kaizhar, Letha, Jun/Sol (+ gods as shrine/voice beats, Aevon finale). Tomas Reed, Old Fen, Master Odo, Soren, Mother Yara and Warden Asha are one-scene local figures — no recurring arc, no separate art batch; a demoted figure may give their single side quest in that one scene, with no repeat-bark arc. **West cast added:** **Tomas Reed**, a funny cowardly scavenger and one-scene Millow trader who sells relic maps (no battlefield-secrets role); **Sister Alba**, a warm village priestess of Seraphine (not church-political) who gives Elyra her first meal; and **Captain Vey**, a church scout hunting Elyra in Chapter 3 who is not evil, follows orders, and later doubts. No art/build for these characters yet (building stopped).
 
-**Remaining cast (delegated surprise, Neonyne 2026-12-26: "You make all the character spice me"):** Muse creates the rest. **South:** **Runa**, wolf beastfolk huntress, blunt, teaches Elyra grief is not weakness; **Old Fen**, tortoise beastfolk storyteller who remembers Divine War songs; **Pip**, fox beastfolk kid thief who steals Elyra's food and becomes little-brother energy after Nia. **East:** **Branka**, dwarf smith who repairs Elyra's crystals/tools (craft care, not gear); **Kaizhar**, young dragon of split allegiance; **Master Odo**, dwarf engineer and Branka's rival. **North:** **Letha**, elf scholar and healer/guide of the dead; **Soren**, elf exile archer; **Mother Yara**, human tide-guide — a minority presence proving North is not elves-only. **Center:** **Jun**, artificial-being farmer and family head; **Sol**, artificial child (free people, not Elyra's siblings); **Warden Asha**, mixed survivor and sanctuary keeper. **Church names settled by delegation:** successor **Selene**, previous leader **Father Corvin**. The outside entity has **no name**. Species concentrations remain real but never exclusive. Total named cast ≈30 (core + 8 gods + 15 regional + church pair). No art/build yet (building stopped).
+**Remaining cast (delegated surprise, Neonyne 2026-12-26: "You make all the character spice me"):** Muse creates the rest. **South:** **Runa**, wolf beastfolk huntress, blunt, teaches Elyra grief is not weakness; **Old Fen**, tortoise beastfolk storyteller who remembers Divine War songs; **Pip**, fox beastfolk kid thief who steals Elyra's food, stays South, and refuses to be kept as Nia-debt (no naming/shield/death parallel, §23.8). **East:** **Branka**, dwarf smith who repairs Elyra's crystals/tools (craft care, not gear); **Kaizhar**, young dragon of split allegiance; **Master Odo**, dwarf engineer and Branka's rival. **North:** **Letha**, elf scholar and healer/guide of the dead; **Soren**, elf exile archer; **Mother Yara**, human tide-guide — a minority presence proving North is not elves-only. **Center:** **Jun**, artificial-being farmer and family head; **Sol**, artificial child (free people, not Elyra's siblings); **Warden Asha**, mixed survivor and sanctuary keeper. **Church names settled by delegation:** successor **Selene**, previous leader **Father Corvin**. The outside entity has **no name**. Species concentrations remain real but never exclusive. Total named cast ≈30 (core + 8 gods + 15 regional + church pair). No art/build yet (building stopped).
 
 
 ---
@@ -1776,7 +1779,7 @@ cleansing) remain in-world. Draft lines implying death-return (e.g. Nia's
 - Chapter 1 boss: a **corrupted battlefield remnant** on the Western
   Awakening Battlefield. Its exact appearance, mechanics, and attack set are
   not locked (§19); corruption effects belong to the Outside, not an element,
-  and must not read as Elyra's red/coral core.
+  and must not read as Elyra's white crystals (§26).
 - Important to the fixed main story.
 - Can reveal major memories and abilities.
 - Have distinct combat patterns.
@@ -2022,7 +2025,7 @@ Do not:
   Aldenmere, Kharum, Karadun, and Lirathen are post-exodus foundations.
 - Make corruption reversible after complete transformation.
 - Merge crystal repair energy, skill cooldowns, and ultimate gauge into one resource.
-- Add manual weapon switching.
+- Add manual weapon/element switching beyond the §27 Form button.
 - Allow the player to change a skill's fixed element.
 - Make the bestiary accessible during combat.
 - Add enemy defeat counts to the bestiary.
@@ -2129,7 +2132,7 @@ avoids renaming repo/folders/builds.
 | Protagonist (kept name) | **Elyra** | **Decided 2026-12-26, replacing the earlier working name Mira.** Given by the girl; soft and human, a person's name, not a weapon's. She keeps it after learning her original name. |
 | Protagonist (original name) | **Aurelith** | Recovered through major memories (Ch.9); the name her makers used. |
 | Young girl | **Nia** (confirmed name, Neonyne, 2026-12-26) | Brave, stubborn; names Elyra; dies at the **end of Ch.3 shielding Elyra from a strong corrupted dragon-like monster** (not necessarily a true dragon; exact species/name/staging open — Neonyne Q23, 2026-12-26), because Elyra has not regained all her power yet (Neonyne, 2026-12-26; timing see §22.6 note). |
-| Travelling healer | **Maren Holt** (confirmed name, Neonyne, 2026-12-26) | **A man (he/him) (Neonyne, 2026-12-26).** Only suspects Elyra's identity from forbidden texts (Neonyne, 2026-12-26), not certain, no lie; family kept them for generations. Confirmation comes when church scouts (captain vey, ch.3 working outline) name elyra as the supreme god's weapon (neonyne, 2026-12-26, q22). |
+| Travelling healer | **Maren Holt** (confirmed name, Neonyne, 2026-12-26) | **A man (he/him) (Neonyne, 2026-12-26).** Only suspects Elyra's identity from forbidden texts (Neonyne, 2026-12-26), not certain, no lie; family kept them for generations. In Ch.3 Captain Vey's scouts *accuse* her as a divine weapon/abomination under orders — a claim Elyra can doubt, never confirmation to her; Maren privately confirms only his own suspicion and says nothing (§23.1). |
 | Supreme God | **Aevon** (confirmed name, Neonyne, 2026-12-26) | Head of the one divine order the eight gods worked under; sacrificed their body as trap/anchor to preserve the world; regrets the gods' destruction. Elyra's creator (decided 2026-12-26). Dead, consciousness trapped in entity-controlled corpse (decided 2026-12-26). |
 
 Church previous leader **Father Corvin** and successor **Selene** (delegated surprise cast, 2026-12-26).
@@ -2187,10 +2190,11 @@ Ember, and Void, and the six major abilities carry the rest into play
 
 ## 22.5 Exact skills, ultimate, major abilities
 
-Normal skills + ultimate: see the table in §4.3 (**Dawnbrand Arc** /
-Radiance greatblade, Ch.1; **Cinder Halo** / Ember shard-ring, Ch.2;
-**Umbral Lance** / Void spear-bow, Ch.4; ultimate **Eclipse Requiem** /
-Radiance+Void eclipse transformation, Ch.8 major memory). Combo routes are
+Crystal forms (§27 supersedes this kit): Dual Blades/Radiance Ch.1
+(Skill 1 **Dawnbrand Arc**), Sword/Ember Ch.2 (Skill 1 **Cinder Halo**),
+Scythe/Void Ch.4 (Skill 1 **Umbral Lance**); each form 3 skills + a
+form-enhancing **Eclipse Requiem** ultimate, Ch.8. Skill 2/3 names and
+numbers: §27.3. Combo routes are
 authored sequences of these (e.g. Dawnbrand → Umbral Lance = marked-target
 finisher; Cinder Halo → Dawnbrand = burning arc), shown in the skill tree.
 Optional-boss unique abilities slot in as combo finishers / major-ability
@@ -2821,3 +2825,133 @@ nothing cancels startup) and per-skill detail: DESIGN.md.
   placeholder, not production, not Final Assets. Production form art
   follows the identity-sheet/turnaround gate like Elyra herself.
 - Gate 1A-Greybox scope unchanged: Dual Blades + Dawnbrand only (Ch.1).
+
+
+# 28. STORY POLISH PASS (delegated story freedom, 2026-12-26 — no dialogue)
+
+Delegated outline polish. No dialogue drafted, no locked invariant
+changed, no new speaking character, no 13th chapter. Full beat text:
+`content/chapter-outlines-detail.md` (this section is the decision
+record; the outline is where beats are authored from).
+
+1. **Crystal forms enter the story (§27 integration).** Form unlocks
+   are body changes, not menu unlocks: Ch.1 shards assemble into Dual
+   Blades at Dawnbrand resonance; Ch.2 Sword assembles mid-Gate-Widow
+   fight (shards leave the blade for the halo, then reassemble) and
+   form-switching is learned in the aftermath as Elyra choosing how
+   to hold herself; Ch.4 Scythe assembly at the Thornmother severing
+   frightens the clans and Elyra — she uses a harvest shape to cut
+   anchors, not kill, and that refusal is the chapter's argument.
+   Ch.8 Echo cycles/answers her forms; Eclipse unlocks as all three
+   forms gaining their enhanced state, player chooses which form
+   breaks the Echo (verb choice, no branch); ultimate form-lock is
+   commitment, prefiguring Ch.11–12. Ch.10: her Ember Sword still
+   burns after Ashkar's death, and Ch.11 she keeps the Void Scythe
+   while refusing Vexara — elements are built in, never god-granted,
+   shown twice. Ch.12 loss: forms fail to assemble (shards crack/
+   darken mid-morph) before the instinctive summon attempt — loss of
+   body, not loadout. Skill 2/3 milestones are player-paced crystal/
+   tree unlocks with resonance flavour only; never scripted into the
+   Ch.3 ending or the Ch.8 climax.
+2. **Elyra drives the route; false belief named.** Outline guard:
+   her false belief is *if she becomes strong/useful enough, she
+   earns her place and no one dies for her*. Each chapter header
+   carries her driving question and the ending choice that causes
+   the next leg (Ch.4 pursue strength/records; Ch.5 stay and
+   stabilise over chasing the remnant; Ch.6 seek records/protector
+   deliberately; Ch.7 test the capped truth at the archive; Ch.8
+   choose the memory dive; Ch.9 return west by choice). Ch.7 kill
+   solves, Ch.10 kill costs, Ch.11 home chosen, Ch.12 power lost
+   and place kept — audited against the false belief.
+3. **Wrong hypothesis, not obtuseness.** After Ch.5's capped reveal
+   Elyra pursues an ancient-human artificial origin for herself;
+   Ch.6–7 record-seeking is her investigation, disproven in pieces
+   (artificial beings' makers are documented and are not hers; an
+   archive gap where her record should be). The Ch.12 truth
+   overturns a belief she held. The hunt-brand fragment is a
+   hunter's fallible marking record, never design documentation.
+   Each record source answers only the current conflict's question;
+   the Ch.7 missing page's content class is bounded in the outline.
+4. **Nia's agency.** Nia has a want that is not Elyra: to be trusted
+   with the Millow herb run alone / earn a healer's place Alba is
+   resisting — shown Ch.1, advanced Ch.2 by a small risk taken for
+   someone else against Maren's caution, so Ch.3 shielding is the
+   same trait at fatal scale. Ch.3 staging cause is explicit: Elyra
+   is capped/immobilised by the cracked Cinder/Severance flare,
+   Maren/Alba honestly cannot intervene, and Nia's move is a
+   decision the player sees her make. Alba's grief carries the
+   cut-off want as well as the empty chair.
+5. **Silent knowers pay on-page.** Maren believed the reliquary held
+   proof that could protect Elyra (or heal corruption) — a good
+   reason wrongly pursued; the healing hand is a healer's instinct.
+   Corvin gets pre-Ch.9 practice traces with cost (hunt-order
+   paperwork changing waystation treatment; the reliquary trap
+   attributed in traces), never a meeting or knowledge leak.
+   Selene's silence-naming in Ch.9 is unconditional and costs
+   visibly (a circle's support; church help thinner in Ch.10);
+   Alba = home/food/grief, Selene = institutional risk taken
+   publicly. Corvin is confronted with the opened records; his
+   enhancements are mortal relic/fragment craft that burns out —
+   never corruption, never a god's gift, not repeatable by loyalists.
+6. **Entity learning chain + distinct refusals.** Observation is
+   planted in deniable traces: Ashwing survives scarred (a host
+   present at the death), Briarford sanctuary-pool corruption,
+   Ch.5 hunt-sign hosts; one escalating trace per chapter (wrong
+   birdsong Ch.4, listening pause Ch.5, near-familiar sound with a
+   specific wrong detail Ch.6, Morvain counters a named habit
+   Ch.7). Refusal verbs differ: Ch.8 recognition, Ch.10
+   non-reaching (she does not go to the shape), Ch.12 name/freedom.
+   Shape mimicry moves to the Ch.10 road leg / night before the
+   challenge so Ashkar's challenge stands alone.
+7. **Load redistribution, no event moves.** Ch.9 ends on Corvin
+   confined and Selene's cost; Selene-takes-power consequences and
+   Vey's accountability play in Ch.10's opening leg. Ch.6 keeps
+   dragon terms as carved environment only (Kaizhar's weight is
+   Ch.10). Ch.11: Jun/Sol + ration table open as a full sequel;
+   Vexara's offer comes *before* Thalor, while Elyra still needs
+   help, and tempts with what she wants — answers about her maker
+   and safety for the table — so refusal costs. Ch.5 win condition
+   is the stabilisation choice (protect water/people vs chase the
+   standard; cost either way in world state, no branch).
+8. **Gods pay costs, not notices.** Sylune's help follows a
+   protection choice that costs Elyra something (Ch.5); Bramok's
+   respect lands as a guild/dragon-terms consequence at the Ch.10
+   pass; Lirien keeps a memory Elyra asks her not to keep, or the
+   reverse (Ch.8, staging slot); Seraphine's protection is finite
+   in Ch.10–11 (a light that fails / a page that cannot be removed
+   twice) with form/motive still [U]; Thalor wrongness traces in
+   Ch.8–10 weather/rifts; Morvain's philosophy is encountered in a
+   sealed preserved place on the Ch.6–7 road before his chapter.
+   One ordinary artificial person with a household detail appears
+   in Ch.4 or Ch.6 within existing cast scope (one-scene), so
+   Jun/Sol rhyme with a seen life. Ashkar timing is caused
+   (Morvain's death + pass reopening + Ember resonance in reach),
+   endangerment is geography/people refusing to leave homes, terms
+   carry a stated price/constraint binding into Ch.11–12, and an
+   earlier hunt-sign trace shows Ashkar driving corruption off a
+   village — his protective belief evidenced, not described.
+9. **Finale logistics closed.** Absorption channel threat is
+   corruption itself surging toward the anchorless core (entity
+   already pushed back; no direction needed). Sanctuary-anchor
+   ledger: main-path cleansed sanctuary guaranteed each arc;
+   optional cleansing lowers mechanical load only, never story
+   outcome. Epilogue home is stated: Garden Rows memorial garden
+   is the chosen home; Briarford grave stays tended by Alba and is
+   visited, not duplicated; elapsed time and who travelled (Alba,
+   Selene) are staged, no cast parade. Aevon exposition splits
+   across the corpse approach (fragments confirming nothing early)
+   and the spoken reveal, with Ch.11's already-made choice recalled.
+10. **Formula breaks + quest contradiction fixed.** Pattern breaks
+    at least twice: a table Elyra is not welcome at after Morvain
+    (Ch.7–8 road), a meal cooked for someone who does not come,
+    one blame myth kind to her and harder to refuse. Alba traces
+    Ch.4–8 (recipe note / meal-token / unanswered letter); one body
+    beat per arc (rest chosen, damage named, cold felt) so Ch.12
+    cost is measured against a lived body; Ashwing optional window
+    opens after the Ch.9 church climax, outcome acknowledged both
+    ways, no revenge-is-good framing. `sq_east_cold_forge` opens
+    Ch.10 only (registry `flag_ashkar_dead` wins over the outline's
+    Ch.6 window); `sq_east_terms_high_gate` is the terms' witness/
+    errand layer and never duplicates or gates Kaizhar's main terms.
+    No new quest starts in Ch.8 after Tidebound or Ch.11 after
+    Vexara's offer.

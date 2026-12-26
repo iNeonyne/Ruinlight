@@ -99,10 +99,18 @@ Neonyne decisions, **[Working]** authorised proposals Neonyne may revise,
   empire. God names are **[Confirmed]** (delegated Q26); god domains,
   element/skill/chapter-beat names are **[Working]**.
 - **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon; the superseded 15-chapter outline must not be authored from.**
-- Crystal shards in her body, auto-transform per skill, no manual switching;
-  exactly 3 normal skills + 1 ultimate, fixed elements, individual cooldowns,
+- Crystal forms (Neonyne, 2026-12-26): her floating white crystal shards
+  assemble into weapon forms — Dual Blades (Radiance, Ch.1), Sword (Ember,
+  Ch.2), Scythe (Void, Ch.4) — each with its own basic chain, 3 skills and
+  1 ultimate that enhances that form (Eclipse Requiem variants, Ch.8).
+  Form button switches unlocked forms (0.35 s morph, 1.0 s switch cooldown,
+  no i-frames; cooldowns persist across forms; ultimate locks the form).
+  This supersedes the old "exactly 3 normal skills + 1 ultimate, no manual
+  switching" loadout. Fixed element per skill, individual cooldowns,
   separate crystal-repair energy and ultimate gauge; ultimate self-damage
-  never lethal/below 1 HP **[Confirmed]**.
+  never lethal/below 1 HP **[Confirmed]**. Design:
+  `~/workspace/ruinlight-design/crystal-forms/DESIGN.md`; placeholder art
+  only for forms until production form art passes its gate.
 - Hit-to-analyse enemies, bestiary outside combat only, no defeat counts,
   locations as region/spawn areas/conditions; rare variants ~5%, readable but
   unmarked, Q200 unique-material drops yes, never a farm gate **[Confirmed]**.

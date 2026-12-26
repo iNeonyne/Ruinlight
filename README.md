@@ -1,11 +1,11 @@
 # Eclipsia — Agent Start Here
 
-Dark-fantasy story action RPG. Isometric pixel-action, Unity + C#, Android, 120 FPS render / 60 Hz combat sim. Hero: Elyra, android girl with floating white crystal shards (porcelain-mourner redesign, gdd §26). 12-chapter working outline (not a hard limit), 5 regions, sanctuaries, 3 skills + ultimate, no conventional gear, no voice acting, no dialogue drafting until owner says so.
+Dark-fantasy story action RPG. Isometric pixel-action, Unity + C#, Android, 120 FPS render / 60 Hz combat sim. Hero: Elyra, android girl with floating white crystal shards (porcelain-mourner redesign, gdd §26). 12-chapter working outline (not a hard limit), 5 regions, sanctuaries, crystal forms (Dual Blades/Sword/Scythe, each 3 skills + form ultimate, gdd §27), no conventional gear, no voice acting, no dialogue drafting until owner says so.
 
 **New agent: read in this order**
 1. `AGENTS.md` — working conventions (parallel subagents, skill-check, Sculta-first, agents-only dev; owner directs/playtests/publishes)
 2. `skills/eclipsia_game_dev/SKILL.md` + canon guardrails
-3. `docs/gdd-canon.md` — source of truth on story/design conflict (§25 story, §26 Elyra redesign latest)
+3. `docs/gdd-canon.md` — source of truth on story/design conflict (§25 story, §26 Elyra redesign, §27 crystal forms, §28 story polish latest)
 4. `docs/00_MASTER_GDD.md` … `docs/07_DECISIONS_NEEDED.md`
 5. `docs/06_ROADMAP_AND_ACCEPTANCE.md` — canonical roadmap (mirror: `docs/roadmap-mirror.md`)
 6. `docs/framework-v2-proposal.md` — start-from-0 framework (approved direction; Framework V2 building authorised under coordinator tickets, publish/APK/spend/delete still owner go)

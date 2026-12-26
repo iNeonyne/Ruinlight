@@ -645,7 +645,7 @@ the field raises those questions and refuses to answer them. Palette and
 silhouettes follow the approved first-area reference: warm cracked stone,
 white marble ruins with vines, golden sanctuary shrine, navy banners with
 red cross, green reclaiming grass, purple corruption pools — corruption
-never reads as Elyra's red/coral core, and colour never carries meaning
+never reads as Elyra's white crystals (§26), and colour never carries meaning
 alone (shape, motion, and sound agree).
 
 ### Layers of time, oldest to present

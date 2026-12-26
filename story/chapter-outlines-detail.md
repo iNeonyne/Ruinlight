@@ -1,11 +1,11 @@
 # Eclipsia — Chapter Outlines, Detailed (12 working chapters)
 
-> **Status:** quiet story work only. No building is authorised by this file.
+> **Status:** story outline only; no dialogue drafted (Neonyne). Framework V2 building is authorised separately; this file authorises no build by itself.
 > **Working outline, not hard canon:** 12 chapters / 3 arcs (I: 1–4,
 > II: 5–8, III: 9–12). Chapter count remains free to change (Neonyne,
 > 2026-12-26); chapter numbers below are working-outline references.
 > **Sources, in order:** Neonyne's explicit decisions; `gdd-canon.md`
-> §22.6, §23, §24, §25 (story completion), §26 (Elyra redesign)
+> §22.6, §23, §24, §25 (story completion), §26 (Elyra redesign), §27 (crystal forms), §28 (story polish)
 > (§25/§24 supersede §23 where they differ, and all supersede older
 > numbering/placements); `canon-guardrails.md`;
 > handoff `docs/02_STORY_BIBLE.md` outline and `docs/06` chapter
@@ -119,16 +119,22 @@ state survives.
     or entity nature. Seraphine protects Elyra secretly, never
     openly [C]; form/motive [U]; Elyra recognises the protection
     alone in Ch.9 [D], which confirms neither creator nor motive.
-14. **Skill ontology [D, §23.8].** Exactly 3 skills + 1 ultimate,
-    fixed elements, built in and locked; relic/remnant/memory/
-    sanctuary is the key, never the source, and no god grants Elyra
-    power. Each unlock resonates and that god notices: Dawnbrand →
+14. **Crystal forms [C, §27; story beats §28.1].** Dual Blades/
+    Radiance (Ch.1), Sword/Ember (Ch.2), Scythe/Void (Ch.4); each
+    form own basic chain + 3 fixed-element skills + 1 form-enhancing
+    ultimate (Ch.8, form locks). Form button cycles forms; no other
+    manual weapon/element switching; no fourth skill button.
+    Relic/remnant/memory/sanctuary is the key, never the source, and
+    no god grants Elyra power — shown Ch.10 (Ember Sword burns after
+    Ashkar) and Ch.11 (Void Scythe kept while Vexara is refused).
+    Each unlock resonates and that god notices: Dawnbrand →
     Seraphine, Cinder → Ashkar, Umbral → Vexara, Aegis → Sylune,
     Stoneheart → Bramok, Stormstep → Thalor, Frostveil/all notice
     Morvain's death, Tidebound → Lirien, Eclipse → all + entity.
     Major abilities (Severance, Aegis Bloom, Stoneheart Guard,
-    Stormstep, Frostveil, Tidebound Recall) add no fourth skill
-    button and change no element.
+    Stormstep, Frostveil, Tidebound Recall) add no button and change
+    no element. Skill 2/3 are player-paced milestones, never
+    scripted into the Ch.3 ending or Ch.8 climax.
 15. **Cast scope [D, §24.10].** Speaking production cast: core five
     (Elyra, Nia, Maren, Selene, Corvin) + Alba, Vey, Runa, Pip,
     Branka, Kaizhar, Letha, Jun/Sol, plus gods as shrine/voice beats.
@@ -142,6 +148,25 @@ state survives.
     terms reopen the high pass, closed to a god-killer after
     Morvain → Center Ch.11–12. Gating is visible, explained, and
     reopened by story — never an invisible wall.
+
+17. **False belief + driving question [D, §28.2].** Elyra's false
+    belief: *if she becomes strong/useful enough, she earns her
+    place and no one dies for her.* Every chapter header beat is
+    audited against it (Ch.7 kill solves, Ch.10 kill costs, Ch.11
+    home chosen, Ch.12 power lost, place kept). Elyra causes each
+    leg: Ch.4 pursue strength/records, Ch.5 stay and stabilise,
+    Ch.6 seek records/protector, Ch.7 test the capped truth,
+    Ch.8 choose the dive, Ch.9 return west by choice.
+18. **Wrong hypothesis [D, §28.3].** From Ch.5 Elyra pursues an
+    ancient-human artificial origin; disproven in pieces Ch.6–9.
+    Record sources answer only the current conflict's question.
+19. **Entity learning chain [D, §28.6].** Ashwing scarred host,
+    Briarford pool, Ch.5 hunt-sign hosts; one deniable escalating
+    trace per chapter. Refusals differ: recognition (Ch.8),
+    non-reaching (Ch.10), name/freedom (Ch.12).
+20. **Sanctuary-anchor ledger [D, §28.9].** Main-path cleansed
+    sanctuary guaranteed each arc; optional cleansing lowers Ch.12
+    mechanical load only, never story outcome.
 
 ### Reveal ladder (what Elyra may know, by chapter end)
 
@@ -191,11 +216,17 @@ state survives.
      home. Maren recognises the crystal system's divine connection
      and says less than he thinks (suspicion only [C]). Nia is
      brave/stubborn, not reverent: she treats Elyra as a person who
-     needs help first.
+     needs help first. Nia's own want is planted [D §28.4]: to be
+     trusted with the Millow herb run alone / earn a healer's place
+     Alba is resisting — hers, not about Elyra.
   3. *First sanctuary* [C/D]. Sanctuary light answers her
      (deniable Seraphine ambiguity [D]); Dawnbrand resonance unlocks
-     as a key turning, not a gift from a god. Teach: sanctuary
-     heal/repair/rest in-world; nothing about death-return.
+     as a key turning, not a gift from a god — and her white shards
+     assemble into **Dual Blades** for the first time [C §27, §28.1]:
+     a body change she reacts to, not a menu unlock. Remnant
+     pressure on the sanctuary makes the unlock an answer, not a
+     reward screen. Teach: sanctuary heal/repair/rest in-world;
+     nothing about death-return.
   4. *Naming* [C beat; staging D §25.7, dialogue not drafted]. At the
      first sanctuary after Dawnbrand, before the meal: Elyra has no
      name to give, Nia offers "Elyra" plainly as a person's name (no
@@ -278,9 +309,15 @@ state survives.
      to Nia that can be seen coming — the exact form is a spec
      decision, but it must be the kind of threat a brief local
      shield answers.
-  4. *Cinder Halo* [C]. Elyra chooses to protect Nia; the shield
-     holds. Teach its limit in play at the same time: duration,
-     radius, and output cap are felt, not just stated [D, §24.2].
+  4. *Cinder Halo / Sword form* [C]. Elyra chooses to protect Nia;
+     the shield holds — shards leave the assembling **Sword** to
+     form the halo, then reassemble [C §27.3]. Teach its limit in
+     play at the same time: duration, radius, and output cap are
+     felt, not just stated [D, §24.2]. Form-switching is learned in
+     the aftermath as Elyra choosing how to hold herself [D §28.1].
+     Earlier, Nia takes a small risk for someone else against
+     Maren's caution, advancing her own want [D §28.4] — the trait
+     Ch.3 will cost her life at fatal scale.
   5. *Gate-Widow laid down* [D §25.1]. The statue is laid down and
      left as a grave marker, not looted; scavengers stop selling
      gate relics. The win is a road made safe, not treasure taken.
@@ -358,8 +395,10 @@ state survives.
      Ashwing, a hungry corrupted grave-wyvern (consequence, not
      entity direction — the entity did not send it). Elyra's
      incomplete output cannot sustain Cinder Halo at wyvern scale;
-     it caps and cracks; she tries anyway. Nia shields Elyra and
-     dies at the end of the chapter [C]. Severance cannot purge
+     it caps and cracks; she tries anyway, capped/immobilised by
+     the flare while Maren/Alba honestly cannot intervene. Nia
+     chooses to shield Elyra — a decision the player sees her make
+     — and dies at the end of the chapter [C; staging §28.4]. Severance cannot purge
      the wound; Maren stops Elyra's hand [D, §24.2]. Elyra chooses
      Nia over pursuit; Maren and villagers drive Ashwing off with
      sanctuary bell and fire. It survives scarred — optional West
@@ -443,10 +482,17 @@ state survives.
      and freed, and leaves; thorn-blight in her hide remains (full
      corruption irreversible). Runa's hunt-law is enacted; clans
      keep the waterhole rules carved beside the road markers.
-  5. *Umbral resonance* [D]. The Void key turns in that severing;
-     the unlock frightens people who saw
-     Ch.3's accusation repeated as rumour — reputation travels
-     faster than she does.
+  5. *Umbral resonance / Scythe form* [D/C §27]. The Void key turns
+     in that severing and shards assemble into the **Scythe**; the
+     harvest shape frightens the clans and Elyra herself, in the
+     grief chapter, and she uses it to cut anchors, not kill —
+     form versus use is the chapter's argument [D §28.1]. The
+     unlock frightens people who saw Ch.3's accusation repeated as
+     rumour — reputation travels faster than she does. One ordinary
+     artificial person with a household detail (packed meal, chosen
+     name, a debt) is met here or in Ch.6, one-scene [D §28.8].
+     Alba trace: a packed recipe note travels with the caravan
+     [D §28.10].
   6. *Maren leaves* [C/D]. He leaves to chase the records — seed of
      his corruption [D, §24.7]. His stated reason is true and
      incomplete; guilt owns the silence. Elyra lets him go without
@@ -523,12 +569,20 @@ state survives.
   4. *Remnant boss* [D]. Fight the remnant; winning stabilises the
      place and leaves ash scars. Ash fields may later sprout;
      nothing is restored to untouched.
+  4b. *Protect or chase* [D §28.7]. The remnant fight's win
+     condition is the stabilisation choice: protect water/people
+     or chase the hunt-standard — she cannot fully do both; cost
+     either way in world state, no branch. Sylune's help follows
+     the protection choice costing Elyra something [D §28.8].
   5. *"Made to kill a god"* [D, §24.3; source §25.10]. Revelation
      capped exactly here: generic, no creator named, no target
      named, no motive. Source is the remnant's hunt-brand memory
      fragment — a fallible, partial imprint of a hunt that marked
      her kind, capped generic. Elyra holds it as a claim about
-     design, not a destiny handed down.
+     design, not a destiny handed down. The brand is a hunter's
+     fallible marking record, never design documentation. Elyra
+     forms her wrong hypothesis — ancient-human artificial origin —
+     and Ch.6–7 record-seeking becomes her investigation [D §28.3].
   6. *Sanctuary light clue* [D §25.10]. A second sanctuary lights
      before she reaches it (Ch.1's light stayed lit after she
      left). Player-noticeable before Elyra; deniable in-world;
@@ -636,12 +690,15 @@ state survives.
   present-day repair; dragon terms carved where humans/dwarves can
   read them; dead-drop site showing church sanctuary-network
   habits (waystation keeping) turned to secrecy.
-- **Side-quest window:** East window opens after beat 2:
-  `sq_east_cold_forge` (Cold Forge, Warm Hands) in Ch.6 [D].
-  `sq_east_terms_high_gate` (Terms at the High Gate) is held for
-  the Ch.10 return so it cannot duplicate or gate Kaizhar's main
-  terms; coordination between the two is [U] until quest writing.
-  Retired `sq_east_lift_odo_wont_ask` is reference only.
+- **Side-quest window:** No East quest opens in Ch.6 [D §28.10].
+  `sq_east_cold_forge` opens **Ch.10 only** (registry
+  `flag_ashkar_dead` wins); `sq_east_terms_high_gate` is held for
+  the Ch.10 return as the terms' witness/errand layer, never
+  duplicating or gating Kaizhar's main terms. Retired
+  `sq_east_lift_odo_wont_ask` is reference only. Corvin practice
+  trace: hunt-order paperwork changes how a waystation treats
+  Elyra on the dead-drop route [D §28.5]; a sealed preserved place
+  on the Ch.6–7 road plants Morvain's philosophy [D §28.8].
 - **Ending hook:** Letter in hand, two new abilities, a protector
   she has not met, a storm god's help she has accepted, and the
   North road open. Hook = debts accumulating in every direction.
@@ -760,7 +817,13 @@ state survives.
      Inside the memory stands the Echo of Aurelith — a design-echo
      of her weapon form, not a person, sibling, predecessor, or
      ghost. It cannot be out-damaged; the trial is endured/refused
-     until Eclipse Requiem unlocks and breaks the echo. Aurelith name
+     until Eclipse Requiem unlocks and breaks the echo. The Echo
+     cycles/answers her three forms; Eclipse unlocks as all three
+     forms gaining their enhanced state, and the player chooses
+     which form breaks the Echo — verb choice, no branch; ultimate
+     form-lock is commitment [D §28.1]. Lirien keeps a memory Elyra
+     asks her not to keep, or the reverse (staging slot) [D §28.8].
+     Aurelith name
      fragment [D] and a glimpse of original weapon design —
      terrifying, unstable, armour transformed [C ultimate
      description]. Purpose partial [D]: made, aimed, sealed —
@@ -855,9 +918,12 @@ state survives.
      between them; forgiveness is not staged as erasure.
   4. *Selene in person* [C/D]. Warm older-sister ally, protective
      of Elyra as a person, never using her [C]. Her prophecy belief
-     and withheld framing [D, §23.2]: if Elyra names the silence,
-     Selene answers for it and pays in trust/political ground.
-     Safety facts were never withheld; interpretation was.
+     and withheld framing [D, §23.2]: Elyra names the silence —
+     unconditionally, on-page — and Selene answers for it at
+     visible cost (a circle's support; church help thinner in
+     Ch.10) [D §28.5]. Safety facts were never withheld;
+     interpretation was. Selene = institutional risk taken
+     publicly; Alba = home/food/grief.
   5. *Seraphine recognised* [D, §24.6]. Elyra alone recognises the
      pattern of secret protection (Ch.1 sanctuary light, Ch.5 clue,
      here a hunt-order register page missing exactly where her
@@ -871,7 +937,13 @@ state survives.
   7. *Selene takes power* [D]. Church fractures; hunt orders lose
      their author but not instantly their believers. **Vey refuses
      Corvin's final hunt order, opens the gate, resigns his
-     commission, takes road-warden service** [D §25.6].
+     commission, takes road-warden service** [D §25.6]. Chapter
+     ends on Corvin confined (confronted with the opened records;
+     enhancements are mortal relic/fragment craft, burned out, not
+     repeatable) and Selene's cost; takes-power consequences and
+     Vey's accountability play in Ch.10's opening leg [D §28.7].
+     Ashwing optional window opens only after this climax, outcome
+     acknowledged both ways [D §28.10].
 - **Ordinary-life / soup-table beat:** Alba's table again, with
   Maren's corrupted hand learning to hold a bowl/spoon and herbal
   work beside the meal [D staging]. The table people return to,
@@ -929,13 +1001,16 @@ state survives.
   2. *East changed* [D]. After Morvain: fear and gratitude in
      Karadun, guild debate, Branka's forge still warm. Reputation
      arrives before she does; some doors open, some close.
-  3. *Shape mimicry refused* [D, §24.3; staging §25.10]. At the
-     high gate, before Ashkar's challenge, the entity tries Nia's
-     shape, wrongly — it must not upstage or explain Ashkar.
-     Refusal is by
-     knowledge of the person: weight, habit, address, what Nia
-     would do first. Never a resurrection; no information from
-     beyond death.
+  3. *Shape mimicry refused* [D, §24.3; staging §28.6]. On the
+     road leg / night before the challenge — never at the gate
+     diluting Ashkar — the entity tries Nia's shape, wrongly.
+     Refusal is non-reaching: she does not go to it. Never a
+     resurrection; no information from beyond death. Terms carry a
+     stated price/constraint binding into Ch.11–12; Ashkar's timing
+     is caused (Morvain dead + pass open + Ember resonance in
+     reach), endangerment is geography and people refusing to leave
+     their homes, and an earlier hunt-sign trace showed him driving
+     corruption off a village [D §28.8].
   4. *Open challenge* [D, §24.5]. Ashkar challenges Elyra openly
      at the high gate/Emberstep outskirts and refuses stand-down.
      He is not a plain villain: he believes he is protecting the
@@ -945,7 +1020,9 @@ state survives.
      she kills the one normal god defending them. Moral cost
      stands: a god who believed he was protecting the world, dead
      by the hand of the person he hunted.
-  6. *Colder forges* [C/D]. Ember region loses warmth/protection;
+  6. *Colder forges* [C/D]. Her Ember Sword still burns — elements
+     are built in, not god-granted, registered by Branka/crowd
+     [D §28.1]. Ember region loses warmth/protection;
      hearths and forges run colder; people fear Elyra even where
      she saved them. Maren's herbal healing works on burns the
      old way cannot. Branka relights what mortal hands can.
@@ -1010,18 +1087,19 @@ state survives.
      meal and learns what Center ingredients exist; she does not
      cook yet — cooking Alba's soup here is saved for the free
      choice (beat 6), so the verb lands once, as a choice.
-  3. *Thalor adapted* [D, §23.8]. Corrupted Thalor at the
+  3. *Vexara's offer refused — before Thalor* [D §28.7]. Use-then-
+     discard while Elyra still needs help, tempting with what she
+     wants: answers about her maker and safety for the table.
+     Refusal costs; she keeps the Void Scythe while refusing —
+     Void is not corruption, elements are not god-granted.
+  4. *Thalor adapted* [D, §23.8]. Corrupted Thalor at the
      storm-rift gate: the Ch.6 Stormstep opening used against
      her — his opportunistic aim-her-at-the-entity stance
      exploited over time. Fight teaches that help accepted can
      carry a hook without making her foolish for accepting it.
-  4. *Kill corrupted Thalor* [D]. Storm-rift gate breaks; storms
+  5. *Kill corrupted Thalor* [D]. Storm-rift gate breaks; storms
      calm or are weather again, not a weapon; scars remain.
      Second corrupted god dead; no triumph staging.
-  5. *Vexara's offer refused* [D]. Use-then-discard, stated
-     plainly enough to refuse: be aimed at the entity, then be
-     set aside. Void is not corruption and Vexara is not its
-     voice; her offer is a person's (a god's) bargain.
   6. *Free choice* [C/D]. Elyra chooses to go on toward Threnos's
      heart to protect the world/people/home — earned by the
      table want pursued since Ch.2, staged as gameplay verbs
@@ -1107,19 +1185,25 @@ state survives.
      Aevon to protect the world, not out of obedience [C].
      Anchor removed; entity pushed back beyond reality, not
      necessarily destroyed [C].
-  5. *Absorption as defended channel* [C/D]. With remaining
+  5. *Absorption as defended channel* [C/D]. Threat is corruption
+     itself surging toward the anchorless core (entity already
+     pushed back, no direction needed) [D §28.9]. With remaining
      crystal power she absorbs/destroys the world's corruption.
      Cleansed sanctuaries are permanent local anchors lowering
      the final load — without them it would have consumed her
      [D]. Cost beyond power loss: crystals crack and go dark,
      core scar, dulled senses, trembling hands, real need for
      food/rest; fragile/mortal in body, not only disarmed [D].
-  6. *Loss* [C]. Only after absorption: powers/crystals gone
-     completely; she instinctively tries to summon them; nothing
-     happens; relief at freedom from weaponhood alongside grief.
+  6. *Loss* [C]. Forms fail to assemble — shards crack/darken
+     mid-morph [D §28.1]. Only after absorption: powers/crystals
+     gone completely; she instinctively tries to summon them;
+     nothing happens; relief at freedom from weaponhood alongside grief.
      Powers never return; no post-credits [C].
-  7. *Epilogue meal* [C/D, §24.12]. She stays: memorial garden,
-     shared table, quiet life helping people, name Elyra kept.
+  7. *Epilogue meal* [C/D, §24.12]. She stays, and home is stated:
+     Garden Rows memorial garden is the chosen home; Briarford
+     grave stays tended by Alba and is visited, never duplicated;
+     elapsed time and Alba/Selene travelling are staged [D §28.9].
+     Shared table, quiet life helping people, name Elyra kept.
      Meal echoes Alba's first meal — recipe now hers to cook for
      others. Maren present, cost permanent, herbal healing [C].
      Any later travel is with people or to help, stated plainly.
@@ -1194,6 +1278,11 @@ in this file and handoff docs 01/02 directly (no dialogue drafted).
    Elyra's recognition of secret protection in Ch.9 while form/
    motive/reveal timing remain open [C]. Authored as recognition
    of the pattern only; clue forms settled §25.10, motive deliberate mystery.
+
+8. **Crystal forms.** Outline Guard 14 and unlock beats predate
+   §27; §27/§28 win — forms, Form button, per-form ultimates.
+9. **East quest window.** Outline Ch.6 Cold Forge contradicted the
+   registry (`flag_ashkar_dead`); registry wins, Ch.10 only (§28.10).
 
 ## Resolved by §25 / deliberate mysteries remaining
 

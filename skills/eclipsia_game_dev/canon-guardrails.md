@@ -112,13 +112,20 @@ content ticket. The canon docs named in `SKILL.md` win on conflict.
   eat, drink, and rest, and learns to enjoy food and rest as part of
   becoming a person — not merely optional functions or bodily needs.
   Meals/rest belong to her humanisation arc.
-- Crystals are part of her body: floating melee shards, split/recombine,
-  auto-transform per skill (sword/spear/bow/shield forms). No manual weapon
-  switching. Main weapon is melee; skills may extend range.
-- Exactly **3 normal skills + 1 ultimate**, each permanently fixed element.
-  Working kit: Dawnbrand Arc/Radiance, Cinder Halo/Ember, Umbral Lance/Void,
-  ultimate Eclipse Requiem. No 4th button (optional-boss abilities = combo
-  finishers/passives/form modifiers), no equippable/changeable elements.
+- Crystals are part of her body: white floating shards assemble into
+  weapon forms (gdd §27, Neonyne 2026-12-26). **Dual Blades/Radiance
+  (Ch.1), Sword/Ember (Ch.2), Scythe/Void (Ch.4)**; Form button cycles
+  unlocked forms (0.35 s morph, 1.0 s switch cooldown, no i-frames);
+  no other manual weapon/element switching. Main weapon is melee;
+  skills may extend range. Placeholder art only for forms.
+- **Each form: own basic chain + 3 fixed-element skills + 1
+  form-enhancing ultimate** (all ultimates Ch.8, form locks 12 s).
+  Skill 1s keep names/beats: Dawnbrand Arc, Cinder Halo, Umbral Lance;
+  Skill 2/3 per §27.3, player-paced milestones, never scripted into
+  Ch.3 ending/Ch.8 climax. HUD: basic + dash + 3 skill buttons + 1
+  ultimate + Form button; no 4th skill button (optional-boss abilities
+  = combo finishers/passives/form modifiers), no changeable elements.
+  Story beats for forms: gdd §28.1.
   **Corruption is not an element** (outside influence); its effects must stay
   visually distinct from Elyra's white crystal core/shards and crystal effects.
 - Three separate resources, never merge: individual skill cooldowns (no shared
@@ -280,6 +287,18 @@ event as the mortal flight.
 
 ## Fix-all 12 guardrails (delegated 2026-12-26)
 Full text gdd §24. Finale Ch.12; Severance cannot save a fast lethal wound (shown Ch.3); grave/name Ch.9 prologue, Eclipse Ch.8 alone, mimicry voice Ch.8/shape Ch.10; Nia = Alba's niece, Maren escorts her home; Ashkar open challenge, no chosen massacre; Morvain death hardens church/elves/gods, Seraphine recognised Ch.9; Maren corrupted by Corvin reliquary via healing hand; East pass reopened by dragon terms Ch.10; Elyra soup/table want; demoted minor cast (Tomas, Old Fen, Master Odo, Soren, Mother Yara, Warden Asha — one-scene, merged functions §24.10) + speaking cast core five/Alba/Vey/Runa/Pip/Branka/Kaizhar/Letha/Jun/Sol + 10 side quests (2/region); finale player-verb kill/free + absorption body cost; no travelling-alone epilogue.
+
+## §28 story polish (2026-12-26)
+
+Forms in story, Elyra driving route + false belief (strong/useful
+enough earns her place), wrong artificial-origin hypothesis Ch.5–9,
+Nia's own want, silent knowers pay on-page, entity learning chain +
+distinct refusal verbs, Ch.9/11 load redistribution (Vexara offer
+before Thalor, tempts with maker-answers/table safety), gods pay
+costs not notices, finale logistics (Garden Rows chosen home,
+Briarford grave visited not duplicated), Cold Forge Ch.10 only.
+Full text gdd §28; beats in `content/chapter-outlines-detail.md`.
+No dialogue drafts until Neonyne says so.
 
 ## §25 story completion (2026-12-26)
 
