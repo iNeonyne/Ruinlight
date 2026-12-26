@@ -1,3 +1,5 @@
+# SUPERSEDED FOR PRODUCTION (2026-12-26): this file contains historical model/3D-to-pixel workflow research. Neonyne's current direction is pure 2D pixel art authored directly in 2D. Do not run any Blender/Sculta rendering, 3D-to-sprite, voxel-stack, or hybrid asset workflow described below. Keep this file only as historical research; use `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md` and `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md` for all production work.
+
 # Model / pixel selective merge (2026-12-26)
 
 > **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
