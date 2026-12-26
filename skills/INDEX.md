@@ -20,10 +20,14 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | Map, level, zone, arena, dungeon, greybox, blockout, bigger map | `level_design` (+ project skill) | SKILL.md pipeline; Eclipsia also `isometric-merge.md` |
 | Flat, depth, height, stairs, terrace, parallax, shadows, clipping, sorting, camera not following, player lost | `level_design` | Depth/camera/collision section |
 | POI, point of interest, open world, streaming cells, chunk seam, dead time, route graph, settlement placement | `level_design` | `poi-placement-merge.md`, open-world section |
-| Tickets, roadmap, milestones, gates, scope budget, cut list, split between agents, parallel, coordinator, keep working, review, playtest method, release gate, find/merge/dedupe/optimize skills, continuous improvement | `game_making_workflow` | SKILL.md §0–§5; dispatch `agent-orchestration.md`; roadmap `planning-roadmap-merge.md` |
+| Tickets, roadmap, milestones, gates, scope budget, cut list, split between agents, parallel, coordinator, keep working, review, playtest method, release gate, find/merge/dedupe/optimize skills, continuous improvement | `game_making_workflow` | SKILL.md §0–§5; dispatch `agent-orchestration.md`; roadmap `planning-roadmap-merge.md`; decisions `agent-decision-protocol.md` |
 | APK, Gradle, signing, keystore, Unity licence, IL2CPP, ARM64, install on POCO, updater/delta, packaging failed, demo ready | `unity_android_game_builds` | SKILL.md; Eclipsia budgets in `performance-and-packages.md` |
-| Skill architecture/routing/validation, refactor skills | `game_making_workflow` | `SKILLS_ARCHITECTURE.md`, `SKILL_ROUTING.md`, `skill-meta.md`, `validate_skills.py` |
+| Skill architecture/routing/validation, refactor skills | `game_making_workflow` | `SKILLS_ARCHITECTURE.md`, `SKILL_ROUTING.md`, `skill-meta.md`, `validate_skills.py`, `validate_workflow_assets.py` |
 | Teams (art/code/level/story/audio/QA/release/improver), team roles, review lifecycle | `game_making_workflow` | `teams.md`, `art-team.md`, `review-lifecycle.md`, `templates/roles.md` |
+| Acceptance criteria and discipline-specific quality evidence | `game_making_workflow` + domain skill | `quality-gates.md`; domain skill owns exact technical thresholds |
+| Visual regression, golden screenshots, capture fixtures | `game_making_workflow` + domain skill | `visual-regression.md`, `release-qa-merge.md` |
+| Asset IDs, provenance, promotion to final, retirement, manifest | `game_making_workflow` + domain skill | `asset-lifecycle.md`, `templates/asset-manifest-entry.yaml`; domain skill owns asset-specific technical fields |
+| Agent research, choosing tools/approaches, evidence language, independent challenge | `game_making_workflow` | `agent-decision-protocol.md`, `agent-orchestration.md` |
 | Ideas/improvements for the other teams, retrospective, better way/tool, improvement ledger | `game_making_workflow` (improver team) | `teams.md` improver section, `continuous-improvement-merge.md` |
 | Colour script, set dressing, creature design, settlement layout, spatial audio, layered SFX, score review, Unity Test Framework, analyzer rules, perf regression, accessibility audit, Android lifecycle, Ink tunnels/threads/lists, licence map, APK checksum/SBOM, content advisory, eval calibration, premortem, post-mortem | `game_making_workflow` (owning team) + domain skill | `team-gaps-merge.md` owning-team section |
 | Pixel/rig spec, scope budget (Eclipsia) | `eclipsia_game_dev` | `pixel-rig-spec.md`, `scope-budget.md` |
@@ -36,8 +40,6 @@ domain). Canonical owners: full rule lives with its owner; others point.
 1. Match by symptom/trigger words above, not by guessing a tool name.
 2. Read SKILL.md fast route first; open only the routed detail file(s).
 3. Process skill (`game_making_workflow`) before domain skill when both fit.
-4. If nothing matches: use available repository/skill search by task, vet licence/fit,
-   auto-merge gaps only (standing rule), update this index + skill.yaml
-   trigger words in the same ticket.
+4. If nothing matches: use the current agent environment's available repository and skill discovery tools; do not assume a vendor-specific command or path. Vet licence/fit, merge only useful gaps in your own words, and update this index + skill.yaml trigger words in the same ticket.
 5. New detail file = add one routing row here and in its SKILL.md, or it
    is invisible. Deleted/renamed file = fix rows in the same commit.
