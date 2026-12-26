@@ -12,8 +12,7 @@
 
 Adapted in original wording from the workflow ideas in
 Magistairs/The-Game-Making-Agent (Apache-2.0 with Commons Clause).
-This is not that plugin and needs no Claude Code plan: available subagents or delegated workers,
-Git/GitHub, and headless build/test/screenshot commands do the same jobs.
+This is a process adaptation, not a dependency on that project or any specific agent runtime. Available subagents or delegated workers, repository tools, and build/test/screenshot commands provide the required capabilities.
 Do not vendor TGMA code. Games, code and assets made with this workflow are ours.
 
 Core idea: **the user designs and decides; agents deliver small, tested,
@@ -29,8 +28,8 @@ Index: `skills/INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/
 - [1. Onboard once per game (designer + user)](#1-onboard-once-per-game-designer-user)
 - [2. Phases and milestones (designer proposes, user gates)](#2-phases-and-milestones-designer-proposes-user-gates)
 - [3. Tickets: the unit of work](#3-tickets-the-unit-of-work)
-- [4. The seven roles (available subagents or delegated workers)](#4-the-seven-roles-muse-subagents)
-- [5. Ticket pipeline (local CI/CD, portable workflow)](#5-ticket-pipeline-local-cicd-muse-edition)
+- [4. The seven roles (available subagents or delegated workers)](#4-the-seven-roles-available-subagents-or-delegated-workers)
+- [5. Ticket pipeline (local CI/CD, portable workflow)](#5-ticket-pipeline-local-cicd-portable-workflow)
 - [6. Present: the user's review point](#6-present-the-users-review-point)
 - [7. Specialist teams](#7-specialist-teams)
 - [8. Release gate](#8-release-gate)
@@ -92,6 +91,10 @@ never embedded in a skill.
 | Installed-app routing | eclipsia_game_dev device-evidence §3 + tools/APPS.md | evidence-names-gate rule |
 | QA method (blind/exploratory/triage) | game_making_workflow | POCO profile, spatial diagnosis |
 | Release channel/secret-licence policy | game_making_workflow | updater mechanics (UNI), manifest (ECL) |
+| Discipline-specific quality evidence | quality-gates.md | domain-specific thresholds and fixtures |
+| Visual regression capture/compare method | visual-regression.md | domain-specific capture fixtures and expected results |
+| Asset lifecycle/status/provenance | asset-lifecycle.md | asset-type technical fields and production rules |
+| Research/decision/evidence language | agent-decision-protocol.md | domain expertise and project authority |
 
 Which QA method when: deterministic rules/fixtures → scripted autotest/tick fixtures; save/parser/state invariants → property/fuzz (eclipsia device-evidence merge); unaided comprehension/first-run → blind playtest (`blind-playtest-merge.md`); new/risky surface hunting → exploratory charter (`final-gap-story-workflow.md`); UI layout/accessibility → visual capture matrix (eclipsia design-specs/ui-systems-specs); visual regression → golden screenshots (`release-qa-merge.md`); perf/thermal verdict → POCO device evidence/soak, never emulator/headless; acceptance vs ticket → independent reviewer. Pick by question asked, not habit; a pass in one method proves nothing about another.
 
