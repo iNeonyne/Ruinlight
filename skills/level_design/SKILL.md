@@ -8,7 +8,7 @@
 - **Procedure:** greybox, playtest uncoached, art last.
 - **Constraints:** no clipping, camera follows, no soft-lock, depth readable.
 - **Expected outputs:** greybox + playtest evidence.
-- **References (load selectively):** `poi-placement-merge.md`, `open-world-streaming.md`, `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (mandatory for Eclipsia environment art, composition, wall/terrain kits or first-area improvements).
+- **References (load selectively):** `poi-placement-merge.md`, `open-world-streaming.md`, `settlement-and-natural-world-design.md`, `world-region-production-system.md`, `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (mandatory for Eclipsia environment art, composition, wall/terrain kits or first-area improvements).
 
 Use for any game level, zone, arena, hub or dungeon layout: blockout/
 greybox, metrics, landmarks, pacing, gating, camera/collision/sorting
@@ -23,7 +23,7 @@ no wholesale install; this skill is the selective merge.
 
 ## Fast route
 
-Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
+Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Cities, settlements or natural regions → `settlement-and-natural-world-design.md` and `world-region-production-system.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
 
 - [Rule zero](#rule-zero)
 - [Pipeline with gates](#pipeline-with-gates)
@@ -34,6 +34,8 @@ Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/came
 - [Visual iteration method (screenshot discipline)](#visual-iteration-method-screenshot-discipline)
 - [Open world: seamless chunks, invisible streaming](#open-world-seamless-chunks-invisible-streaming)
 - [POI placement: quantitative method](#poi-placement-quantitative-method-2026-12-26)
+- [Settlement and natural-world design](#settlement-and-natural-world-design)
+- [World-region production system](#world-region-production-system)
 - [Unity world-building gaps (2026-12-26 selective merge)](#unity-world-building-gaps-2026-12-26-selective-merge)
 - [World/level/open-world gaps (2026-12-26 selective merge)](#worldlevelopen-world-gaps)
 - [Secrets and rewards](#secrets-and-rewards)
@@ -243,6 +245,14 @@ validation gates (graph → spacing/coverage → visibility →
 plausibility → streaming → greybox playtest), stop at first
 failure, heatmaps at fixed scale/legend as evidence.
 
+## Settlement and natural-world design
+
+Read `settlement-and-natural-world-design.md` for natural landform, ecology, site selection, city districts, street hierarchy, regional morphology and lore-shaped recovery. Read before placing or redesigning any named settlement or expanding a region.
+
+## World-region production system
+
+Read `world-region-production-system.md` for the gated canon → landform → anchors → routes → districts → ecology → greybox → art workflow, agent roles and region/city PR evidence. Use `templates/region-design-brief.md` and `templates/settlement-brief.md` as required planning inputs.
+
 ## Secrets and rewards
 
 Reward observation, not pixel-hunting: breadcrumb (glint, seam,
@@ -316,4 +326,7 @@ Detail: `isometric-encounters-summary.md` and canonically `../eclipsia_game_dev/
 ## Reference
 
 - `templates/greybox-brief.md` in this folder: one-page zone brief (metrics, graph, beats, camera, checks, playtest log). Open it when starting a level/zone layout.
+- `templates/region-design-brief.md`: macro landform, ecology, canon and route planning. Use before POI placement in a new region.
+- `templates/settlement-brief.md`: founding logic, city/district morphology, streets and gameplay graph. Use for every named settlement.
+- `settlement-and-natural-world-design.md` and `world-region-production-system.md`: detailed design standard and production gates.
 - `THIRD_PARTY.md` in this folder: sources/licences for the selective merges above. Open it when crediting or re-checking a source.

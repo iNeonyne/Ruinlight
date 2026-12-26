@@ -12,6 +12,8 @@ These games are references for specific strengths, not templates to copy.
 | **Children of Morta** | Closest isometric pixel-art action-RPG comparison; expressive frame-by-frame animation, rich biome palettes, readable combat, authored procedural room geometry | Stronger environment depth, animation quality, modular wall geometry, authored encounter patterns and biome identity | Its roguelite room repetition and large frame-by-frame animation burden |
 | **Hyper Light Drifter** | Distinctive silhouettes, large colour/value masses, memorable landmarks, restrained combat effects | A clearer Eclipsia silhouette language; fewer but stronger colour accents; readable attacks against busy scenery | Its specific palette, character design or visual motifs |
 | **Eastward** | Dense environmental storytelling, layered towns/ruins, material identity and small visual discoveries | Give every ruin, camp, shrine and battlefield pocket a history that can be read without dialogue | Uncontrolled background detail that competes with mobile combat |
+| **Breath of the Wild** | Highly legible world structure through paths, edges, districts, nodes and landmarks | Use natural boundaries and recognisable route/settlement nodes so players can build a mental map | Its scale and traversal/systemic scope |
+| **Elden Ring** | Handcrafted, dense, vertically layered open-world spaces shaped by regional history | Derive terrain, landmarks and discoveries from each region's canon rather than empty map acreage | Its scale and combat assumptions |
 | **Unsighted** | Multiple entrances, alternative obstacle solutions, route knowledge and spatial replay value | Build optional loops, shortcuts, alternate approaches and route rewards into authored areas | Metroidvania complexity before the first-area traversal verbs are proven |
 
 Primary research:
@@ -20,6 +22,9 @@ Primary research:
 - Children of Morta family/art production interview: https://www.gamedeveloper.com/design/making-family-matter-in-i-children-of-morta-i-
 - Hyper Light Drifter / Eitr / Morta visual comparison: https://wick.works/devlog/pixel-art
 - Eastward official media and art overview: https://eastwardgame.com/media/
+- Nintendo development interview on Eastward's towns and decay/rebirth theme: https://www.nintendo.com/en-ca/whatsnew/how-the-developers-began-making-then-remaking-eastward/
+- Breath of the Wild spatial-legibility analysis: https://www.gamedeveloper.com/design/realism-and-legibility-in-open-world-level-design
+- FromSoftware interview on Elden Ring's dense, handcrafted and vertically layered open field: https://www.ungeek.ph/2021/08/full-interview-fromsoftwares-yasuhiro-kitao-shares-big-elden-ring-details/
 - Unsighted level-design interview: https://www.gamedeveloper.com/design/exploring-meaningful-consequences-unsighted
 
 ## 2. Eclipsia's visual identity: keep, sharpen, avoid
@@ -131,6 +136,10 @@ For later regions, use a hierarchy:
 
 Measure spacing in travel time and route visibility, not straight-line distance. Ensure optional routes reconnect or provide a meaningful destination. Do not use procedural scatter to author the world; authored sites and route logic come first. Deterministic generation may populate approved masks/sets only, with stable IDs and regeneration-safe outputs.
 
+### 4.7 Region, city and natural-world morphology
+
+A believable open world needs more than POI density. Build landforms, watersheds, biome transitions and natural boundaries first; site settlements for a clear economic, defensive, cultural or story reason; then create district and street networks that express how each place grew. Eclipsia's five regions must retain distinct spatial grammars, and mixed populations must remain possible in every region. Use `skills/level_design/settlement-and-natural-world-design.md` and `skills/level_design/world-region-production-system.md` for the full standard, briefs and acceptance gates.
+
 ## 5. Eclipsia first-area pilot: concrete upgrades
 
 Apply these to the Western Awakening Battlefield without expanding Gate 1A scope:
@@ -178,8 +187,9 @@ Compare before/after at the same camera and device conditions. Record frame time
 3. **P1 — Visual hierarchy:** primary/secondary landmarks, route grammar, quieter backgrounds, distinct material language and controlled focal light.
 4. **P1 — Authored variation:** silhouette families, story-driven dressing, repetition audit and no generic scatter.
 5. **P1 — Encounter readability:** real movement metrics, dodge clearance, telegraph visibility, cover/lane rhythm and camera bounds.
-6. **P2 — Exploration depth:** meaningful loops, shortcuts, alternate entrances and POI hierarchy after first-area verbs are proven.
-7. **P2 — Polish:** richer animation accents, small environmental motion and lighting refinements only after the above pass.
+6. **P1 — World morphology:** authored natural landforms, route hierarchies, settlement founding logic and distinct city/district layouts before large-region production art.
+7. **P2 — Exploration depth:** meaningful loops, shortcuts, alternate entrances and POI hierarchy after first-area verbs are proven.
+8. **P2 — Polish:** richer animation accents, small environmental motion and lighting refinements only after the above pass.
 
 ## 8. Acceptance statement
 
