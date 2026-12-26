@@ -139,3 +139,6 @@ Detail: docs 01–07. Unresolved/non-canon lists: master §§15–16.
 A change is done when it compiles clean, passes its tests/QA, is shown working
 in-game at phone size, and — for feel or performance claims — has POCO
 evidence. Unverified work is labelled unverified.
+
+
+**Elyra design (2026-12-26, Option A porcelain mourner):** silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (not red). Supersedes old bob/gold halo/purple/red-core design.
