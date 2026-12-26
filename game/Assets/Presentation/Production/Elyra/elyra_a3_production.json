@@ -1,0 +1,42 @@
+{
+  "character": "Elyra A3 cloak wanderer",
+  "quality": "production v1",
+  "cell": [
+    96,
+    128
+  ],
+  "ppu": 48,
+  "pivot": [
+    0.5,
+    0.125
+  ],
+  "foot": [
+    48,
+    112
+  ],
+  "dirs": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "frames": {
+    "idle": 2,
+    "walk": 4
+  },
+  "sheet": "elyra-a3-production-sheet.png",
+  "anchors": [
+    "hooded tattered black cloak",
+    "dark red lining",
+    "long silver front strands",
+    "cracked porcelain face red eyes",
+    "white crystal cluster back",
+    "white bandaged arms/legs",
+    "black strapped shoes"
+  ],
+  "palette_note": "white crystals only; dark red lining only; no purple/blue"
+}

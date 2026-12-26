@@ -31,8 +31,11 @@ namespace Eclipsia.Core
         /// Foot-Y sorting key: larger = drawn later (in front). Screen Y grows
         /// with (x+y), so front (south-west, small x+y, low on screen) sorts
         /// later; height lifts a sprite up/back, so it sorts earlier at the
-        /// same ground point. Multi-tile props sort by their front-most
-        /// (min x+y) footprint corner — pass that corner here.
+        /// same ground point. Props pass their footprint CENTRE (the sprite
+        /// card's foot anchor): front-corner sorting drew every tall prop in
+        /// front of an actor standing against its front face. Actors pass
+        /// their ground position AND their height band — omitting the band
+        /// draws them in front of same-band props they stand behind.
         /// </summary>
         public static int SortingOrder(Vec2 footGround, float heightUnits)
         {

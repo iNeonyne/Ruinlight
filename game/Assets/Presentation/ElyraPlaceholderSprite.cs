@@ -30,7 +30,7 @@ namespace Eclipsia.Presentation
             if (_frames != null) return;
             _sr = GetComponent<SpriteRenderer>();
             _controller = GetComponentInParent<ElyraController>();
-            var tex = Resources.Load<Texture2D>("Placeholder/elyra_placeholder_sheet");
+            var tex = Resources.Load<Texture2D>("Production/elyra_production_sheet");
             if (tex == null) { Debug.LogError("[Elyra] production sheet missing"); return; }
             tex.filterMode = FilterMode.Point;
             _frames = new Sprite[8, 6];
@@ -42,7 +42,8 @@ namespace Eclipsia.Presentation
             _lastPos = transform.position;
             _sr.sprite = _frames[0, 0]; // S idle, visible before first Update
             if (_controller != null)
-                _sr.sortingOrder = IsoMath.SortingOrder(_controller.GroundPosition, 0f) + 2;
+                _sr.sortingOrder = IsoMath.SortingOrder(_controller.GroundPosition,
+                    _controller.HeightUnits) + 2;
         }
 
         private void Update()
@@ -57,7 +58,8 @@ namespace Eclipsia.Presentation
             int row = RowForFacing[Mathf.Clamp(_controller.FacingIndex, 0, 15)];
             int col = moving ? 2 + (_frame % 4) : _frame % 2;
             _sr.sprite = _frames[row, col];
-            _sr.sortingOrder = IsoMath.SortingOrder(_controller.GroundPosition, 0f) + 2;
+            _sr.sortingOrder = IsoMath.SortingOrder(_controller.GroundPosition,
+                    _controller.HeightUnits) + 2;
         }
     }
 }

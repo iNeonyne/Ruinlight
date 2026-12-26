@@ -11,8 +11,14 @@ Activate only relevant skills. Add `game_making_workflow` when work is ticketed/
 | Investigate performance | unity_android_game_builds + eclipsia_game_dev |
 | Implement a combat system | eclipsia_game_dev + game_making_workflow |
 | Review level implementation | level_design + game_making_workflow |
-| Release preparation | unity_android_game_builds + game_making_workflow |
 | Character art integration | eclipsia_game_dev + game_making_workflow (art team) |
+| Code/system/bugfix ticket | domain skill + game_making_workflow (code team) |
+| Level/zone/open-world ticket | level_design + eclipsia_game_dev + game_making_workflow (level team) |
+| Story/dialogue/quest ticket | eclipsia_game_dev + game_making_workflow (story team) |
+| Soundtrack/music/SFX ticket | eclipsia_game_dev + game_making_workflow (audio team) |
+| QA/gate verification | game_making_workflow (QA team) + domain skill |
+| Release preparation | unity_android_game_builds + game_making_workflow (release team) |
+| Ideas/improvements for other teams, retrospective, better tool/method | game_making_workflow (improver team) + owning domain skill |
 | Bug investigation | owning domain skill + game_making_workflow |
 | Independent code review | game_making_workflow + domain skill of the code |
 | Story/lore/dialogue (Ch.1 authorised) | eclipsia_game_dev |

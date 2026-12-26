@@ -17,6 +17,12 @@ namespace Eclipsia.Presentation
         private readonly CameraRigMath _rig = new CameraRigMath();
         private bool _snapped;
 
+        /// <summary>Game-feel shake: additive offset applied last,
+        /// after follow+lookahead+clamp (design-specs). Set by
+        /// GameFeelDirector each frame; never moves the rig itself,
+        /// so telegraphs/world stay put and rest = exactly centred.</summary>
+        public Vec2 ShakeOffset;
+
         public void Initialise(ElyraController target, Rect2 renderBounds)
         {
             _target = target;
@@ -36,6 +42,7 @@ namespace Eclipsia.Presentation
         public void Snap()
         {
             if (_target == null) return;
+            ShakeOffset = Vec2.Zero; // hard cut recentres everything
             _rig.SnapTo(_target.RenderPosition);
             Apply();
         }
@@ -65,7 +72,9 @@ namespace Eclipsia.Presentation
 
         private void Apply()
         {
-            transform.position = new Vector3(_rig.Position.X, _rig.Position.Y, -10f);
+            transform.position = new Vector3(
+                _rig.Position.X + ShakeOffset.X,
+                _rig.Position.Y + ShakeOffset.Y, -10f);
         }
     }
 }
