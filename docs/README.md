@@ -70,7 +70,7 @@ Neonyne decisions, **[Working]** authorised proposals Neonyne may revise,
   **[Confirmed, 2026-12-26]**; **Aurelith** original name. She learns who
   created her only in the finale, told by Aevon — earlier hints allowed, no
   confirmation before then. Girl **Nia** **[Confirmed]** names her Elyra;
-  staging settled (gdd §25.7); Chapter 1 dialogue v1 is drafted in Ink and is the only authorised dialogue source so far; later chapters are not authorised. Nia dies at the end of Chapter 3
+  staging settled (gdd §25.7), dialogue not drafted; Nia dies at the end of Chapter 3
   shielding Elyra from Ashwing, a corrupted grave-wyvern (not a true dragon, gdd §25.8). Healer **Maren Holt**
   **[Confirmed]** is a man (he/him) who only suspects Elyra's identity from
   forbidden texts; he lives with a corrupted arm/hand, loses his healing
@@ -170,4 +170,4 @@ in-game at phone size, and — for feel or performance claims — has POCO
 evidence. Unverified work is labelled unverified.
 
 
-**Elyra design (2026-12-26, production v3 colder/less-gold, Neonyne approved):** short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, white floating crystal shards on a separate layer. The A3 Cloak Wanderer / porcelain-mourner twin-tail design and v2 are superseded history.
+**Elyra design (2026-12-26, production v3 colder/less-gold, Neonyne approved):** short white bob, half-lidded red eyes, flat mouth, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, white floating crystal shards (separate layer). Supersedes v2, A3 Cloak Wanderer / porcelain mourner. Single identity definition: `docs/04_ART_ASSET_BIBLE.md` §3 + gdd-canon §26; strictly-final assets = 0, candidates are not final (doc 04 §1/§9).

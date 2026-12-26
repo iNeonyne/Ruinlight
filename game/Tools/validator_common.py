@@ -174,3 +174,70 @@ def run_module(title: str, validate_fn, argv=None) -> int:
     report = validate_fn(data)
     print(report.render())
     return 0 if report.ok else 1
+
+
+def csharp_balance(text: str) -> tuple[int, int, int]:
+    """Net ({}, (), []) counts in C# source, ignoring comments/strings/chars.
+
+    Single-pass scanner (regex stripping is order-sensitive: '//' inside a
+    string or an apostrophe in a comment corrupts every later match, which
+    is how SaveSerializer.cs / SimpleJson.cs false-failed QC-09). Handles
+    line/block comments, regular, verbatim (@""), interpolated ($"") and
+    raw (\"\"\"...\"\"\") strings, and char literals. Interpolated holes are
+    skipped with the string: their braces are internally balanced, so the
+    net count is unaffected. Syntax smoke only, not a compiler.
+    """
+    counts = [0, 0, 0]
+    pairs = {"{": (0, 1), "}": (0, -1), "(": (1, 1), ")": (1, -1),
+             "[": (2, 1), "]": (2, -1)}
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if c == "/" and nxt == "/":
+            j = text.find("\n", i)
+            i = n if j < 0 else j + 1
+        elif c == "/" and nxt == "*":
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif c == '"' and text.startswith('"""', i):
+            j = text.find('"""', i + 3)
+            i = n if j < 0 else j + 3
+        elif c == '"' or (c in "@$" and nxt == '"') or (
+                c == "$" and text.startswith('@"', i + 1)) or (
+                c == "@" and text.startswith('$"', i + 1)):
+            verbatim = "@" in text[i:i + 3].split('"')[0]
+            i = text.index('"', i) + 1
+            while i < n:
+                if verbatim:
+                    if text[i] == '"':
+                        if text[i + 1:i + 2] == '"':
+                            i += 2
+                            continue
+                        i += 1
+                        break
+                elif text[i] == "\\":
+                    i += 2
+                    continue
+                elif text[i] == '"':
+                    i += 1
+                    break
+                i += 1
+        elif c == "'":
+            i += 1
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == "'":
+                    i += 1
+                    break
+                if text[i] == "\n":  # not a char literal; bail out
+                    break
+                i += 1
+        else:
+            if c in pairs:
+                idx, delta = pairs[c]
+                counts[idx] += delta
+            i += 1
+    return tuple(counts)

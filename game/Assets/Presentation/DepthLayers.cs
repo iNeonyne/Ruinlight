@@ -5,7 +5,7 @@ namespace Eclipsia.Presentation
     /// <summary>
     /// Depth layers so the greybox never reads flat (Neonyne
     /// 2026-12-26: "make sure the game doesn't feel very flat").
-    /// Placeholder silhouettes only, replaced by production art later:
+    /// HD candidate sprites (skyline + corner occluders):
     ///  - Background (sorting -2000, parallax 0.35): distant ruined
     ///    towers/roofs + mist bands, low contrast, behind everything.
     ///  - Foreground (sorting 9000, parallax 1.12): sparse dark
@@ -24,53 +24,59 @@ namespace Eclipsia.Presentation
 
         private void Awake()
         {
-            _background = BuildLayer("DepthBackground", -2000,
-                new Color(0.16f, 0.15f, 0.22f, 0.85f),
-                new Color(0.55f, 0.58f, 0.68f, 0.10f), true);
-            _foreground = BuildLayer("DepthForeground", 9000,
-                new Color(0.05f, 0.04f, 0.08f, 0.35f),
-                new Color(0.05f, 0.04f, 0.08f, 0.0f), false);
+            _background = BuildLayer("DepthBackground", -950, true);
+            _foreground = BuildLayer("DepthForeground", 9000, false);
+            _camera = Camera.main;
+            if (_camera != null)
+            {
+                _lastCameraPos = _camera.transform.position;
+                Snap();
+            }
         }
 
         private Transform BuildLayer(string name, int sortingOrder,
-            Color silhouette, Color mist, bool isBackground)
+                                     bool isBackground)
         {
             var root = new GameObject(name).transform;
             root.SetParent(transform, false);
-            // Deterministic skyline: towers/roofs of varied height.
-            float[] xs = { -14f, -10.5f, -7f, -3.5f, 0f, 3.5f, 7f, 10.5f, 14f };
-            float[] hs = { 5.5f, 8f, 4.5f, 7f, 5f, 8.5f, 4.8f, 7.4f, 5.8f };
-            for (int i = 0; i < xs.Length; i++)
-            {
-                if (!isBackground && i > 0 && i < xs.Length - 1)
-                    continue; // foreground: edges only, centre stays clear
-                float h = isBackground ? hs[i] : hs[i] * 0.55f;
-                Quad(root, name + "_silhouette_" + i,
-                    new Vector3(xs[i], h * 0.5f - 2.5f, 0f),
-                    new Vector3(2.6f, h, 1f), silhouette, sortingOrder);
-                Quad(root, name + "_roof_" + i,
-                    new Vector3(xs[i], h - 2.5f + 0.35f, 0f),
-                    new Vector3(1.7f, 0.7f, 1f), silhouette, sortingOrder);
-            }
-            if (isBackground)
-                for (int i = 0; i < 3; i++)
-                    Quad(root, name + "_mist_" + i,
-                        new Vector3(0f, -1.5f + i * 1.6f, 0f),
-                        new Vector3(34f, 1.1f, 1f), mist, sortingOrder + 1);
-            return root;
-        }
-
-        private static void Quad(Transform parent, string name,
-            Vector3 position, Vector3 scale, Color colour, int order)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            go.transform.position = position;
-            go.transform.localScale = scale;
+            // HD candidate sprites (NO-PLACEHOLDERS pass): ruined
+            // skyline behind, corner occluders in front. Scaled to
+            // cover the camera width; never centre gameplay.
+            var go = new GameObject(name + "_sprite");
+            go.transform.SetParent(root, false);
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Gameplay.GreyboxLevelBuilder.UnitSprite;
-            sr.color = colour;
-            sr.sortingOrder = order;
+            sr.sprite = isBackground
+                ? Gameplay.ProductionArt.DepthSkyline()
+                : Gameplay.ProductionArt.DepthForeground();
+            if (sr.sprite == null)
+                Debug.LogError("[CANDIDATE] depth sprite MISSING: "
+                    + name + " - no placeholder fallback");
+            sr.sortingOrder = sortingOrder;
+            sr.color = isBackground
+                ? new Color(0.62f, 0.68f, 0.95f, 0.55f)
+                : new Color(0.55f, 0.58f, 0.80f, 1f);
+            go.transform.localScale = isBackground
+                ? new Vector3(4.4f, 2.2f, 1f)
+                : new Vector3(4.4f, 2.6f, 1f);
+            // Skyline base in the upper third (distant ruins over
+            // the far ground, mist at its foot); foreground corner
+            // occluders anchored to the bottom corners only.
+            go.transform.localPosition = isBackground
+                ? new Vector3(0f, 3.9f, 0f)
+                : new Vector3(0f, -2.6f, 0f);
+            if (isBackground)
+            {
+                // Mist band over the skyline base.
+                var mist = new GameObject(name + "_mist");
+                mist.transform.SetParent(root, false);
+                mist.transform.localPosition = new Vector3(0f, 4.1f, 0f);
+                mist.transform.localScale = new Vector3(36f, 1.4f, 1f);
+                var msr = mist.AddComponent<SpriteRenderer>();
+                msr.sprite = Gameplay.GreyboxLevelBuilder.UnitSprite;
+                msr.color = new Color(0.55f, 0.58f, 0.68f, 0.10f);
+                msr.sortingOrder = sortingOrder + 1;
+            }
+            return root;
         }
 
         private void LateUpdate()
@@ -95,6 +101,21 @@ namespace Eclipsia.Presentation
                 delta.x * 0.65f, delta.y * 0.65f, 0f);
             _foreground.position += new Vector3(
                 delta.x * -0.12f, delta.y * -0.12f, 0f);
+        }
+
+        /// <summary>Re-anchor both layers to the current camera
+        /// (teleport/respawn/capture framing).</summary>
+        public void SnapToCamera()
+        {
+            // Edit-mode capture adds this component without Awake.
+            if (_background == null)
+                _background = BuildLayer("DepthBackground", -950, true);
+            if (_foreground == null)
+                _foreground = BuildLayer("DepthForeground", 9000, false);
+            if (_camera == null) _camera = Camera.main;
+            if (_camera == null) return;
+            _lastCameraPos = _camera.transform.position;
+            Snap();
         }
 
         private void Snap()

@@ -1371,8 +1371,8 @@
    "seed": 1400,
    "duration_s": 26.667,
    "channels": 2,
-   "peak_dbfs": -5.5,
-   "rms_dbfs": -20.0,
+   "peak_dbfs": -9.5,
+   "rms_dbfs": -24.0,
    "loop": true,
    "visual_twin": "n/a (music; dialogue ducks)",
    "licence": "original synth, project-owned"
@@ -1608,14 +1608,38 @@
   "count": 13
  },
  "loudness_report": {
-  "method": "ffmpeg ebur128 spot measurement (QC-UI-AUDIO, 2026-12-26)",
-  "explore_stem_lufs": -18.2,
-  "boss_stem_lufs": -18.1,
-  "battlefield_ambience_lufs": -23.1,
-  "target": "music -18 +/-2 LUFS, ambience ~5 LU under music"
+  "method": "ffmpeg ebur128=peak=true, all 13 loops measured 2026-12-26 (audio team audit, Docs/CH1-AUDIO-AUDIT.md)",
+  "target": "music -18 +/-2 LUFS / -1 dBTP; ambience ~5 LU under music",
+  "music_lufs": {
+   "explore": -18.2,
+   "combat": -17.0,
+   "boss": -18.1,
+   "sanctuary": -18.1,
+   "close": -18.0
+  },
+  "music_true_peak_dbfs": {
+   "explore": -5.9,
+   "combat": -3.3,
+   "boss": -4.4,
+   "sanctuary": -6.0,
+   "close": -9.4
+  },
+  "ambience_lufs": {
+   "battlefield": -23.1,
+   "briarford_day": -22.5,
+   "interior_hearth": -24.2,
+   "interior_night": -26.7,
+   "road_ruins": -23.0,
+   "aldenmere_approach": -27.5,
+   "sanctuary_hum": -27.8,
+   "corruption_pool": -25.3
+  },
+  "fix_2026_12_26": "close stem measured -14.0 LUFS (4 LU over target, would jump on crossfade); gain -4.0 dB re-export libvorbis 160k, re-measured -18.0 LUFS / -9.4 dBTP. Registry peak/rms for close adjusted -4 dB.",
+  "summed_stems": "unity gain explore+combat TP -0.5, explore+boss +0.7 (clips), triple +2.1; at in-game music volume 0.45 TP -7.4/-6.2/-4.8 - safe by construction, priority duck to 35% on top. No DSP limiter claimed."
  },
  "mix_headroom": {
   "risk": "combat stem layers over explore: summed peak measured -0.54 dBFS before SFX (QC-UI-AUDIO audio #5); telegraphs at -2..-3 dBFS on top will clip without ducking/limiting.",
-  "integrator_requirement": "Implement tier-1 ducking (telegraphs/player-hurt/death duck music) + master limiter and prove in boss/combat mix on POCO before wiring sign-off. Alternative if ducking insufficient: re-export stems with -3 dB headroom (rms_db -20 -> -23) and re-measure LUFS. Stems NOT re-exported in this fix pass (note only, per ticket)."
+  "integrator_requirement": "Implement tier-1 ducking (telegraphs/player-hurt/death duck music) + master limiter and prove in boss/combat mix on POCO before wiring sign-off. Alternative if ducking insufficient: re-export stems with -3 dB headroom (rms_db -20 -> -23) and re-measure LUFS. Stems NOT re-exported in this fix pass (note only, per ticket).",
+  "integrator_status": "2026-12-26: ProductionAudio implements priority duck (35%), dialogue duck (55%), reserved priority voices, 1-bar music crossfade, ambience crossfade, perceptual volume API. Still no DSP limiter and no POCO mix proof - candidate, not final."
  }
 }

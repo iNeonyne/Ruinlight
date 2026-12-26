@@ -20,6 +20,7 @@ namespace Eclipsia.Gameplay.Dialogue
             SkipAndQueue(f);
             AlbaStagingGate(f);
             ChainFromSceneFinished(f);
+            SpineTriggerGates(f);
             return f;
         }
 
@@ -217,6 +218,77 @@ namespace Eclipsia.Gameplay.Dialogue
             Check(f, "chained scene closes cleanly",
                 !s.IsOpen && s.HasSeen("game_start")
                 && s.HasSeen("first_combat"));
+        }
+
+        // Spine order gates (CODE ticket): first fight at the fight,
+        // never at boot or after meet/naming; boot recovery re-queues
+        // quit-mid-scene beats in canon order, meal/close excluded.
+        private static void SpineTriggerGates(List<string> f)
+        {
+            var fresh = new DialogueSession(FixtureJson, null);
+            Check(f, "first combat needs engagement",
+                !Chapter1Dialogue.ShouldFireFirstCombat(fresh, false));
+            Check(f, "first combat fires on engagement",
+                Chapter1Dialogue.ShouldFireFirstCombat(fresh, true));
+            var met = new DialogueSession(FixtureJson,
+                new[] { "dialogue_seen.meet_nia_maren" });
+            Check(f, "first combat never after meet",
+                !Chapter1Dialogue.ShouldFireFirstCombat(met, true));
+            var fought = new DialogueSession(FixtureJson,
+                new[] { "dialogue_seen.first_combat" });
+            Check(f, "first combat exactly once",
+                !Chapter1Dialogue.ShouldFireFirstCombat(fought, true));
+            var open = new DialogueSession(FixtureJson, null);
+            open.QueueTrigger("game_start");
+            Check(f, "first combat never interrupts wake",
+                open.IsOpen
+                && !Chapter1Dialogue.ShouldFireFirstCombat(open, true));
+
+            Check(f, "recovery empty when nothing proved",
+                Chapter1Dialogue.RecoveryTriggers(fresh, false, false)
+                    .Count == 0);
+            var quitNaming = new DialogueSession(FixtureJson, new[]
+            {
+                "dialogue_seen.game_start",
+                "dialogue_seen.first_combat",
+                "dialogue_seen.meet_nia_maren",
+                "dialogue_seen.sanctuary_resonance",
+            });
+            var owed = Chapter1Dialogue.RecoveryTriggers(
+                quitNaming, true, false);
+            Check(f, "quit mid-naming recovers naming only",
+                owed.Count == 1 && owed[0] == "name_accept");
+            var quitOutro = new DialogueSession(FixtureJson, new[]
+            {
+                "dialogue_seen.meet_nia_maren",
+                "dialogue_seen.sanctuary_resonance",
+                "dialogue_seen.name_accept",
+                "dialogue_seen.remnant_boss_intro",
+            });
+            owed = Chapter1Dialogue.RecoveryTriggers(
+                quitOutro, true, true);
+            Check(f, "quit mid-outro recovers outro only",
+                owed.Count == 1 && owed[0] == "remnant_boss_outro");
+            owed = Chapter1Dialogue.RecoveryTriggers(fresh, true, true);
+            Check(f, "recovery canon order, no meal/close",
+                owed.Count == 4
+                && owed[0] == "meet_nia_maren"
+                && owed[1] == "sanctuary_resonance"
+                && owed[2] == "name_accept"
+                && owed[3] == "remnant_boss_outro");
+            var allSeen = new DialogueSession(FixtureJson, new[]
+            {
+                "dialogue_seen.meet_nia_maren",
+                "dialogue_seen.sanctuary_resonance",
+                "dialogue_seen.name_accept",
+                "dialogue_seen.remnant_boss_outro",
+            });
+            Check(f, "recovery empty when all seen",
+                Chapter1Dialogue.RecoveryTriggers(allSeen, true, true)
+                    .Count == 0);
+            Check(f, "recovery null session safe",
+                Chapter1Dialogue.RecoveryTriggers(null, true, true)
+                    .Count == 0);
         }
 
         private static void Check(List<string> f, string name, bool ok)

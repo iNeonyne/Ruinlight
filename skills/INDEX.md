@@ -13,7 +13,7 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | Sprite, pixel art, cast consistency, silhouette, identity sheet | `eclipsia_game_dev` | `character-design-merge.md`, `pixel-design-deep-merge.md`, `model-pixel-merge.md` |
 | VFX, telegraph look, element identity, weather look | `eclipsia_game_dev` | `vfx-deep-merge.md` |
 | HUD, UI, menus, tutorial, accessibility, save/input systems | `eclipsia_game_dev` | `ui-systems-specs.md` |
-| Music, SFX, soundtrack, adaptive audio | `eclipsia_game_dev` | `soundtrack-deep-merge.md`, `atmosphere-input-audio-merge.md` |
+| Music, SFX, soundtrack, adaptive audio | `eclipsia_game_dev` (+ `game_making_workflow` audio team) | `soundtrack-deep-merge.md`, `atmosphere-input-audio-merge.md`, `teams.md` audio section |
 | FPS, thermal, packages, Addressables, updater budget (Eclipsia) | `eclipsia_game_dev` | `performance-and-packages.md` |
 | POCO evidence, profiling, fuzz/property tests, app routing (gitleaks, inklecate, scrcpy, spright, astcenc, jsfxr, uv) | `eclipsia_game_dev` | `device-evidence-and-property-testing-merge.md` §3, `~/workspace/tools/APPS.md` |
 | Map, level, zone, arena, dungeon, greybox, blockout, bigger map | `level_design` (+ project skill) | SKILL.md pipeline; Eclipsia also `isometric-merge.md` |
@@ -22,7 +22,9 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | Tickets, roadmap, milestones, gates, scope budget, cut list, split between agents, parallel, coordinator, keep working, review, playtest method, release gate, find/merge/dedupe/optimize skills, continuous improvement | `game_making_workflow` | SKILL.md §0–§5; dispatch `agent-orchestration.md`; roadmap `planning-roadmap-merge.md` |
 | APK, Gradle, signing, keystore, Unity licence, IL2CPP, ARM64, install on POCO, updater/delta, packaging failed, demo ready | `unity_android_game_builds` | SKILL.md; Eclipsia budgets in `performance-and-packages.md` |
 | Skill architecture/routing/validation, refactor skills | `game_making_workflow` | `SKILLS_ARCHITECTURE.md`, `SKILL_ROUTING.md`, `skill-meta.md`, `validate_skills.py` |
-| Art team roles, review lifecycle | `game_making_workflow` | `art-team.md`, `review-lifecycle.md`, `templates/roles.md` |
+| Teams (art/code/level/story/audio/QA/release/improver), team roles, review lifecycle | `game_making_workflow` | `teams.md`, `art-team.md`, `review-lifecycle.md`, `templates/roles.md` |
+| Ideas/improvements for the other teams, retrospective, better way/tool, improvement ledger | `game_making_workflow` (improver team) | `teams.md` improver section, `continuous-improvement-merge.md` |
+| Colour script, set dressing, creature design, settlement layout, spatial audio, layered SFX, score review, Unity Test Framework, analyzer rules, perf regression, accessibility audit, Android lifecycle, Ink tunnels/threads/lists, licence map, APK checksum/SBOM, content advisory, eval calibration, premortem, post-mortem | `game_making_workflow` (owning team) + domain skill | `team-gaps-merge.md` owning-team section |
 | Pixel/rig spec, scope budget (Eclipsia) | `eclipsia_game_dev` | `pixel-rig-spec.md`, `scope-budget.md` |
 | Open-world streaming/gaps detail | `level_design` | `open-world-streaming.md`, `open-world-gaps.md` |
 | Genshin / Silver Palace news | none of these | web search; label leaks unconfirmed |

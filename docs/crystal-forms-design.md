@@ -163,6 +163,10 @@ fast single targets.
 - Code data: `Assets/Core/Combat/CrystalForms.cs` (pure rules) + self-tests.
 - Placeholder art: `~/workspace/your_files/crystal-forms-placeholder/`
   (labelled PLACEHOLDER, not production, not Final Assets).
-- CombatLoop/HUD wiring (Form button, morph, per-form kits) is the next
-  ticket after Neonyne's verdict on this design; Gate 1A-Greybox needs
-  only Dual Blades + Dawnbrand (Ch.1 scope unchanged).
+- CombatLoop/HUD wiring done in ticket CF-2 (2026-12-26): Form button
+  (hidden until 2nd form), 0.35 s morph + 1 s switch cooldown, per-form
+  basic chains/kits, cooldown persistence, shared gauge, 12 s ult form
+  lock, locked reasons, placeholder white-crystal visuals only.
+  Gate 1A-Greybox remains Dual Blades + Dawnbrand only. Headless proof:
+  `Tools/run_self_tests.sh` (CrystalFormWiringSelfTests) + validators;
+  POCO touch/feel verdict still owed.

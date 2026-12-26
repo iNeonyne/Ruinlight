@@ -15,7 +15,7 @@ import validate_camera
 import validate_collision_sorting
 import validate_combat
 import validate_greybox
-from validator_common import load_data
+from validator_common import csharp_balance, load_data
 
 
 class ValidatorNegativeTests(unittest.TestCase):
@@ -81,6 +81,24 @@ class ValidatorNegativeTests(unittest.TestCase):
         data = copy.deepcopy(self.data)
         data["encounters"][1]["simultaneous_telegraphs"] = 5
         self.assertFalse(validate_combat.validate(data).ok)
+
+
+class CSharpBalanceTests(unittest.TestCase):
+    """QC-09: braces in strings/comments/chars must not false-fail, and
+    genuinely unbalanced code must still fail (mutation check)."""
+
+    def test_braces_in_literals_and_comments_ignored(self):
+        src = (
+            'class A { string s = "}{("; char c = \'{\'; // caller\'s }\n'
+            '  string url = "http://x/{y}"; /* } ( */ string v = @"a""}";\n'
+            '  string i = $"hp {Hp} }}"; }'
+        )
+        self.assertEqual(csharp_balance(src), (0, 0, 0))
+
+    def test_unbalanced_code_fails(self):
+        self.assertNotEqual(csharp_balance("class A { void M() { }"), (0, 0, 0))
+        self.assertNotEqual(csharp_balance("class A { int[] a = new int[2; }"),
+                            (0, 0, 0))
 
 
 if __name__ == "__main__":

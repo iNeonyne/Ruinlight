@@ -79,7 +79,17 @@ namespace Eclipsia.Data
         /// streaming seams agree on both sides of a border.</summary>
         public static bool OnRoad(float gx, float gy)
         {
+            return RoadDistance(gx, gy) <= RoadHalfWidth;
+        }
+
+        /// <summary>Distance (ground units) from cell centre to the
+        /// nearest authored road centreline. Grass pass: cells just
+        /// off the ribbon use the grass/road fringe tile so road
+        /// edges blend instead of checker-cutting into the field.</summary>
+        public static float RoadDistance(float gx, float gy)
+        {
             float px = gx + 0.5f, py = gy + 0.5f;
+            float best = float.MaxValue;
             for (int i = 0; i < RoadSegments.GetLength(0); i++)
             {
                 float ax = RoadSegments[i, 0], ay = RoadSegments[i, 1];
@@ -90,61 +100,153 @@ namespace Eclipsia.Data
                     ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0f;
                 if (t < 0f) t = 0f; else if (t > 1f) t = 1f;
                 float ex = px - (ax + dx * t), ey = py - (ay + dy * t);
-                if (ex * ex + ey * ey <= RoadHalfWidth * RoadHalfWidth)
-                    return true;
+                float d = (float)Math.Sqrt(ex * ex + ey * ey);
+                if (d < best) best = d;
             }
-            return false;
+            return best;
+        }
+
+        // Grass variants by hash, never by checker parity: a/b/c/d
+        // share one mean value, so fields read as continuous meadow
+        // with patches, not alternating diamonds (grass pass).
+        private static string GrassVariant(int hash)
+        {
+            int m = hash % 10;
+            return m < 4 ? "tile_grass" : m < 7 ? "tile_grass_b"
+                : m < 9 ? "tile_grass_c" : "tile_grass_d";
+        }
+
+        /// <summary>Coherent value-noise patch field 0..1 (depth
+        /// pass 2026-12-26): material choice follows 4-6 tile
+        /// patches, never checker parity or singleton hash tiles,
+        /// so ground reads as worn areas with transitions instead
+        /// of alternating diamonds. Pure function of world coords:
+        /// streaming seams/reloads agree. Also drives the builder's
+        /// smooth rolling-light tint.</summary>
+        public static float PatchNoise(float gx, float gy,
+                                       float scale, int seed)
+        {
+            float fx = (gx + 0.5f) / scale, fy = (gy + 0.5f) / scale;
+            int ix = (int)Math.Floor(fx), iy = (int)Math.Floor(fy);
+            float tx = fx - ix, ty = fy - iy;
+            float sx = tx * tx * (3f - 2f * tx);
+            float sy = ty * ty * (3f - 2f * ty);
+            float a = Lattice(ix, iy, seed);
+            float b = Lattice(ix + 1, iy, seed);
+            float c = Lattice(ix, iy + 1, seed);
+            float d = Lattice(ix + 1, iy + 1, seed);
+            float top = a + (b - a) * sx;
+            float bot = c + (d - c) * sx;
+            return top + (bot - top) * sy;
+        }
+
+        private static float Lattice(int ix, int iy, int seed)
+        {
+            unchecked
+            {
+                int h = ix * 374761393 + iy * 668265263
+                    + seed * 974634211;
+                h = (h ^ (h >> 13)) * 1274126177;
+                return ((h ^ (h >> 16)) & 0xffff) / 65535f;
+            }
         }
 
         public static string TileKeyFor(string zoneId, float gx, float gy)
         {
             int ix = (int)Math.Floor(gx);
             int iy = (int)Math.Floor(gy);
-            bool alt = ((ix + iy) & 1) == 0;
             int hash = Mod(ix * 73856093 ^ iy * 19349663, 997);
-            // Road ribbon wins over zone checker except where the zone
+            // Patch fields: n = large worn-area patches, m = smaller
+            // accent clusters. Threshold bands between materials use
+            // the transition tile where one exists (grass/dirt).
+            float n = PatchNoise(gx, gy, 5f, 11);
+            float m = PatchNoise(gx, gy, 2.6f, 29);
+            // Road ribbon wins over zone floor except where the zone
             // floor is the read (settlement plaza / sanctuary floor).
+            // Core = stone, outer ribbon = worn dirt edge, so the
+            // road has a centre, shoulders and a fringe (below).
             if (zoneId != "briarford" && zoneId != "millow"
-                && zoneId != "veywatch" && zoneId != "sanctuary"
-                && OnRoad(gx, gy))
-                return hash % 7 == 0 ? "tile_dirt_path" : "tile_road";
+                && zoneId != "veywatch" && zoneId != "sanctuary")
+            {
+                float rd = RoadDistance(gx, gy);
+                if (rd <= 1.2f) return "tile_road";
+                if (rd <= RoadHalfWidth)
+                    return m > 0.72f ? "tile_road" : "tile_dirt_path";
+            }
+            // Grass/road fringe: one tile of stone-dirt creeping into
+            // grass beside the ribbon (grassy zones only).
+            if ((zoneId == "west_wilds" || zoneId == "banner_road"
+                    || zoneId == "clearing" || zoneId == "graves"
+                    || zoneId == "" || zoneId == null)
+                && RoadDistance(gx, gy) <= RoadHalfWidth + 1.2f)
+                return "tile_grass_road_edge";
+            // Zone recipes: one dominant material, a second material
+            // in coherent worn patches, accents in clusters only.
             switch (zoneId)
             {
                 case "crater":
-                    return hash % 11 == 0 ? "tile_crater"
-                        : alt ? "tile_dirt_path" : "tile_stone";
+                    return m > 0.74f ? "tile_crater"
+                        : n > 0.62f ? "tile_stone" : "tile_dirt_path";
                 case "approach":
                 case "causeway":
-                    return alt ? "tile_stone" : "tile_dirt_path";
+                    return n > 0.64f ? "tile_dirt_path" : "tile_stone";
                 case "sanctuary":
-                    return alt ? "tile_sanctuary_floor" : "tile_stone";
+                    // Marble floor dominant, older stone paving in
+                    // patches, grass reclaiming the far corners.
+                    return m > 0.84f ? GrassVariant(hash)
+                        : n > 0.66f ? "tile_stone"
+                        : "tile_sanctuary_floor";
                 case "clearing":
-                    return hash % 13 == 0 ? "tile_crater"
-                        : alt ? "tile_grass" : "tile_stone";
+                    return m > 0.80f ? "tile_crater"
+                        : n > 0.68f ? "tile_grass_dirt_edge"
+                        : n > 0.60f ? "tile_dirt_path"
+                        : GrassVariant(hash);
                 case "banner_road":
-                    // Off-ribbon banner fields: grass/dirt so the road
-                    // ribbon above is the only road read in the zone.
-                    return hash % 9 == 0 ? "tile_stone"
-                        : alt ? "tile_grass" : "tile_dirt_path";
+                    // Off-ribbon banner fields: meadow with worn dirt
+                    // patches so the road ribbon is the only road read.
+                    return m > 0.88f ? "tile_stone"
+                        : n > 0.66f ? "tile_grass_dirt_edge"
+                        : n > 0.58f ? "tile_dirt_path"
+                        : GrassVariant(hash);
                 case "briarford":
-                    return hash % 5 == 0 ? "tile_grass"
-                        : alt ? "tile_village_plaza" : "tile_stone";
+                    // Plaza dominant, stone paving patches, grass
+                    // yards in clusters (not single green diamonds).
+                    return m > 0.74f ? GrassVariant(hash)
+                        : n > 0.62f ? "tile_stone"
+                        : "tile_village_plaza";
                 case "millow":
-                    if (Mod(iy, 4) == 0) return "tile_dirt_path";
-                    return hash % 6 == 0 ? "tile_village_plaza"
-                        : alt ? "tile_field" : "tile_grass";
+                    // Crop rows read as field structure; dirt furrows
+                    // only inside worn patches, plaza near the centre
+                    // clusters, field grass elsewhere.
+                    if (Mod(iy, 4) == 0 && n > 0.38f)
+                        return "tile_dirt_path";
+                    return m > 0.80f ? "tile_village_plaza"
+                        : n > 0.60f ? GrassVariant(hash) : "tile_field";
                 case "veywatch":
-                    return alt ? "tile_stone" : "tile_village_plaza";
+                    return m > 0.86f ? GrassVariant(hash)
+                        : n > 0.60f ? "tile_village_plaza"
+                        : "tile_stone";
                 case "aldenmere_approach":
-                    return hash % 17 == 0 ? "tile_corruption_ground"
-                        : alt ? "tile_sanctuary_floor" : "tile_stone";
+                    return m > 0.86f ? "tile_corruption_ground"
+                        : n > 0.64f ? "tile_stone"
+                        : "tile_sanctuary_floor";
                 case "graves":
-                    return alt ? "tile_graves_ground" : "tile_grass";
+                    return n > 0.66f ? "tile_dirt_path"
+                        : m > 0.55f ? "tile_graves_ground"
+                        : GrassVariant(hash);
                 case "corruption_front":
-                    return alt ? "tile_corruption_ground" : "tile_crater";
-                default: // west_wilds + unknown/no zone
-                    return hash % 13 == 0 ? "tile_stone"
-                        : alt ? "tile_grass" : "tile_dirt_path";
+                    // Reclaiming fringe: sick grass with purple veins
+                    // at the front, corruption stays the signature.
+                    return m > 0.82f ? "tile_grass_corruption_edge"
+                        : n > 0.64f ? "tile_crater"
+                        : "tile_corruption_ground";
+                default: // west_wilds + unknown/no zone: meadow first,
+                    // dirt worn patches with a transition band, rare
+                    // clustered stone outcrops.
+                    return m > 0.88f ? "tile_stone"
+                        : n > 0.66f ? "tile_dirt_path"
+                        : n > 0.58f ? "tile_grass_dirt_edge"
+                        : GrassVariant(hash);
             }
         }
 
@@ -195,9 +297,12 @@ namespace Eclipsia.Data
                 case "marker":
                     if (id == "marker_nia") return "cast_nia";
                     if (id == "marker_maren") return "cast_maren";
+                    if (id == "marker_alba") return "cast_alba";
+                    if (id == "marker_vey") return "cast_vey";
+                    if (id == "marker_tomas") return "cast_tomas";
                     if (id.IndexOf("secret", StringComparison.Ordinal) >= 0)
                         return "prop_white_crystal_secret";
-                    return "prop_marker_villager";
+                    return "cast_tomas"; // generic villager marker
                 default:
                     return null;
             }

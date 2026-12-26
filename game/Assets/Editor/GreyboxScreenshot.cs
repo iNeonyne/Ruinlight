@@ -74,8 +74,41 @@ namespace Eclipsia.Editor
                 else if (ArgValue("-screenshotFocus") == "hdgraves")
                     FrameHdProps(new Vec2(6f, -37f),
                         new Vec2(39f, -14f));
+                else if (ArgValue("-screenshotFocus") == "boss")
+                    // Remnant clearing (band 2): Elyra at the stair
+                    // crest south of the boss, arena/pillars framed.
+                    // Level walk-test proof (sorting band + arena read).
+                    FrameHdProps(new Vec2(0f, 24.5f),
+                        new Vec2(-28f, 15.7f));
+                else if (ArgValue("-screenshotFocus") == "cast")
+                    // Sanctuary: Elyra beside Nia/Maren HD cast.
+                    FrameHdProps(new Vec2(13f, 9f),
+                        new Vec2(5f, 14.5f));
+                else if (ArgValue("-screenshotFocus") == "enemies")
+                    // Crater/approach enemy pack HD views.
+                    FrameHdProps(new Vec2(7f, 0f),
+                        new Vec2(7f, 5f));
+                else if (ArgValue("-screenshotFocus") == "housefront")
+                    // Elyra against house_briar_a SE front face:
+                    // centre-sort proof (she must draw IN FRONT of
+                    // the HD house, not behind it).
+                    FrameHdProps(new Vec2(36.25f, -34.7f),
+                        new Vec2(69.75f, 2.8f));
                 else
                     StageFinalAssetProof();
+
+                // Depth layers re-anchor to the framed camera
+                // (edit-mode capture never runs LateUpdate).
+                MonoBehaviour[] all =
+                    UnityEngine.Object.FindObjectsByType<MonoBehaviour>(
+                        FindObjectsSortMode.None);
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i].GetType().Name != "DepthLayers") continue;
+                    MethodInfo snap = all[i].GetType().GetMethod(
+                        "SnapToCamera");
+                    if (snap != null) snap.Invoke(all[i], null);
+                }
 
                 Camera cam = Camera.main;
                 if (cam == null)
@@ -221,7 +254,7 @@ namespace Eclipsia.Editor
         /// is touched; the scene is never saved.</summary>
         private static void FrameSanctuaryShrine()
         {
-            GameObject shrine = GameObject.Find("shrine_placeholder");
+            GameObject shrine = GameObject.Find("shrine_hd");
             if (shrine == null)
                 throw new InvalidOperationException(
                     "shrine prop node not resident for capture");
@@ -314,6 +347,11 @@ namespace Eclipsia.Editor
                 "dead_tree_grave_hd", "briarford_signpost_hd",
                 "briarford_market_stall_hd", "briar_bush_hd",
                 "briarford_well_hd", "briarford_house_hd",
+                "nia_hd", "maren_hd", "alba_hd", "boss_remnant_hd",
+                "enemy_frontline_hd", "enemy_swarm_hd",
+                "millow_house_hd", "veywatch_house_hd", "grave_hd",
+                "marble_wall_hd", "wood_fence_hd",
+                "corruption_crystal_hd",
             };
             SpriteRenderer[] renderers =
                 UnityEngine.Object.FindObjectsByType<SpriteRenderer>(

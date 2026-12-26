@@ -82,9 +82,9 @@ namespace Eclipsia.Data
             ExpectProp(failures, west, "wagon_graves", "prop_wagon");
             ExpectProp(failures, west, "well_briarford", "prop_well");
             ExpectProp(failures, west, "bush_briarford_gate", "prop_bush");
-            ExpectProp(failures, west, "marker_alba", "prop_marker_villager");
-            ExpectProp(failures, west, "marker_vey", "prop_marker_villager");
-            ExpectProp(failures, west, "marker_tomas", "prop_marker_villager");
+            ExpectProp(failures, west, "marker_alba", "cast_alba");
+            ExpectProp(failures, west, "marker_vey", "cast_vey");
+            ExpectProp(failures, west, "marker_tomas", "cast_tomas");
             ExpectProp(failures, west, "marker_nia", "cast_nia");
             ExpectProp(failures, west, "marker_maren", "cast_maren");
             ExpectProp(failures, west, "pool_corruption_a",
@@ -134,12 +134,62 @@ namespace Eclipsia.Data
                     == "tile_road")
                 failures.Add("Briarford plaza overridden by road ribbon");
 
+            // Depth pass: NO checkerboard. In every zone the share
+            // of adjacent tile pairs with different materials must
+            // stay patch-like (<45%; parity checker = 100%), and
+            // transition tiles must appear in natural zones.
+            string[] zones = { "crater", "approach", "sanctuary",
+                "clearing", "banner_road", "briarford", "millow",
+                "veywatch", "aldenmere_approach", "graves",
+                "corruption_front", "west_wilds" };
+            for (int zi = 0; zi < zones.Length; zi++)
+            {
+                int diff = 0, pairs = 0;
+                for (int gx = -40; gx < 40; gx++)
+                for (int gy = -40; gy < 40; gy++)
+                {
+                    // Grass a/b/c/d + field are one material family
+                    // (shared mean value, hash variant only).
+                    string a = TileFamily(PlaceholderVisualMap
+                        .TileKeyFor(zones[zi], gx, gy));
+                    if (a != TileFamily(PlaceholderVisualMap
+                            .TileKeyFor(zones[zi], gx + 1, gy))) diff++;
+                    if (a != TileFamily(PlaceholderVisualMap
+                            .TileKeyFor(zones[zi], gx, gy + 1))) diff++;
+                    pairs += 2;
+                }
+                if (diff > pairs * 0.45f)
+                    failures.Add("zone " + zones[zi]
+                        + " ground reads as checkerboard: "
+                        + diff + "/" + pairs + " adjacent pairs differ");
+            }
+            ExpectTileSeen(failures, "west_wilds",
+                "tile_grass_dirt_edge");
+            ExpectTileSeen(failures, "briarford", "tile_stone");
+            // Road shoulders: worn dirt between stone core and field.
+            bool shoulder = false;
+            for (int gy = -20; gy < 20 && !shoulder; gy++)
+                shoulder = PlaceholderVisualMap.TileKeyFor(
+                    "banner_road", 43f, gy) == "tile_dirt_path";
+            if (!shoulder)
+                failures.Add("road shoulder dirt edge missing");
+
             // Determinism (streaming seams must agree).
             if (PlaceholderVisualMap.TileKeyFor("millow", -42f, -30f) !=
                 PlaceholderVisualMap.TileKeyFor("millow", -42f, -30f))
                 failures.Add("tile choice not deterministic");
 
             return failures;
+        }
+
+        private static string TileFamily(string key)
+        {
+            return key != null && (key.StartsWith("tile_grass")
+                    && key != "tile_grass_dirt_edge"
+                    && key != "tile_grass_road_edge"
+                    && key != "tile_grass_corruption_edge"
+                    || key == "tile_field")
+                ? "grass" : key;
         }
 
         private static void CheckCoverage(List<string> failures,

@@ -160,13 +160,9 @@ for g in re.findall(r"guid: ([0-9a-f]{32})", scene):
     if set(g) != {"0"}:
         check(g in guids, f"scene GUID resolves to {guids.get(g, 'MISSING')}")
 
-def balance(text):
-    text = re.sub(r'//[^\n]*', '', text)
-    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
-    text = re.sub(r'"(?:\\.|[^"\\])*"', '""', text)
-    text = re.sub(r"'(?:\\.|[^'\\])'", "''", text)
-    return (text.count('{') - text.count('}'), text.count('(') - text.count(')'),
-            text.count('[') - text.count(']'))
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validator_common import csharp_balance as balance  # string/comment-aware (QC-09)
 
 for cs in sorted(ROOT.glob("Assets/**/*.cs")):
     check(balance(cs.read_text()) == (0, 0, 0), f"C# balance {cs.relative_to(ROOT)}")

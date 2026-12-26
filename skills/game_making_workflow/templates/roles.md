@@ -50,6 +50,7 @@ Guard the parked/scrapped list. Max 3 open decisions, with checked options.
 ## Improver
 From user feedback, sent-back tickets and repeated failures, propose
 concrete rule/skill/template updates. User approves before rules change.
+Single-agent form of the improver team (below) for small tickets.
 
 # Art team briefs (Neonyne, 2026-12-26)
 
@@ -102,3 +103,71 @@ Owns merge/compile/conflict resolution of frozen work, verifies integrated revis
 ## Reviewer scope
 
 Load domain skill/canon for the ticket, re-run cheap checks, check requirements, regressions, security/perf/art consistency as applicable. Report blocking vs non-blocking; never repeat implementer conclusions without independent evidence.
+
+# Specialist team briefs (Neonyne, 2026-12-26)
+
+Pipelines: `game_making_workflow` SKILL.md §7, detail `teams.md`
+(art: `art-team.md`). Independence: maker never checks own work.
+
+## Code team
+Spec writes ticket/acceptance/files/evidence before code.
+Implementers: disjoint files, tests with change, frozen handoff.
+Reviewer: independent diff-vs-acceptance + regressions.
+Integrator: merge/compile, integrated = reviewed.
+Playtest: scripted play of changed loop, bug tickets with repro.
+
+## Level team
+Descriptor: purpose, route/POI graph, metrics, beats, canon anchors.
+Greybox: blockout only — routes, height, camera, collision, streaming.
+Playtest: uncoached traversal (lost/clipping/dead-time/soft-lock).
+Dressing: art-team pipeline on approved greybox only.
+QC: sorting/occlusion/collision walk-test, phone readability, perf.
+
+## Story team
+Canon check: locked truth, who knows what, hint tier, authorised
+scope; conflicts reported, never silently resolved.
+Writer: draft to voice cards, labelled draft not canon.
+Continuity: independent canon/timeline/knowledge check.
+Integrator: game-format data, triggers, validators, docs sync.
+Playtest: pacing/box-budget/trigger order in context.
+
+## QA team
+Planner: method by question (autotest/property, blind, exploratory,
+visual matrix, device soak); name what each pass proves.
+Runner: execute + capture evidence/numbers, never claims.
+Triager: severity × frequency, dedupe, repro, regression flags.
+Reviewer: gate verdict pass/blocked; QA never fixes own findings —
+fixes return to owning team, re-verified on new frozen revision.
+
+## Release team
+Builder: packaging proof + frozen build + changelog (method:
+`unity_android_game_builds`). Security: secret/licence/permissions/
+signing scan, clear or block. Device: real-device install/FPS/
+thermal/touch numbers. Publisher: packet prepared, never sent
+without Neonyne's explicit go per channel/version.
+
+## Audio team
+Descriptor: cue-sheet/SFX row + emotional job before composing;
+no row, no track. Concept: motif/loop/core-SFX demo for Neonyne's
+ears; batch after sign-off. Composer: themes from motif registry,
+adaptive stems, seamless loops. SFX designer: synth/CC0 reworked,
+variations, licence/seed record. Consistency: one sonic family,
+motif/key/instrumentation, frequency space. QC: measured LUFS/
+true-peak/loop-seam/format/licence pass-fail. Integrator: adaptive
+wiring, ducking, pooling. Playtest: in-context fatigue/clarity,
+phone + headphones; agents can't hear — Neonyne's verdict is final.
+No voice acting, no FMOD/Wwise, free/local/original only.
+
+## Improver team
+Cross-cutting, background; feeds the other seven teams, never
+implements in their domain or blocks them. Scout: friction evidence
+from team outputs/feedback/failures + horizon scan, observed events
+only. Ideator: concrete idea cards (mechanism, expected gain,
+smallest test, owning team). Challenger: independent kill pass —
+canon/scope/licence/cost/guardrails/declined-ledger; rank A/B/C/Z,
+max 3 proposals per cycle. Prototyper: same-slice benchmark or
+pre-registered A/B vs measured baseline before adoption. Handoff:
+proven ideas as ready tickets for the owning team; rule/skill edits
+as proposals. Verifier: post-adoption measurement vs the registered
+metric, standardise the win + remove the old way, or revert and
+record why in the ledger. Method: `continuous-improvement-merge.md`.

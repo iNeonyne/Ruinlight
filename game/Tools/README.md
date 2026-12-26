@@ -9,7 +9,8 @@ pass ≠ runtime ≠ visual ≠ device.
 
 ```sh
 cd ~/workspace/Eclipsia/Tools
-python3 run_validators.py            # all four validators, exit 1 on any FAIL
+python3 run_validators.py            # four greybox validators, exit 1 on any FAIL
+python3 run_validators.py --all      # + dialogue/difficulty/gate1a/level-walk/shrine/west-map/west-placeholder (one-command gate, QC-09)
 python3 validate_greybox.py          # each validator also runs alone
 python3 validate_collision_sorting.py
 python3 validate_camera.py

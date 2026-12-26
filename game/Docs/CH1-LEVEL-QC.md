@@ -175,6 +175,15 @@ validator trains agents to ignore it.
 Fix: make the balance check string/comment-aware or allowlist those two
 files with a reason; add the other validators to `run_validators.py` so
 one command is the gate.
+**FIXED (Improver, 2026-12-26):** `validator_common.csharp_balance` is a
+single-pass scanner (comments, regular/verbatim/interpolated/raw strings,
+char literals) used by `validate_gate1a_geometry.py` — all 140 C# files
+balance, gate1a validator ALL PASS; negative tests in
+`Tools/test_validators.py` prove unbalanced code still fails.
+`run_validators.py --all` runs the greybox validators plus dialogue,
+difficulty, gate1a geometry, level-walk, shrine, west-map and
+west-placeholder as subprocesses (12 total incl. audio, verified
+2026-12-26), exit 1 on any FAIL.
 
 ## Checked and clean (no action)
 
@@ -252,3 +261,63 @@ one command is the gate.
   decision), QC-09 (validator suite). Evidence: validate_west_map.py
   ALL PASS, run_self_tests.sh 20/20, placeholder/dialogue/difficulty
   validators PASS. Static/BFS only — uncoached playtest still owed.
+
+## Level walk-test audit (LEVEL team, 2026-12-26, HD props integrated)
+
+Skills: `level_design`, `eclipsia_game_dev`, `game_making_workflow`
+teams.md (Level team: Descriptor/Greybox/Playtest/Dressing/QC).
+Static/BFS + real Unity screenshot evidence only; no publish, no
+device verdict, uncoached playtest still owed.
+
+Validators: `validate_west_map.py` ALL PASS (328 props, 13 zones,
+17 POIs; spine 7s/6s, sanctuary->Briarford 13s, meaningful-POI
+longest leg ~10s, dead-time p90 ~8s / max ~15s vs ~30s / p90<=45s
+targets; vista sealed pre-boss, city gate unbypassable, drop return
+loop, 5 encounter packs threat 8-9 separated beyond combined aggro).
+`run_validators.py` PASS 65/65, `run_self_tests.sh` 20/20.
+
+Coverage hole found: `validate_collision_sorting.py` /
+`validate_camera.py` only probe the old 15-prop `greybox.json`, not
+the authored West data — the HD integration had no walk-test. New
+`Tools/validate_level_walk.py` (10/10 PASS) probes the real
+Gate1ALevel+WestMapLevel data. It caught three bugs, all fixed:
+
+1. **Sorting (clipping/occlusion):** props sorted by front
+   (min x+y) footprint corner, so Elyra against a house/shrine/stall
+   front face drew BEHIND it until ~half the footprint width away
+   (house SE face: 1.15u retreat). Every tall kind failed the face
+   probe. Fix: footprint-centre sorting in `GreyboxLevelBuilder`
+   (props + wall segments), `IsoMath` doc corrected. Face probe now
+   passes for all 197 tall props (SE/SW in front, NE/NW behind).
+2. **Elyra band sorting:** her sprite sorted at height band 0
+   always, drawing in front of band-1 sanctuary / band-2 clearing
+   props she stood behind. Fix: sort with `HeightUnits`.
+3. **LOS occlusion:** occluder kinds omitted house/tree/wagon/well/
+   stall — enemies saw/struck through HD houses/trees. Fix: added
+   to `LevelLineOfSight.IsOccluderKind` (banner/signpost/bush/grave/
+   pool/marker stay thin/soft by design).
+
+HD footprint vs visual (alpha-measured): shrine/wagon/stall/well/
+house/bush base widths 0.54-0.77x footprint iso width (foot box
+slightly generous, no walk-through); tree/dead-tree/signpost bases
+wider (roots/board, trunk/post foot box by design). Dead-tree
+authored height aligned 3.0 -> 3.6u = HD declared height. Sanctuary
+interact reach from front face 1.15u vs 3.08u reach; boss arena
+93% free floor, 4 pillars, stair-crest read before aggro (QC-04).
+
+Unity screenshot proof (real captures, 2400x1080, candidate art):
+`~/workspace/your_files/ch1-level-walk/unity-housefront.png`
+(Elyra in front of HD house front face — sorting fix visible),
+`unity-boss.png` (clearing arena), `unity-shrine.png` (sanctuary).
+
+Open / not fixed here: corruption-pool HD visual is ~2x its
+footprint diamond (purple diamond peeks SW in boss shot; pools are
+non-blocking so no invisible wall, but hazard read mismatches —
+art/builder team owns pool scale); West outside the opening is
+flat band-0 (depth from HD props/shadows only, Briarford terrace
+deferred); ground checker reads strong/flat in Briarford/sanctuary;
+wall/fence segment gaps visible; QC-05 streaming hitch + QC-08 map
+size + uncoached playtest still open. Parallel teams were editing
+`GreyboxLevelBuilder`/`ProductionArt` during this audit (compile
+briefly broken by their mid-refactor, then green; centre-sort fix
+verified present after their refactor).

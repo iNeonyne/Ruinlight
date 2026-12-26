@@ -65,5 +65,23 @@ yet. Difficulty presets (Story/Standard/Hard/Custom) are wired as a
 proposal but **still open, pending Neonyne** — not canon; default
 Standard, no settings UI yet (selection restores from save).
 
+Chapter 1 spine (CODE ticket, 2026-12-26): wake (`game_start` at boot)
+-> first fight (`first_combat` on first enemy Alert/Combat, never at
+boot, never after meet/naming) -> meet Nia/Maren (sanctuary entry,
+queued before resonance so a shrine-side restore cannot reorder it)
+-> sanctuary/Dawnbrand resonance -> naming -> remnant intro/outro ->
+Alba first meal -> close (AlbaInteraction gate + chain). Boot recovery
+re-queues meet/sanctuary/naming/outro when world state proves them but
+the seen flag never landed (quit mid-scene; resonance/boss autosaves
+precede their scenes); meal/close recover at Alba. Shipped
+`Resources/Dialogue/chapter1.json.txt` is byte-identical to inklecate
+output from `chapter1.ink` (md5 `0e6be397…`, checked 2026-12-26).
+`[ran 2026-12-26: Roslyn compile 8/8, self-tests 20/20 ALL GREEN,
+validators 65/65, validate_dialogue 14/14, validate_west_map ALL PASS,
+Unity batchmode screenshot exit 0 (edit-mode proof staging, not play;
+~/workspace/your_files/ch1-code-spine/unity-spawn.png), EditMode 27/27]`.
+Still unproven: PlayMode/device playthrough of the full spine, POCO
+120 FPS/thermal, production cast/enemy/boss art. Gate 1A not passed.
+
 No APK/publish from this ticket. Android packaging proof is a separate
 milestone step requiring Neonyne's go.

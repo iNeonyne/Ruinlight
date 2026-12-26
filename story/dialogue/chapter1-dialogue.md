@@ -127,7 +127,7 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **MAREN:** Remnants. They heard the light too, or the— either way, behind the shrine, Nia.
 
-**ELYRA:** Behind me is better. I can see her there.
+**ELYRA:** Behind me is better. Nothing reaches her there.
 
 
 ## ch1_naming
@@ -209,7 +209,7 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **NIA:** Elyra. Just Elyra. She picked it up today.
 
-**ALBA:** Just Elyra is plenty. Between the miller and old Tam.
+**ALBA:** Just Elyra is plenty. Between the miller and the midwife.
 
 **ELYRA:** I am in a book. With ordinary names.
 
@@ -238,4 +238,4 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **NIA:** Night, Elyra. Breakfast is not optional.
 
-*Outside, the sanctuary light is still lit.*
+*Far behind them, the sanctuary light is still lit.*

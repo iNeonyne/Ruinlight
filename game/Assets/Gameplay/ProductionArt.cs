@@ -206,6 +206,58 @@ namespace Eclipsia.Gameplay
             { "prop_house_briarford", new HdPropSpec {
                 File = "briarford_house_hd",
                 HeightAbovePivotPx = 496f, WorldHeightUnits = 4.0f } },
+            // HD advance batch (QC-REPORT-V2 PASS candidates, integrated
+            // 2026-12-26; candidate not final, verdict/device pending):
+            // banner 502px/2.6u=193, column 502/3.0=167, gate 500/3.2=156
+            // (coordinator scale-table height vs authored 2.6-3.0 gate
+            // props; QC landmark suggestion was 4.0), rubble 312/1.4=223,
+            // pool 376/1.9=198 ground decal (builder footprint-fits it).
+            // All densities in 110-240 band, semi-alpha 0, palette
+            // measured (banner/rubble bright-red muted to 0% >budget).
+            { "prop_banner", new HdPropSpec { File = "navy_banner_hd",
+                HeightAbovePivotPx = 502f, WorldHeightUnits = 2.6f } },
+            { "prop_column", new HdPropSpec { File = "marble_column_hd",
+                HeightAbovePivotPx = 502f, WorldHeightUnits = 3.0f } },
+            { "prop_gate_marble", new HdPropSpec { File = "marble_gate_hd",
+                HeightAbovePivotPx = 500f, WorldHeightUnits = 3.2f } },
+            { "prop_rubble", new HdPropSpec {
+                File = "battlefield_rubble_hd",
+                HeightAbovePivotPx = 312f, WorldHeightUnits = 1.4f } },
+            { "prop_corruption_pool", new HdPropSpec {
+                File = "corruption_pool_hd",
+                HeightAbovePivotPx = 376f, WorldHeightUnits = 1.9f } },
+            // NO-PLACEHOLDERS pass (2026-12-26): remaining reachable
+            // PPU48 rejected env replaced by HD candidates (candidate,
+            // not final, verdict/device pending). Wall/fence _ne are
+            // mirrored segments for NE-running runs.
+            { "prop_grave", new HdPropSpec { File = "grave_hd",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.15f } },
+            { "prop_house_millow", new HdPropSpec {
+                File = "millow_house_hd",
+                HeightAbovePivotPx = 380f, WorldHeightUnits = 3.6f } },
+            { "prop_house_veywatch", new HdPropSpec {
+                File = "veywatch_house_hd",
+                HeightAbovePivotPx = 458f, WorldHeightUnits = 4.3f } },
+            { "prop_wall_marble", new HdPropSpec {
+                File = "marble_wall_hd",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_wall_marble_ne", new HdPropSpec {
+                File = "marble_wall_hd_ne",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            { "prop_fence_wood", new HdPropSpec {
+                File = "wood_fence_hd",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_fence_wood_ne", new HdPropSpec {
+                File = "wood_fence_hd_ne",
+                HeightAbovePivotPx = 223f, WorldHeightUnits = 1.05f } },
+            { "prop_crystal_corruption", new HdPropSpec {
+                File = "corruption_crystal_hd",
+                HeightAbovePivotPx = 302f, WorldHeightUnits = 1.55f } },
+            // Grass pass: HD tuft (256x256, foot pivot) for authored
+            // tuft props; tile blades carry the field read meanwhile.
+            { "prop_grass_tuft", new HdPropSpec {
+                File = "grass_tuft_hd",
+                HeightAbovePivotPx = 231f, WorldHeightUnits = 0.55f } },
         };
         private static readonly Dictionary<string, Sprite> _hdProps =
             new Dictionary<string, Sprite>();
@@ -279,6 +331,11 @@ namespace Eclipsia.Gameplay
             { "tile_crater", new Vector2(0.5f, 0.5f) },
             { "tile_grass", new Vector2(0.5f, 0.5f) },
             { "tile_grass_b", new Vector2(0.5f, 0.5f) },
+            { "tile_grass_c", new Vector2(0.5f, 0.5f) },
+            { "tile_grass_d", new Vector2(0.5f, 0.5f) },
+            { "tile_grass_dirt_edge", new Vector2(0.5f, 0.5f) },
+            { "tile_grass_road_edge", new Vector2(0.5f, 0.5f) },
+            { "tile_grass_corruption_edge", new Vector2(0.5f, 0.5f) },
             { "tile_road", new Vector2(0.5f, 0.5f) },
             { "tile_sanctuary_floor", new Vector2(0.5f, 0.5f) },
             { "tile_sanctuary_floor_b", new Vector2(0.5f, 0.5f) },
@@ -325,11 +382,59 @@ namespace Eclipsia.Gameplay
         /// (tile_*/prop_* incl. _b and _ne variants), native PPU48,
         /// authored pivot. Null if not a production key / missing file
         /// (caller falls back to placeholder, never grey-by-accident).</summary>
+        // HD tiles (maker-c-v2 PASS 15/18, PPU128, 256x128 = 2x1u,
+        // same world size as 96x48@48; centre pivot). Keys without an
+        // HD material (crater/graves) keep the PPU48 candidate tile.
+        private static readonly Dictionary<string, string> HdTiles =
+            new Dictionary<string, string>
+        {
+            { "tile_grass", "tile_hd_grass_a" },
+            { "tile_grass_b", "tile_hd_grass_b" },
+            { "tile_grass_c", "tile_hd_grass_c" },
+            { "tile_grass_d", "tile_hd_grass_d" },
+            { "tile_grass_dirt_edge", "tile_hd_transition_grass_dirt" },
+            { "tile_grass_road_edge", "tile_hd_transition_grass_road" },
+            { "tile_grass_corruption_edge",
+                "tile_hd_transition_grass_corruption" },
+            { "tile_field", "tile_hd_grass_field" },
+            { "tile_stone", "tile_hd_stone_road_a" },
+            { "tile_stone_b", "tile_hd_stone_road_b" },
+            { "tile_road", "tile_hd_stone_road_b" },
+            { "tile_village_plaza", "tile_hd_marble_plaza_b" },
+            { "tile_sanctuary_floor", "tile_hd_marble_plaza_a" },
+            { "tile_sanctuary_floor_b", "tile_hd_marble_plaza_b" },
+            { "tile_dirt_path", "tile_hd_dirt_a" },
+            { "tile_dirt_path_b", "tile_hd_dirt_b" },
+            { "tile_corruption_ground", "tile_hd_corruption_a" },
+            { "tile_crater", "tile_hd_crater" },
+            { "tile_graves_ground", "tile_hd_graves" },
+        };
+
         public static Sprite Environment(string key)
         {
             Vector2 pivot;
             if (key == null || !EnvPivots.TryGetValue(key, out pivot))
                 return null;
+            string hdTile;
+            if (HdTiles.TryGetValue(key, out hdTile))
+            {
+                Sprite hdCached;
+                if (_env.TryGetValue(key, out hdCached)) return hdCached;
+                var hdTex = Resources.Load<Texture2D>(
+                    "Production/" + hdTile);
+                Sprite hdSprite = null;
+                if (hdTex != null)
+                {
+                    hdTex.filterMode = FilterMode.Point;
+                    hdSprite = Sprite.Create(hdTex,
+                        new Rect(0, 0, hdTex.width, hdTex.height),
+                        new Vector2(0.5f, 0.5f), 128f);
+                }
+                else Debug.LogError("[CANDIDATE] HD tile MISSING: "
+                    + hdTile + " (" + key + ")");
+                _env[key] = hdSprite;
+                return hdSprite;
+            }
             Sprite cached;
             if (_env.TryGetValue(key, out cached)) return cached;
             var tex = Resources.Load<Texture2D>(
@@ -347,7 +452,8 @@ namespace Eclipsia.Gameplay
         }
 
         // ---- VFX sheets sliced by ch1-vfx.json grid ----
-        // NOT FINAL: VFX re-QC FAIL (all sets), fix agent running;
+        // VFX re-authored 2026-12-26 (dawnbrand/slash/heal/telegraph/boss
+        // ground-plane, clipped, plum-outlined); candidate, re-QC pending.
         // structure wired so fixed sheets drop in unchanged.
         // Row 0 is the TOP row in the JSON/preview; Unity texture rects
         // are bottom-origin, so rect y = height-(row+1)*cellH.
@@ -430,6 +536,121 @@ namespace Eclipsia.Gameplay
             if (progress >= 0.70f) return 2;
             if (progress >= 0.40f) return 1;
             return 0;
+        }
+
+        // ---- HD characters (NO-PLACEHOLDERS pass 2026-12-26) ----
+        // Cast/enemies/boss detailed-pixel candidates in Elyra v3
+        // style family (dark plum outline, chunky clusters), PPU128,
+        // foot pivot (0.5,0.02), one declared world height per key.
+        // Frames: 0 idle, 1 idle-breath, 2 attack lean (enemies/boss).
+        // Candidate, not final: single south-facing pose set, no
+        // 8-direction sheets yet; missing file = loud error, NO
+        // placeholder fallback.
+        private sealed class CharSpec
+        {
+            public string File; public float AbovePx; public float WorldH;
+        }
+        private static readonly Dictionary<string, CharSpec> Characters =
+            new Dictionary<string, CharSpec>
+        {
+            { "cast_nia", new CharSpec { File = "nia_hd", AbovePx = 262f, WorldH = 1.30f } },
+            { "cast_maren", new CharSpec { File = "maren_hd", AbovePx = 302f, WorldH = 1.55f } },
+            { "cast_alba", new CharSpec { File = "alba_hd", AbovePx = 292f, WorldH = 1.45f } },
+            { "cast_vey", new CharSpec { File = "vey_hd", AbovePx = 302f, WorldH = 1.55f } },
+            { "cast_tomas", new CharSpec { File = "tomas_hd", AbovePx = 302f, WorldH = 1.55f } },
+            { "enemy_frontline", new CharSpec { File = "enemy_frontline_hd", AbovePx = 302f, WorldH = 1.55f } },
+            { "enemy_rusher", new CharSpec { File = "enemy_rusher_hd", AbovePx = 292f, WorldH = 1.50f } },
+            { "enemy_swarm", new CharSpec { File = "enemy_swarm_hd", AbovePx = 174f, WorldH = 0.85f } },
+            { "enemy_shield", new CharSpec { File = "enemy_shield_hd", AbovePx = 321f, WorldH = 1.70f } },
+            { "boss_remnant", new CharSpec { File = "boss_remnant_hd", AbovePx = 458f, WorldH = 3.10f } },
+        };
+        private static readonly Dictionary<string, Sprite> _chars =
+            new Dictionary<string, Sprite>();
+        public static bool IsCharacterKey(string key)
+        {
+            return key != null && Characters.ContainsKey(key);
+        }
+        public static Vector3 CharacterScale(string key)
+        {
+            CharSpec s;
+            if (key == null || !Characters.TryGetValue(key, out s))
+                return Vector3.one;
+            float sc = s.WorldH / (s.AbovePx / 128f);
+            return new Vector3(sc, sc, 1f);
+        }
+        public static Sprite Character(string key, int frame)
+        {
+            CharSpec s;
+            if (key == null || !Characters.TryGetValue(key, out s))
+                return null;
+            string suffix = frame == 2 ? "_attack"
+                : frame == 1 ? "_idle" : "";
+            string cacheKey = key + suffix;
+            Sprite cached;
+            if (_chars.TryGetValue(cacheKey, out cached)) return cached;
+            var tex = Resources.Load<Texture2D>(
+                "Production/" + s.File + suffix);
+            Sprite sprite = null;
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                sprite = Sprite.Create(tex,
+                    new Rect(0, 0, tex.width, tex.height),
+                    new Vector2(0.5f, 0.02f), 128f);
+            }
+            else Debug.LogError("[CANDIDATE] HD character MISSING: "
+                + s.File + suffix + " - no placeholder fallback");
+            _chars[cacheKey] = sprite;
+            return sprite;
+        }
+
+        // ---- Crystal form weapons + depth layers + cliff texture ----
+        private static readonly Dictionary<string, Sprite> _misc =
+            new Dictionary<string, Sprite>();
+        private static Sprite MiscSprite(string file, Vector2 pivot)
+        {
+            Sprite cached;
+            if (_misc.TryGetValue(file, out cached)) return cached;
+            var tex = Resources.Load<Texture2D>("Production/" + file);
+            Sprite sprite = null;
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                sprite = Sprite.Create(tex,
+                    new Rect(0, 0, tex.width, tex.height), pivot, 128f);
+            }
+            else Debug.LogError("[CANDIDATE] HD sprite MISSING: " + file
+                + " - no placeholder fallback");
+            _misc[file] = sprite;
+            return sprite;
+        }
+        /// <summary>White-crystal form weapon (dual/sword/scythe).</summary>
+        public static Sprite FormWeapon(string form)
+        {
+            string file = form == "sword" ? "form_sword_hd"
+                : form == "scythe" ? "form_scythe_hd"
+                : "form_dual_blades_hd";
+            return MiscSprite(file, new Vector2(0.5f, 0.5f));
+        }
+        public static Sprite DepthSkyline()
+        { return MiscSprite("depth_skyline_hd", new Vector2(0.5f, 0f)); }
+        public static Sprite DepthForeground()
+        { return MiscSprite("depth_foreground_hd", new Vector2(0.5f, 1f)); }
+        private static Texture2D _cliffTex;
+        public static Texture2D CliffTexture()
+        {
+            if (_cliffTex == null)
+            {
+                _cliffTex = Resources.Load<Texture2D>(
+                    "Production/cliff_strata_hd");
+                if (_cliffTex != null)
+                {
+                    _cliffTex.filterMode = FilterMode.Point;
+                    _cliffTex.wrapMode = TextureWrapMode.Repeat;
+                }
+                else Debug.LogError("[CANDIDATE] cliff texture MISSING");
+            }
+            return _cliffTex;
         }
 
         // ---- UI textures (OnGUI DrawTexture; visuals only) ----

@@ -145,6 +145,7 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("CellPartitionSelfTests", CellPartitionSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("PerformanceSelfTests", PerformanceSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AddressableCellLoaderSelfTests", AddressableCellLoaderSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("GameFeelSelfTests", GameFeelSelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)
@@ -186,8 +187,8 @@ $(find Assets/Gameplay -name '*.cs' \
     ! -name SanctuaryZone.cs ! -name StreamingDirector.cs ! -name WestCellLoader.cs \
     ! -name AddressablesCellSceneBackend.cs ! -name ComponentPool.cs \
     ! -name PooledNodes.cs ! -name PerfMarkers.cs \
-    ! -name PlaceholderArt.cs ! -name ProductionArt.cs \
-    ! -name ShrineStateView.cs ! -name ProductionAudio.cs \
+    ! -name PlaceholderArt.cs ! -name ProductionArt.cs ! -name ArtSweepArt.cs \
+    ! -name ShrineStateView.cs ! -name CastIdleView.cs ! -name ProductionAudio.cs \
     ! -name PoolStateEqualitySelfTest.cs | sort)
 Assets/Presentation/HUD/HudLayout.cs
 Assets/Presentation/HUD/HudState.cs

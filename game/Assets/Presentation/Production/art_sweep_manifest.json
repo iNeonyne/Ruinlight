@@ -1,0 +1,1802 @@
+{
+ "alba_table_hd": {
+  "file": "alba_table_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   397,
+   322
+  ],
+  "worldHeightUnits": 1.55,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 301.6,
+  "effectiveDensityPxPerUnit": 194.6,
+  "semiAlphaPx": 0,
+  "uniqueColours": 191,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.03
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_bench_hd": {
+  "file": "alba_bench_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   377,
+   242
+  ],
+  "worldHeightUnits": 1.05,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 223.2,
+  "effectiveDensityPxPerUnit": 212.5,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_hearth_hd": {
+  "file": "alba_hearth_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   413,
+   442
+  ],
+  "worldHeightUnits": 2.45,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 171.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 2.594
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_bed_hd": {
+  "file": "alba_bed_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   388,
+   362
+  ],
+  "worldHeightUnits": 1.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 194.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_register_desk_hd": {
+  "file": "alba_register_desk_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   357,
+   362
+  ],
+  "worldHeightUnits": 1.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 194.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_door_closed_hd": {
+  "file": "alba_door_closed_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   246,
+   442
+  ],
+  "worldHeightUnits": 2.35,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 178.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.034
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_door_open_hd": {
+  "file": "alba_door_open_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   258,
+   442
+  ],
+  "worldHeightUnits": 2.35,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 178.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.028
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_shelves_hd": {
+  "file": "alba_shelves_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   333,
+   442
+  ],
+  "worldHeightUnits": 2.35,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 178.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.009
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "navy_banner_torn_hd": {
+  "file": "navy_banner_torn_hd.png",
+  "category": "Environment/RouteGuidance",
+  "size": [
+   391,
+   482
+  ],
+  "worldHeightUnits": 2.6,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 458.4,
+  "effectiveDensityPxPerUnit": 176.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 53.664
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "marble_column_broken_hd": {
+  "file": "marble_column_broken_hd.png",
+  "category": "Environment/MarbleRuins",
+  "size": [
+   404,
+   402
+  ],
+  "worldHeightUnits": 2.2,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 380.0,
+  "effectiveDensityPxPerUnit": 172.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.09
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "grave_variant_a_hd": {
+  "file": "grave_variant_a_hd.png",
+  "category": "Environment/Graves",
+  "size": [
+   324,
+   322
+  ],
+  "worldHeightUnits": 1.7,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 301.6,
+  "effectiveDensityPxPerUnit": 177.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.04
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "memorial_slab_hd": {
+  "file": "memorial_slab_hd.png",
+  "category": "Environment/Graves",
+  "size": [
+   338,
+   442
+  ],
+  "worldHeightUnits": 2.4,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 174.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.043
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "hero_helmet_hd": {
+  "file": "hero_helmet_hd.png",
+  "category": "Environment/WarRemains",
+  "size": [
+   220,
+   282
+  ],
+  "worldHeightUnits": 1.45,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 262.4,
+  "effectiveDensityPxPerUnit": 180.9,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.142
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "war_shield_sword_hd": {
+  "file": "war_shield_sword_hd.png",
+  "category": "Environment/WarRemains",
+  "size": [
+   309,
+   302
+  ],
+  "worldHeightUnits": 1.55,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 282.0,
+  "effectiveDensityPxPerUnit": 181.9,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 9.477
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "grass_tuft_hd": {
+  "file": "grass_tuft_hd.png",
+  "category": "Environment/Vegetation",
+  "size": [
+   287,
+   262
+  ],
+  "worldHeightUnits": 1.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 242.8,
+  "effectiveDensityPxPerUnit": 186.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "herb_bundle_hd": {
+  "file": "herb_bundle_hd.png",
+  "category": "Environment/Vegetation",
+  "size": [
+   201,
+   302
+  ],
+  "worldHeightUnits": 1.55,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 282.0,
+  "effectiveDensityPxPerUnit": 181.9,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "orchard_tree_hd": {
+  "file": "orchard_tree_hd.png",
+  "category": "Environment/Vegetation",
+  "size": [
+   485,
+   482
+  ],
+  "worldHeightUnits": 2.9,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 458.4,
+  "effectiveDensityPxPerUnit": 158.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.625
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ford_stones_hd": {
+  "file": "ford_stones_hd.png",
+  "category": "Environment/TilesRoad",
+  "size": [
+   441,
+   262
+  ],
+  "worldHeightUnits": 1.35,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 242.8,
+  "effectiveDensityPxPerUnit": 179.8,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 4.37
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "mile_shrine_hd": {
+  "file": "mile_shrine_hd.png",
+  "category": "Environment/RouteGuidance",
+  "size": [
+   468,
+   362
+  ],
+  "worldHeightUnits": 1.95,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 174.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.064
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "navy_banner_hung_hd": {
+  "file": "navy_banner_hung_hd.png",
+  "category": "Environment/RouteGuidance",
+  "size": [
+   302,
+   422
+  ],
+  "worldHeightUnits": 2.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 399.6,
+  "effectiveDensityPxPerUnit": 173.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 42.185
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "briarford_house_b_hd": {
+  "file": "briarford_house_b_hd.png",
+  "category": "Environment/Briarford",
+  "size": [
+   504,
+   482
+  ],
+  "worldHeightUnits": 3.4,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 458.4,
+  "effectiveDensityPxPerUnit": 134.8,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_house_hd": {
+  "file": "alba_house_hd.png",
+  "category": "Environment/Briarford",
+  "size": [
+   545,
+   482
+  ],
+  "worldHeightUnits": 3.4,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 458.4,
+  "effectiveDensityPxPerUnit": 134.8,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.04
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "crates_barrels_hd": {
+  "file": "crates_barrels_hd.png",
+  "category": "Environment/Briarford",
+  "size": [
+   373,
+   342
+  ],
+  "worldHeightUnits": 1.85,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 321.2,
+  "effectiveDensityPxPerUnit": 173.6,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.011
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "village_shrine_hd": {
+  "file": "village_shrine_hd.png",
+  "category": "Environment/Briarford",
+  "size": [
+   327,
+   442
+  ],
+  "worldHeightUnits": 2.45,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 171.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.047
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "millow_mill_hd": {
+  "file": "millow_mill_hd.png",
+  "category": "Environment/Millow",
+  "size": [
+   476,
+   502
+  ],
+  "worldHeightUnits": 3.6,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 478.0,
+  "effectiveDensityPxPerUnit": 132.8,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.037
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "millow_silo_hd": {
+  "file": "millow_silo_hd.png",
+  "category": "Environment/Millow",
+  "size": [
+   339,
+   502
+  ],
+  "worldHeightUnits": 3.6,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 478.0,
+  "effectiveDensityPxPerUnit": 132.8,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.043
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "veywatch_palisade_hd": {
+  "file": "veywatch_palisade_hd.png",
+  "category": "Environment/VeywatchApproach",
+  "size": [
+   403,
+   382
+  ],
+  "worldHeightUnits": 2.1,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 360.4,
+  "effectiveDensityPxPerUnit": 171.6,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "veywatch_tower_hd": {
+  "file": "veywatch_tower_hd.png",
+  "category": "Environment/VeywatchApproach",
+  "size": [
+   361,
+   522
+  ],
+  "worldHeightUnits": 3.9,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 497.6,
+  "effectiveDensityPxPerUnit": 127.6,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 2.676
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "terrace_stairs_hd": {
+  "file": "terrace_stairs_hd.png",
+  "category": "Environment/SanctuaryTerrace",
+  "size": [
+   403,
+   442
+  ],
+  "worldHeightUnits": 2.45,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 171.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "terrace_balustrade_broken_hd": {
+  "file": "terrace_balustrade_broken_hd.png",
+  "category": "Environment/SanctuaryTerrace",
+  "size": [
+   314,
+   322
+  ],
+  "worldHeightUnits": 1.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 301.6,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "terrace_wall_corner_hd": {
+  "file": "terrace_wall_corner_hd.png",
+  "category": "Environment/SanctuaryTerrace",
+  "size": [
+   431,
+   362
+  ],
+  "worldHeightUnits": 2.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 170.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.057
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "fence_gate_hd": {
+  "file": "fence_gate_hd.png",
+  "category": "Environment/Briarford",
+  "size": [
+   351,
+   362
+  ],
+  "worldHeightUnits": 2.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 170.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_dust_hd": {
+  "file": "ambient_dust_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   297,
+   280
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 256,
+  "effectiveDensityPxPerUnit": 170.7,
+  "semiAlphaPx": 17359,
+  "uniqueColours": 10995,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_leaves_hd": {
+  "file": "ambient_leaves_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   221,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_steam_hd": {
+  "file": "ambient_steam_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   240,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 190,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_hearth_flame_hd": {
+  "file": "ambient_hearth_flame_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   228,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 191,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_splash_hd": {
+  "file": "ambient_splash_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   336,
+   242
+  ],
+  "worldHeightUnits": 1.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 223.2,
+  "effectiveDensityPxPerUnit": 171.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 192,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "contact_shadow_small_hd": {
+  "file": "contact_shadow_small_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   166,
+   152
+  ],
+  "worldHeightUnits": 0.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 128,
+  "effectiveDensityPxPerUnit": 170.7,
+  "semiAlphaPx": 2182,
+  "uniqueColours": 2041,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "contact_shadow_large_hd": {
+  "file": "contact_shadow_large_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   311,
+   184
+  ],
+  "worldHeightUnits": 0.95,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 160,
+  "effectiveDensityPxPerUnit": 168.4,
+  "semiAlphaPx": 13136,
+  "uniqueColours": 8699,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.005
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "occluder_fade_mask_hd": {
+  "file": "occluder_fade_mask_hd.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   408,
+   408
+  ],
+  "worldHeightUnits": 2.4,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 384,
+  "effectiveDensityPxPerUnit": 160.0,
+  "semiAlphaPx": 24276,
+  "uniqueColours": 17811,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "night_light_pool_hd": {
+  "file": "night_light_pool_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   376,
+   216
+  ],
+  "worldHeightUnits": 1.1,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 192,
+  "effectiveDensityPxPerUnit": 174.5,
+  "semiAlphaPx": 10689,
+  "uniqueColours": 26934,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "night_window_pool_hd": {
+  "file": "night_window_pool_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   349,
+   244
+  ],
+  "worldHeightUnits": 1.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 220,
+  "effectiveDensityPxPerUnit": 169.2,
+  "semiAlphaPx": 11560,
+  "uniqueColours": 25096,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "night_shrine_point_hd": {
+  "file": "night_shrine_point_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   279,
+   280
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 256,
+  "effectiveDensityPxPerUnit": 170.7,
+  "semiAlphaPx": 10867,
+  "uniqueColours": 28279,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "wake_heart_crystal_hd": {
+  "file": "wake_heart_crystal_hd.png",
+  "category": "Environment/StagingWake",
+  "size": [
+   409,
+   362
+  ],
+  "worldHeightUnits": 2.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 170.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_table_night_hd": {
+  "file": "alba_table_night_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   397,
+   322
+  ],
+  "worldHeightUnits": 1.55,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 301.6,
+  "effectiveDensityPxPerUnit": 194.6,
+  "semiAlphaPx": 0,
+  "uniqueColours": 189,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 6.836
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_hearth_night_hd": {
+  "file": "alba_hearth_night_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   413,
+   442
+  ],
+  "worldHeightUnits": 2.45,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 171.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 56.378
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_bed_night_hd": {
+  "file": "alba_bed_night_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   388,
+   362
+  ],
+  "worldHeightUnits": 1.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 194.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 192,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 3.78
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_door_closed_night_hd": {
+  "file": "alba_door_closed_night_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   246,
+   442
+  ],
+  "worldHeightUnits": 2.35,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 178.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 190,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 14.459
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_house_night_hd": {
+  "file": "alba_house_night_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   545,
+   482
+  ],
+  "worldHeightUnits": 3.4,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 458.4,
+  "effectiveDensityPxPerUnit": 134.8,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 8.238
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "alba_register_closed_hd": {
+  "file": "alba_register_closed_hd.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   357,
+   362
+  ],
+  "worldHeightUnits": 1.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 194.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 195,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "fence_gate_ne_hd": {
+  "file": "fence_gate_ne_hd.png",
+  "category": "Environment/Briarford",
+  "size": [
+   351,
+   362
+  ],
+  "worldHeightUnits": 2.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 170.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "veywatch_palisade_ne_hd": {
+  "file": "veywatch_palisade_ne_hd.png",
+  "category": "Environment/VeywatchApproach",
+  "size": [
+   403,
+   382
+  ],
+  "worldHeightUnits": 2.1,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 360.4,
+  "effectiveDensityPxPerUnit": 171.6,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "terrace_wall_corner_ne_hd": {
+  "file": "terrace_wall_corner_ne_hd.png",
+  "category": "Environment/SanctuaryTerrace",
+  "size": [
+   431,
+   362
+  ],
+  "worldHeightUnits": 2.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 340.8,
+  "effectiveDensityPxPerUnit": 170.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.057
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "terrace_stairs_ne_hd": {
+  "file": "terrace_stairs_ne_hd.png",
+  "category": "Environment/SanctuaryTerrace",
+  "size": [
+   403,
+   442
+  ],
+  "worldHeightUnits": 2.45,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 419.2,
+  "effectiveDensityPxPerUnit": 171.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "terrace_balustrade_broken_ne_hd": {
+  "file": "terrace_balustrade_broken_ne_hd.png",
+  "category": "Environment/SanctuaryTerrace",
+  "size": [
+   314,
+   322
+  ],
+  "worldHeightUnits": 1.75,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 301.6,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 193,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_steam_hd_f2": {
+  "file": "ambient_steam_hd_f2.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   240,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 11840,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.927
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_steam_hd_f3": {
+  "file": "ambient_steam_hd_f3.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   240,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 10575,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.741
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_hearth_flame_hd_f2": {
+  "file": "ambient_hearth_flame_hd_f2.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   228,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 21939,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 1.056
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_hearth_flame_hd_f3": {
+  "file": "ambient_hearth_flame_hd_f3.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   228,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 19291,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.822
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_dust_hd_f2": {
+  "file": "ambient_dust_hd_f2.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   297,
+   280
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 256,
+  "effectiveDensityPxPerUnit": 170.7,
+  "semiAlphaPx": 18773,
+  "uniqueColours": 20383,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_dust_hd_f3": {
+  "file": "ambient_dust_hd_f3.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   297,
+   280
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 256,
+  "effectiveDensityPxPerUnit": 170.7,
+  "semiAlphaPx": 16001,
+  "uniqueColours": 17960,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_leaves_hd_f2": {
+  "file": "ambient_leaves_hd_f2.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   221,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 15410,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 1.218
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_leaves_hd_f3": {
+  "file": "ambient_leaves_hd_f3.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   221,
+   278
+  ],
+  "worldHeightUnits": 1.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 258.4,
+  "effectiveDensityPxPerUnit": 172.3,
+  "semiAlphaPx": 0,
+  "uniqueColours": 13415,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 1.025
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_splash_hd_f2": {
+  "file": "ambient_splash_hd_f2.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   336,
+   242
+  ],
+  "worldHeightUnits": 1.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 223.2,
+  "effectiveDensityPxPerUnit": 171.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 21487,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.715
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "ambient_splash_hd_f3": {
+  "file": "ambient_splash_hd_f3.png",
+  "category": "VFX/AmbientStaging",
+  "size": [
+   336,
+   242
+  ],
+  "worldHeightUnits": 1.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 223.2,
+  "effectiveDensityPxPerUnit": 171.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 18975,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.65
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "grass_tuft_hd_sway": {
+  "file": "grass_tuft_hd_sway.png",
+  "category": "Environment/Vegetation",
+  "size": [
+   287,
+   262
+  ],
+  "worldHeightUnits": 1.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 242.8,
+  "effectiveDensityPxPerUnit": 186.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 19005,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.582
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "navy_banner_hung_hd_sway": {
+  "file": "navy_banner_hung_hd_sway.png",
+  "category": "Environment/RouteGuidance",
+  "size": [
+   302,
+   422
+  ],
+  "worldHeightUnits": 2.3,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 399.6,
+  "effectiveDensityPxPerUnit": 173.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 22383,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 42.456
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "orchard_tree_hd_sway": {
+  "file": "orchard_tree_hd_sway.png",
+  "category": "Environment/Vegetation",
+  "size": [
+   485,
+   482
+  ],
+  "worldHeightUnits": 2.9,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 458.4,
+  "effectiveDensityPxPerUnit": 158.1,
+  "semiAlphaPx": 0,
+  "uniqueColours": 51481,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.94
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "tile_hd_floorboards": {
+  "file": "tile_hd_floorboards.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   256,
+   128
+  ],
+  "worldHeightUnits": 1.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 111.4,
+  "effectiveDensityPxPerUnit": 111.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 6,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "tile_hd_rug": {
+  "file": "tile_hd_rug.png",
+  "category": "Environment/AlbaInterior",
+  "size": [
+   256,
+   128
+  ],
+  "worldHeightUnits": 1.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 111.4,
+  "effectiveDensityPxPerUnit": 111.4,
+  "semiAlphaPx": 0,
+  "uniqueColours": 7,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "night_grade_overlay_hd": {
+  "file": "night_grade_overlay_hd.png",
+  "category": "Environment/StagingNight",
+  "size": [
+   1024,
+   576
+  ],
+  "worldHeightUnits": 4.5,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 552,
+  "effectiveDensityPxPerUnit": 122.7,
+  "semiAlphaPx": 589824,
+  "uniqueColours": 42,
+  "palettePct": {
+   "vividPurple": 0.0,
+   "brightRed": 0.0,
+   "vividNavy": 0.0
+  },
+  "softAlphaGlowException": true,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ },
+ "west_map_fragment_hd": {
+  "file": "west_map_fragment_hd.png",
+  "category": "UI/Screens",
+  "size": [
+   1024,
+   1024
+  ],
+  "worldHeightUnits": 8.0,
+  "ppu": 128,
+  "pivot": [
+   0.5,
+   0.02
+  ],
+  "pxAbovePivot": 989.5,
+  "effectiveDensityPxPerUnit": 123.7,
+  "semiAlphaPx": 0,
+  "uniqueColours": 812,
+  "palettePct": {
+   "vividPurple": 19.749,
+   "brightRed": 0.01,
+   "vividNavy": 1.605
+  },
+  "softAlphaGlowException": false,
+  "status": "HD candidate, pending Neonyne verdict/device; strict final 0"
+ }
+}

@@ -6,8 +6,11 @@
 // Occluder classification (level_design collision contract: every prop
 // declares walkable/blocking/occluder, and what looks blocking must
 // behave blocking): solid masses occlude - wall, column, shrine,
-// crystal, gate, boss, rubble. Thin/soft dressing does not: a banner
-// is a 0.3u pole the player can plainly see and strike past, pools and
+// crystal, gate, boss, rubble, and the HD solid props house, tree,
+// wagon, well, stall (level audit 2026-12-26: these were missing, so
+// enemies saw/struck through Briarford houses and ancient trees).
+// Thin/soft dressing does not: a banner/signpost is a 0.3u pole the
+// player can plainly see and strike past, bush is soft, pools and
 // markers are flat/non-blocking. Rubble is included on purpose: at
 // 0.9u it sits below the eye line (sight passes over) but above the
 // strike line (strikes stop) - low cover, decided by height in
@@ -41,6 +44,11 @@ namespace Eclipsia.Gameplay
                 case "gate":
                 case "boss":
                 case "rubble":
+                case "house":
+                case "tree":
+                case "wagon":
+                case "well":
+                case "stall":
                     return true;
                 default:
                     return false; // banner pole, pool, marker, unknown dressing

@@ -87,7 +87,7 @@ What old thing, Maren Holt? #speaker:elyra #id:ch1_sanc_013
 Old songs. Half of them wrong, and I cannot tell which half. #speaker:maren #id:ch1_sanc_014
 Songs later. Something is coming up the causeway. Hear it? #speaker:nia #id:ch1_sanc_015
 Remnants. They heard the light too, or the— either way, behind the shrine, Nia. #speaker:maren #id:ch1_sanc_016
-Behind me is better. I can see her there. #speaker:elyra #id:ch1_sanc_017
+Behind me is better. Nothing reaches her there. #speaker:elyra #id:ch1_sanc_017
 -> DONE
 
 === ch1_naming ===
@@ -140,7 +140,7 @@ Good is the word. More? #speaker:alba #id:ch1_meal_010
 More, please. #speaker:elyra #id:ch1_meal_011
 There. Now the register, while the soup settles. Name? #speaker:alba #id:ch1_meal_012
 Elyra. Just Elyra. She picked it up today. #speaker:nia #id:ch1_meal_013
-Just Elyra is plenty. Between the miller and old Tam. #speaker:alba #id:ch1_meal_014
+Just Elyra is plenty. Between the miller and the midwife. #speaker:alba #id:ch1_meal_014
 I am in a book. With ordinary names. #speaker:elyra #id:ch1_meal_015
 Ordinary is not small, child. Ordinary is the point. #speaker:alba #id:ch1_meal_016
 Teach me the soup. Please. So I remember it correctly. #speaker:elyra #id:ch1_meal_017
@@ -157,5 +157,5 @@ Maren Holt. You looked at the blades like a song. #speaker:elyra #id:ch1_close_0
 Old songs, like I said. Rest first. Questions keep better than soup. #speaker:maren #id:ch1_close_006
 Good night, Nia. Good night, Maren Holt. #speaker:elyra #id:ch1_close_007
 Night, Elyra. Breakfast is not optional. #speaker:nia #id:ch1_close_008
-Outside, the sanctuary light is still lit. #speaker:stage #id:ch1_close_009
+Far behind them, the sanctuary light is still lit. #speaker:stage #id:ch1_close_009
 -> DONE

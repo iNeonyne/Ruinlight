@@ -24,6 +24,7 @@ namespace Eclipsia.Gameplay
         private float _timer;
         private Vector3 _baseScale;
         private bool _baseScaleCaptured;
+        private bool _missingLogged;
 
         public string State { get { return _state; } }
 
@@ -75,8 +76,14 @@ namespace Eclipsia.Gameplay
             }
             Sprite sprite = ProductionArt.SanctuaryShrine(_state, frame);
             if (sprite != null) _sr.sprite = sprite;
-            else Debug.LogError("[CANDIDATE] shrine state frame missing: "
-                + _state + "_f" + frame);
+            else if (!_missingLogged)
+            {
+                // Apply runs ~6x/s per shrine: log a missing frame once,
+                // not as per-frame spam that buries real errors.
+                _missingLogged = true;
+                Debug.LogError("[CANDIDATE] shrine state frame missing: "
+                    + _state + "_f" + frame);
+            }
             // Candle flicker: +-1% scale, alpha 0.97..1.0 by frame.
             float pulse = frame == 2 ? 1.01f : frame == 3 ? 0.995f : 1f;
             transform.localScale = new Vector3(

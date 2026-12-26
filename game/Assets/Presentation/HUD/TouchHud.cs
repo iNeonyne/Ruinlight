@@ -75,6 +75,11 @@ namespace Eclipsia.Presentation.Hud
 
         // Feedback timestamps (unscaled seconds).
         private readonly float[] _readyPopUntil = new float[8];
+        // Ghost (damage-lag) bars: pale segment shows HP just lost,
+        // holds briefly then drains to the true value. Feedback only;
+        // the true fraction + numbers beside it never lag.
+        private float _hpGhost = 1f, _bossGhost = 1f;
+        private float _hpGhostHoldUntil, _bossGhostHoldUntil;
         private HudAction _deniedAction;
         private string _deniedText = "";
         private float _deniedUntil;
@@ -117,6 +122,13 @@ namespace Eclipsia.Presentation.Hud
                 _readyPopUntil[(int)HudAction.Ultimate] = now + 0.45f;
             if (!_state.RepairAffordable && state.RepairAffordable)
                 _readyPopUntil[(int)HudAction.Repair] = now + 0.45f;
+            if (state.HpFraction < _state.HpFraction - 0.001f)
+                _hpGhostHoldUntil = now + 0.35f;
+            if (state.HpFraction > _hpGhost) _hpGhost = state.HpFraction;
+            if (state.BossVisible && state.BossFraction < _state.BossFraction - 0.001f)
+                _bossGhostHoldUntil = now + 0.35f;
+            if (!state.BossVisible || state.BossFraction > _bossGhost)
+                _bossGhost = state.BossFraction;
             _state = state;
         }
 
@@ -158,6 +170,13 @@ namespace Eclipsia.Presentation.Hud
 
         private void Update()
         {
+            // Ghost drain on unscaled time (hitstop never stalls HUD).
+            float now = Time.unscaledTime;
+            float drain = 0.55f * Time.unscaledDeltaTime;
+            if (now >= _hpGhostHoldUntil && _hpGhost > _state.HpFraction)
+                _hpGhost = Mathf.Max(_state.HpFraction, _hpGhost - drain);
+            if (now >= _bossGhostHoldUntil && _bossGhost > _state.BossFraction)
+                _bossGhost = Mathf.Max(_state.BossFraction, _bossGhost - drain);
             EnsureLayout();
             if (!_visible) return;
             PollTouches();
@@ -453,6 +472,8 @@ namespace Eclipsia.Presentation.Hud
             Color hpColor = _state.LowHp
                 ? Color.Lerp(CoreRed, Coral, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f))
                 : CoreRed;
+            if (_hpGhost > _state.HpFraction)
+                FillBar(hp, _hpGhost, WithAlpha(Pale, 0.55f));
             FillBar(hp, _state.HpFraction, hpColor);
             if (_state.Shield > 0f)
             {
@@ -535,6 +556,8 @@ namespace Eclipsia.Presentation.Hud
             DrawBarFrame(bar);
             // Corruption purple fill + phase ticks at 66%/33%: shape and
             // label carry the phase, colour never alone.
+            if (_bossGhost > _state.BossFraction)
+                FillBar(bar, _bossGhost, WithAlpha(Coral, 0.65f));
             FillBar(bar, _state.BossFraction, VoidViolet);
             float[] ticks = { 0.66f, 0.33f };
             for (int i = 0; i < ticks.Length; i++)

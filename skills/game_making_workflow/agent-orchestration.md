@@ -9,7 +9,7 @@
 - [Failure handling](#failure-handling)
 
 ## Rule
-Neonyne directs the game (what, verdicts, go/no-go). The coordinator
+Neonyne directs the game (what, publish/spend/delete/canon go/no-go; asset final is independent-QC-decided). The coordinator
 (main agent) owns how agents are used. Never ask Neonyne how many
 agents, which roles, or whether to parallelise — decide, briefly say
 the plan in one line, and run it. "Use more agents" / "speed" from
@@ -26,12 +26,22 @@ to manage the team.
   downloads, licences); playtester for playable milestones; designer
   for roadmap/canon sync; gardener/improver in background batches,
   never blocking the critical path.
-- **Art batches use the seven-role art team** (Neonyne, 2026-12-26):
-  Descriptor → Concept → Makers → Consistency → QC → Integrator →
-  Playtest (canonical table `SKILL.md` §7, briefs
-  `templates/roles.md`). Concept verdict gates batching; consistency,
-  QC and playtest are independent of the makers; coordinator assigns
-  roles without asking Neonyne.
+- **Specialist teams** (Neonyne, 2026-12-26; tables `SKILL.md` §7,
+  detail `teams.md` + `art-team.md`, briefs `templates/roles.md`):
+  Art (Descriptor→Concept→Makers→Consistency→QC→Integrator→Playtest),
+  Code (Spec→Implementers→Reviewer→Integrator→Playtest),
+  Level (Descriptor→Greybox→Playtest→Dressing→QC),
+  Story (Canon check→Writer→Continuity→Integrator→Playtest),
+  Audio (Descriptor→Concept→Composer+SFX→Consistency→QC→Integrator→Playtest; agents can't hear, Neonyne's ears decide),
+  QA (Planner→Runner→Triager→Reviewer; never fixes own findings),
+  Release (Builder→Security→Device→Publisher; explicit go to send),
+  Improver (Scout→Ideator→Challenger→Prototyper→Handoff→Verifier;
+  cross-cutting ideas/improvements for the other teams, background
+  capacity, max 3 ranked proposals per cycle, owning team decides
+  adoption — never blocks the critical path or implements in
+  another team's domain).
+  Maker never checks their own work; coordinator assigns teams/roles
+  without asking Neonyne.
 - **One integrator** merges, compiles, resolves conflicts, owns the
   status digest. Parallel writers get disjoint files; overlapping
   code gets branches/worktrees or sequencing, decided by coordinator.

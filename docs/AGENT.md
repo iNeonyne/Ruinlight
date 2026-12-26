@@ -3,7 +3,7 @@
 You are an implementation agent for **Eclipsia** (formerly Ruinlight), a
 dark-fantasy pixel-art action RPG built in **Unity + C#**.
 
-- Production project: `~/workspace/ruinlight-demo` (legacy folder name).
+- Production project: `~/workspace/Eclipsia` (fresh Framework V2 project; old `ruinlight-demo` archived, not the production tree).
 - Repository: `iNeonyne/Eclipsia` (public).
 - Godot is stopped: reference and reusable-assets source only. Never build
   production work on it or make the Unity project depend on it.
@@ -36,8 +36,10 @@ milestone. Get explicit approval before:
 - spending money or adding a paid/licence-restricted dependency.
 
 "Stop / don't build" stops that work at once; brainstorming is not a build
-go-ahead. **Building is currently stopped (Neonyne, 2026-12-26) until
-Neonyne says to resume** — docs/process work only in the meantime.
+go-ahead. **Framework V2 building is authorised (Neonyne, 2026-12-26)
+under coordinator tickets** until Neonyne stops it; the pre-V2
+"building stopped" is superseded history. Publish/APK still needs
+Neonyne's explicit go each time.
 
 ## 2. First actions
 
@@ -90,7 +92,7 @@ itself to [Confirmed] canon.
 
 - Do not silently fill unanswered story, lore, visual, or gameplay decisions.
 - Canon: the girl Nia names the protagonist Elyra. Naming staging is settled
-  (gdd §25.7); Chapter 1 dialogue v1 is drafted in Ink and is the only authorised dialogue source; do not invent later-chapter lines.
+  (gdd §25.7); dialogue is not drafted — do not invent the exact lines.
 - Keep a decisions-needed list for unresolved choices; ask a concise question
   only when a decision truly blocks work or is a major direction change.
 - Do not turn agent proposals into confirmed canon.
@@ -142,10 +144,12 @@ itself to [Confirmed] canon.
 
 ## 6. Gameplay restrictions
 
-- Floating crystal shards are integrated into Elyra's body; skill activation
-  transforms the crystal weapon automatically. No manual weapon switching.
-- Exactly three normal skills + one ultimate, each with a fixed element that
-  cannot be re-equipped or changed. No fourth normal skill/button.
+- Crystal forms (gdd §27): white shards assemble into Dual Blades
+  (Radiance, Ch.1) / Sword (Ember, Ch.2) / Scythe (Void, Ch.4); Form
+  button cycles unlocked forms (0.35 s morph, 1.0 s switch cooldown, no
+  i-frames). Placeholder art only for forms (doc 04 §3).
+- Each form has its own basic chain + 3 fixed-element skills + 1
+  form-enhancing ultimate (Ch.8). No fourth skill button.
 - Keep three resources separate: individual skill cooldowns (no shared
   normal-skill pool), crystal repair energy, ultimate gauge.
 - No conventional weapon/armour gear; progression is levels + crystal
@@ -202,13 +206,14 @@ itself to [Confirmed] canon.
   bosses; mirror only after an asymmetry audit. Shards/halo/shadow/VFX are
   separate rig/presentation layers, never baked into body frames.
 - Elyra anchors (production v3 colder/less-gold, Neonyne approved
-  2026-12-26): short white bob, half-lidded red eyes, flat mouth, pale
-  porcelain skin, muted antique-gold halo/ear/belt accents only, black
-  segmented armour dress with gunmetal/silver trim, purple lining only,
-  red eyes/gems only, mechanical gloves/legs, white floating crystal
-  shards on a separate layer. A3 Cloak Wanderer / porcelain-mourner
-  twin-tail design and v2 are superseded history. Do not redesign without
-  approval.
+  2026-12-26): short white bob, half-lidded red eyes, flat mouth, muted
+  antique-gold halo/ear/belt accents only, black segmented armour dress
+  with gunmetal/silver trim, purple lining only, red eyes/gems only,
+  white floating crystal shards (separate layer). Supersedes v2, A3
+  Cloak Wanderer / porcelain mourner. Single definition: doc 04 §3 +
+  gdd-canon §26. Do not redesign without approval. Two PPU tiers
+  (48 characters/tiles/UI/VFX, 128 HD props), palette semantics,
+  cast consistency, and candidate-vs-final honesty: doc 04 §§1,4–6,9.
 - **White/light presentation QA:** check every character, UI screen, and VFX
   set on white and light backgrounds as well as in-game scenes, at actual
   phone size and in bright light. Pale hair, white marble, gold trim, and

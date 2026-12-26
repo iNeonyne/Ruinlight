@@ -6,7 +6,7 @@
 - **Activation:** roadmap/tickets/parallel agents/review/release gate/skill work. Routing: `../SKILL_ROUTING.md`.
 - **Required inputs:** approved scope/roadmap, ticket.
 - **Procedure:** main agent plans+dispatches, independent reviewer checks, main addresses findings.
-- **Constraints:** coordinator decides agents; ask user only verdict/publish/spend/delete gates.
+- **Constraints:** coordinator decides agents; ask user only publish/spend/delete and canon/identity gates. Asset final status is decided by independent QC (consistency+QC+playtest, device where applicable), not user verdict.
 - **Expected outputs:** digest, evidence, review verdict.
 - **References (load selectively):** `agent-orchestration.md`, `../SKILL_ROUTING.md`.
 
@@ -32,7 +32,7 @@ Index: `~/workspace/custom-skills/INDEX.md`. Dispatch/agents → `agent-orchestr
 - [4. The seven roles (Muse subagents)](#4-the-seven-roles-muse-subagents)
 - [5. Ticket pipeline (local CI/CD, Muse edition)](#5-ticket-pipeline-local-cicd-muse-edition)
 - [6. Present: the user's review point](#6-present-the-users-review-point)
-- [7. Art and audio companions (adapted)](#7-art-and-audio-companions-adapted)
+- [7. Specialist teams](#7-specialist-teams)
 - [8. Release gate](#8-release-gate)
 - [Anti-patterns (learned the expensive way)](#anti-patterns-learned-the-expensive-way)
 - [Available connectors](#available-connectors)
@@ -110,7 +110,7 @@ Record in one short project doc (keep it short — doc piles waste tokens):
 
 Brainstorming is not a build go-ahead. "Stop / don't build" stops work at once.
 
-## 2. Phases and milestones (designer proposes, user gates)
+## 2. Phases and milestones (designer proposes; user gates publish/spend/delete/canon, QC gates asset final)
 
 Phases: definition → prototype → production → expansion (optional) →
 release → live updates.
@@ -121,8 +121,7 @@ release → live updates.
   (device screenshot, FPS after thermal soak, loop completable unaided, …).
 - Designer proposes the next milestone's tickets from the roadmap;
   the user approves, cuts, or reorders before agents start.
-- User plays the milestone build and decides: advance, iterate, or scrap.
-  Feel judgements ("too floaty", "too flat") are user calls, sent back as tickets.
+- User may play the milestone build and decide advance/iterate/scrap, and any user rejection reopens work — but asset final promotion does not await a user verdict: independent QC (consistency+QC+playtest, device where applicable; maker never checks own work) decides final, and the user is informed with evidence.
 - Keep the roadmap doc (and any roadmap Space/page) updated whenever
   something finishes or is added. Published version ≠ local version; label both.
 - Planning detail: `planning-roadmap-merge.md` in this folder — roadmap
@@ -262,9 +261,23 @@ After each milestone (or on request), present in one short message:
 - Known broken / untested, honestly labelled
 - Next proposed milestone tickets, ready to approve or cut
 
-## 7. Art and audio companions
+## 7. Specialist teams
 
-Seven-role art team (Descriptor, Concept, Makers, Consistency, QC, Integrator, Playtest) for every art batch; makers never check their own batch. Detail + table: `art-team.md`; paste-ready briefs: `templates/roles.md`.
+Eight teams (Neonyne, 2026-12-26), coordinator-assigned per ticket;
+maker never checks their own work. Detail + tables: `teams.md`
+(code, level, story, audio, QA, release, improver) and `art-team.md` (art);
+paste-ready briefs: `templates/roles.md`.
+
+| Team | Pipeline |
+|---|---|
+| **Art** | Descriptor → Concept → Makers → Consistency → QC → Integrator → Playtest |
+| **Code** | Spec → Implementers → Reviewer → Integrator → Playtest |
+| **Level** | Descriptor → Greybox → Playtest → Dressing (art team) → QC |
+| **Story** | Canon check → Writer → Continuity → Integrator → Playtest |
+| **Audio** | Descriptor → Concept → Composer + SFX → Consistency → QC → Integrator → Playtest |
+| **QA** | Planner → Runner → Triager → Reviewer (gate verdict; never fixes own findings) |
+| **Release** | Builder → Security → Device → Publisher (prepared, explicit go to send) |
+| **Improver** | Scout → Ideator → Challenger → Prototyper → Handoff → Verifier (cross-cutting: ranked ideas/improvements for the other teams, background, never blocks or implements in their domain) |
 
 ## 8. Release gate
 
@@ -330,7 +343,9 @@ Seven-role art team (Descriptor, Concept, Makers, Consistency, QC, Integrator, P
 
 - `templates/ticket.md` in this folder: the ticket form with goal, acceptance checks, scope and risk flags. Open it with `muse.read` when writing a ticket.
 - `templates/milestone.md` in this folder: the milestone form with playable result, gate, tickets and presentation. Open it with `muse.read` when proposing or presenting a milestone.
-- `templates/roles.md` in this folder: briefs for the implementer, reviewer, security, playtester, gardener, designer and improver roles. Open it with `muse.read` when spawning role subagents.
+- `templates/roles.md` in this folder: briefs for the generic roles plus art/code/level/story/audio/QA/release/improver team roles. Open it with `muse.read` when spawning role subagents.
+- `teams.md` / `art-team.md`: specialist team pipelines (§7). Open before dispatching a team ticket.
+- `team-gaps-merge.md`: per-team gap detail (colour script/set dressing/creature, settlement layout, spatial audio/layered SFX/score review, UTF/analyzers, perf-regression/accessibility-audit/lifecycle QA, Ink mechanics, licence map/APK trust/content advisory, improver eval/premortem/post-mortem). Open the owning team's section on team tickets.
 - `templates/review-handoff.md`: frozen-revision handoff to the reviewer. Open it when requesting review.
 - `templates/review-report.md`: reviewer verdict/findings form. Open it when reviewing.
 - `templates/decision-record.md`: lasting design/architecture decisions with options and approval. Open it when recording a decision.

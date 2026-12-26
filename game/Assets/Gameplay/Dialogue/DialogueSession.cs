@@ -123,6 +123,54 @@ namespace Eclipsia.Gameplay.Dialogue
         {
             return "dialogue_seen." + triggerId;
         }
+
+        /// <summary>
+        /// First-fight scene gate: fires when the first enemy actually
+        /// engages (Alert/Combat), never at boot before any fight, and
+        /// never after the meet/naming beats - a player who slipped
+        /// past the teach pack to the sanctuary must not get the
+        /// crater fight scene replayed out of order later.
+        /// </summary>
+        public static bool ShouldFireFirstCombat(
+            DialogueSession session, bool anyEnemyEngaged)
+        {
+            return session != null && anyEnemyEngaged
+                && !session.IsOpen
+                && !session.HasSeen("first_combat")
+                && !session.HasSeen("meet_nia_maren")
+                && !session.HasSeen("name_accept");
+        }
+
+        /// <summary>
+        /// Boot recovery, in canon order: scenes whose world-state
+        /// proof already happened but whose seen flag never landed
+        /// (quit mid-scene; the resonance/boss-clear autosave is
+        /// written before the scene queues). Without this, quitting
+        /// during sanctuary/naming or the boss outro lost those beats
+        /// forever - nothing re-queued them. Meal/close are excluded:
+        /// AlbaInteraction recovers them in Briarford, where they are
+        /// staged. Empty when nothing is owed.
+        /// </summary>
+        public static List<string> RecoveryTriggers(
+            DialogueSession session, bool resonanceReached,
+            bool remnantDefeated)
+        {
+            var owed = new List<string>();
+            if (session == null) return owed;
+            if (resonanceReached)
+            {
+                if (!session.HasSeen("meet_nia_maren"))
+                    owed.Add("meet_nia_maren");
+                if (!session.HasSeen("sanctuary_resonance"))
+                    owed.Add("sanctuary_resonance");
+                if (!session.HasSeen("name_accept"))
+                    owed.Add("name_accept");
+            }
+            if (remnantDefeated
+                && !session.HasSeen("remnant_boss_outro"))
+                owed.Add("remnant_boss_outro");
+            return owed;
+        }
     }
 
     /// <summary>

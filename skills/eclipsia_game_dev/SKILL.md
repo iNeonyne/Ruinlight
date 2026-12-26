@@ -34,8 +34,9 @@ file before acting; never work from this summary or memory alone.
 ## Status words (never blur these)
 
 - **Placeholder:** test-only, labelled, inventory-tracked; no new placeholders (Neonyne 2026-12-26) except explicitly authorised greybox/form tests.
-- **Candidate / production candidate:** integrated, QC-pending or verdict/device-pending. **Production:** approved direction, integrated. **Final:** QC-passed + Neonyne verdict + sorting/device gates passed; only final assets enter Final Assets. Strictly-final count is recorded in docs/PROGRESS, not assumed here.
-- **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting Neonyne verdict.
+- **Candidate / production candidate:** integrated, independent-QC-pending (consistency/QC/playtest, device where applicable). **Production:** approved direction, integrated. **Final:** independent QC pass per the promotion rule below; only final assets enter Final Assets. Strictly-final count is recorded in docs/PROGRESS, not assumed here.
+- **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; POCO proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/APK, spend, delete, and canon/identity changes remain Neonyne gates.
+- **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting a Neonyne canon/identity decision (not an asset-final verdict).
 
 ## Fast route (read first, 10 seconds)
 
@@ -179,7 +180,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   ultimate gauge are separate resources; ultimate never drops Elyra
   below 1 HP.
 
-## Elyra and art invariants (detail: routed art files)
+## Elyra and art invariants (detail: handoff `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/04_ART_ASSET_BIBLE.md` — §1 status words, §3 Elyra v3, §4 palette, §5 consistency, §6 two-tier PPU, §9 status snapshot — plus routed art files)
 
 - **Elyra = production v3, colder less-gold** (Neonyne approved
   2026-12-26; production sprite integrated: short white bob,
