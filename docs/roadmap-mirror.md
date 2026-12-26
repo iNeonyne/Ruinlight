@@ -169,9 +169,12 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   recoverable trash `20261226-053205` (2026-12-26) and production/final
   assets were deleted earlier that day (recoverable trash). Neither is
   the production tree; fresh art only via the Framework V2 pipeline
-  (greybox → style lock → pilot → batch). Elyra is the porcelain-mourner
-  redesign (silver twin-tails, white crystal core/shards; dark red is
-  dress lining only) — concept/identity approval before production art.
+  (greybox → style lock → pilot → batch). Elyra's current approved
+  identity is production v3 colder/less-gold (short white bob, half-lidded
+  red eyes, black segmented armour dress, gunmetal/silver trim, purple
+  lining only, white separate crystals; gdd §26). The A3 porcelain-mourner
+  twin-tail concept is superseded history. The integrated 48-frame
+  idle/walk sheet is a base set, not the full character animation set.
 - **GitHub:** docs, skills and Framework V2 game code uploaded to
   `iNeonyne/Eclipsia` (2026-12-26); coordinator handles uploads
   (hourly/after milestones, secret-audit first — Neonyne, 2026-12-26).
