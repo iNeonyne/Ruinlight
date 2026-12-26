@@ -1,17 +1,10 @@
-# Briarford House — 3D version (Sculta)
+# Briarford House — archived 3D reference study
 
-3D version of `../ch1-final-10-v2/02_briarford_house.png`, keeping the same art style:
-cream timber-frame walls, steep terracotta shingle roof with dormer, stone chimney,
-arched wooden door with iron bands, warm glowing windows, flower boxes, ivy,
-stone foundation and steps, firewood logs and lantern.
+**Status:** archived reference material only. Not a game asset, not a production source, and not part of the Eclipsia art pipeline.
 
-- `briarford_house.glb` — model with materials (20 named parts), Y-up for viewers/Unity/Blender
-- `briarford_house.obj` — same model, OBJ
-- `briarford_house.sculta` — editable Sculta source (rebuild: `sculta eval --strict --scene --out briarford_house.glb --render preview_iso.png --view iso --size 1024 briarford_house.sculta`)
-- `preview_iso.png` / `preview_quad.png` — Sculta renders (iso + front/right/top/iso)
-- `preview_pixel.png` — pixel-art version of the iso render (same geometry/camera, HD pixel textures: shingles, plaster, wood grain, stone, ivy)
+This folder records an earlier spatial study of the Briarford house. Its GLB, OBJ, Sculta source, and rendered previews must not be imported into the game or used to render/derive production sprites. Current direction is pure 2D pixel art authored directly in 2D. The geometry may be inspected only as optional composition/footprint reference; the approved 2D art bible and existing source artwork take precedence.
 
-Notes: flat stylised materials matching the sprite palette (no pixel texture —
-that texture detail lives in the 2D sprite). All 20 parts watertight (WT=ok, NM=0).
-Candidate only, not integrated into the game (game is 2D sprites; 3D is for
-reference/rendering props into sprites if wanted).
+- `briarford_house.glb` / `briarford_house.obj` / `briarford_house.sculta` — archived study files.
+- `preview_iso.png` / `preview_quad.png` / `preview_pixel.png` — archived study previews, not asset references to trace or convert.
+
+For current production rules, read `docs/PIXEL_ART_PRODUCTION_BIBLE.md` and `docs/04_ART_ASSET_BIBLE.md`.
