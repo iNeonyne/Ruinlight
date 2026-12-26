@@ -124,7 +124,7 @@ at last count; Final Assets Space shows 826 assets incl. audio.
   hair/white scarf/teal coat/book, no first-area corruption; **Maren is a man (he/him) (Neonyne correction, 2026-12-26) — existing Maren sprite/portrait assets may need a visual redo to read male; flagged only, do NOT regenerate (building stopped). Future variant needed: post-corruption Maren with corrupted arm/hand (Neonyne, 2026-12-26; he also loses healing magic and learns plant/herbal healing) — sprite/portrait variant flagged only, no art/build now**), enemy
   (128 frames, idle/telegraph/attack/stagger/defeat), boss remnant
   (176 frames, 16-dir idle + 8-dir actions; navy/red-cross battlefield
-  identity, black-violet corruption distinct from Elyra's red core), VFX
+  identity, black-violet corruption distinct from Elyra's white crystals), VFX
   (19 sheets / 160 frames: crystal, Dawnbrand, hits, dodge, sanctuary,
   corruption, boss telegraphs/impact, dust/leaves/debris). Produced in
   Elyra's style module after the cross-cast mismatch was flagged; white/
@@ -204,24 +204,26 @@ showcase of record for finished production assets. Keep it organized and add
 any new final/production assets there when they finish. Exclude placeholders,
 old/replaced sets, and source/tool files from the Space.
 
-## Elyra — locked visual identity (Confirmed; Neonyne locked 2026-12-25, "go with the image")
+## Elyra — visual identity (Confirmed; Neonyne redesign 2026-12-26, Option A porcelain mourner)
 
-Reference: `~/workspace/ruinlight-design/main-character-locked.png`.
-Canon appearance (silver hair, red eyes, black/purple/gold gothic armour,
-crescent ornament, cape) is realised through this locked design; simplify
-tiny gold filigree for sprite readability, keep the big readable shapes.
+Redesigned from scratch (Neonyne, 2026-12-26), white crystals (not red).
+This supersedes the old locked design (short white/silver bob, gold
+halo/crescent ornament, black/purple/gold robot armour-cloth, purple
+lining/crystals, red eyes, red/coral core,
+`~/workspace/ruinlight-design/main-character-locked.png`) — history only,
+do not use for new art; old-design Elyra assets are replaced sets, not
+final assets (gdd-canon §26).
 
-- Short white/silver bob; no elf ears; small round android ear units.
-- Red eyes and red/coral (red diamond) chest core.
-- Black-dominant segmented robot gothic armour-cloth, purple lining/crystals,
-  gold trim; exposed mechanical joints, gloves, boots.
-- Gold halo/crescent ornament. Cape/cloth panels only as large readable
-  shapes at sprite size; simplify tiny gold filigree.
-- Floating purple/red crystal shards are a separate rig/VFX element — never
-  baked into body frames; they must not cover face or core.
-- **No blue/teal on Elyra.**
+- **Silver twin-tails.**
+- **Cracked porcelain face** — porcelain-pale, visible cracks as a
+  signature detail, readable at sprite size and consistent every pose.
+- **Black torn dress with dark red lining** — dark red is lining/cloth
+  only, never the crystal/core colour.
+- **White crystal core and white floating crystal shards** — white, not
+  red, not purple. Shards are a separate rig/VFX element — never baked
+  into body frames; they must not cover face or core.
 - Do not redesign without Neonyne's approval. Concept picture first,
-  approval, then production batch.
+  approval, fresh identity sheet/turnaround lock, then production batch.
 
 ## Consistency rules (per-character and cross-character)
 
@@ -334,7 +336,7 @@ not just on a transparent checkerboard:
 - **Corruption:** darkened ground, unnatural growth/distortion, subtle
   particles, corrupted props, purple corruption pools, stronger boss-area
   corruption. Corruption is **not an element** and must stay visually
-  distinct from Elyra's red/coral core and crystal effects, and from Void.
+  distinct from Elyra's white crystal core/shards and crystal effects, and from Void.
 - **Landmarks:** awakening spot, first sanctuary (golden shrine), route
   marker, optional relic/skill-unlock focal point, boss arena landmark.
   Exact sanctuary flow/placement and unlock presentation remain open
@@ -343,9 +345,9 @@ not just on a transparent checkerboard:
   battlefield remnant boss (unified set, above). Boss phases/attacks remain
   an open decision; do not lock them from the sprite alone.
 - **VFX:** as listed under production assets. Fixed colour language, never
-  reassign: enemy telegraph coral/red; player shards purple + white spark;
+  reassign: enemy telegraph coral/red; player shards white crystal (not red/purple);
   Radiance gold/white; Ember orange/red; Void violet/black with white-violet
-  core; ultimate black/purple/gold + red core flare; heal/repair/sanctuary
+  core; ultimate white crystal flare over black/dark-red dress tones; heal/repair/sanctuary
   soft gold motes; corruption black/violet rifts. Basic attacks never
   outshine the ultimate; replace weak effects, don't layer them.
 - **Background layers:** distant atmosphere/sky, ruined castle silhouette,

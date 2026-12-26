@@ -15,7 +15,7 @@ content ticket. The canon docs named in `SKILL.md` win on conflict.
   remnant**. Priority playable before content scale/other regions/final art
   batches. Exact layout, sanctuary appearance, boss design/attacks, unlock
   presentation, weather/time/final palette remain open — do not lock them
-  while building the production-asset slice (layout blockouts are testing-only; placeholder art must not define Gate 1A). Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's red/coral core); Elyra in black/purple/gold with red/purple floating shards. Implement consistently to this reference; per-character consistency still governs.
+  while building the production-asset slice (layout blockouts are testing-only; placeholder art must not define Gate 1A). Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals); Elyra is the porcelain mourner (below) with white floating shards. Implement consistently to this reference; per-character consistency still governs.
 - Dark-fantasy action RPG, fixed authored story, no branching story choices.
   **Chapter count is not a hard limit (Neonyne, 2026-12-26):** the
   12-chapter / 3-arc plan (Awakening 1–4, Revelation 5–8, Truth 9–12)
@@ -107,6 +107,7 @@ content ticket. The canon docs named in `SKILL.md` win on conflict.
   creator/motive/trapped consciousness. Three silent knowers stay
   differentiated: Maren (suspicion→private confirmation of suspicion
   only), Selene (prophecy belief), Corvin (control records).
+- **Elyra design (Neonyne, 2026-12-26, from scratch, Option A porcelain mourner, white crystals not red):** silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (white crystals, not red). Dark red is lining only. Supersedes old locked bob/gold halo/purple/red-core design everywhere (gdd-canon §26); story unchanged. Fresh concept approval + identity sheet/turnaround before any Elyra batch; old-design assets are replaced sets.
 - **Elyra's body / ordinary life (Neonyne, 2026-12-26):** she can
   eat, drink, and rest, and learns to enjoy food and rest as part of
   becoming a person — not merely optional functions or bodily needs.
@@ -119,7 +120,7 @@ content ticket. The canon docs named in `SKILL.md` win on conflict.
   ultimate Eclipse Requiem. No 4th button (optional-boss abilities = combo
   finishers/passives/form modifiers), no equippable/changeable elements.
   **Corruption is not an element** (outside influence); its effects must stay
-  visually distinct from Elyra's red/coral core and crystal effects.
+  visually distinct from Elyra's white crystal core/shards and crystal effects.
 - Three separate resources, never merge: individual skill cooldowns (no shared
   pool), crystal-repair energy, ultimate gauge/transformation (post-state
   body damage capped, modest, **never drops Elyra below 1 HP** or kills

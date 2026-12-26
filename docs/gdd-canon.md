@@ -153,6 +153,8 @@ until then use it as the title in docs and builds. See §22.1.
 
 ## 2.2 Appearance
 
+> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — Option A porcelain mourner, white crystals. The text below is retained as history only; do not use it for new art.
+
 Use the locked reference image
 `~/workspace/ruinlight-design/main-character-locked.png` as the canonical
 appearance (Neonyne, 2026-12-25). It merges the earlier silver-hair / crescent
@@ -237,6 +239,16 @@ Each weapon form has an associated element.
 
 - The crystal system begins damaged and partially locked.
 - Crystals can be repaired and regenerated using a dedicated energy resource.
+- **Repair-energy healing converter (Framework V2 mechanics decision,
+  2026-12-26, from `mechanics-plan/PROPOSAL.md` §4/§11.1):** between
+  sanctuaries Elyra heals by converting repair energy — hold repair
+  0.9 s, spend 25 repair energy → +18% HP and +40 crystal integrity
+  (tuning data). Repair energy is earned from kills, elites, clean
+  dodges, combo routes and Aegis Bloom. Sanctuary rest still fully
+  heals/repairs. HP, crystal integrity, repair energy, ultimate gauge
+  and skill cooldowns are separate pools; none substitutes for another.
+  Sanctuary-only healing is rejected (it would force shorter legs and
+  weaker enemies).
 - Severe damage causes visible mechanical or body damage.
 - At critical health, the protagonist becomes more aggressive and desperate.
 
@@ -332,11 +344,19 @@ kit:**
 | Normal 1 (Ch.1) | **Dawnbrand Arc** | Radiance | Greatblade | Fast close/mid arcs; combo starter; analysis builds fastest on Radiance hits |
 | Normal 2 (Ch.2) | **Cinder Halo** | Ember | Orbiting shard ring / shield-burst | Defensive AoE, knockback, interrupts; protects others, not only herself |
 | Normal 3 (Ch.4) | **Umbral Lance** | Void | Spear/bow | Piercing line shot; long range; marks targets for combo finishers |
-| Ultimate (Ch.9 memory) | **Eclipse Requiem** | Radiance + Void (eclipse) | All forms enhanced; shard wings | Transformation (§3.4); every skill gains its eclipse variant for the duration |
+| Ultimate (Ch.8 memory) | **Eclipse Requiem** | Radiance + Void (eclipse) | All forms enhanced; shard wings | Transformation (§3.4); every skill gains its eclipse variant for the duration |
 
 Optional-boss unique crystal abilities integrate as **combo-route
 finishers / major-ability variants**, never as a fourth skill button or an
 equip/swap system (working-canon proposal, same authorisation).
+
+**Basic shards are element-neutral (Framework V2 mechanics decision,
+2026-12-26, proposal §11.2):** the basic 3-hit chain carries no element
+(not Radiance), so weakness/resistance play belongs to the three
+fixed-element skills and major abilities, and no enemy is ever immune
+(weak ×1.35 / neutral ×1.0 / resist ×0.65, tuning data). Analysis
+thresholds: 3 hits suspected / 8 confirmed / 15 exact; bestiary stays
+outside combat (§5.5).
 
 ## 4.4 Skill unlocking
 
@@ -356,7 +376,9 @@ Three separate skill-tree categories:
 
 The trees combine linear upgrades and optional branching paths.
 
-Skill-tree resets are only available at sanctuaries.
+Skill-tree resets are only available at sanctuaries, and are **free**
+there (Framework V2 mechanics decision, 2026-12-26, proposal §11.6);
+crystal ranks/upgrades are permanent and never reset or refunded.
 
 ## 4.6 Skill combos
 
@@ -523,13 +545,56 @@ found nowhere else, on top of their extra XP and better ordinary materials.
 The rarity must stay a pleasant surprise, not a farm gate: no progression
 step may require grinding rare variants.
 
+## 5.7 Enemy roles, telegraphs and attack tokens (Framework V2, 2026-12-26)
+
+Applied from `mechanics-plan/PROPOSAL.md` §5/§11 as working mechanics
+canon (tuning data, playtest-revisable; no story canon changed):
+
+- **Roles are distinct answers**, composed by threat budget, not count:
+  swarm, front-line, rusher, kiter, caster, shield, bruiser, support,
+  summoner, sniper, plus elite as a modifier. Standard pack 8–12 threat
+  points, peak 14–18; at most 6 normal live enemies, at most 2
+  same-answer roles, at most 1 support or summoner per pack.
+- **Every damaging attack is telegraphed** in pose, shape, colour and
+  sound (shape/motion carry meaning, never colour alone). Telegraph
+  floor 27 ticks (0.45 s at 60 Hz); big hits 39–60 ticks; at most 3
+  simultaneous telegraphs. A committed telegraph is never shortened;
+  phase changes queue at decision boundaries and a punish window always
+  survives a phase change.
+- **Attack tokens** cap simultaneous attackers: 1 in Chapter 1, 2
+  standard, 3 late-game. Enemies without a token reposition/circle;
+  they never queue an untelegraphed hit.
+- **AI states:** Idle → Alert → Combat → Search → Return. Leash 16 u;
+  sanctuaries are no-aggro; leash/reset restores a regular enemy (never
+  a boss or a collected reward) and closes chip-damage exploits.
+  Interrupt points, not a poise bar, break enemy channels (proposal
+  §11.8); clean dodge grants gauge only — no perfect-dodge slow-mo,
+  parry or lock-on verb is added.
+- **Difficulty presets** Story / Standard / Relentless are slider
+  bundles (proposal §5/§11.4, adopted as working direction): assists
+  never lock story or rewards, and there is no hidden rubber-banding.
+- Boss order/answers per proposal §5 (Ch.1 Remnant … Ch.12 Aevon corpse;
+  finale order refuse → free → absorb → lose powers, §24.11–12).
+  Eclipse Requiem unlocks Ch.8 (fixing the old Ch.9 table entry).
+
 ---
 
 # 6. CHARACTER PROGRESSION
 
 ## 6.1 Levels and attributes
 
-Traditional character levels.
+Traditional character levels. **Level cap 50 (Framework V2 mechanics
+decision, 2026-12-26, proposal §6/§11.3; cap 60 rejected):** story pace
+reaches ~39 by the finale (completionist 42–46); expected level at
+chapter end 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39. Story grants
+~40% of XP so farming is never required. Materials only (Crystal Shards
+common, Resonant Cores uncommon, Divine Filaments rare and never
+required); tracks Integrity I–V, Form 1–3 per skill (verb change, never
+element), Ultimate 1–3; trees 20 nodes each, ~44 points at L39,
+capstone per tree, cooldown-reduction cap 35%. **Death penalty is time
+and position only** (proposal §11.5): no XP/material loss, ultimate
+gauge resets to 0, dungeon run state lost but collected rewards and
+analysis kept, boss resets (§5.7, doc 03 Death).
 
 Attributes:
 
@@ -2108,14 +2173,14 @@ Ember, and Void, and the six major abilities carry the rest into play
 Normal skills + ultimate: see the table in §4.3 (**Dawnbrand Arc** /
 Radiance greatblade, Ch.1; **Cinder Halo** / Ember shard-ring, Ch.2;
 **Umbral Lance** / Void spear-bow, Ch.4; ultimate **Eclipse Requiem** /
-Radiance+Void eclipse transformation, Ch.9 major memory). Combo routes are
+Radiance+Void eclipse transformation, Ch.8 major memory). Combo routes are
 authored sequences of these (e.g. Dawnbrand → Umbral Lance = marked-target
 finisher; Cinder Halo → Dawnbrand = burning arc), shown in the skill tree.
 Optional-boss unique abilities slot in as combo finishers / major-ability
 variants, never a fourth button.
 
 Six major abilities: **Corruption Severance** (Ch.3), **Stormstep** (Storm,
-Ch.5), **Stoneheart Guard** (Stone, Ch.6), **Frostveil** (Frost, Ch.7),
+Ch.6), **Stoneheart Guard** (Stone, Ch.6), **Frostveil** (Frost, Ch.7),
 **Tidebound Recall** (Tide, Ch.8), **Aegis Bloom** (Verdance, Ch.5) —
 detail in §4.6. Ultimate self-damage follows the balanced/not-punishing
 rule in §3.4.
@@ -2585,3 +2650,41 @@ sanctuary counts, save slots) — not story holes.
     question, Jun short "we"-household speech). Retest with speaker
     functions before any rewrite; dialogue remains **not drafted**
     per Neonyne, so this gates future dialogue, not the story.
+
+
+---
+
+# 26. ELYRA REDESIGN — PORCELAIN MOURNER (Neonyne decision, 2026-12-26)
+
+**Decision (Neonyne, 2026-12-26): Elyra is redesigned from scratch —
+Option A, porcelain mourner, with white crystals (not red).** This
+supersedes the previous locked design everywhere it appears in this
+document and the handoff docs/skill (short white/silver bob, gold
+halo/crescent ornament, black/purple/gold robot armour-cloth, purple
+lining/crystals, red eyes, red/coral core, `main-character-locked.png`
+as canonical reference). That design is history only; do not use it for
+new concept, sprite, portrait, VFX or UI work. Story, identity, name,
+creator/motive/reveal, personality and gameplay are unchanged — this is
+a visual redesign only, no story rewrite.
+
+Current Elyra visual anchors:
+
+- **Silver twin-tails.**
+- **Cracked porcelain face** — porcelain-pale face with visible cracks
+  as a signature detail, kept readable and consistent per character.
+- **Black torn dress with dark red lining** — the dark red is dress
+  lining/cloth only, never the crystal/core colour.
+- **White crystal core and white floating crystal shards** — her
+  crystals/core are white, **not red** (and not the old purple/red
+  shard mix). Shards remain a separate rig/VFX element, never baked
+  into body frames, and must not cover face or core.
+- Corruption (purple/black-violet, not an element) must stay visually
+  distinct from Elyra's white crystal core/shards and crystal effects;
+  every earlier "distinct from Elyra's red/coral core" line now reads
+  as distinct from her white crystals.
+- Per-character and cast-wide consistency, 48×72 px body in 96×128 px
+  cell, one PPU (48), foot-centre pivot, 16 directions, and white/light
+  presentation QA are unchanged. Concept picture first, Neonyne
+  approves, then production batch; a fresh identity sheet/turnaround
+  lock is required before any new Elyra batch. Existing Elyra assets in
+  the old design are superseded/replaced sets, not final assets.

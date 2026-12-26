@@ -114,12 +114,11 @@ contact sheet or in-game screenshot, and placeholder or production, with
 local or published version for builds. Placeholder sets stay testing-only
 and out of the final-assets viewer.
 
-Elyra anchors: short white/silver bob, no elf ears, small round android ear
-units, gold halo/crescent ornament, black-dominant segmented robot gothic
-armour-cloth, purple lining/crystals, gold trim, red diamond chest core, red
-eyes, mechanical joints/gloves/boots, cape/cloth panels as large shapes only,
-floating purple/red shards separate rig/VFX (never baked into body frames),
-**no blue/teal on Elyra**, simplify tiny gold filigree.
+Elyra anchors (Neonyne redesign 2026-12-26, Option A porcelain mourner,
+from scratch, white crystals not red; supersedes old bob/gold-halo/purple/
+red-core locked design — history only, gdd-canon §26): silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (white crystals, not red).
+Dark red is dress lining only, never crystal/core colour. Floating white
+shards separate rig/VFX (never baked into body frames, never cover face/core).
 
 Before any batch: identity sheet per major character (compact sheet per enemy
 family) with five exact anchors — silhouette dimensions, grid/cell/foot row,
@@ -142,9 +141,9 @@ face. Concept picture first, Neonyne approves, then production.
   seams use material shadow, not pure black. No pillow shading, no gradients/
   blur/AA inside sprites. Ramps: shadow→base→highlight, 3–4 values/material,
   hue-shifted. Backgrounds narrower value/saturation than characters.
-  Elyra starting ramp: hair #8E93B8/#D9DCEC/#FFF, armour #111018/#23202E/
-  #3A354A, purple #3B145E/#7B2CBF/#C77DFF, gold #7A4A12/#D9A441/#FFE29A,
-  red #6E0B18/#D90429/#FF758F, outline #0B0912. Lock hexes on identity sheet;
+  Elyra starting ramp (porcelain mourner, lock exact hexes on identity
+  sheet): silver hair, porcelain face, black torn dress, dark red lining,
+  white crystal core/shards (white, not red/purple), dark outline.
   no new colour for one pose/skill/enemy without palette approval.
 - Colour never carries critical info alone: pair shape/icon/motion/label.
   Gameplay-critical shapes ≥3:1 local value contrast.
@@ -154,7 +153,7 @@ face. Concept picture first, Neonyne approves, then production.
 - Facing quantized 16 directions @22.5°, hysteresis against boundary flicker;
   fixed order `E,ESE,SE,SSE,S,SSW,SW,WSW,W,WNW,NW,NNW,N,NNE,NE,ENE`.
   Art facing separate from continuous movement/aim vector; test diagonals.
-- Elyra/major bosses: draw all 16 (asymmetry: halo, core, ear units, cloth,
+- Elyra/major bosses: draw all 16 (asymmetry: twin-tails, face cracks, core, dress,
   shard orbit make mirroring risky). Mirror 9→16 only after asymmetry audit;
   minor enemies/NPCs may use 8, data format still supports 16.
 - Parts: cape/cloth back, leg/boot far+near, torso, skirt panels, belt,
@@ -250,7 +249,7 @@ package owns canon, combat timing, save format or gates.
 
 - [ ] Canon check: Elyra/Aurelith, Nia/Maren, first-area/Ch.1 beats,
       Dawnbrand Arc, corrupted battlefield remnant boss, corruption ≠ element
-      and ≠ red/coral core; loadout/resources/gear/story/scaling/death/bestiary.
+      and ≠ Elyra's white crystals; loadout/resources/gear/story/scaling/death/bestiary.
 - [ ] Camera/scale check: isometric only for now (side parked later;
       no side scenes or art in demo or first-area tickets); hero 48×72 in 96×128 cell,
       one PPU (48), foot-centre pivot; Phase 1A first-area slice is the gate.

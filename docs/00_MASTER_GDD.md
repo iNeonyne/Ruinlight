@@ -61,7 +61,7 @@ First-area look **[Confirmed, locked 2026-12-26]**: warm cracked stone
 battlefield, white marble ruins/columns with vines, golden sanctuary shrine,
 navy banners with red cross, helmets/shields/swords among remains, green
 reclaiming grass, purple corruption pools visually distinct from Elyra's
-red/coral core. Reference:
+white crystal core/shards. Reference:
 `~/workspace/ruinlight-design/first-area-style-reference.webp`.
 
 ## 2. Protagonist
@@ -91,15 +91,16 @@ red/coral core. Reference:
   2026-12-26 replacing Mira]**. Exact naming scene/staging/dialogue
   **[Unresolved]** — do not invent the exact lines.
 
-### Appearance **[Confirmed, locked 2026-12-25]**
+### Appearance **[Confirmed, redesigned 2026-12-26 — Option A porcelain mourner]**
 
-Reference `~/workspace/ruinlight-design/main-character-locked.png`: short
-white/silver bob, no elf ears, red eyes, red/coral core, black-dominant
-segmented robot gothic armour-cloth, purple lining/crystals, gold trim,
-gold halo/crescent ornament, exposed mechanical joints, cape/cloth panels
-where readable, floating crystal shards. No blue/teal on Elyra. Elegant but
-intimidating. Simplify tiny gold filigree; preserve large readable shapes.
-Do not redesign without approval.
+Neonyne decision 2026-12-26, from scratch, white crystals (not red):
+silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (white crystals, not red).
+The dark red is dress lining only, never crystal/core colour. This
+supersedes the old locked design (short bob, gold halo/crescent, purple
+lining/crystals, gold trim, red eyes, red/coral core,
+`main-character-locked.png`) — history only, do not use for new art
+(gdd-canon §26). Do not redesign without approval; concept picture
+first, Neonyne approves, fresh identity sheet/turnaround before batch.
 
 Per-character consistency is a hard rule for Elyra and every major character:
 same face, hair, outfit, colours, proportions across directions, expressions,
@@ -157,7 +158,7 @@ ordinary equipment.
   (Protector-associated); Ember, Storm, Frost, Void (Purist-associated).
 - **Corruption/the Outside is not an element [Confirmed]** and must never
   read as one; Void (divine absence/endings) is distinct from corruption.
-  Corruption visuals stay distinct from Elyra's red/coral core/crystals.
+  Corruption visuals stay distinct from Elyra's white crystal core/shards.
 
 ### Loadout **[Confirmed structure; Working exact kit]**
 
