@@ -2688,9 +2688,35 @@ new concept, sprite, portrait, VFX or UI work. Story, identity, name,
 creator/motive/reveal, personality and gameplay are unchanged — this is
 a visual redesign only, no story rewrite.
 
+**A3 refinement (Neonyne, 2026-12-26): Elyra's production design is
+A3 Cloak Wanderer** — huge hooded tattered black cloak with dark-red
+inner lining, long silver twin strands falling in front, cracked
+porcelain face/red eyes, white crystal cluster behind her back, white
+bandaged arms/legs, black strapped shoes. Production sprite v1
+(8 dirs, idle/walk, 96x128 cell, 48 PPU) integrated in Unity;
+cast-wide consistency + Neonyne verdict gate Final Assets entry.
+This refines (not replaces) the porcelain-mourner identity below;
+torn dress is now mostly under the cloak.
+
+**Production design v2 (Neonyne, 2026-12-26, "I like this design more"
++ "Yes like this"):** Elyra's current production design is the improved
+version of Neonyne's uploaded design — short white bob, red eyes, gold
+halo circlet with red forehead gem, round gold ear units, black/gold
+segmented armour dress, purple lining, red chest gem, mechanical
+gloves/legs, and **white** floating crystal shards (separate layer).
+Purple is dress lining only; red is eyes/gems only; crystals/core
+effects stay white (§26 white-crystal rule unchanged), so corruption
+remains distinct. This supersedes A3 Cloak Wanderer and the
+porcelain-mourner base identity above (both history/replaced sets).
+Production sprite v2 integrated in Unity
+(`Assets/Presentation/Production/Elyra/elyra_production_sheet.png`,
+8 dirs idle/walk, 96x128, 48 PPU, foot pivot 0.5/0.125; runtime copy
+hash-identical). Story, identity, name and gameplay unchanged.
+
 Current Elyra visual anchors:
 
-- **Silver twin-tails.**
+- **Hooded tattered black cloak, dark-red lining (A3).**
+- **Silver twin-tails / long front strands.**
 - **Cracked porcelain face** — porcelain-pale face with visible cracks
   as a signature detail, kept readable and consistent per character.
 - **Black torn dress with dark red lining** — the dark red is dress

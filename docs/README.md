@@ -170,4 +170,4 @@ in-game at phone size, and — for feel or performance claims — has POCO
 evidence. Unverified work is labelled unverified.
 
 
-**Elyra design (2026-12-26, Option A porcelain mourner):** silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (not red). Supersedes old bob/gold halo/purple/red-core design.
+**Elyra design (2026-12-26, production v2, Neonyne approved):** short white bob, gold halo circlet/red forehead gem, round gold ear units, black/gold armour dress, purple lining, red chest gem, white floating crystal shards. Supersedes A3 Cloak Wanderer / porcelain mourner.

@@ -48,7 +48,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 
 **Confirmed personality progression:** Beginning — cold, reserved, little understanding of emotions, distant, instinctively protective despite not understanding why. Ending — still quiet and reserved, but more expressive and emotionally human; understands relationships and loss; chooses her own purpose rather than following her original programming. The story must preserve her eventual freedom to choose her own purpose.
 
-**Confirmed appearance (redesign 2026-12-26, Option A porcelain mourner):** silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (not red). Supersedes old bob/gold halo/purple/red-core design. Per-character consistency is a hard rule.
+**Confirmed appearance (production v2, Neonyne approved 2026-12-26):** short white bob, gold halo circlet/red forehead gem, round gold ear units, black/gold armour dress, purple lining, red chest gem, white floating crystal shards. Supersedes A3/porcelain mourner. Per-character consistency is a hard rule.
 
 ### Crystal system (lore-facing summary; mechanics in Gameplay Spec)
 

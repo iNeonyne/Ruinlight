@@ -66,8 +66,10 @@ catalog, as current. New final/production assets go in the Eclipsia Final
 Assets Space (`ruinlight-final-assets`, dark theme); placeholders/replaced
 sets/source files stay out.
 
-**No dialogue, no voices:** no dialogue drafting until Neonyne says so
-(blocking/voice cards only). Text dialogue only, no voice acting.
+**Dialogue scope, no voices:** Chapter 1 dialogue authorised by Neonyne
+2026-12-26 (`content/dialogue/chapter1.ink`, game format in
+`GAME-FORMAT.md`, Ink runtime integrated); later chapters' dialogue
+not authorised until Neonyne says so. Text only, no voice acting.
 
 **Free only:** free assets, packages, tools and fonts only, each with
 its licence recorded (`THIRD_PARTY.md` for skill merges); CC0 only if it
@@ -164,14 +166,14 @@ Neonyne's decisions are never silently broken; craft never creates canon.
 
 ## Elyra and art invariants (detail: routed art files)
 
-- **Elyra = Option A porcelain mourner** (Neonyne redesign 2026-12-26,
-  from scratch; supersedes the old bob/gold-halo/purple/red-core locked
-  design, which is history only, gdd-canon §26): silver twin-tails,
-  cracked porcelain face, black torn dress with dark red lining, white
-  crystal core and white floating crystal shards. No halo part and no
-  ear-unit part on this design — do not re-add parts from the
-  superseded design, including where older detail-file text still
-  mentions them; this invariant and `canon-guardrails.md` win.
+- **Elyra = production v2, improved uploaded design** (Neonyne approved
+  2026-12-26, "Yes like this"; production sprite integrated: short white
+  bob, red eyes, gold halo circlet + red forehead gem, round gold ear
+  units, black/gold segmented armour dress, purple lining, red chest
+  gem, mechanical gloves/legs, white floating crystal shards separate
+  layer; supersedes A3 Cloak Wanderer and porcelain-mourner identity,
+  gdd-canon §26). Purple = lining only, red = eyes/gems only, crystals
+  white. Halo/ear units ARE part of this design.
 - Consistent art **per character** is a hard rule: same face, hair,
   outfit, colours and proportions across directions, expressions,
   animations, concept, sprite and UI portrait. A character is one

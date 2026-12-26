@@ -201,10 +201,10 @@ itself to [Confirmed] canon.
 - Directional pixel sprite parts on a rig, 16 directions for Elyra/major
   bosses; mirror only after an asymmetry audit. Shards/halo/shadow/VFX are
   separate rig/presentation layers, never baked into body frames.
-- Elyra anchors (redesign 2026-12-26, Option A porcelain mourner): silver
-  twin-tails, cracked porcelain face, black torn dress with dark red lining,
-  white crystal core and white floating crystal shards (not red). Supersedes
-  old bob/gold halo/purple/red-core design. Do not redesign without approval.
+- Elyra anchors (production v2, Neonyne approved 2026-12-26): short white
+  bob, gold halo circlet/red forehead gem, round gold ear units, black/gold
+  armour dress, purple lining, red chest gem, white floating crystal shards.
+  Supersedes A3 Cloak Wanderer / porcelain mourner. Do not redesign without approval.
 - **White/light presentation QA:** check every character, UI screen, and VFX
   set on white and light backgrounds as well as in-game scenes, at actual
   phone size and in bright light. Pale hair, white marble, gold trim, and

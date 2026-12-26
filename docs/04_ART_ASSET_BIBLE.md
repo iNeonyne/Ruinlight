@@ -206,24 +206,20 @@ showcase of record for finished production assets. Keep it organized and add
 any new final/production assets there when they finish. Exclude placeholders,
 old/replaced sets, and source/tool files from the Space.
 
-## Elyra — visual identity (Confirmed; Neonyne redesign 2026-12-26, Option A porcelain mourner)
+## Elyra — visual identity (Confirmed; production v2, Neonyne approved 2026-12-26)
 
-Redesigned from scratch (Neonyne, 2026-12-26), white crystals (not red).
-This supersedes the old locked design (short white/silver bob, gold
-halo/crescent ornament, black/purple/gold robot armour-cloth, purple
-lining/crystals, red eyes, red/coral core,
-`~/workspace/ruinlight-design/main-character-locked.png`) — history only,
-do not use for new art; old-design Elyra assets are replaced sets, not
-final assets (gdd-canon §26).
+**Production design v2 (improved uploaded design, Neonyne: "Yes like
+this"):** short white bob, red eyes, gold halo circlet + red forehead
+gem, round gold ear units, black/gold segmented armour dress, purple
+lining, red chest gem, mechanical gloves/legs, **white** floating
+crystal shards (separate rig/VFX layer, never baked into body frames).
+Purple = lining only, red = eyes/gems only; crystals stay white so
+corruption stays distinct (gdd-canon §26). Production sprite v2
+integrated (`Assets/Presentation/Production/Elyra/elyra_production_sheet.png`,
+8 dirs idle/walk, 96x128 cell, 48 PPU, foot pivot 0.5/0.125; runtime
+copy hash-identical). Supersedes A3 Cloak Wanderer and porcelain-mourner
+identity (history/replaced sets only).
 
-- **Silver twin-tails.**
-- **Cracked porcelain face** — porcelain-pale, visible cracks as a
-  signature detail, readable at sprite size and consistent every pose.
-- **Black torn dress with dark red lining** — dark red is lining/cloth
-  only, never the crystal/core colour.
-- **White crystal core and white floating crystal shards** — white, not
-  red, not purple. Shards are a separate rig/VFX element — never baked
-  into body frames; they must not cover face or core.
 - Do not redesign without Neonyne's approval. Concept picture first,
   approval, fresh identity sheet/turnaround lock, then production batch.
 - **Crystal forms (gdd §27, Neonyne 2026-12-26) — placeholder art only

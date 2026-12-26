@@ -94,16 +94,17 @@ white crystal core/shards. Reference:
   2026-12-26 replacing Mira]**. Naming staging settled (gdd §25.7);
   dialogue not drafted — do not invent the exact lines.
 
-### Appearance **[Confirmed, redesigned 2026-12-26 — Option A porcelain mourner]**
+### Appearance **[Confirmed, production v2 — Neonyne approved 2026-12-26]**
 
-Neonyne decision 2026-12-26, from scratch, white crystals (not red):
-silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating crystal shards (white crystals, not red).
-The dark red is dress lining only, never crystal/core colour. This
-supersedes the old locked design (short bob, gold halo/crescent, purple
-lining/crystals, gold trim, red eyes, red/coral core,
-`main-character-locked.png`) — history only, do not use for new art
-(gdd-canon §26). Do not redesign without approval; concept picture
-first, Neonyne approves, fresh identity sheet/turnaround before batch.
+Improved uploaded design, Neonyne: "Yes like this": short white bob,
+red eyes, gold halo circlet/red forehead gem, round gold ear units,
+black/gold segmented armour dress, purple lining, red chest gem,
+mechanical gloves/legs, white floating crystal shards (white crystals;
+purple = lining only, red = eyes/gems only). Supersedes A3 Cloak
+Wanderer / porcelain mourner (gdd-canon §26, history only). Production
+sprite v2 integrated in Unity. Do not redesign without approval;
+concept picture first, Neonyne approves, identity sheet/turnaround
+before batch.
 
 Per-character consistency is a hard rule for Elyra and every major character:
 same face, hair, outfit, colours, proportions across directions, expressions,
