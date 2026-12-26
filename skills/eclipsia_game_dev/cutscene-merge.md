@@ -4,8 +4,7 @@ Own wording, gaps only beyond `atmosphere-input-audio-merge.md` (control-loss
 ladder, shot list, 180-degree line, skip end-state, spline camera already
 there — not repeated). Existing rules win: isometric pixel sprites, no 3D
 models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
-**no voice acting, no dialogue drafting until Neonyne resumes it**, building
-stopped. Scenes are staged from the 12-chapter outline beats, not new lines.
+**no voice acting, no dialogue drafting until Neonyne resumes it**. Scenes are staged from the 12-chapter outline beats, not new lines.
 
 ## Engine route: Timeline/Cinemachine decision gate
 - Cinemachine 3.1.8 is already in the project; Timeline

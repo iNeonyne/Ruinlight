@@ -5,7 +5,7 @@
 > 96×128 cell with foot-centre pivot. Nothing in this file authorises a 3D pivot, a side/3D camera, 3D assets in
 > the project, or new packages. **No NavMesh or behaviour-tree adoption without a tool-evaluation decision**
 > (recorded, with licence, cost, POCO performance and exit plan). **No unapproved tools** — free-only rule and
-> per-tool approval still apply. **Building is HELD** until Neonyne says resume; this file is reading material,
+> per-tool approval still apply. This file is reading material only (check current building state in roadmap/status);
 > not a ticket. If this file and canon/`SKILL.md` ever disagree, canon wins.
 
 Credit: distilled in own wording (no upstream text copied) from awesome-gamedev-agent-skills, local review copy

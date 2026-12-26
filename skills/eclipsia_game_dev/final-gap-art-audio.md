@@ -3,7 +3,7 @@
 Own wording, gaps only. Existing Eclipsia rules win every conflict
 (48 PPU, authored frames, no VO, −18 LUFS ±2 / −1 dBTP, pooled
 one-shots, UI transitions 120–250 ms interruptible, captions in
-cutscenes, reduced flash/motion variants, building held).
+cutscenes, reduced flash/motion variants).
 No install, no scripts, no router, no paid/AI audio services.
 
 Sources checked 2026-12-26 (parent: record in THIRD_PARTY.md):

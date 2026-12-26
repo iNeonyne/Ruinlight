@@ -68,7 +68,7 @@ shadow separate, PPU48/foot pivot/native canvas, identity preserved
 (no drift), consistency sheet white/light/dark/battlefield + Elyra
 scale before batch. No real 3D in game. Plan/inventory/sample:
 `~/workspace/ruinlight-design/props-3d-pixel/PLAN.md`. Sample is
-concept only until gate + Neonyne verdict; building stopped.
+concept only until gate + Neonyne verdict.
 Scope narrowed by Neonyne later same day: not all props yet —
 pilot 3 only (column/wagon/tree) for review before any batch.
 

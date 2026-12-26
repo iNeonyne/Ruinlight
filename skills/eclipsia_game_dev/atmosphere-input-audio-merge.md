@@ -2,7 +2,7 @@
 
 Own wording, gaps only. Existing rules win: isometric pixel sprites, no 3D
 models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
-no voice acting, building stopped until Neonyne resumes.
+no voice acting. Check current building state in roadmap/status.
 
 ## Touch gestures
 - Semantic actions first (move/attack/dash/skill/ult/interact); every device

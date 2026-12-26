@@ -20,8 +20,8 @@
 > skills), commit `2edd54a2af7234030770e862b155057df79988be`, Apache-2.0, Copyright 2026 Abhishek
 > Barali and the awesome-gamedev-agent-skills contributors. Changed from the source: only parts valid
 > for Unity 6000.3 and Eclipsia's 2D isometric pixel game were kept, and Eclipsia canon, budgets and
-> gates override anything here. Building stays stopped until Neonyne resumes it; these notes authorise
-> no build, package or tool adoption.
+> gates override anything here; these notes alone authorise no
+> build, package or tool adoption.
 
 ## Version pin and scope
 

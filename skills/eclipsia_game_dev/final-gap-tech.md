@@ -10,8 +10,8 @@ physics/Tilemap/BuildReport (`unity-6000.3-notes.md`), streaming cells
 (`game_making_workflow/ops-legal-merge.md`), memory snapshot pairs
 (`release-qa-merge.md`), save atomicity/migration/tamper
 (`ui-systems-specs.md`), packaging/updater proof
-(`unity_android_game_builds`). Building stays stopped; nothing here
-authorises a build, package, SDK or migration.
+(`unity_android_game_builds`). Nothing here alone authorises a
+build, package, SDK or migration.
 
 Sources/licences for this file (parent to fold into `THIRD_PARTY.md`;
 this audit was told not to edit it): SkillMD bbjson

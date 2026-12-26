@@ -152,7 +152,7 @@ Change one variable at a time; compare before/after.
 > Distilled and rewritten in our own words for Eclipsia from `awesome-gamedev-agent-skills`
 > (performance-optimization, shader-programming and unity-build-size skills), commit
 > `2edd54a2af7234030770e862b155057df79988be`, Apache-2.0, Copyright 2026 Abhishek Barali and contributors.
-> Eclipsia budgets above win on any conflict; building stays stopped until Neonyne resumes it.
+> Eclipsia budgets above win on any conflict.
 
 ### Triage: CPU-bound or GPU-bound, by measurement
 

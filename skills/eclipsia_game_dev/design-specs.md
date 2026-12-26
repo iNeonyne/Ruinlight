@@ -161,10 +161,9 @@ smoke/glow stacking kills GPU.
   dissipation 4–8 f. Ramps dark saturated edge → near-white core, ~5 colours,
   one ramp per element game-wide. No outline on flames/glow.
 - Fixed colour language, never reassign: enemy telegraph coral/red fill +
-  bright edge pulse (+shape/pattern for colourblind); player shards purple +
-  white spark; Radiance gold/white; Ember orange/red dark-red edge; Void
-  violet/black white-violet core; ultimate black/purple/gold + red core
-  flare, biggest effect reserved; heal/repair/sanctuary soft gold motes;
+  bright edge pulse (+shape/pattern for colourblind); player shards white crystal +
+  element edge glow; Radiance gold/white; Ember orange/red dark-red edge; Void
+  violet/black white-violet core; ultimate white-crystal shard wings + element flare, biggest effect reserved; heal/repair/sanctuary soft gold motes;
   corruption black/violet rifts + eyes, never player-element colours.
 - Hit stack together at contact point: hitstop, shake, flash, particles,
   knockback, SFX. Light 45 ms hitstop/6–12 sparks; skill 4–6 f/10–20;
