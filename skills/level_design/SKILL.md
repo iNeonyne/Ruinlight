@@ -11,6 +11,10 @@ no wholesale install; this skill is the selective merge.
 
 ## Contents
 
+## Fast route
+
+Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Eclipsia map → also `eclipsia_game_dev` `isometric-merge.md`. Combat numbers → not here, project skill.
+
 - [Rule zero](#rule-zero)
 - [Pipeline with gates](#pipeline-with-gates)
 - [Layout grammar](#layout-grammar)

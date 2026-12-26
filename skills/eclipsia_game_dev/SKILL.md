@@ -21,6 +21,10 @@ only; never build production in Godot.
 This file holds invariants and routing only. Open the routed detail
 file before acting; never work from this summary or memory alone.
 
+## Fast route (read first, 10 seconds)
+
+Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `character-design-merge.md` + `pixel-design-deep-merge.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
+
 ## Non-negotiable invariants
 
 **Agents-only development (Neonyne, 2026-12-26):** agents do all code,

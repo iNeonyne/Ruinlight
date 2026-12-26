@@ -2,6 +2,10 @@
 
 ## Contents
 
+## Fast route
+
+Index: `~/workspace/custom-skills/INDEX.md`. Gradle/licence/signing/APK → this file. Tickets/gates → `game_making_workflow`. Eclipsia budgets/packages → `eclipsia_game_dev` `performance-and-packages.md`. Map/camera → `level_design`.
+
 - [Lock the scope before building](#lock-the-scope-before-building)
 - [Run parallel agents without collisions](#run-parallel-agents-without-collisions)
 - [Prove Android packaging early, then freeze the build](#prove-android-packaging-early-then-freeze-the-build)
