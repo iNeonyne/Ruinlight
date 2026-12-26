@@ -150,6 +150,8 @@ never embedded in a skill.
 | QA method (blind/exploratory/triage) | game_making_workflow | POCO profile, spatial diagnosis |
 | Release channel/secret-licence policy | game_making_workflow | updater mechanics (UNI), manifest (ECL) |
 
+Which QA method when: deterministic rules/fixtures → scripted autotest/tick fixtures; save/parser/state invariants → property/fuzz (eclipsia device-evidence merge); unaided comprehension/first-run → blind playtest (`blind-playtest-merge.md`); new/risky surface hunting → exploratory charter (`final-gap-story-workflow.md`); UI layout/accessibility → visual capture matrix (eclipsia design-specs/ui-systems-specs); visual regression → golden screenshots (`release-qa-merge.md`); perf/thermal verdict → POCO device evidence/soak, never emulator/headless; acceptance vs ticket → independent reviewer. Pick by question asked, not habit; a pass in one method proves nothing about another.
+
 
 ## 1. Onboard once per game (designer + user)
 
@@ -255,13 +257,7 @@ approved ticket
   → user plays → accept / send back with feel feedback as a new ticket
 ```
 
-- Prove the target-platform package early: a throwaway device build at
-  milestone start and after engine, package or build-tool changes, run the
-  same way the release build will run. Compile, autotest and desktop builds
-  do not prove device packaging, and a demo is not close while packaging
-  is unproven. Freeze the project during packaging, screenshots and
-  autotests for a build, record what state it was built from, and label it
-  stale if agents edited underneath it.
+- Packaging gate: throwaway device package early + frozen build state — method owned by `unity_android_game_builds` SKILL.md; here only the gate: no milestone/demo claim while packaging unproven.
 - Engine switches get a decision gate before any migration: research,
   a same-slice device benchmark and a proven package build in the new
   engine first, with source assets kept engine-agnostic so the choice
@@ -399,8 +395,7 @@ After each milestone (or on request), present in one short message:
 ## 8. Release gate
 
 - Version in app name/filename if the user wants it; changelog from tickets.
-- Updater proven end-to-end from the previous shipped version through the
-  in-game path; report actual download bytes (pack → delta patch → full APK).
+- Updater: two-version proof + measured download bytes — method owned by `unity_android_game_builds` SKILL.md; release gate requires its evidence attached.
 - Secret/licence scan of anything published; never publish build logs,
   licence files, tokens, or store-bought asset files.
 - Roadmap/status pages updated to the actually-published version only.
@@ -466,16 +461,16 @@ After each milestone (or on request), present in one short message:
 - `templates/review-report.md`: reviewer verdict/findings form. Open it when reviewing.
 - `templates/decision-record.md`: lasting design/architecture decisions with options and approval. Open it when recording a decision.
 - `templates/tool-evaluation.md`: package/tool adoption check (maintenance date, security, alternatives, removal, fork delta). Open it before adding a dependency.
-- `planning-roadmap-merge.md`: roadmap ordering, STATE digest, vertical slices, stable IDs/tombstones, MoSCoW/cut triggers, slice audit, estimates. Open it when planning a phase/milestone (also pointed to in §2).
+- `planning-roadmap-merge.md`: planning detail; open when planning a phase/milestone (§2).
 - `publishing-store-merge.md`: storefront/trailer/press preparation. Open it before any public page or release material (also pointed to in §8).
 - `blind-playtest-merge.md`: black-box tester method. Open it before any blind playtest run (also pointed to in §8).
-- `release-qa-merge.md`: privacy/consent, age rating, ASO, press/influencer outreach, beta programme, bug triage, automated UI testing, screenshot regression, memory profiling. Open it before store forms, outreach prep, a beta, or QA gate work (also pointed to in §8).
-- `workflow-optimize-merge.md`: dependency layers / pipeline vs barrier, feedback-loop debugging, review priority. Open it before parallel dispatch, debugging, or review (also pointed to in §5).
-- `ops-legal-merge.md`: IP/trademark register and clearance, collaborator contracts, budgeting, Unity Android CI/CD lanes, Git/LFS hygiene, backup/disaster recovery with restore drills, security audit. Open it before naming/branding, hiring/contracting, budgeting a milestone, setting up CI, repo/LFS changes, backup setup, or a security scan (also §8).
-- `batch1-community-merge.md`: trailer production pipeline, community/Discord operating rules, devlog/social rhythm. Open it before trailer capture/edit, opening a community, or devlog/social prep (also §8 storefront pointer).
+- `release-qa-merge.md`: release/QA detail; open before store forms, outreach, beta, QA gate (§8).
+- `workflow-optimize-merge.md`: dispatch/debug/review detail; open before those (§5).
+- `ops-legal-merge.md`: IP/legal/CI/backup/security detail; open before those (§8).
+- `batch1-community-merge.md`: community/trailer detail; open before trailer/community/devlog work (§8).
 - `THIRD_PARTY.md`: sources/licences for the adaptations above. Open it when crediting or re-checking a source.
 - `final-gap-story-workflow.md`: localization process, exploratory QA charters, post-launch support. Open before localization, QA charter, or support planning.
-- `continuous-improvement-merge.md`: standing better-stuff loop — PDCA, improvement ledger (declined remembered), bounded retrospectives, benchmarking, pre-registered A/B, horizon scan for better tools/skills, standardise-the-win. Open at milestone close, repeated failure, tool/skill adoption, or "is there a better way?".
-- `agent-orchestration.md`: coordinator owns agent count/roles/parallelism/tickets; Neonyne gates only verdict/publish/spend/delete; status digest, no spam. Open before dispatching agents or reporting status.
+- `continuous-improvement-merge.md`: improvement loop; open at milestone close/failure/tool adoption.
+- `agent-orchestration.md`: dispatch/status rules; open before dispatching or reporting status.
 - `game-creator-merge.md`: agent-readable state snapshot beside screenshots, scripted input replay for QA/promo, one-highest-impact improve pass. Open before headless QA/promo capture or an improve pass.
 - `agents-md-merge.md`: minimal high-signal AGENTS.md creation/audit, exact tested commands, reference-don't-embed. Open when creating/updating AGENTS.md.

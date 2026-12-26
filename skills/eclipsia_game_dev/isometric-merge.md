@@ -4,14 +4,15 @@ Own wording, gaps only. Eclipsia: Unity, dimetric 2:1, PPU 48,
 foot-centre pivot, continuous movement (not tile-stepping),
 open-world cells invisible. Existing rules win: one
 `CellToWorld` centre mapping (tea-x), Sort Point=Pivot +
-transparency axis, depth bands floor/telegraph → decals →
-Y-sorted props/actors → VFX → text → UI, foot-box collision,
-greybox first. No router, Godot, or Canvas renderer.
+transparency axis, canonical sorting layers below, foot-box
+collision, greybox first. No router, Godot, or Canvas renderer.
+Map source of truth: Tiled authoring, Unity import (Map data).
 
 ## Coordinate authority (grid math)
 
 - One derived transform owns placement, telegraphs, picking and
-  path conversion; Unity `Grid`/`Tilemap` is that transform —
+  path conversion; the imported Unity `Grid`/`Tilemap` is that
+  runtime transform (authored in Tiled, see Map data) —
   never hand-roll a second grid↔screen formula beside it.
   Reference shape only: screen offset grows with (col−row)
   horizontally and (col+row) vertically at half tile size.
@@ -27,6 +28,13 @@ greybox first. No router, Godot, or Canvas renderer.
   interact design says otherwise.
 
 ## Depth sorting and occlusion
+
+**Canonical sorting-layer list (single source; other files point
+here, never restate):**
+Background → Ground → GroundDecals (contact shadows/telegraphs) →
+WorldPropsLow → Actors (Y-sorted props/actors within the band;
+multi-part actor under one sortable root) → WorldPropsHigh → VFX →
+UIWorld (level/weakness labels, floating text) → UI.
 
 - Sort key comes from the anchor/footprint, never sprite
   centre or raw screen Y alone. For multi-tile props and
@@ -124,10 +132,16 @@ greybox first. No router, Godot, or Canvas renderer.
   tiles referenced by stable ID/atlas index, never raw pixel
   coordinates. Version the format; validate dimensions and
   index range on load, fail loudly.
-- Unity guardrail: shipped maps are Tilemap scenes in
-  Addressables streaming cells; any JSON/authoring mirror is
-  a validation/authoring aid, never a second source of truth
-  that can drift from the scene.
+- **Source of truth (canonical): Tiled authoring, Unity import.**
+  `.tmx`/`.tsx` in the repo are the authored map source (apps
+  pipeline: Tiled maps, LDtk cut); Unity `Grid`/`Tilemap` scenes in
+  Addressables streaming cells are the generated runtime
+  representation — imported/regenerated, never hand-edited as a
+  second source that can drift from Tiled. Importer adoption
+  (SuperTiled2Unity candidate or custom) still needs its
+  PPU48/dimetric proof ticket + Neonyne go (`2d-skills-merge.md`);
+  until it lands, hand-built Tilemap greybox is provisional test
+  geometry, not map canon.
 
 ## Rejected
 
@@ -136,8 +150,10 @@ renderer and its performance rules, ComfyUI/SDXL prompts,
 checkpoints, LoRAs and farm-game painterly style, 8-direction
 character generation (Elyra is 16-dir part rig), pan/zoom
 camera (follow camera is locked), hex/square grids,
-platformer slopes, LDtk/Tiled/Tilesetter adoption without a
-tool-evaluation ticket, install scripts.
+platformer slopes, LDtk/Tilesetter adoption without a
+tool-evaluation ticket, install scripts. (Tiled itself is the
+canonical map authoring tool — Map data above; only its Unity
+importer route is gated.)
 
 ## Pixelfx-iso gaps (2026-12-26 selective merge)
 Own wording from faustobdls/pixelfx_iso (MIT, HEAD 6ea0fed);

@@ -81,9 +81,9 @@ everything scales, POCO 120 FPS render over 60 Hz combat simulation,
 - Isometric: dimetric 2:1, cell Y 0.5, 48 px per world unit (legacy
   “48 PPU” scale wording). Foot-centre pivot, Unity sorting layers/order and
   explicit depth bands; verify tile/prop/actor sorting on
-  device. Depth bands:
-  floor/telegraphs → decals → Y-sorted props/actors → VFX → floating text →
-  UI. Telegraphs above floor, never hidden under player VFX. Foreground
+  device. Canonical sorting-layer list lives in `isometric-merge.md`
+  (Depth sorting and occlusion) — do not restate a second list here.
+  Telegraphs above floor, never hidden under player VFX. Foreground
   occluders fade; south walls low/cutaway. Sanctuary before boss, after
   gauntlet, at region entry; corrupted sanctuaries cleansed permanently.
   Death retry fast, no long unskippable sequence.
@@ -92,8 +92,10 @@ everything scales, POCO 120 FPS render over 60 Hz combat simulation,
 
 Neonyne verdict: camera did not follow. Camera is a gate, not polish.
 
-- Use Cinemachine rig first (already approved package); hand-roll only
-  what it cannot do. Camera on its own branch, never parented to Elyra
+- Use Cinemachine rig first for follow (already approved package);
+  bounds are a **manual view clamp** (below), never Cinemachine
+  Confiner2D — the greybox-proven centre-clamp formula is canonical.
+  Camera on its own branch, never parented to Elyra
   (inherits bumps, fights interpolation).
 - Frame-rate-independent smoothing only: `1 - exp(-rate*dt)` or
   `Vector3.SmoothDamp` in LateUpdate. Fixed `Lerp(pos,target,0.1)` per
@@ -103,9 +105,10 @@ Neonyne verdict: camera did not follow. Camera is a gate, not polish.
 - Deadzone box: focus moves only by overflow beyond the box per axis,
   then lookahead eased toward move direction (direction flips must not
   whip). Small movements ignored, travel led.
-- Clamp the view, not the centre: centre limits = level rect shrunk by
-  half-view at current zoom/aspect; centre on any axis where level is
-  smaller than view. Never show outside level/black past edge.
+- Manual clamp, clamp the view not the centre: centre limits = level
+  rect shrunk by half-view at current zoom/aspect; centre on any axis
+  where level is smaller than view. Never show outside level/black
+  past edge. No Confiner2D (see above).
 - Teleport/respawn/sanctuary return: hard-cut and reset smoothing
   state; a smoothed camera slingshotting across the map fails.
 - Shake is an additive offset applied last, after follow+lookahead+
@@ -224,7 +227,7 @@ smoke/glow stacking kills GPU.
 | Perfect dodge | last 90 ms pre-hit | 70–130 ms, slow-mo 0.35× 120–180 ms max 1/0.8 s |
 | Hitstop light/heavy/kill | 45/75/110 ms | local freeze, buffer keeps filling |
 | Knockback light/heavy | 0.35/0.9 u | steering suspended 120–180 ms |
-| Enemy windup | 0.45–0.70 s | min 0.38 s; big hits 0.65–1.0 s |
+| Enemy telegraph windup (canonical bands) | light 0.45 s / standard 0.60 s / heavy 0.85 s / signature 1.05 s nominal (27/36/51/63 ticks @60 Hz) | **absolute floor 0.45 s (27 ticks) — no attack, difficulty or phase below it**; tune inside band, never under floor; heavy sits in big-hit 39–60 ticks, signature (boss-only) is the sole band above it |
 | Enemy recovery punish | 0.45–0.90 s | boss 0.7–1.3 s |
 | Melee attacker tokens | 2 | 1 early, 3 late/boss adds |
 | Skill cooldowns | 5/8/12 s placeholder | 4–14 s individual |
@@ -265,10 +268,13 @@ smoke/glow stacking kills GPU.
   once, cleared on death/pause/cutscene/scene change.
 - Enemy AI: archetype alphabet, separation steering + boss mass, no stacking,
   exit/sanctuary lanes left open, kiter/caster hysteresis, no point-blank
-  cast unless cornered, ranged volleys staggered. Fairness: windup ≥
-  reaction 250 ms + dodge startup + latency margin. Difficulty = tokens,
-  shorter recovery, extra combo step, scaling; windup multiplier floor 0.85,
-  never below fairness min. Boss phases signalled silhouette/colour/music.
+  cast unless cornered, ranged volleys staggered. Fairness: canonical
+  windup bands/floor in the tuning table above (floor 0.45 s = reaction
+  250 ms + dodge startup + latency margin). Difficulty = tokens,
+  shorter recovery, extra combo step, scaling; any windup multiplier
+  (floor 0.85) applies only above the band and never breaches the
+  0.45 s floor or shortens a committed telegraph. Boss phases
+  signalled silhouette/colour/music.
 - Enemy AI contract, five layers, one small value between each: perceive
   → decide → path → steer → animate. Perception writes blackboard facts
   (target, last-known position, can-see, heard-at) on a staggered 5–10 Hz
@@ -303,7 +309,9 @@ smoke/glow stacking kills GPU.
 - Tick architecture: fixed 1/60 accumulator (60 Hz combat simulation),
   interpolation alpha, clamp debt 0.20–0.25 s / 12–15 ticks. Input timestamped → next tick. Deterministic
   combat state; presentation interpolates; hitstop freezes local clocks only.
-  QA: same input script at 30/60/120 render FPS → same damage/events.
+  QA: same input script at 30/60/120 render FPS (test cadences, not
+  shipping caps — caps in `performance-and-packages.md`) → same
+  damage/events.
 
 ## Skill trees and crystal upgrades
 
@@ -409,3 +417,25 @@ optimization). Open that file before UI, HUD, save, dialogue, input,
 audio or enemy-AI tickets. Older pointers to "design-specs UI/UX",
 "design-specs Systems batch" or "design-specs Audio" mean those
 sections there.
+
+## Visual QA matrix, camera residuals, smallest experiment (top-shortlist/yuki001 fold 2026-12-26)
+
+- Visual QA capture: overlay HUD capture, popup coverage, settle
+  before shot, crop/colour/contrast probes, Roslyn traps, clone
+  batchmode Linux xvfb (llvmpipe layout only, never perf verdict).
+  Capture matrix resolution/safe-area/accessibility; findings in
+  BLOCKING table. Accessibility capture per ui-systems-specs
+  (≥48dp, sp 100/200%, flash/motion reduction, auto-pause).
+- One CellToWorld centre mapping for tiles/anchors/telegraphs/
+  picking (GetCellCenterWorld trap); foot pivot, Sort Point=Pivot,
+  transparency axis, marker validation (detail isometric-merge).
+  Manual camera view clamp per area (never Confiner2D, Camera
+  follow above), sprite parallax, Impulse shake; pixel-perfect
+  extension needs POCO slow-pan test vs interpolation before adoption.
+  VFX ceilings, integer-snap particles, decal cap, juice-toggle test;
+  reject PixelLab/MCP/iOS, global timeScale hitstop.
+- Design-review smallest experiment: every critique ends with smallest
+  falsifiable prototype/playtest settling top finding (one greybox
+  room, one encounter fixture, one blind diary run), pass/fail stated
+  before running; findings without experiment are opinion. Rank
+  risk × cost-to-test, cheapest high-risk first.

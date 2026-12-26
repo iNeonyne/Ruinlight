@@ -37,15 +37,15 @@ systems and the 60 Hz sim never degrade.
 | Main thread render+UI | ≤4 ms typical inside frame |
 | Draw calls combat | ≤100 preferred, ≤120 hard; audit in Unity Profiler/Frame Debugger and on-device frame data |
 | Live enemies | ≤6 normal + boss/adds per encounter caps; AI staggered |
-| Particles | ≤300 normal, ≤800 ult/boss peak; ≤12 additive glows |
+| Particles (canonical cap) | ≤300 live normal, **≤500 live absolute worst case incl. ult/boss peak** (supersedes earlier higher peak allowance); ≤~100/emitter, ≤12 additive glows; ambient/weather inside the same cap, first suppressed |
 | Telegraph fill coverage | ≤25% screen; damage numbers ≤24 live; afterimages ≤5 |
 | GC alloc combat | ~0 B/frame steady state; spikes are bugs |
 | Texture memory | per-region/encounter atlases resident only |
 | Base APK | ≤150 MB early; region pack ≤50–100 MB; data pack ≤1 MB |
 
 If 120 FPS cannot sustain after soak on a build, that is a gate failure to
-fix (resolution/VFX/overdraw), not a silent retarget. Battery saver may cap
-30/60 FPS only as explicit user setting.
+fix (resolution/VFX/overdraw), not a silent retarget. Battery saver may use
+a divisor cap from the ladder below only as explicit user setting.
 
 ### How to hit 8.33 ms
 
@@ -66,11 +66,9 @@ fix (resolution/VFX/overdraw), not a silent retarget. Battery saver may cap
   uncompressed, mipmaps off for pixel sprites/tiles/UI. Pixel
   crispness: nearest filtering, 48 px/world-unit scale,
   integer scaling, render-scale shimmer test on device per character.
-- Sorting layers: Background → Ground → GroundDecals (shadows/telegraphs) →
-  WorldPropsLow → Actors (Unity sorting layers/order; multi-part actor kept
-  under one sortable root) → WorldPropsHigh → VFX → UIWorld
-  (level/weakness labels) → UI. Stable depth-band formula with a
-  deterministic tie-breaker;
+- Sorting layers: canonical list in `isometric-merge.md` (Depth
+  sorting and occlusion) — do not restate a second list here.
+  Stable depth-band formula with a deterministic tie-breaker;
   debug sorting visualiser mandatory. Rare variants palette/part swaps from
   same atlas, never double memory for 5%.
 - Pool everything spawned in combat (shards, forms, sparks, telegraphs,
@@ -102,8 +100,12 @@ fix (resolution/VFX/overdraw), not a silent retarget. Battery saver may cap
 3. Shadow resolution/distance → blob shadows.
 4. Post-processing/bloom.
 5. VFX density tier; glow count.
-6. FPS cap 120 → 90 → 60 only as last-resort thermal protection or explicit
-   battery mode; recover upward when cool. Log every step change.
+6. FPS cap, panel-divisor ladder only, as last-resort thermal
+   protection or explicit battery mode; recover upward when cool,
+   log every step: 120 Hz panel 120 → 60 → 40; 90 Hz panel
+   90 → 45 → 30; 60 Hz panel 60 → 30. **Never 90 FPS on a 120 Hz
+   panel** (non-divisor, uneven presentation). Sim stays 60 Hz at
+   every step; interpolation absorbs the render cadence.
 
 Never reduce: 60 Hz sim tick, input polling/timestamping/buffering, interpolation, telegraph clarity/
 duration, enemy fairness, hit feedback minimums. Expose settings: quality,
@@ -136,8 +138,9 @@ Change one variable at a time; compare before/after.
   Flipbook VFX Lite is deferred while the project is Built-in RP.
 - Packages are implementation help only: no package owns canon, story
   branching, combat timing/rules, save format, progression, or gates.
-  Input System feeds the 200 ms buffer/60 Hz sim; Cinemachine stays
-  isometric (side camera parked); Pixel Perfect preserves 48 PPU integer
+  Input System feeds the 200 ms buffer/60 Hz sim; Cinemachine follow
+  stays isometric with manual view clamp, no Confiner2D
+  (`design-specs.md` Camera follow; side camera parked); Pixel Perfect preserves 48 PPU integer
   presentation and white/light readability; Addressables is for Phase 2/8
   content packs, not a Gate 1A blocker; Ink is dialogue text, while JSON
   quest/encounter packs and flags remain authority unless deliberately
@@ -352,9 +355,10 @@ Own wording, gaps only; sustained budget, thermal ladder/gate,
 effective-format audit and pixel exemption above stand.
 
 - **Refresh-rate arithmetic before battery claims:** a target rate
-  that does not divide the panel refresh presents unevenly; on the
-  120 Hz POCO use divisors (120/90 is not one — verify presented
-  cadence on device, prefer 120/60 for caps), enable Optimized Frame
+  that does not divide the panel refresh presents unevenly; caps
+  follow the canonical panel-divisor ladder above (120 Hz POCO:
+  120/60/40, never 90 — verify presented cadence on device),
+  enable Optimized Frame
   Pacing on Android, and record presented cadence, not just
   `targetFrameRate`. Menus/dialogue/bestiary: lower cap or
   on-demand rendering while input stays responsive; restore full
@@ -387,3 +391,129 @@ effective-format audit and pixel exemption above stand.
 - Reject: 30 FPS battery defaults, iOS/PVRTC tables, URP-only
   settings, draw-call promises from atlasing alone (atlases cut
   texture binds; batches/SetPass judged by measurement).
+
+
+## Graphics API, target API 36, low memory, Addressables updates, manifest, pooling/profiling (final-gap/plugin/top-shortlist fold 2026-12-26)
+
+Nothing here alone authorises a build, package, SDK or migration.
+Unapproved plugin packages (UniTask/VContainer/Wwise/Sentry/
+Animancer/FlowCanvas/MemoryPack/PrimeTween/Behavior Designer/GAS)
+need tool-evaluation ticket + Neonyne go, free-only; paid ones out.
+
+### Vulkan/GLES decision (record, don't inherit)
+- Record in build checklist: Vulkan first, OpenGL ES 3 fallback,
+  Auto Graphics API off. Verify what pinned 6000.3.31f1 project
+  actually ships before claiming either. Both APIs = larger build +
+  shader variants each; budget build size, warm variants/PSOs per
+  API (GLES-warmed proves nothing about Vulkan first-cast hitch).
+- vkQuality plugin (device/GPU/driver check, forces GLES Android ≤9
+  or no Vulkan 1.1) is candidate ticket only — native plugin +
+  launch-path + licence check need Neonyne go.
+- Acceptance: POCO soak on API POCO actually selects (log
+  `SystemInfo.graphicsDeviceType`), plus one forced-GLES run; frame
+  p95, missed-refresh, first-ultimate hitch compared. Silent fallback
+  reported as GLES evidence, not Vulkan.
+- Built-in RP deprecated-but-supported through Unity 6.7 LTS: stays
+  Built-in, no URP migration without Neonyne; editor pin + pipeline
+  share end-of-life window, so upgrade past 6.7 LTS is automatically
+  a pipeline-migration ticket, never patch bump. Prefer pipeline-
+  neutral new tech (data/sim/Addressables/input).
+- Perf residuals: one PPU 48, Point, uncompressed pixel pages (ASTC
+  non-pixel only), whole-pixel foot pivot, judge shimmer in motion,
+  A/B pixel-snap vs 120 FPS interpolation; 2D lights split batches
+  by sorting layers (few layers, cost by fill); name bound first,
+  device verdict, 0 B/frame GC, hitch markers, shader warmup, one
+  camera; EnhancedTouch, safe-area, ANR/startup budget. Reject
+  MCP/platformer/IAP/ads/iOS, GPU Resident Drawer default. Profiling
+  markers/FrameTiming/memory diff, ReadWrite off, `.material` ban.
+  Unresolved conflicts flagged (UI PPU, landscape match, headroom):
+  existing Eclipsia wins until tested — values unchanged here.
+
+### Target API 36 behaviour (re-date-check at release)
+- Edge-to-edge mandatory (opt-out removed): proof every screen
+  landscape with cutout + gesture bar (dialogue/pause/save slots,
+  not just HUD) behind safe-area anchors.
+- Predictive back default: `onBackPressed` not called, `KEYCODE_BACK`
+  not dispatched targeting API 36 on Android 16 — re-prove "Back
+  escapes menus" via Input System on Android 16 device/emulator;
+  manifest opt-out (`enableOnBackInvokedCallback=false`) is expiring
+  bridge, not fix.
+- Large screens: orientation/resizability locks ignored ≥600 dp
+  smallest-width, games exempt via `android:appCategory` — verify
+  merged manifest declares it; still screenshot tablet/foldable aspect.
+
+### Low memory + runtime-object ownership
+- Subscribe once `Application.lowMemory`; pre-written shed order:
+  distant-cell decoration → cached portraits/bestiary art → pooled
+  cosmetic VFX → non-resident atlases. Never telegraphs, hero/enemy
+  atlases, save data. Checkpoint first if safe boundary near.
+- `Resources.UnloadUnusedAssets()` is a hitch: sanctuary/loading
+  boundaries only, never combat or in callback mid-frame; queue for
+  next safe boundary, log it ran.
+- Runtime Unity objects manual memory: every `new Mesh/Material/
+  Texture2D/RenderTexture` (and `renderer.material` copies) named
+  owner + `Destroy` on pool/scene teardown; managed GC won't free
+  native side. Addressables handle ledger in QA builds (load site,
+  address, release site); non-zero after cell eviction = leak.
+- Incremental GC measured decision only: enable if POCO traces show
+  collection pauses despite zero-alloc combat; record before/after p95.
+
+### Addressables content updates + distribution authority
+- Archive `addressables_content_state.bin` with every player build
+  reaching anyone, tagged version/versionCode (joins symbols/mapping
+  per-release archive); losing it makes every fix a full package update.
+- Group by change frequency: static (cannot-change, few large,
+  in-package) vs dynamic (can-change, small, remote); pack mode is
+  update-size decision, belongs in two-version updater test.
+- Remote catalog path effectively immutable once shipped: version per
+  client version, keep previous catalog+bundles for rollback-by-
+  pointer, hashed bundle names vs CDN stale cache; rollback rehearsed.
+- Addressables Analyze duplicated deps pre-release; remote content
+  only code/shaders already in shipped player; test updates against
+  actual release build, never Editor session.
+- One distribution authority per channel: Play Asset Delivery
+  (AAB packs, base ~200 MB — re-verify) only on Play route;
+  GitHub/APK route can't use it; custom updater (data pack → delta →
+  full APK) is third model. Pick before group layout hardens; never
+  PAD + custom updater for same content.
+
+### Manifest / IPC surface (audit merged artefact, not source XML)
+- Allow-list exported components: explicit `android:exported`,
+  `false` unless intended (launcher usual only `true`); new exported
+  component from plugin = finding until justified in writing.
+- Deep links/share intents if added: parameters untrusted — validate
+  scheme/host/path, typed ID parse, never file path/reflection from
+  URI segment, never forward received Intent; malformed → safe screen.
+- Save export/import narrowest route: SAF picker preferred;
+  FileProvider path limited to export subdir, read grant only,
+  revoked after transfer; never share save directory.
+- No WebView default (adding = security ticket); `PendingIntent`s
+  immutable unless mutation proven; cleartext off, HTTPS endpoints
+  with privacy inventory updated same change. Backup/data-extraction
+  rules explicit: include saves+settings, exclude caches/device IDs/
+  tokens, verified in artefact.
+
+### Object pooling + profiler/frame-timing evidence
+- Pool combat-frequency spawns (projectiles/shard VFX, damage
+  numbers, telegraph decals, audio one-shots, enemy shells);
+  Instantiate/Destroy in 60 Hz sim path is a hitch. Built-in
+  `UnityEngine.Pool.ObjectPool<T>`, collectionCheck on in dev,
+  prewarm at sanctuary/region load to encounter budget (≤6 enemies,
+  ≤3 telegraphs), cap max, destroy overflow; pools counted in memory.
+- Reset contract on release: clear status/timers/target refs/event
+  subscriptions/velocity/scale/alpha — indistinguishable from fresh;
+  spawn→release→spawn state-equality fixture. Collection pools for
+  per-tick queries: get/clear/release, never retain across ticks.
+- Static readonly `ProfilerMarker` per hot system (combat tick,
+  enemy loop, streaming residency, HUD), `Auto()` scope; marker
+  names stable IDs (rename breaks cross-build comparison).
+- `FrameTimingManager` device evidence: CPU main/render + GPU +
+  present-wait separately (present-wait high = vsync/thermal, not
+  code); p50/p95/worst not averages vs 120 FPS/60 Hz budgets;
+  feature-check first, absent timings "unproven" never zero. Hitch
+  census frames over 2× budget with worst-frame stamp, separate from
+  FPS verdict runs (capture perturbs thermals).
+- Rejected: URP/HDRP/SRP-Batcher/Shader-Graph perf claims, player-data
+  SDKs, vkQuality/PAD without tickets, installers/MCP/editor-control,
+  pentest tooling as workflow, Play Integrity/anti-cheat/obfuscation
+  theatre offline single-player, iOS material, 30 FPS defaults.

@@ -44,7 +44,7 @@ UI-as-UI audit, POCO readability gates. Sources/licences: THIRD_PARTY.md.
   Detail inside a mass stays within that mass's value band or it
   punches holes in the read. If the greyscale masses merge with the
   background mass, fix values, not saturation.
-- Negative space is drawn too: gaps between arm/torso, legs, halo
+- Negative space is drawn too: gaps between arm/torso, legs, shards
   and hair must survive at native size; a 1px gap that closes in
   some frames flickers — widen to a stable cluster or close it
   deliberately in every frame.
@@ -189,8 +189,8 @@ Existing POCO gates stand. Additions:
   glance, detail contrast comes down. Enemies invert this on
   purpose during telegraphs: the attacking limb/weapon cluster
   becomes the accent.
-- Minimum identity cluster: each cast/enemy identity cue (halo,
-  core, ear units, banner cross, horn mass) is at least a 2x2
+- Minimum identity cluster: each cast/enemy identity cue (twin-tails,
+  core, banner cross, horn mass) is at least a 2x2
   cluster at native size in every direction it must read; a cue
   that is 1px in some facing gets redrawn for that facing, not
   excused.

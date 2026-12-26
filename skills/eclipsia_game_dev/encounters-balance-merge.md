@@ -275,8 +275,10 @@ No parry/stamina/lock-on/Souls lethality — rejected from sources.
   telegraph-duration/salience curve, and feedback table are the
   contract; generation/tuning recombines inside them. Headless
   validator over the combat table before content commits: every
-  damaging attack has cue + windup >= reaction+latency+dodge
-  startup+margin, salience monotonic in damage, <=3 concurrent
+  damaging attack has cue + windup inside its canonical band and
+  >= 0.45 s floor (`design-specs.md` tuning table: light 0.45 /
+  standard 0.60 / heavy 0.85 / signature 1.05 s nominal),
+  salience monotonic in damage, <=3 concurrent
   telegraphs and <=6 live enemies in every encounter row, startup/
   active/recovery sum = total, cancel windows only where authored,
   no attack resolves during its own telegraph. Validator failure
@@ -512,3 +514,137 @@ stamina, lock-on, juggle/launcher or motion inputs.
   Charges are a schema field defaulting to 1: no skill ships with
   charges (sequential recharge, HUD pips) without a dominance
   recheck, since charges rewrite its value-per-second.
+
+
+## Status/control/resistance, hit intake, alert/leash, projectiles, objectives (final-gap fold 2026-12-26)
+
+Existing rules win: 60 Hz sim / 120 FPS render, ≤6 live enemies,
+≤3 telegraphs, dash + soft auto-aim, 3 skills + ultimate fixed
+elements, no gear/gacha/parry/stamina/lock-on, everything scales,
+death to last sanctuary. No status list/shop/crit/stealth/endgame
+is created here. Combat durations are integer 60 Hz ticks; per-verb
+row: startup/active/recovery/commit/cancels/cost/shape/outcome/
+feedback. Sim is contact authority, hit-once stable IDs, visuals
+downstream. Forbidden: unpunishable, unavoidable, dominant spam,
+hits outside telegraph. Telegraph > latency+reaction+dash i-frames
+on POCO; starting points light >=24t, heavy 36-60t, dash i-frames
+10-14t (playtest-tuned). Enemy FSM states declare prerequisites/
+exit/dwell/cooldown; perception→intent→motion, facing lock on
+commit, spacing slots + attack tokens. Boss phases never shorten a
+learned telegraph. Seeded tick fixtures + device pass. No guard/
+parry/posture/hard lock-on without Neonyne.
+
+### Status, control, elemental resistance
+- One data row per status: source, magnitude, duration (sim ticks),
+  tick interval, stack policy per status (replace / refresh / add
+  duration to cap / add stacks to cap — never independent instances
+  by accident), cap, cleanse category, end conditions (expiry,
+  cleanse, death, sanctuary, cell unload), icon/shape cue. Re-apply/
+  cleanse/expire idempotent by status identity; duplicate callback
+  never double-ticks or cleanses another status.
+- Timebase is the 60 Hz combat clock per status: pause/dialogue
+  freeze it; hitstop freezes only participants' clocks; slow-motion
+  scales with sim, never render frames. Fixtures: apply, refresh,
+  stack-to-cap, cleanse, expiry on exact tick.
+- Control budgeted separately from damage. Hard control on Elyra
+  short, always telegraphed, never removes dash unless that removal
+  is the authored readable point; repeated control either side
+  diminishes (full → reduced → brief immunity, window in data) so
+  no chain locks Elyra or a bruiser/boss. Bosses resist by
+  shortening, not silent immunity; poise-break stays boss interrupt.
+- Fixed elements never fully negated: resistance caps below immunity
+  for the 3 skills + ultimate (resisted = worse answer, never dead
+  button); weakness bounded bonus shown by shape/icon/damage
+  treatment, never colour alone. Enemy weak to one element clearable
+  without it at low state; no encounter makes one skill the only
+  legal answer. Resistance enters modifier stack once, one named
+  layer — no second mitigation formula.
+- DoT ticks don't open/refresh post-hit grace; attributed to source
+  attack ID for death recap. Status HUD follows events; presentation
+  never source of truth.
+
+### Hit intake: grace, interruption, stagger-lock
+Hitstop (clocks freeze) and hitstun (victim cannot act after) are
+separate tick values in data.
+- Post-hit grace ~0.4–0.7 s starting band (POCO-tuned): only landed
+  damage opens it; absorbed hits never refresh it; short enough that
+  eating a small hit to walk through a boss attack is never best
+  line. Same-tick multi-hits: one authored order (largest lands,
+  rest absorbed/logged), independent of iteration order.
+- Grace visible, ends on its tick: soft photosafe blink/rim on Elyra
+  only, distinct from dash i-frames and perfect-dodge slow-mo.
+  Hazard ticks state whether grace applies; corruption pools own
+  tick interval, never per-frame melt. Ult self-damage never opens it.
+- Interruption hierarchy per Elyra action vs light/heavy/boss hits
+  (basic chain, skill startup, repair, ult cast). Buffered dash
+  survives light hit; knockback cannot chain (second inside grace
+  absorbed) and never pushes into wall/hazard/off terrace without
+  authored slide/stop.
+- Enemy mirror: repeated light stagger builds resistance so basic
+  chain cannot lock bruiser/elite forever; normals lockable only as
+  authored reward. Fixtures: scripted chain loop per archetype
+  proves enemy acts again within stated tick bound; vs Elyra proves
+  she can dash out after any single landed hit.
+
+### Alert, leash, reset
+- Explicit brain states per archetype — idle/patrol, alert, search,
+  combat, return/reset — entry/exit events logged with reason (saw,
+  lost, leash, damage, scripted); same trace any render rate, same
+  transitions.
+- Alert propagation bounded to authored pack/nearby radius, never
+  whole cell; ≤6/≤3 caps hold after propagation. Unseen-source
+  damage alerts victim toward source direction, not Elyra's exact
+  position.
+- Leash/reset are data: pursuit radius from home/patrol; reset
+  restores position/HP/status/tokens/poise, never a defeated boss,
+  cleansed sanctuary or paid reward. Reset closes chip exploit
+  (hit-retreat-repeat neither kills a resetting enemy nor farms
+  crystals/XP from a non-resetting one). Returning enemies don't
+  damage Elyra, block sanctuary lanes, or re-aggro except via
+  normal perception.
+- Sanctuary boundary hard: enemies don't enter/target through/camp
+  exit of active sanctuary; Elyra can't snipe out. Non-combat NPCs
+  flee/cower by authored route, never soft-aim targets.
+
+### Projectiles, areas, lingering volumes
+Telegraph truth: damage volume = shown volume.
+- Projectile row: speed, range/lifetime ticks, radius, pierce count
+  (0 = stops at first target), per-pierce falloff, homing turn cap,
+  cover behaviour, friendly-fire (default enemy projectiles never
+  damage enemies, Elyra's never NPCs; exceptions authored per
+  attack). Swept per tick; no tunnelling at max speed.
+- Dodgeability measured: telegraph start to arrival at Elyra leaves
+  reaction + latency + dash startup at authored range band; homing
+  breaks on dash i-frames, cover, or turn budget, whichever first.
+- Areas binary inside telegraph unless falloff drawn as visible
+  gradient matching damage steps; hidden edge falloff banned.
+  Lingering volumes state tick interval, grace interaction, owner
+  retirement on death/stagger/unload, live-volume budget beside
+  enemy/telegraph caps.
+- Spawn safety: never originate inside wall/off-camera without spawn
+  tell; volleys stagger so arrivals can't breach telegraph cap or
+  land as one same-tick melt (grace order is backstop, not design).
+
+### Defence, escort, channel objectives
+- Contract first: protected target, exact HP/failure state (dies /
+  interrupted / timer — one primary failure producer, one success),
+  heal/repair allowed?, retry point. Failure is retry, never story
+  branch.
+- Enemy targeting splits by authored share Elyra/objective inside
+  token/telegraph caps; objective attackers telegraphed to Elyra;
+  no off-camera objective damage without edge warning. Soft-aim:
+  enemy actively damaging objective outranks nearest.
+- Channel (absorption kin): what interrupts (hit weight, leaving
+  zone, objective damage), progress kept, recoverable in-encounter,
+  never silent full reset. Escorted NPCs move at Elyra's pace (never
+  slower than walk), stop at authored safe points in combat, can't
+  be soft-aimed, body-blocked or left behind by streaming.
+- Open decision: between-sanctuary HP recovery source unnamed
+  (sanctuary-only/node/skill/consumable) — name before balance lock;
+  resource table source/sink must show it. No consumable economy
+  created here.
+- Rejected/deferred: shop/vendor pricing (no shop decided, no gear),
+  crit, stealth, morale/flee, destructible-cover combat, NG+/endgame
+  (finale loses powers), MMO/PvP control durations, gear DoT
+  instances, FPS falloff/recoil, TTRPG budgets, quest reward
+  formulas, group role reassignment beyond tokens. Variance ±10% stands.

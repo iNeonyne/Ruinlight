@@ -5,7 +5,7 @@ Own wording, gaps only. Source: flxnsee/gamedev-toolkit
 elsewhere (do not duplicate): strings externalised, stable
 semantic IDs/keys not literals, translator comments/length
 budget, pseudoloc, RTL/per-script fonts, +30–40% expansion
-(`ui-systems-specs.md`, top-shortlist-merge.md).
+(`ui-systems-specs.md`).
 
 ## Checker gate (the gap)
 - Nobody reads every string in every language: run an

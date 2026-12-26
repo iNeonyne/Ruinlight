@@ -25,13 +25,7 @@
 
 ## Run parallel agents without collisions
 
-- Give each parallel agent disjoint files or folders to own, and name one integrator who merges, compiles and resolves conflicts.
-
-- Fix shared contracts before fanning out, including scene and screen list, UI layer order, save format, asset naming and the update manifest shape.
-
-- Brief every agent with the same scope checklist, the parts that are parked, and the checks its piece must pass before it reports done.
-
-- Read each agent's report against the actual files and logs before relaying it, since a finished report proves a step ran, not that the game matches the scope.
+Tickets/roles/integrator method owned by `game_making_workflow` SKILL.md (§3–§5). Build delta only: fix shared contracts before fan-out (scene/screen list, UI layer order, save format, asset naming, update manifest shape), brief every agent with the same scope checklist + parked list, and check reports against actual files/logs before relaying.
 
 ## Prove Android packaging early, then freeze the build
 
@@ -47,11 +41,7 @@
 
 ## Review before the build, not after the user tests
 
-- Compile first and fix every error and new warning before the final packaging run, then run a separate review pass over the changed code looking for null paths, wrong layer order and controls that move opposite to their input.
-
-- Render or screenshot every screen at the target phone aspect and orientation, and check menus fully cover what sits behind them, text stays inside its panel, and nothing important sits under another element.
-
-- Walk the main loop once in the built game or the closest runnable form, covering start screen, first interaction, saving, and returning to the main screen.
+Review/QA method owned by `game_making_workflow` SKILL.md (§5, QA routing). Build delta only: compile clean (errors + new warnings) before final packaging, screenshot every screen at target aspect/orientation, walk main loop once in built game (start → interact → save → return).
 
 ## Prove the updater with a real two-version test
 
@@ -77,11 +67,7 @@
 
 ## Present the finished build
 
-- Lead with the version, what changed against the latest scope checklist, and where the user gets it.
-
-- State the update download size the two-version test measured, which checks ran on a real device, which ran headless, and anything still untested or known broken, instead of calling a build verified on compile success alone.
-
-- Name what was deliberately left out because it is parked, so an absent feature reads as a decision rather than an oversight.
+Release gate owned by `game_making_workflow` SKILL.md (§8). Build delta only: lead version + scope-checklist changes + where user gets it; state measured update bytes, device vs headless checks, untested/known-broken, and parked omissions — never "verified" on compile alone.
 
 ## Installed app gates (Eclipsia, 2026-12-26)
 

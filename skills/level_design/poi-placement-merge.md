@@ -1,8 +1,8 @@
 # Open-world POI placement — quantitative method (2026-12-26)
 
 Gap merge, own wording. Sources/licences: THIRD_PARTY.md
-(open-world POI batch). Existing skill already holds POI
-density (~30 s), attractor loop, Burgess master list,
+(open-world POI batch). Existing skill holds the canonical POI
+cadence (~30 s route travel, p90 ≤45 s), attractor loop, Burgess master list,
 declared non-uniform density and streaming; this file adds
 the missing *placement maths and validation*. Eclipsia
 canon/scope caps win; numbers below are greybox starting
@@ -14,8 +14,8 @@ defaults to tune by playtest, never canon.
 |---|---|---|---|
 | Anchor | sanctuary, settlement, boss arena, story site | authored, story-first | 1 per subregion focus |
 | Major | dungeon mouth, optional boss, shrine, vista+secret | authored from scored candidates | every ~2–4 min route travel |
-| Minor | camp, ruin room, encounter pocket, resource grove | scored candidates, agent-picked | every ~30–45 s route travel |
-| Micro | grave, banner, glint, lore trace, shortcut mouth | masked scatter, seeded | a pull every ~10–15 s |
+| Minor | camp, ruin room, encounter pocket, resource grove | scored candidates, agent-picked | canonical cadence carrier: ~30 s route travel target, p90 ≤45 s |
+| Micro | grave, banner, glint, lore trace, shortcut mouth | masked scatter, seeded | a pull every ~10–15 s (signpost only; does not reset the ~30 s POI clock) |
 
 Scope caps still bind (sanctuaries/settlements/bosses/side
 quests per eclipsia_game_dev Scope budget). A POI with no

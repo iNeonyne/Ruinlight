@@ -165,9 +165,10 @@ Beyond batch1 ground-shader contract:
   (edge drawn above fills, fills alpha-capped so overlaps do not
   white-out); if three overlaps hide the safe lane, stagger the
   attacks, do not shrink warnings.
-- Telegraphs render above floor/decals and below actors, but their
-  boundary edge renders above decorative VFX and weather; nothing
-  decorative may cover a boundary.
+- Telegraphs sit in the canonical GroundDecals band
+  (`isometric-merge.md` sorting list): above floor, below actors,
+  but their boundary edge renders above decorative VFX and weather;
+  nothing decorative may cover a boundary.
 
 ## Weather and ambient particles
 
@@ -215,8 +216,9 @@ area drawn ÷ screen area at peak frame, counted with overlap.
   boss signature ≤0.6; weather/ambient ≤0.3 sustained; whole-frame
   transparent total ≤1.5 FSE sustained, ≤2.5 for <0.5 s peaks.
   One textured quad/ring/flipbook beats a particle cloud for the
-  main shape; particles are breakup/fluff, ≤~100 per emitter,
-  ≤~500 live gameplay particles worst case.
+  main shape; particles are breakup/fluff under the canonical cap
+  in `performance-and-packages.md` (≤300 normal, ≤500 absolute
+  worst case incl. ult/boss, ≤~100/emitter — ambient inside cap).
 - Shuriken ParticleSystem only; no VFX Graph, no compute, no
   per-particle managed callbacks, no collision modules by default.
   Custom vertex streams / one shared uber material with per-particle

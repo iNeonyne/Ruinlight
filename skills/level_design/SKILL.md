@@ -132,7 +132,8 @@ Iterate blockout↔playtest many times; changing a grey box is minutes.
   bugs, not art polish.
 - **Camera is level design:** follow with deadzone (focus moves only
   by overflow beyond the box) + eased lookahead in move direction,
-  clamp the view not the centre to level bounds, frame-rate-
+  manual clamp of the view (not centre, never Confiner2D) to level
+  bounds, frame-rate-
   independent smoothing (`1-exp(-rate*dt)`/SmoothDamp, LateUpdate,
   interpolated target at 60 Hz sim/120 FPS render), hard-cut on
   teleport/respawn, shake as offset last. Never parented to player,
@@ -209,10 +210,13 @@ concepts only, Godot specifics stripped) — THIRD_PARTY.md.
 - **Failure is visible, not silent:** if residency cannot keep
   up, slow traversal honestly (gate, sanctuary transition) —
   never invisible walls, missing floor, or silent time dilation.
-- **POI density over map size.** A point of interest, landmark,
-  encounter, secret or story beat roughly every 30 s of travel;
-  empty walking is a design bug. Illustrated map reveals by
-  exploration/landmarks; POI discovery state persists.
+- **POI density over map size (canonical cadence).** A meaningful
+  POI/landmark/encounter/secret/story beat (minor tier or above,
+  `poi-placement-merge.md`) roughly every **30 s of route travel**
+  (target; p90 dead time ≤45 s inside declared density — micro
+  pulls every ~10–15 s are signposts, not POI payoffs, and do not
+  reset this clock); empty walking is a design bug. Illustrated
+  map reveals by exploration/landmarks; POI discovery persists.
 - **Delta persistence.** Save only changes (collected, cleansed,
   opened, defeated, discovered) keyed by stable IDs, never whole
   cell state. Persist dirty-cell deltas before eviction or pin
@@ -318,8 +322,8 @@ second canon tree:
    not get built; a stale entry is a planning bug.
 Density is declared per subregion type (settlement dense,
 wilds sparse, battlefield in between), not uniform —
-the ~30 s POI rule is the travel-feel check inside each
-declared density, not a global quota.
+the canonical ~30 s POI cadence (above) is the travel-feel
+check inside each declared density, not a global quota.
 
 **Hiding linearity (chapter spine inside open world).**
 The story route may be fixed; the player must still feel
@@ -399,7 +403,8 @@ metrics; invisible collision; dressing before playtest.
 - [ ] Secrets breadcrumbed, mandatory path never hidden
 - [ ] Open world: cells invisible, overlap seams walk-tested,
       predictive load + hysteresis, no pop-in/hitch on POCO
-- [ ] POI/landmark density ~30 s travel; delta persistence by
+- [ ] POI/landmark cadence ~30 s route travel (p90 ≤45 s);
+      delta persistence by
       stable ID survives cell unload/reload and fast travel
 - [ ] Attractor loop: every POI arrival shows a next pull;
       every lure pays off; markers discovered-only, no icon vomit
@@ -417,7 +422,9 @@ metrics; invisible collision; dressing before playtest.
       pulls visible; visibility graph has no orphan arrivals
 
 ## Top-shortlist additions
-Cell-centre mapping, Confiner2D per area, marker validation, visual QA capture matrix, accessibility findings (see eclipsia_game_dev/top-shortlist-merge.md).
+Cell-centre mapping, manual camera view clamp per area (never
+Confiner2D — `../eclipsia_game_dev/design-specs.md` Camera follow),
+marker validation, visual QA capture matrix, accessibility findings.
 
 ## Isometric specifics (2026-12-26 selective merge)
 

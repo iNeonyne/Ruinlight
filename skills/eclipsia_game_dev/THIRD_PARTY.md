@@ -121,6 +121,7 @@ existing Eclipsia UI rules win conflicts.
   loot labels/auto-pick, web fullscreen/manifest.
 
 ## Top-shortlist sources (own wording)
+Folded 2026-12-26 dedupe (fragment deleted): perf→`performance-and-packages.md`, combat→`encounters-balance-merge.md`, cell/camera/QA→`design-specs.md`, save/quest/uGUI/accessibility→`ui-systems-specs.md`, C#→`coding-skills-merge.md`, anchors→`model-pixel-merge.md`.
 Scenario Labs skills MIT; MengTo Skills MIT; tea-x-random unity-game-skills MIT; claude-dev-suite MIT; Nice-Wolf Studio MIT; Firzus agent-skills MIT (pin commit, snapshot moved); ericrisco rsc-harness MIT; JCreatesGH MIT; Donchitos Claude Code Game Studios MIT; bilgehandk Unity-GameDev-Skills MIT @03f38c8. No code/assets/router/paid/IAP/ads taken.
 
 ## Selective merge 2026-12-26 (lore/writing, text only)
@@ -187,7 +188,7 @@ Own wording, gaps only, no install/code/text/art copied. Detail: character-desig
 ## Isometric selective merge 2026-12-26
 Own wording, gaps only, no install/router/code/text copied. Detail: isometric-merge.md.
 - 0xheycat/isometric-game-skills (MIT, © 0xheycat): depth-sorting-occlusion, seamless-isometric-terrain, isometric-grid-math, isometric-building-sprites, isometric-pathfinding, tilemap-data-format — front-most-tile sort key, shape-before-texture seamlessness, round-trip picking, footprint-before-art, no corner-cutting, layered map data. Rejected router, Godot skill, Canvas2D renderer/perf, ComfyUI prompts/models, character/object generation, pan/zoom camera.
-- claude-dev-suite/claude-dev-suite `skills/gamedev/2d-art/tile-design` (MIT, commit fd177d06f6bbb35c4474529e197a93fd24f5d16d): autotile scheme costs (4-bit/47-tile/blob), transition inventory, modular+composite, weighted interior variants, atlas bleeding. Rejected hex/square grids, platformer slopes, LDtk/Tiled/Tilesetter recommendation as adoption.
+- claude-dev-suite/claude-dev-suite `skills/gamedev/2d-art/tile-design` (MIT, commit fd177d06f6bbb35c4474529e197a93fd24f5d16d): autotile scheme costs (4-bit/47-tile/blob), transition inventory, modular+composite, weighted interior variants, atlas bleeding. Rejected hex/square grids, platformer slopes, LDtk/Tilesetter recommendation as adoption (Tiled later became canonical map authoring via apps pipeline — isometric-merge.md Map data; this line is provenance, not current policy).
 
 ## Planning/roadmap selective merge 2026-12-26
 Own wording, gaps only, no install/router/code/text copied. Detail: game_making_workflow/planning-roadmap-merge.md.
@@ -374,10 +375,10 @@ Own wording, gaps only, into `2d-skills-merge.md`. No install/scripts/code/text/
 - terminalskills/skills `tiled` (Apache-2.0): Tiled layer/property checklist. Tiled docs (facts only): terrain sets/automapping/GID. SuperTiled2Unity (MIT): candidate importer, not adopted. Unity-Technologies skills RuleTile (Unity Companion/NOASSERTION — verify before copying text; API facts only). 0xDarkMatter isometric-ops (MIT frontmatter): spec validator, z tie-break, dimetric rig numbers.
 - Licence unverified, generic ideas only: dodai0419 pixel-normals, icemastert unity-2d-tooling (Sprite Mask), MichalBerlinger ParallaxDemo (no licence — ideas only), with-pebbly tileset, openbixel draw-map, asermax isometric-grid, SpriteForge dual-grid, kyh pixel-look, framesprite blend-tree guide, slicewright.
 - Rejected: URP 2D lighting wholesale, DOTS, Godot/Phaser/RPG-Maker, paid generation/TexturePacker, skeletal/IK, platformer effectors, MCP/editor control, scripts/installs.
-- Final gap audit 2026-12-26: jammyfu/open-game-skills MIT; lx-wnk ui-motion MIT stated; dominicbytes game-accessibility MIT stated; bbjson component-exposure Apache-2.0 frontmatter. Others licence-unverified generic ideas only, own wording, no scripts/text copied. Details in final-gap-*.md headers.
+- Final gap audit 2026-12-26 (fragments folded/deleted in dedupe: gameplay→`encounters-balance-merge.md`, art/audio→`ui-systems-specs.md`, tech→`performance-and-packages.md` + save residuals `ui-systems-specs.md` + editor tooling `coding-skills-merge.md`): jammyfu/open-game-skills `status-ailment`/`enemy-ai`/`hitstun-recover` (MIT per GitHub listing, commits 6b7d7f85cb/dc39618cc3); lx-wnk `ui-motion` (MIT stated, 34e14fad90); dominicbytes `game-accessibility` (MIT stated, e8dfa84aeb, scripts not run/copied); bbjson `component-exposure` (Apache-2.0 frontmatter, 491342abe6, no scripts used); Game Accessibility Guidelines intermediate (facts only); Unity 6000.3 docs + Android Developers Vulkan/API-36 posts (facts only). Licence-unverified, generic ideas only, no text/scripts copied: majiayu000 `sound-effects-design-patterns`, michaelschecht `audio-design-2`, claude-dev-suite `unity-editor-tooling` (6e693aed55), glitchless-gg `unity-performance` (2aa4023fd7), Game Mechanics Hoard i-frames, kevintngo field guide, gamedesignerx status-effects, summerengine `combat-basics`, revfactory `quest-design-patterns` (defence/channel derived from Eclipsia canon).
 
 ## yuki001 game-dev-skills selective merge 2026-12-26
-Own wording, gaps only, into `yuki001-game-dev-merge.md`. No install/scripts/code/text/art copied.
+Own wording, gaps only, folded 2026-12-26 dedupe into `coding-skills-merge.md` (paradigm), `model-pixel-merge.md` (image loop/video frames), `design-specs.md` (smallest experiment); fragment deleted. No install/scripts/code/text/art copied.
 - Yuki001/game-dev-skills via SkillMD https://skillmd.com/plugins/yuki001/game-dev-skills (12 skills; upstream licence unverified, no LICENSE detected — treated all-rights-reserved): generic ideas only — paradigm-per-system, generated-image evaluation loop/chroma-key, video-frame extraction, smallest-experiment design review.
 - Rejected: GPT/OpenRouter paid image/video backends, ImageMagick/Lucida/Three.js tool adoption (PIL/oxipng, authored alpha, Sculta-first stand), toon-shader presets, scripts/installs.
 
@@ -396,7 +397,7 @@ Own wording, gaps only, into `device-evidence-and-property-testing-merge.md`. No
 - New-app routing section is from local `~/workspace/tools/APPS.md` (inklecate MIT, scrcpy Apache-2.0, gitleaks MIT, spright GPL-3.0 tool-only, astcenc Apache-2.0, jsfxr Unlicense, uv MIT/Apache-2.0); no third-party skill text.
 
 ## Unity plugin gaps selective merge 2026-12-26
-Own wording, gaps only, into `unity-plugin-gaps-merge.md`. No install/plugin/scripts/code/text copied.
+Own wording, gaps only, folded 2026-12-26 dedupe into `performance-and-packages.md` (pooling/profiling) + `ui-systems-specs.md` (uGUI cost); fragment deleted. No install/plugin/scripts/code/text copied.
 - tjboudreaux/cc-plugin-unity-gamedev via SkillMD https://skillmd.com/plugins/tjboudreaux-cc-plugin-unity-gamedev/cc-plugin-unity-gamedev (21 skills, MIT per repo/catalogue listings checked 2026-12-26): object pooling, profiling markers/frame timing, uGUI optimisation ideas only.
 - Rejected: duplicate topics already merged; unapproved/paid packages (Wwise, Sentry, UniTask, Animancer, FlowCanvas, MemoryPack, PrimeTween, VContainer, Behavior Designer, GAS) — tool-evaluation + Neonyne go required, free-only rule.
 

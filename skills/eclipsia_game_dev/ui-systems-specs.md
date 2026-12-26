@@ -471,3 +471,144 @@ capabilities with design contracts, not scope added to the demo.
   the mod list above) rather than blocked; support reports include
   build ID, schema version and mod list so tamper vs bug is
   distinguishable.
+
+
+## SFX registry, audio accessibility, UI motion, uGUI cost (final-gap/top-shortlist/plugin fold 2026-12-26)
+
+Existing rules win (48 PPU, authored frames, no VO, −18 LUFS ±2 /
+−1 dBTP, pooled one-shots, UI transitions 120–250 ms interruptible,
+cutscene captions, reduced flash/motion). Audio cue classes with
+priority/duck/voice cap and a visual equivalent for every cue.
+
+### SFX registry
+Every shipped SFX has a registry row (like VFX); unregistered does
+not ship. Fields: id, category (player / enemy-creature /
+world-object / weather-ambience / UI-system), trigger event +
+animation tick, duration, take count, priority tier, spatial/flat,
+attenuation range, pitch/volume variance bounds, layer recipe,
+caption/indicator pairing, licence/source, status.
+- Layers per important sound: contact transient (first ~10–50 ms),
+  body (material identity), tail (space/decay), optional sweetener
+  (element/crystal signature); small sounds transient+body only.
+- Material before element: shard on marble/armour/flesh/water/
+  corruption = different body/tail under one crystal transient.
+  Corruption sounds own family, never Elyra's white-crystal signature.
+- Onset: transient on contact tick, leading silence trimmed so
+  perceived onset within ~1 tick of visual; whoosh starts on
+  anticipation pose, never early enough to fake a telegraph.
+- Frequency ownership: telegraph, player-hurt, cooldown-ready own
+  distinct bands/shapes; check worst-case stack (boss+weather+ult+UI)
+  for masking; identity survives POCO speaker + mono (sub is
+  headphone decoration).
+
+### Priority, voices, attenuation
+- Tiers: 1 never culled (player hurt, telegraph, death, denied),
+  2 combat contacts, 3 creature/world, 4 ambience events,
+  5 decorative (culled first). Tier-1 ducks music/ambience briefly;
+  dialogue ducks music more, ambience events pause.
+- Voice budget is a registry number from POCO profiling: per-category
+  simultaneous cap, steal lowest-priority/oldest, cap identical
+  retriggers per tick (multi-hit = one contact + intensity).
+- Attenuation per category in world units vs isometric view: full in
+  visible fight, silence shortly past screen edge (combat); ambience
+  emitters longer/gentler. Pan follows screen position, clamped —
+  nothing critical in one ear only. Distance darkens (HF loss before
+  volume); occlusion cheap authored state (behind wall/door =
+  muffled+quieter), never raycast audio.
+
+### Ambience, footsteps, creature, UI sounds
+- Ambience layered: base bed very low, sparse random events (long
+  randomised intervals, no immediate repeat), proximity emitters,
+  reactive weather/day-night variant; differing loop lengths, seam/
+  tail rules from soundtrack. Near-silent bed (Center) is a recorded
+  design choice, not missing content.
+- Footsteps keyed to surface from tile data (stone/marble/grass/ash/
+  shallow water/corruption edge), take pools no immediate repeat,
+  below combat contacts; Elyra vs enemy distinct by material, never
+  loudness alone.
+- Creature sounds follow state machine (idle/alert/telegraph/hurt/
+  death per family); telegraph sound unique per attack; alert once
+  per aggro, not per repath tick.
+- UI family pitch/contour grammar: confirm rises, cancel/back falls,
+  error dull blocked knock (never harsh buzz), reward crystal
+  signature, navigate quietest tick; same synth recipe. Flat,
+  shortest, exempt from combat ducking but capped vs machine-gun
+  navigation; hold-repeat throttles. Every UI sound has visual twin;
+  no menu state by sound alone.
+
+### Audio accessibility in gameplay
+Each registry row declares its non-audio twin at authoring, shipped
+with the feature, not retrofitted.
+- Critical sounds (telegraph, hurt, off-screen threat, cooldown
+  ready, puzzle/door) pair with visual indicator of same information
+  and warning time; visual twin later than audio = defect.
+- Optional gameplay sound captions for significant non-speech
+  ([stone grinding], [distant bell]) with direction off-screen;
+  separate critical vs ambient toggles; cutscene caption size/plate
+  options; never cover Elyra/telegraphs.
+- Mono/stereo toggle, mono downmix phase-checked; sliders minimum
+  master/music/SFX/ambience/UI, each previews representative sound.
+  Reduced dynamic range ("night") option + sudden-peak softening;
+  default mix unchanged, reversible live.
+- Haptics mirror tier-1 only (hurt, unblockable telegraph, death),
+  semantic patterns + intensity option; never carries direction the
+  visual twin lacks. Muted-play test in audit passes: full fight +
+  dialogue muted with captions/indicators; unknowable muted = defect
+  or recorded exception.
+
+### UI motion specifics (pixel-adapted)
+Whole-pixel movement only — no fractional scale tweens (0.97 press
+scale rejected: shimmer); press = 1px shift + bevel invert.
+- Easing: entrances ease-out, exits ease-in ~20% shorter, on-screen
+  moves ease-in-out. No bounce/overshoot everyday; overshoot only
+  reward/ult-ready ceremonies, fast-forwardable.
+- Origin continuity: panels grow from trigger side, exit back to it;
+  Back reverses entrance path (spatial memory = screen stack).
+- Stagger ceiling: rows cascade ~20–30 ms apart, total capped
+  ~200 ms; long lists fade as one block. Stagger never delays input;
+  rows tappable mid-cascade.
+- No empty frame: old/new overlap; icon swaps crossfade in place;
+  value deltas animate (ghost drain; numbers count at readable rate,
+  snap if interrupted). Gamepad focus ring glides, lands exactly;
+  touch selection doesn't animate focus.
+- Reduced-motion UI variant: movement/stagger/parallax removed,
+  fades/instant kept, information never by motion alone. Drag/scroll
+  follows pointer untweened while held, settles on release,
+  overscroll resists then returns. Menu animation unscaled time.
+
+### uGUI cost: canvas split + list virtualisation
+- Split canvases by change frequency: static frames/background,
+  semi-dynamic buttons/icons, per-frame HUD (HP/cooldowns); one dirty
+  element rebuilds its whole canvas — never per-frame text on static
+  canvas. Child-canvas by frequency, `canvas.enabled` over
+  SetActive churn, RectMask2D over Mask, LayoutGroup cost counted,
+  TMP cost counted, hit padding, Back behaviour per screen stack.
+- raycastTarget off every non-interactive graphic; audit in UI proof.
+- Long lists (bestiary/inventory/quest log) virtualise (also >30
+  rows rule): row-view pool = visible + 2 buffer, recycle on scroll,
+  bind by index, content height from data count; rows are pooled
+  objects under the pooling reset contract (performance file).
+- Text updates only on value change (cache last); cooldown/HP at
+  display precision, not every sim tick.
+- Mockup→uGUI: element table/anchors/9-slice/±2px diff/aspect
+  matrix. Safe-area hierarchy/cutout decor; ≥48dp targets, text sp
+  100/200% in capture matrix (design-specs QA), no forced chords,
+  haptics+visual, flash/motion reduction, auto-pause. TalkBack gap
+  stated honestly, never claimed.
+- Rejected: FMOD/Wwise, AI-audio services, paid/unknown-licence SFX
+  (CC0/original synth, per-row licence), VO, surround, raycast
+  occlusion, web UI springs/CSS as authority, screen-flash audio twin.
+
+### Quest/save/story systems residuals (top-shortlist fold)
+- Quest immutable definitions vs runtime stable IDs; typed events/
+  dirty queue not polling; closed vocabularies; graph validation
+  (cycles/orphans/unreachable); debug inspector; shared-NPC
+  arbitration. Story audit lens only: verb/reward, flag read-back,
+  environmental delivery; never canon rewrite/branch endings. Reject
+  cloud/router/radiant/second dialogue system.
+- Save residuals: flush/close temp before rename, sync where
+  platform allows, ≥2 generations so fallback is never the file being
+  replaced; storage-full/IO failure keeps previous good save, plain
+  "couldn't save — storage full?" at next safe moment, retry next
+  sanctuary, never crash combat/block quit; slot newest by monotonic
+  revision/playtime, not file timestamps (clock untrusted).

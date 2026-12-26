@@ -99,7 +99,7 @@ the binding data:
 
 ## Camera follow (isometric dimetric)
 
-(Adapted in original wording from `gamedev-skills-review/repo` commit `2edd54a` (Apache-2.0): `camera-systems`.) A follow rig, never parented to Elyra; no 3D orbit/first-person rig, side camera stays parked. Prefer approved Cinemachine 2D follow/confiner; hand-roll only what it cannot express:
+(Adapted in original wording from `gamedev-skills-review/repo` commit `2edd54a` (Apache-2.0): `camera-systems`.) A follow rig, never parented to Elyra; no 3D orbit/first-person rig, side camera stays parked. Cinemachine follow only; bounds are the manual view clamp below, never Confiner2D:
 - **Frame-rate-independent smoothing:** exponential `t = 1 - exp(-rate * dt)` (rate ≈5 floaty–12 snappy, POCO-tuned) or critically damped `SmoothDamp`. Fixed per-frame `lerp(pos, target, 0.1)` is a bug — it smooths faster at 120 FPS than 30/60.
 - **After movement, interpolated target:** update in late update following Elyra's interpolated presentation transform (60 Hz sim → 120 FPS render); raw sim transform or pre-movement update = one-frame lag/jitter. Integer scaling/point filtering/no shimmer at 48 PPU still apply.
 - **Deadzone:** small box (≈32–64 px native starting point); focus moves only by overflow beyond the box per axis, ignoring joystick micro-corrections.
@@ -121,7 +121,7 @@ fairness systems and the 60 Hz simulation never degrade:
 4. Post-processing/bloom (kept minimal regardless: cheap bloom/vignette
    only where a named effect proves need and budget survives).
 5. VFX density tier and additive-glow count.
-6. FPS cap 120 → 90 → 60 only as last-resort thermal protection or an
+6. FPS cap by panel divisor (120Hz: 120→60→40; 90Hz: 90→45→30; 60Hz: 60→30; never 90 on a 120Hz panel) only as last-resort thermal protection or an
    explicit user battery setting; recover upward when cool. Log every
    ladder step change.
 
@@ -134,7 +134,7 @@ thermal soak in representative combat, that is a gate failure to fix
 Budgets to prove by profiling: combat tick ≤2.5 ms typical (≤3.5 ms p95);
 main-thread render+UI ≤4 ms typical; draw calls ≤100 preferred / ≤120 hard
 in combat; ≤6 normal live enemies (plus boss/adds caps); particles ≤300
-normal / ≤800 ultimate-boss peak; telegraph fill ≤25% of screen; ~0 B/frame
+normal / ≤500 absolute ultimate-boss peak; telegraph fill ≤25% of screen; ~0 B/frame
 steady-state GC allocation in combat — allocation spikes are bugs. Overdraw
 is the main GPU risk: opaque/alpha-clipped pixel sprites, small hard sparks,
 capped glow area, no large soft transparent stacks.

@@ -29,7 +29,7 @@ sexualised splash framing, or named-character/artist imitation.
 - Shape language is a starting bias, not a label: rounded reads
   softer, squared reads sturdy, pointed reads dangerous. Mix one
   contrasting shape so characters are not one-note (Elyra: soft
-  bob + sharp shards/halo).
+  twin-tails + sharp white shards).
 - Explore silhouettes cheaply (small thumbnails, black only)
   before costume detail; pick by lineup distinctness, then add
   internal detail. Detail that disappears at 48×72 is portrait
@@ -64,7 +64,7 @@ sexualised splash framing, or named-character/artist imitation.
   it may not move anchors, recolour ramps or change proportions.
 - Anatomy integrity pass on concept art before approval: hands,
   joints, leg separation, hair/shoulder clearance, prop grip,
-  floating parts explained (shards/halo are rig, not errors).
+  floating parts explained (shards are rig, not errors).
   Reject pretty-but-broken candidates; do not paint over them
   into production.
 

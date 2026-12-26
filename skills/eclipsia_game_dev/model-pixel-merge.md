@@ -12,7 +12,7 @@ Eclipsia: PPU 48, hero 48x72 in 96x128 cell, foot-centre pivot,
   before batch; style starter = identity sheet, not new style.
 - Native-grid extraction: slice to fixed cell, measure pixel
   leak/wobble, palette/proportion drift between frames.
-- **Never mirror Elyra** (halo/core/ear/cloth/shard asymmetry);
+- **Never mirror Elyra** (twin-tail/core/cloth/shard asymmetry);
   mirror only symmetric minor NPC/enemy after asymmetry audit.
 - Reject Nano Banana dependency, paid calls, chibi/side starters,
   auto-mirror cost saving as default.
@@ -172,7 +172,7 @@ No scripts/install (upstream executes scripts — audit ideas only).
   median; skip seam check for open-ended sets (dash/attack/
   death). Crop to opaque bounds before squash/bob so transparent
   margins can't shift the foot row; foot-centre anchor tolerance
-  0, shards/halo measured separately as rig parts.
+  0, shards measured separately as rig parts.
 - UI audited as UI, not sprite: flat panel interior is correct,
   not a defect — gate single UI elements on border thickness +
   interior flatness (never composite HUD), bevels need 3+ tones,
@@ -230,3 +230,23 @@ metadata/feet-anchor/loop-pop already held.
   outfit system; variants are palette/part swaps from the atlas.
   Paid Spine and PSD-layer character pipelines rejected; Aseprite
   importer already approved stays a sheet route, not a rig route.
+
+## Generated-image loop + video-frame reference (yuki001 fold 2026-12-26)
+
+- Generated concept/candidate loop (backend-agnostic): brief with
+  must/must-not + reference anchors → small batch → vision-evaluate
+  vs written rubric (silhouette, palette ownership, style family,
+  native-size read, white+dark+battlefield) → refine only failing
+  rubric line, one change/round → package with prompt/seed/backend.
+  Score before showing Neonyne; silhouette/palette-ownership failure
+  not shown as near-final. Generated output never production sprite
+  directly — LibreSprite/Sculta route + pixel cleanup + cast lineup.
+- Chroma-key transparency: key colour absent from subject palette
+  (never purple/red/gold for Elyra/cast), despill edge check native
+  size, alpha fringe = fail; prefer authored alpha.
+- Video→frames reference only: ffmpeg fixed FPS/exact count, ordered
+  names + timing metadata (source FPS, timestamps, loop point),
+  contact sheet before use; timing/pose reference for hand-authored
+  cycles, never traced production frames; check source licence first.
+  Golden anchors + master palette lock + art-contract gate: derive
+  from anchors, don't reroll; slash overlay separate layer.

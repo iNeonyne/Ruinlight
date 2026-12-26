@@ -194,3 +194,28 @@ URP migration as a performance fix, hexagonal/CQRS/microservice
 tiers for a single-player Unity game, mandatory update-manager or
 Burst/Jobs adoption without POCO profile evidence, upstream
 scripts/installers.
+
+## Paradigm per system, editor tooling, hot-path residuals (yuki001/final-gap/top-shortlist fold 2026-12-26)
+
+- Name paradigm in one line before a new system ticket: data-driven
+  tables for balance/content (enemies/skills/quests, validator-
+  checked), plain domain objects for rules with invariants (combat
+  state, save, economy transactions), prototype/component composition
+  for presentation variety (props/VFX/ambience). Seam explicit
+  data → domain → presentation; presentation never owns rules. Reject
+  cargo-cult: DDD ceremony for a table, tables for stateful
+  invariants, inheritance trees for visual variants.
+- Editor tooling: Editor-only asmdef referencing runtime, runtime
+  never references editor; `#if UNITY_EDITOR` one-offs only.
+  Inspectors edit via `SerializedProperty` + `ApplyModifiedProperties`
+  (Undo/prefab overrides/multi-edit); any scene/asset-mutating tool
+  records Undo first, marks dirty deliberately — no Undo = bug.
+- `OnValidate` convenience, not gate. Real validation (stable IDs
+  unique, references resolved, canon/budget) one shared validator,
+  three entry points: menu, headless batchmode CI, build preprocess
+  hook failing build on errors. AssetPostprocessors idempotent +
+  versioned (rule change bumps version, forces reimport). Shared tool
+  state in committed assets/ProjectSettings, never `EditorPrefs`;
+  `Tools/Eclipsia/…` menus + headless path (click-only = unusable).
+- Hot-path C#: async void ban, CompareTag/property IDs, TryGet/
+  Require/OnValidate, no boxing/closures in tick path.

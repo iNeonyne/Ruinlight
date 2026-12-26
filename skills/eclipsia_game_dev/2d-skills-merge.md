@@ -163,7 +163,9 @@ isometric dimetric, PPU48, authored frames stand.
   verdicts cite evidence. Sizes/safe areas = POCO, not 1080p desk.
 
 ## Tiled pipeline / RuleTile advanced / dual-grid Wang
-- Rework pipeline stands: Tiled maps. Layers: tile/object/group/
+- Canonical: **Tiled authoring is the map source of truth, Unity
+  Tilemap is the imported runtime representation**
+  (`isometric-merge.md` Map data). Rework pipeline stands: Tiled maps. Layers: tile/object/group/
   image; logic in custom properties on tiles/objects, never magic
   tile IDs; dedicated invisible collision layer; external tilesets.
 - Terrain sets: Corner (16) vs Edge (16) vs Mixed (up to 256;
@@ -179,7 +181,9 @@ isometric dimetric, PPU48, authored frames stand.
   .tmx→prefab, atlas grouping+padding vs iso seams, custom
   properties → import logic. Adoption needs PPU48/dimetric proof
   ticket + Neonyne go; until then no silent source-of-truth switch.
-- Unity IsometricRuleTile specifics if Tilemap route used:
+- Unity IsometricRuleTile specifics only as generated/imported
+  runtime data under the Tiled source of truth (never a parallel
+  hand-authored map):
   m_RuleTransform mirror/rotate instead of variant painting;
   don't-care = neighbour omitted, NOT NotThis (red-X trap); rule
   order + default sprite; verify by readback (rule count, exactly

@@ -181,10 +181,15 @@
 
 ## Tilemap isometric addendum
 
+Runtime side only: Tiled is map authoring source of truth, Unity
+Tilemap is imported/generated representation (`isometric-merge.md`
+Map data); sorting layers are the canonical list there too.
+
 - Gate on packages first: `Grid`/`Tilemap`/`TilemapCollider2D` are built in; Rule/Animated Tiles need
   the approved Tilemap Extras package resolved in `packages-lock.json`, not merely listed.
-- One `Grid`, one `Tilemap` per layer (ground, decals, props high), each `TilemapRenderer` with
-  explicit Sorting Layer and Order. Choose Isometric vs Isometric Z As Y once, with the sorting
+- One `Grid`, one `Tilemap` per imported layer (mapped onto the
+  canonical sorting layers in `isometric-merge.md`), each
+  `TilemapRenderer` with explicit Sorting Layer and Order. Choose Isometric vs Isometric Z As Y once, with the sorting
   design, and prove tall props sort correctly in front of and behind Elyra.
 - Scale is locked to the pixel spec: 48 PPU game-wide, foot-centre pivot for actors and props, tile
   anchor/pivot consistent across a set, cell size derived from the approved tile art at 48 PPU and
