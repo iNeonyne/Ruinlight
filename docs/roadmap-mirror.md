@@ -14,7 +14,48 @@
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## Current status snapshot (2026-12-26)
+## STATE digest (2026-12-26 — Framework V2 started)
+
+Cold-start orientation; this digest supersedes the snapshot below where
+they conflict (snapshot retained as pre-Framework-V2 history). Live
+detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
+
+- **Current position: Framework V2 started (2026-12-26).** Start-from-0
+  framework per `~/workspace/ruinlight-design/framework-v2/PROPOSAL.md`:
+  canon/story, Elyra identity, isometric dimetric pixel (48 PPU), Unity +
+  C# Built-in RP, 120 FPS render + 60 Hz sim, 3 skills + ultimate, and
+  the 4 custom skills/apps pipeline are kept, not restarted. Phase 1A
+  Western Awakening Battlefield slice remains the first playable gate,
+  now to be reached through Framework V2 (R0 audit/licence/packaging
+  proof → greybox proof → Gate 1A POCO verdict), not the old project.
+- **Old project archived:** the previous Unity project was archived to
+  recoverable trash `20261226-053205` (2026-12-26). It is not the
+  production project anymore; do not build in it or present its builds
+  as current. Recovery is possible from that trash entry if needed.
+- **Assets deleted earlier:** production/final assets were deleted
+  earlier on 2026-12-26 (recoverable trash, per Framework V2 proposal);
+  fresh art only under the Framework V2 pipeline (greybox → style lock →
+  pilot → batch) when that work is ticketed. Do not treat deleted asset
+  sets as available or final.
+- **GitHub:** docs/skills uploaded to GitHub (`iNeonyne/Eclipsia`,
+  2026-12-26). No APK published or sent by this update; publishing or
+  sending any build still needs Neonyne's explicit go for that build.
+- **Binding decisions:** agents-only development; Neonyne directs,
+  decides, playtests, publish go/no-go. Canon in `gdd-canon.md` (§23–§25
+  latest) wins on story/design conflict; doc 06 is the only roadmap,
+  `roadmap.md` its identical mirror. No side camera, Godot production,
+  gear/parry/stamina/lock-on, placeholder art in gate builds, or
+  dialogue drafts for now.
+- **Blockers / open:** Framework V2 proposal decisions still to confirm
+  in tickets (fresh project vs salvage after R0 audit, combat numbers as
+  starting tune, Elyra redraw route); no Framework V2 code built yet —
+  this update is docs only, no building code.
+- **Stopped at / next up:** stopped at Framework V2 kickoff docs. Next
+  unit of work is the first Framework V2 ticket batch (R0 audit/
+  packaging proof and greybox proof planning) when dispatched; no code
+  building until that ticket is approved/dispatched.
+
+## Current status snapshot (2026-12-26, pre-Framework-V2 — history)
 
 - **Current gate: Phase 1A** Western Awakening Battlefield slice in Unity
   (`~/workspace/ruinlight-demo`, product “Eclipsia Demo v0.1.3”); isometric

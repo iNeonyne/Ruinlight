@@ -95,6 +95,50 @@ These are combo-route/major-ability additions, not extra skill slots. Combo rout
 
 **Do not merge these systems** in data, UI, save format, or balance. Ultimate self-damage is modest, tunable, and non-punishing, and it must **never kill Elyra or reduce her below 1 HP**.
 
+### Framework V2 mechanics decisions (applied 2026-12-26)
+
+Source: `~/workspace/ruinlight-design/mechanics-plan/PROPOSAL.md` §11
+recommended decisions, applied to gdd-canon §§3.3/4.3/4.5/5.7/6.1.
+Working mechanics canon; numbers are tuning data for playtest.
+
+1. **Repair-energy healing converter:** hold repair 0.9 s, spend 25
+   repair energy → +18% HP +40 crystal integrity. Energy from kills,
+   elites, clean dodges, combo routes, Aegis Bloom. Sanctuary rest =
+   full heal/repair. HP / integrity / repair energy / ult gauge /
+   cooldowns stay separate pools.
+2. **Basic shards are element-neutral** (not Radiance); weakness play
+   belongs to the fixed-element skills/major abilities. Weak ×1.35 /
+   neutral ×1.0 / resist ×0.65, never immunity. Analysis 3 suspected /
+   8 confirmed / 15 exact hits.
+3. **Level cap 50**, finale ~39 story pace (42–46 completionist);
+   expected chapter-end levels 6,9,12,15,18,21,24,27,30,33,36,39;
+   story ≈40% of XP, farming never required. Materials only (Shards /
+   Resonant Cores / Divine Filaments-never-required); Integrity I–V,
+   Form 1–3 per skill, Ultimate 1–3; CDR cap 35%.
+4. **Difficulty presets** Story/Standard/Relentless as slider bundles;
+   assists never lock story/rewards; no hidden rubber-banding.
+5. **Death penalty: time/position only** — no XP/material loss, ult
+   gauge 0, dungeon run lost, collected rewards/analysis kept.
+6. **Free respec at sanctuaries; crystal ranks permanent.**
+7. Scope counts (21 sanctuaries, 12 dungeon entrances, 10 optional
+   bosses) remain proposal scope, trimmable at gates — not locked.
+8. **Ultimate Ch.8** (old Ch.9 table fixed in gdd); clean dodge =
+   gauge only, no slow-mo/parry/lock-on; interrupt points, not poise.
+
+### Enemies: roles, telegraphs, tokens (gdd §5.7)
+
+Roles = distinct answers (swarm, front-line, rusher, kiter, caster,
+shield, bruiser, support, summoner, sniper; elite = modifier), composed
+by threat budget (standard pack 8–12 pts, peak 14–18; ≤6 live, ≤2
+same-answer, ≤1 support-or-summoner). Every damaging attack telegraphed
+(pose+shape+colour+sound, never colour alone), floor 27 ticks/0.45 s,
+big hits 39–60 ticks, ≤3 simultaneous telegraphs, never shortened.
+Attack tokens 1 (Ch.1) / 2 (standard) / 3 (late). AI Idle→Alert→Combat→
+Search→Return, leash 16 u, sanctuary no-aggro, reset restores regular
+enemies only (never boss/reward), chip exploits closed. Implementation:
+`Assets/Gameplay/Enemies/` in `~/workspace/Eclipsia` (Framework V2
+ticket C).
+
 ## Elements
 
 Radiance, Verdance, Tide, Stone, Ember, Storm, Frost, Void. Each skill's element is fixed and cannot be changed through equipment, upgrades, skill trees, or any manual swap. **Corruption is not an element** — it is an outside influence that predates the Divine War — and **Void is distinct from corruption** in lore, visuals, and mechanics. **Full corruption is irreversible**; partial corruption can only be slowed/stabilised/severed at cost (Maren's permanent corrupted arm/hand + lost healing magic), and Corruption Severance (Ch.3) works only on slow/anchored corruption in places/objects/remnants, channelled at crystal cost — never on fast corruption in a living body/lethal wound, and never restores a fully corrupted being (gdd §23.4/§24.2). Corruption cannot create/resurrect a person (mimicry is always wrong: Nia voice Ch.8 ending beat, shape Ch.10, Aevon-mimic Ch.12, all refused).
@@ -121,7 +165,7 @@ Enemies have elemental weaknesses, resistances, and defensive patterns that enco
 
 ## Progression and scaling
 
-- Traditional character levels. Attributes: Health, Attack Power, Energy, Mobility.
+- Traditional character levels, **cap 50** (finale ~39; see Framework V2 mechanics decisions above). Attributes: Health, Attack Power, Energy, Mobility.
 - XP from combat, exploration, quests, and dungeon completion.
 - **Everything scales:** enemies display levels and scale with Elyra within regional min/max bands, and all bosses scale, including optional bosses. Difficulty comes from level offset, mechanics, phases, environmental hazards, and clear warnings — not from out-levelling content into irrelevance or from unscaled walls.
 - Three skill-tree categories: Offensive, Defensive, Mobility. Linear upgrades plus optional branches. Reset only at sanctuaries. No tree node may change a skill's element, add a skill slot, or gate mandatory core verbs (move, dash, repair, ultimate access).
