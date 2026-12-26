@@ -50,7 +50,15 @@ Select from the existing inventory first. The list below defines what the pilot 
 
 If an asset class has no approved candidate, open the required production ticket rather than substituting a 3D render or an unlabelled placeholder.
 
-## 5. Composition and lighting checks
+## 5. Wall connectivity and asset diversity (mandatory)
+
+The pilot must include a representative wall/architecture network, not just isolated attractive wall sprites. Follow `game/Docs/WALL-CONNECTIVITY-AND-VARIATION.md`.
+
+Required in the pilot: a long straight run, both inside/outside turns, a terminated end, at least one junction where the greybox requires it, a pillar/gate connection if present, a terrain join, and a streamed-cell boundary join where the area crosses one. Show the logical wall graph, selected module IDs, port overlay, collision overlay, and final in-game view. The automated validator must report zero unintended disconnected joins and zero unresolved supported masks. If the current greybox contains no T/cross/gate/height transition, document that and test the module family in a dedicated validation fixture instead of omitting the test.
+
+**Anti-repetition check:** the same distinctive prop, pillar cluster, tree silhouette, rubble pile, damage pattern, or landmark must not appear twice in the same camera view or in immediately adjacent composition zones. Reuse of functional wall connectors is allowed only with identical connection geometry and approved authored surface variants. The reviewer must inspect the full scene and a duplicate/variant contact sheet. Do not solve repetition by arbitrary recolouring or random scattering.
+
+## 6. Composition and lighting checks
 
 - The route and sanctuary remain identifiable within a 0.7-second glance.
 - The player and enemy have clear negative space around their silhouettes.
@@ -63,7 +71,7 @@ If an asset class has no approved candidate, open the required production ticket
 - Foreground dressing never hides player, enemy, route, item prompt, or telegraph.
 - The screenshot works both as a still and during a short camera/player movement test.
 
-## 6. Review pack
+## 7. Review pack
 
 The producing agent supplies:
 
@@ -79,7 +87,7 @@ The producing agent supplies:
 
 All images must be labelled by status and context. A concept render or enlarged pixel preview is not an in-game screenshot.
 
-## 7. Acceptance gates
+## 8. Acceptance gates
 
 The independent reviewer is not the asset maker. Each gate is pass/fail; all are mandatory for the pilot.
 
@@ -95,7 +103,7 @@ The independent reviewer is not the asset maker. Each gate is pass/fail; all are
 
 A failed gate returns the pilot to the relevant asset/style pass. Do not start a region-wide batch based on a partial pass.
 
-## 8. Ticket breakdown
+## 9. Ticket breakdown
 
 1. **Art-direction sheet:** one composition and value/palette sheet derived from the approved first-area reference and locked palette roles.
 2. **Ground proof:** 3×3 field, directional transitions, seam test, and ground-boundary walk-test.
@@ -108,6 +116,6 @@ A failed gate returns the pilot to the relevant asset/style pass. Do not start a
 
 The coordinator can parallelise work only after the art-direction sheet, pixel scale, palette roles, and asset interfaces are frozen. Merge art through one integration owner to prevent mismatched palettes, pivots, sorting, or metadata.
 
-## 9. Exit condition
+## 10. Exit condition
 
 The pilot is complete only when the independent reviewer records all gates as PASS and the first-area camera view reads as one polished, coherent Eclipsia scene at native phone size. This is a visual-direction milestone; it does not by itself pass Gate 1A or authorise an APK/release.
