@@ -1,0 +1,1486 @@
+{
+  "set": "Eclipsia Chapter 1 West environment FINAL production (NO characters)",
+  "spec": "ruinlight-design/chapter1-assets/SPEC.md E-01..E-14; E-04 shrine + E-11 Alba interior excluded (other scope)",
+  "ppu": 48,
+  "filter": "point/nearest",
+  "compression": "none",
+  "authored": "1x flat ramp pixel shapes, no downscaled painting",
+  "counts": {
+    "total": 40,
+    "tiles": 14,
+    "props": 26,
+    "must": 35,
+    "should": 5
+  },
+  "total_opaque_colours": 89,
+  "palette_hex": [
+    "#101736",
+    "#120A1C",
+    "#16204A",
+    "#1A0F24",
+    "#1E122E",
+    "#1E2A5A",
+    "#283444",
+    "#2A3868",
+    "#331E47",
+    "#332216",
+    "#382A20",
+    "#39485C",
+    "#39492B",
+    "#3E4A32",
+    "#422820",
+    "#4A3222",
+    "#4A3828",
+    "#4E3066",
+    "#4E483E",
+    "#4E5E72",
+    "#4E6039",
+    "#513622",
+    "#546344",
+    "#5A482A",
+    "#5D4530",
+    "#5E3B30",
+    "#626E7E",
+    "#65784A",
+    "#67472E",
+    "#68798E",
+    "#6E4A8A",
+    "#6E5744",
+    "#6E7E58",
+    "#6F6759",
+    "#744E30",
+    "#77603F",
+    "#7C653C",
+    "#7E5242",
+    "#7E5F3E",
+    "#7E8F5C",
+    "#86603E",
+    "#8A9BAE",
+    "#8B97A8",
+    "#8B9A72",
+    "#918978",
+    "#93765A",
+    "#966B42",
+    "#9A6A54",
+    "#9A7F58",
+    "#9A7FAE",
+    "#9A8F7A",
+    "#9AA873",
+    "#9E8452",
+    "#A07C52",
+    "#A9782E",
+    "#A9B48E",
+    "#B2AA9C",
+    "#B4A88F",
+    "#B4BECB",
+    "#B79B74",
+    "#B98A5A",
+    "#B98A74",
+    "#BCA075",
+    "#BE9A6C",
+    "#BEA26C",
+    "#C1272D",
+    "#C4B9A2",
+    "#C6BEE2",
+    "#CFC8BC",
+    "#D2A878",
+    "#D3BC90",
+    "#D3BC96",
+    "#D8B98C",
+    "#D8BE8A",
+    "#D94A50",
+    "#D9A441",
+    "#D9B878",
+    "#DEC9A0",
+    "#E2DCF2",
+    "#E3DAC8",
+    "#E8D9BC",
+    "#EFE0BE",
+    "#F2C14E",
+    "#F4EFE2",
+    "#F7ECD2",
+    "#F7EFDA",
+    "#FBF3DE",
+    "#FFE29A",
+    "#FFFFFF"
+  ],
+  "sheets": {
+    "tiles": "ch1_environment_tiles_sheet.png (7x2 cells 96x48, order = entries tile order)",
+    "props": "ch1_environment_props_sheet.png (5 cols, cell 192x256, common pivot row y=216, rects in entries)"
+  },
+  "loader_note": "Not wired by this set. SCALE AUTHORITY = INTEGRATOR: authored size_px/pivot/footprint at PPU48 are the inputs; legacy_scale_multiplier is REFERENCE ONLY (96/width) and must NOT be applied on top of a native-PPU48 loader (QC-ENVIRONMENT scale risk). Map placeholder_key_replaced -> id; wall/fence use _ne variant for Y-axis segments. Tiles pivot centre; _b variants seed by cell hash.",
+  "scale_authority": "integrator (loader not wired by asset set)",
+  "qc_fixes_2026_12_26": "road brightest ground; terrace low lip + integrated stairs; corruption desaturated + organic thorn spikes (not crystal); gate >=4px padding, no duplicate banners; war-wagon read (stake rails/shield/spears/big wheels); grass desaturated + tree volume; torn banner unmistakable; navy/red leaks removed (stall sage, veywatch plaque, plaza/gate); houses darker/weathered, per-village silhouette; baked bases/sparkles removed; sanctuary inlay only on _b; preview = true-scale sparse mock + white/dark/marble/battlefield/shrink/greyscale/value evidence",
+  "entries": [
+    {
+      "id": "tile_stone",
+      "file": "tile_stone.png",
+      "spec_family": "E-01",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_stone",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 7,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_stone_b",
+      "file": "tile_stone_b.png",
+      "spec_family": "E-01",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_cracked_stone_b",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 8,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_dirt_path",
+      "file": "tile_dirt_path.png",
+      "spec_family": "E-01",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_dirt_path",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 11,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_dirt_path_b",
+      "file": "tile_dirt_path_b.png",
+      "spec_family": "E-01",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": null,
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 10,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_crater",
+      "file": "tile_crater.png",
+      "spec_family": "E-01",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_crater",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 12,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_grass",
+      "file": "tile_grass.png",
+      "spec_family": "E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_grass",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_grass_b",
+      "file": "tile_grass_b.png",
+      "spec_family": "E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_grass_b",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_road",
+      "file": "tile_road.png",
+      "spec_family": "E-02",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_road",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 10,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_sanctuary_floor",
+      "file": "tile_sanctuary_floor.png",
+      "spec_family": "E-03",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_sanctuary_floor",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 4,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_sanctuary_floor_b",
+      "file": "tile_sanctuary_floor_b.png",
+      "spec_family": "E-03",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_sanctuary_marble_b",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 5,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_village_plaza",
+      "file": "tile_village_plaza.png",
+      "spec_family": "E-10",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_village_plaza",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_graves_ground",
+      "file": "tile_graves_ground.png",
+      "spec_family": "E-12",
+      "priority": "Should (Must if graves ships)",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_graves_ground",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 8,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_corruption_ground",
+      "file": "tile_corruption_ground.png",
+      "spec_family": "E-05",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_corruption_ground",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable_hazard_declared",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "tile_field",
+      "file": "tile_field.png",
+      "spec_family": "E-13",
+      "priority": "Should",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "tile_field",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "walkable",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 7,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": null,
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_column",
+      "file": "prop_column.png",
+      "spec_family": "E-06",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_column",
+      "size_px": [
+        96,
+        192
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        168
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 11,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 48,
+        "y": 48,
+        "w": 96,
+        "h": 192
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_column_broken",
+      "file": "prop_column_broken.png",
+      "spec_family": "E-06",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_column_broken",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 11,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 240,
+        "y": 112,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_banner",
+      "file": "prop_banner.png",
+      "spec_family": "E-09",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_banner",
+      "size_px": [
+        96,
+        184
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        168
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.087
+      ],
+      "footprint_tiles": "0.3x0.3",
+      "collision_role": "blocking_pole",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 12,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 432,
+        "y": 48,
+        "w": 96,
+        "h": 184
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_banner_torn",
+      "file": "prop_banner_torn.png",
+      "spec_family": "E-09",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_banner_navy",
+      "size_px": [
+        96,
+        184
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        168
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.087
+      ],
+      "footprint_tiles": "0.3x0.3",
+      "collision_role": "blocking_pole",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 13,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 624,
+        "y": 48,
+        "w": 96,
+        "h": 184
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_wagon",
+      "file": "prop_wagon.png",
+      "spec_family": "E-07",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_wagon",
+      "size_px": [
+        192,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        96,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "2x1.5",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 14,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 768,
+        "y": 112,
+        "w": 192,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 0.5
+    },
+    {
+      "id": "prop_tree",
+      "file": "prop_tree.png",
+      "spec_family": "E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_tree",
+      "size_px": [
+        128,
+        192
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        64,
+        168
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking_occluder_fade",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 10,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 32,
+        "y": 304,
+        "w": 128,
+        "h": 192
+      },
+      "legacy_scale_multiplier": 0.75
+    },
+    {
+      "id": "prop_tree_dead",
+      "file": "prop_tree_dead.png",
+      "spec_family": "E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_tree_dead",
+      "size_px": [
+        128,
+        192
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        64,
+        168
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking_occluder_fade",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 5,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 224,
+        "y": 304,
+        "w": 128,
+        "h": 192
+      },
+      "legacy_scale_multiplier": 0.75
+    },
+    {
+      "id": "prop_bush",
+      "file": "prop_bush.png",
+      "spec_family": "E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_bush",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "non_blocking_or_blocking_declared",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 7,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 432,
+        "y": 368,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_grass_tuft",
+      "file": "prop_grass_tuft.png",
+      "spec_family": "E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_grass_tuft",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "0.5x0.5",
+      "collision_role": "non_blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 4,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 624,
+        "y": 368,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_rubble",
+      "file": "prop_rubble.png",
+      "spec_family": "E-07",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_rubble",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking_declared",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 12,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 816,
+        "y": 368,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_grave",
+      "file": "prop_grave.png",
+      "spec_family": "E-12",
+      "priority": "Should (Must if graves ships)",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_grave",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 13,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 48,
+        "y": 624,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_house_briarford",
+      "file": "prop_house_briarford.png",
+      "spec_family": "E-10",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_house_briarford",
+      "size_px": [
+        192,
+        192
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        96,
+        148
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.2292
+      ],
+      "footprint_tiles": "4.5x3",
+      "collision_role": "blocking_occluder_fade",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 20,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 192,
+        "y": 580,
+        "w": 192,
+        "h": 192
+      },
+      "legacy_scale_multiplier": 0.5
+    },
+    {
+      "id": "prop_house_millow",
+      "file": "prop_house_millow.png",
+      "spec_family": "E-13",
+      "priority": "Should",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_house_millow",
+      "size_px": [
+        192,
+        192
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        96,
+        148
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.2292
+      ],
+      "footprint_tiles": "4.5x3.5",
+      "collision_role": "blocking_occluder_fade",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 18,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 384,
+        "y": 580,
+        "w": 192,
+        "h": 192
+      },
+      "legacy_scale_multiplier": 0.5
+    },
+    {
+      "id": "prop_house_veywatch",
+      "file": "prop_house_veywatch.png",
+      "spec_family": "E-14",
+      "priority": "Should",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_house_veywatch",
+      "size_px": [
+        192,
+        192
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        96,
+        148
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.2292
+      ],
+      "footprint_tiles": "4x3",
+      "collision_role": "blocking_occluder_fade",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 15,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 576,
+        "y": 580,
+        "w": 192,
+        "h": 192
+      },
+      "legacy_scale_multiplier": 0.5
+    },
+    {
+      "id": "prop_signpost",
+      "file": "prop_signpost.png",
+      "spec_family": "E-09",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_signpost",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "0.3x0.3",
+      "collision_role": "blocking_pole",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 11,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 816,
+        "y": 624,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_fence_wood",
+      "file": "prop_fence_wood.png",
+      "spec_family": "E-10",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_fence_wood",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "2x0.3",
+      "collision_role": "blocking_segment",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 48,
+        "y": 880,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_fence_wood_ne",
+      "file": "prop_fence_wood_ne.png",
+      "spec_family": "E-10",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": null,
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "0.3x2",
+      "collision_role": "blocking_segment",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 240,
+        "y": 880,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_wall_marble",
+      "file": "prop_wall_marble.png",
+      "spec_family": "E-06",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_wall_marble",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "2x0.3",
+      "collision_role": "blocking_segment",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 10,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 432,
+        "y": 880,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_wall_marble_ne",
+      "file": "prop_wall_marble_ne.png",
+      "spec_family": "E-06",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": null,
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "0.3x2",
+      "collision_role": "blocking_segment",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 9,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 624,
+        "y": 880,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_gate_marble",
+      "file": "prop_gate_marble.png",
+      "spec_family": "E-06",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_gate_marble",
+      "size_px": [
+        192,
+        256
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        96,
+        216
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1562
+      ],
+      "footprint_tiles": "4x0.6",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 19,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 768,
+        "y": 768,
+        "w": 192,
+        "h": 256
+      },
+      "legacy_scale_multiplier": 0.5
+    },
+    {
+      "id": "prop_stall_market",
+      "file": "prop_stall_market.png",
+      "spec_family": "E-10",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_stall_market",
+      "size_px": [
+        128,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        64,
+        106
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1719
+      ],
+      "footprint_tiles": "1.6x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 16,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 32,
+        "y": 1134,
+        "w": 128,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 0.75
+    },
+    {
+      "id": "prop_corruption_pool",
+      "file": "prop_corruption_pool.png",
+      "spec_family": "E-05",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_corruption_pool",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "2x1",
+      "collision_role": "hazard_declared",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 5,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 240,
+        "y": 1136,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_white_crystal_cluster",
+      "file": "prop_white_crystal_cluster.png",
+      "spec_family": "E-05/E-08",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_white_crystal_cluster",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 8,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 432,
+        "y": 1136,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_crystal_corruption",
+      "file": "prop_crystal_corruption.png",
+      "spec_family": "E-05",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_crystal_corruption",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "1x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 6,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 624,
+        "y": 1136,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_stairs_terrace",
+      "file": "prop_stairs_terrace.png",
+      "spec_family": "E-03",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_stairs_terrace",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "2x2",
+      "collision_role": "walkable_lane",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 12,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 816,
+        "y": 1136,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    },
+    {
+      "id": "prop_terrace_edge",
+      "file": "prop_terrace_edge.png",
+      "spec_family": "E-03",
+      "priority": "Must",
+      "status": "FINAL production (pending Neonyne verdict + cast-wide/in-game QC)",
+      "placeholder_key_replaced": "prop_terrace_edge",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        104
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.1875
+      ],
+      "footprint_tiles": "2x1",
+      "collision_role": "blocking",
+      "sort": "foot_y (front-most tile for multi-tile)",
+      "shadow": "separate layer, never baked",
+      "light": "above/front-left, left faces lighter",
+      "outline": "1px dark plum #1A0F24 (tiles: shade-step edge, no per-tile outline)",
+      "opaque_colours": 12,
+      "semi_alpha_pixels": 0,
+      "sheet_rect_props": {
+        "x": 48,
+        "y": 1392,
+        "w": 96,
+        "h": 128
+      },
+      "legacy_scale_multiplier": 1.0
+    }
+  ]
+}

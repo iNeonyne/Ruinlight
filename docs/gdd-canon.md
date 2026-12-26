@@ -2713,6 +2713,17 @@ Production sprite v2 integrated in Unity
 8 dirs idle/walk, 96x128, 48 PPU, foot pivot 0.5/0.125; runtime copy
 hash-identical). Story, identity, name and gameplay unchanged.
 
+**Production design v3 — colder, less gold (Neonyne, 2026-12-26,
+"Make her look colder" / "Too gold" / "Sure now make the needed
+sprites"):** same v2 identity, colder read — half-lidded sharp red
+eyes, flat closed mouth, paler porcelain skin, icy hair shading;
+gold reduced to small muted antique-gold accents only (thin halo
+circlet, ear units, belt clasp), all other trim matte
+gunmetal/silver-grey, no gold trails. Purple lining only, red
+eyes/gems only, white crystals unchanged. Production sprite v3
+(48 frames, 8 dirs idle/walk, 96x128, 48 PPU) integrated in Unity,
+runtime copy hash-identical; v2 sheet retained as replaced set.
+
 Current Elyra visual anchors:
 
 - **Hooded tattered black cloak, dark-red lining (A3).**

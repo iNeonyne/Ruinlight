@@ -166,10 +166,12 @@ Neonyne's decisions are never silently broken; craft never creates canon.
 
 ## Elyra and art invariants (detail: routed art files)
 
-- **Elyra = production v2, improved uploaded design** (Neonyne approved
-  2026-12-26, "Yes like this"; production sprite integrated: short white
-  bob, red eyes, gold halo circlet + red forehead gem, round gold ear
-  units, black/gold segmented armour dress, purple lining, red chest
+- **Elyra = production v3, colder less-gold** (Neonyne approved
+  2026-12-26; production sprite integrated: short white bob,
+  half-lidded red eyes, flat mouth, paler porcelain skin, thin muted
+  antique-gold halo circlet + red forehead gem, round antique-gold ear
+  units, black segmented armour dress with matte gunmetal/silver trim
+  (gold accents only: halo/ears/belt clasp), purple lining, red chest
   gem, mechanical gloves/legs, white floating crystal shards separate
   layer; supersedes A3 Cloak Wanderer and porcelain-mourner identity,
   gdd-canon §26). Purple = lining only, red = eyes/gems only, crystals

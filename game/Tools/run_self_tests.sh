@@ -186,7 +186,9 @@ $(find Assets/Gameplay -name '*.cs' \
     ! -name SanctuaryZone.cs ! -name StreamingDirector.cs ! -name WestCellLoader.cs \
     ! -name AddressablesCellSceneBackend.cs ! -name ComponentPool.cs \
     ! -name PooledNodes.cs ! -name PerfMarkers.cs \
-    ! -name PlaceholderArt.cs ! -name PoolStateEqualitySelfTest.cs | sort)
+    ! -name PlaceholderArt.cs ! -name ProductionArt.cs \
+    ! -name ShrineStateView.cs ! -name ProductionAudio.cs \
+    ! -name PoolStateEqualitySelfTest.cs | sort)
 Assets/Presentation/HUD/HudLayout.cs
 Assets/Presentation/HUD/HudState.cs
 Assets/Presentation/HUD/HudSelfTests.cs

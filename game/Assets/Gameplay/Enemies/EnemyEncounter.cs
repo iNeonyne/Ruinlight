@@ -36,8 +36,13 @@ namespace Eclipsia.Gameplay.Enemies
         }
         public bool Cleared { get { return LiveCount == 0; } }
 
-        public EnemyEncounter(int chapter, DifficultySelection difficulty = null)
+        /// <param name="idBase">Actor ids start at idBase+1. Multi-pack
+        /// levels pass a cumulative base so ids stay unique across packs
+        /// (CombatLoop resolves targets by Id).</param>
+        public EnemyEncounter(int chapter, DifficultySelection difficulty = null,
+                              int idBase = 0)
         {
+            _nextId = idBase + 1;
             _chapter = chapter;
             _difficulty = difficulty;
             Tokens = new AttackTokenPool(AttackTokenPool.PhaseForChapter(chapter));

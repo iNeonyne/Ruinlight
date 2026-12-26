@@ -674,17 +674,28 @@ namespace Eclipsia.Presentation.Hud
 
             Color face = locked ? Grey : accent;
             if (_state.Dead) face = Grey;
-            DrawDisc(button.Center, radius, WithAlpha(Ink, 0.85f));
-            // Element edge glow ring; crystal face stays white/pale
-            // (placeholder HUD, production iconography is a later gate).
-            DrawDisc(button.Center, radius * 0.92f,
-                WithAlpha(face, held ? 0.95f : 0.72f));
             bool crystalFace = action == HudAction.Skill1
                 || action == HudAction.Skill2 || action == HudAction.Skill3
                 || action == HudAction.Form || action == HudAction.Ultimate;
-            DrawDisc(button.Center, radius * 0.78f,
-                WithAlpha(crystalFace && !locked ? Pale : Panel,
-                    crystalFace && !locked ? 0.92f : 0.88f));
+            // FINAL UI button art (visuals only; hit areas, labels,
+            // cooldown veil and status text unchanged). Missing final
+            // texture fails loudly once via loader cache + magenta disc,
+            // never a placeholder disc stack.
+            Texture2D btnTex = ProductionArt.UiTexture(
+                FinalButtonTexture(action, locked, held));
+            if (btnTex != null)
+            {
+                GUI.color = WithAlpha(Color.white, _state.Dead ? 0.55f : 1f);
+                GUI.DrawTexture(new Rect(button.Center.X - radius,
+                    button.Center.Y - radius, radius * 2f, radius * 2f),
+                    btnTex);
+            }
+            else
+            {
+                Debug.LogError("[FINAL] UI button texture missing: " + action);
+                DrawDisc(button.Center, radius, WithAlpha(
+                    new Color(1f, 0f, 1f), 0.9f));
+            }
 
             // Cooldown sweep: dark veil over the un-ready fraction + seconds.
             if (cooldownFraction < 1f)
@@ -698,7 +709,7 @@ namespace Eclipsia.Presentation.Hud
             }
 
             float s = _layout.Scale;
-            bool paleFace = crystalFace && !locked && !_state.Dead;
+            bool paleFace = false; // FINAL button art: pale labels on dark face
             DrawCenteredText(new Rect2(
                 button.Center.X - radius, button.Center.Y - 34f * s, radius * 2f, 40f * s),
                 label, _labelStyle, paleFace);
@@ -730,6 +741,29 @@ namespace Eclipsia.Presentation.Hud
                 _cooldownText[i] = (key / 10f).ToString("0.0");
             }
             return _cooldownText[i];
+        }
+
+        private static string FinalButtonTexture(HudAction action,
+                                                 bool locked, bool held)
+        {
+            string baseName;
+            switch (action)
+            {
+                case HudAction.Attack: baseName = "btn_basic"; break;
+                case HudAction.Dash: baseName = "btn_dash"; break;
+                case HudAction.Skill1: baseName = "btn_skill1_dawnbrand"; break;
+                case HudAction.Skill2: baseName = "btn_skill2"; break;
+                case HudAction.Skill3: baseName = "btn_skill3"; break;
+                case HudAction.Ultimate: baseName = "btn_ultimate"; break;
+                case HudAction.Repair: baseName = "btn_repair"; break;
+                case HudAction.Form: baseName = "btn_form"; break;
+                default: baseName = "btn_basic"; break;
+            }
+            if (locked && action == HudAction.Attack)
+                return "btn_basic_locked";
+            if (held && action == HudAction.Attack)
+                return "btn_basic_pressed";
+            return baseName;
         }
 
         private void DrawDeniedToast()

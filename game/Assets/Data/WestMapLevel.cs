@@ -18,6 +18,13 @@ namespace Eclipsia.Data
     /// are far shorter). Flat band 0 outside the opening (correctness over
     /// height; Briarford terrace deferred).
     ///
+    /// Encounter placement lives in Gameplay/Enemies/
+    /// WestEncounterPlacement.cs (QC-01/QC-02): teach-safe spine pack,
+    /// banner/graves/corruption/aldenmere pockets, validator-proved
+    /// spawn/respawn aggro margins and pack separation. Road read is
+    /// PlaceholderVisualMap road centrelines (banner pairs + tile
+    /// ribbon), not zone-rect checker.
+    ///
     /// Scope ledger (eclipsia_game_dev caps): sanctuaries 2 used of West
     /// cap 3/region (first sanctuary + banner road shrine); settlements
     /// 3 used of &lt;=4/region (Briarford, Millow, Veywatch Post); bosses
@@ -107,11 +114,11 @@ namespace Eclipsia.Data
             Zone(level, "banner_road", 22f, -20f, 30f, 44f, 0.30f, "combat", "");
             Zone(level, "briarford", 32f, -44f, 22f, 22f, 0.10f, "rest", "");
             Zone(level, "millow", -54f, -42f, 24f, 24f, 0.15f, "rest", "");
-            Zone(level, "veywatch", 34f, 20f, 22f, 22f, 0.20f, "rest", "");
+            Zone(level, "veywatch", 34f, 24f, 22f, 18f, 0.20f, "rest", ""); // starts at south fence y=24: no banner_road overlap (QC-07)
             Zone(level, "aldenmere_approach", -16f, 38f, 50f, 24f, 0.55f, "combat", "");
             Zone(level, "graves", -8f, -48f, 28f, 20f, 0.45f, "combat", "");
             Zone(level, "corruption_front", -58f, 26f, 32f, 32f, 0.75f, "combat", "");
-            Zone(level, "west_wilds", -64f, -64f, 128f, 128f, 0.40f, "combat", "");
+            Zone(level, "west_wilds", -64f, -64f, 128f, 128f, 0.25f, "combat", ""); // connective traversal; authored pockets live in the named combat zones (QC-02)
 
             // ---- Edges: both ways unless gated / one-way drop ----
             Edge(level, "sanctuary", "banner_road", "");
@@ -201,6 +208,12 @@ namespace Eclipsia.Data
             Prop(level, "stairs_sanct_e_side_n", 22.6f, 15f, 4f, 0.6f, 0, true, true, 1.6f, "wall");
             Prop(level, "banner_sanct_east_a", 27.2f, 10.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_sanct_east_b", 27.2f, 15.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            // Causeway decision point read from the terrace: signpost at
+            // the west mouth + north mate for the causeway banner, so
+            // sanctuary->causeway->boss and the post-boss return both
+            // read as a banner pair, not a single flag.
+            Prop(level, "signpost_sanct_west", 11.2f, 13.6f, 0.3f, 0.3f, 1, true, true, 1.7f, "signpost");
+            Prop(level, "cause_banner_north", 7.5f, 17.2f, 0.3f, 0.3f, 1, true, true, 2.8f, "banner");
 
             // ---- Exit 2: clearing north gap (one-way band-2 drop) ----
             Prop(level, "clear_wall_n_west", -8f, 34f, 6f, 0.6f, 0, true, true, 1.6f, "wall");
@@ -208,6 +221,15 @@ namespace Eclipsia.Data
             Prop(level, "banner_clear_north_a", -3.2f, 35.6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_clear_north_b", 2.9f, 35.6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "signpost_clear_north", 4f, 36.2f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            // Arena reads from inside (QC-04): signpost west of the
+            // north gap telegraphs the one-way drop before commitment;
+            // banner pair flanking the stair crest + SE signpost mark
+            // the south return (post-boss route to sanctuary/Briarford)
+            // so the drop is not the only legible exit.
+            Prop(level, "signpost_clear_north_inside", -3.2f, 32.8f, 0.3f, 0.3f, 2, true, true, 1.7f, "signpost");
+            Prop(level, "banner_clear_south_a", -1.8f, 23.2f, 0.3f, 0.3f, 2, true, true, 2.8f, "banner");
+            Prop(level, "banner_clear_south_b", 3.8f, 23.2f, 0.3f, 0.3f, 2, true, true, 2.8f, "banner");
+            Prop(level, "signpost_clear_south", 6.2f, 23f, 0.3f, 0.3f, 2, true, true, 1.7f, "signpost");
 
             // ---- Exit 3: crater SW rim breach -> Millow road ----
             Prop(level, "crater_rim_s_east", -3f, -8f, 11f, 1f, 0, true, false, 2.2f, "wall");
@@ -233,6 +255,8 @@ namespace Eclipsia.Data
             Prop(level, "banner_spine_n_b", 45f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_mid_a", 39f, 6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_mid_b", 45f, 6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_m_a", 39f, -4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_m_b", 45f, -4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_s_a", 39f, -14f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_s_b", 45f, -14f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "rubble_spine_a", 45.6f, -2f, 1f, 2f, 0, true, false, 0.9f, "rubble");
@@ -247,6 +271,11 @@ namespace Eclipsia.Data
             Prop(level, "banner_shrine_road_a", 38.6f, -9.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_shrine_road_b", 38.6f, -3.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "signpost_shrine_road", 44.6f, -8.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            // Shortcut desire line shrine -> sanctuary east stairs
+            // (QC-03 runback legibility): banner pair at its midpoint.
+            // The banner-road ambush pocket guards this line by design.
+            Prop(level, "banner_shortcut_a", 35.2f, 5.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_shortcut_b", 30.6f, 2.1f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
 
             // ---- Briarford (SE village, rest; Sister Alba first-meal
             // place — marker only, no dialogue). Landmark: banner tower.

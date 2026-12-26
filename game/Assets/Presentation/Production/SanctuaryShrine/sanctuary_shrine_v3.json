@@ -1,0 +1,211 @@
+{
+  "name": "sanctuary_shrine_v3",
+  "class": "FINAL (Neonyne final-only scope 2026-12-26; states wired idle/resonance/secured)",
+  "cell": [
+    192,
+    256
+  ],
+  "ppu": 48,
+  "pivot": [
+    0.5,
+    0.2266
+  ],
+  "pivot_px_from_top": [
+    96,
+    198
+  ],
+  "footprint_units": [
+    2.4,
+    1.6
+  ],
+  "footprint_decision": "2.4x1.6 u WINS on record (2026-12-26 QC fix): matches authored Gate1A shrine + banner-road shrine props and the 176px base diamond; SPEC E-04 updated from 3x2 to 2.4x1.6. Interact/rest radius 2.5 u (SanctuaryService.Radius) reaches in front of the footprint; shrine height 4.0u authored / 4.125u sprite.",
+  "height_above_pivot_units": 4.125,
+  "states": {
+    "idle": "2/6 candles lit, crystal normal facets, muted rays",
+    "resonance": "6/6 candles lit, crystal bright, gold rays+sparkles",
+    "secured": "6/6 steady candles, crystal bright, gold halo ring + bright inlay",
+    "flicker": "3-frame loop per state (f1..f3, f2 canonical), flame h/lean"
+  },
+  "files": {
+    "idle_f1": "sanctuary_shrine_v3_idle_f1.png",
+    "idle_f3": "sanctuary_shrine_v3_idle_f3.png",
+    "resonance_f1": "sanctuary_shrine_v3_resonance_f1.png",
+    "resonance_f2": "sanctuary_shrine_v3_resonance_f2.png",
+    "resonance_f3": "sanctuary_shrine_v3_resonance_f3.png",
+    "secured_f1": "sanctuary_shrine_v3_secured_f1.png",
+    "secured_f2": "sanctuary_shrine_v3_secured_f2.png",
+    "secured_f3": "sanctuary_shrine_v3_secured_f3.png",
+    "idle": "sanctuary_shrine_v3.png",
+    "idle_f2": "sanctuary_shrine_v3.png"
+  },
+  "stats": {
+    "idle_f1": {
+      "colours": 34,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 86,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "idle_f2": {
+      "colours": 34,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 82,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "idle_f3": {
+      "colours": 34,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 82,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "resonance_f1": {
+      "colours": 33,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 250,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "resonance_f2": {
+      "colours": 33,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 250,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "resonance_f3": {
+      "colours": 33,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 250,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "secured_f1": {
+      "colours": 33,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 254,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "secured_f2": {
+      "colours": 33,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 254,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "secured_f3": {
+      "colours": 33,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 254,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    },
+    "idle": {
+      "colours": 34,
+      "semi_alpha_px": 0,
+      "purple_px": 0,
+      "flame_px": 82,
+      "bbox": [
+        8,
+        1,
+        185,
+        252
+      ]
+    }
+  },
+  "bbox": [
+    8,
+    1,
+    185,
+    252
+  ],
+  "opaque_colours": 34,
+  "semi_alpha_px": 0,
+  "purple_px": 0,
+  "palette_hex": [
+    "#0B1122",
+    "#10182E",
+    "#121E3C",
+    "#130F1C",
+    "#1A0F24",
+    "#1C2A52",
+    "#1E192B",
+    "#27401A",
+    "#28243A",
+    "#2A3A6E",
+    "#2E273D",
+    "#384266",
+    "#3E6128",
+    "#52608C",
+    "#5E8A3C",
+    "#6E4E12",
+    "#7E6E55",
+    "#8E1B2A",
+    "#A08C6E",
+    "#A8761F",
+    "#AEB8D0",
+    "#BE9E6C",
+    "#C1273A",
+    "#C9B99B",
+    "#D3D9E8",
+    "#D9A83C",
+    "#E3D7BE",
+    "#EEF0F7",
+    "#F08A24",
+    "#F5E6C4",
+    "#F6D47A",
+    "#F6EEDC",
+    "#FFC84D",
+    "#FFFFFF"
+  ],
+  "rules": "white crystal only; ZERO purple (tassels navy/black + gold tips); red=banner crosses only; navy banners; marble/gold/black; slate-navy rim value step for dark read; 1px dark-plum outline; no AA/gradients/baked shadow",
+  "source": "make_shrine_v3.py (authored polygons; QC-SHRINE fix pass)",
+  "supersedes": "sanctuary_shrine_v2 (concept only) + pre-fix v3 idle (163 purple px, no states)"
+}

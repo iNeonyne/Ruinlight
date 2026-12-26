@@ -107,7 +107,7 @@ content ticket. The canon docs named in `SKILL.md` win on conflict.
   creator/motive/trapped consciousness. Three silent knowers stay
   differentiated: Maren (suspicion→private confirmation of suspicion
   only), Selene (prophecy belief), Corvin (control records).
-- **Elyra design (Neonyne approved 2026-12-26, production v2 improved uploaded design, white crystals):** short white bob, red eyes, gold halo circlet/red forehead gem, round gold ear units, black/gold segmented armour dress, purple lining, red chest gem, mechanical gloves/legs, white floating crystal shards. Purple=lining only, red=eyes/gems only. Supersedes A3 Cloak Wanderer / porcelain mourner (gdd §26); story unchanged.
+- **Elyra design (Neonyne approved 2026-12-26, production v3 colder less-gold, white crystals):** short white bob, half-lidded red eyes, flat mouth, paler porcelain skin, thin muted antique-gold halo circlet/red forehead gem, round antique-gold ear units, black segmented armour dress with gunmetal/silver trim (gold accents only), purple lining, red chest gem, mechanical gloves/legs, white floating crystal shards. Purple=lining only, red=eyes/gems only. Supersedes A3 Cloak Wanderer / porcelain mourner (gdd §26); story unchanged.
 - **Elyra's body / ordinary life (Neonyne, 2026-12-26):** she can
   eat, drink, and rest, and learns to enjoy food and rest as part of
   becoming a person — not merely optional functions or bodily needs.

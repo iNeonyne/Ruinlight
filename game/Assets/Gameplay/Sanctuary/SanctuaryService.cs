@@ -54,6 +54,10 @@ namespace Eclipsia.Gameplay.Sanctuary
     {
         public string SanctuaryId;
         public bool NewlyDiscovered;
+        /// <summary>False when the caller held the respawn point at an
+        /// earlier sanctuary (QC-03 regression guard); heal/discover
+        /// still happened.</summary>
+        public bool RespawnMoved = true;
         public double HealedAmount;
         /// <summary>Safe boundary reached: caller should autosave (throttled by SaveStore).</summary>
         public bool AutosaveRequested = true;
@@ -138,18 +142,27 @@ namespace Eclipsia.Gameplay.Sanctuary
         /// heal to full (shield cleared — RestoreFull semantics).
         /// Returns null for an unknown id; caller shows nothing.
         /// </summary>
-        public RestResult Rest(string id, HealthState health)
+        /// <param name="moveRespawn">False = heal + discover only, keep
+        /// the current respawn point. Level rule (QC-03): resting at a
+        /// farther sanctuary must not silently lengthen the current
+        /// objective's death runback; the caller decides, this service
+        /// just honours it. Ignored when no respawn point exists yet
+        /// (first rest always sets it).</param>
+        public RestResult Rest(string id, HealthState health,
+                               bool moveRespawn = true)
         {
             SanctuaryDef def;
             if (!TryGet(id, out def)) return null;
             bool newly = Discover(id);
-            LastSanctuaryId = id;
+            bool moved = moveRespawn || LastSanctuaryId.Length == 0;
+            if (moved) LastSanctuaryId = id;
             double healed = HealFull(health);
             if (Rested != null) Rested(id);
             return new RestResult
             {
                 SanctuaryId = id,
                 NewlyDiscovered = newly,
+                RespawnMoved = moved,
                 HealedAmount = healed,
             };
         }

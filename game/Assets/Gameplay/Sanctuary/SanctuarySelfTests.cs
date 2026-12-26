@@ -21,6 +21,7 @@ namespace Eclipsia.Gameplay.Sanctuary
             DeathBeforeAnySanctuaryUsesFallback(failures);
             SaveSyncRoundTrip(failures);
             UnknownIdsAreSafe(failures);
+            RestCanHoldRespawn(failures);
             return failures;
         }
 
@@ -188,6 +189,35 @@ namespace Eclipsia.Gameplay.Sanctuary
             s.ApplyToSave(back);
             Check(f, "future discovered id preserved",
                 back.DiscoveredSanctuaryIds.Contains("future_shrine"));
+        }
+
+        // QC-03: rest can heal/discover without moving the respawn
+        // point (banner shrine before the remnant is broken).
+        private static void RestCanHoldRespawn(List<string> f)
+        {
+            SanctuaryService s = TwoSanctuaries();
+            var health = new HealthState(1000);
+            s.Rest("sanctuary", health);
+            health.ApplyDamage(400);
+            RestResult held = s.Rest("millow_shrine", health,
+                                     moveRespawn: false);
+            Check(f, "held rest heals", health.CurrentHp == 1000);
+            Check(f, "held rest discovers", s.IsDiscovered("millow_shrine"));
+            Check(f, "held rest reports not moved",
+                held != null && !held.RespawnMoved);
+            Check(f, "held rest keeps respawn",
+                s.LastSanctuaryId == "sanctuary");
+            RestResult moved = s.Rest("millow_shrine", health);
+            Check(f, "normal rest moves respawn",
+                moved != null && moved.RespawnMoved
+                && s.LastSanctuaryId == "millow_shrine");
+            // First-ever rest always sets respawn, hold or not.
+            SanctuaryService fresh = TwoSanctuaries();
+            RestResult first = fresh.Rest("millow_shrine", health,
+                                          moveRespawn: false);
+            Check(f, "first rest sets respawn despite hold",
+                first != null && first.RespawnMoved
+                && fresh.LastSanctuaryId == "millow_shrine");
         }
 
         private static void Check(List<string> failures, string name, bool condition)

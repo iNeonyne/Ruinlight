@@ -7,7 +7,7 @@ No dialogue is drafted here. Canon anchors are from the ticket-C brief and
 proposals, never canon.
 
 **Authored-data state (integrator, 2026-12-26):** `Assets/Data/WestMapLevel.cs`
-**has landed** — 128x128 bounds, 13 zones, 17 POIs, 313 props, validated by
+**has landed** — 128x128 bounds, 13 zones, 17 POIs, 323 props, validated by
 `Tools/validate_west_map.py` (ALL PASS: Ch.1 spine + sanctuary spokes with
 travel budgets, POI cadence/dead-time coverage, one-way drop + return loop,
 resonance gate closed = clearing unreachable, Aldenmere vista precinct
@@ -40,6 +40,28 @@ New placeholder set: `Assets/Presentation/Placeholder/Environment/`
 `Tools/validate_west_placeholder.py`. Contact sheet (PIL replica, NOT a
 Unity screenshot): `~/workspace/your_files/west-placeholder/`.
 Still placeholder only — no production art, no POCO verdict.
+
+**Level polish + QC pass (2026-12-26, agent A; `Docs/CH1-LEVEL-QC.md`
+QC-01..04/07):** encounter placement authored in
+`Assets/Gameplay/Enemies/WestEncounterPlacement.cs` — teach-safe spine
+pack (Swarm crater → Swarm/FrontLine approach → Shield stairs foot; no
+home aggros spawn), banner-road ambush on the shrine shortcut desire
+line, graves/corruption secret guards, Aldenmere-approach Bruiser
+pocket; every pack standard threat 8–9, packs separated beyond combined
+aggro so one attack-token pool engages at a time, validator + self-test
+proved. Roads now read as a tile ribbon on authored centrelines
+(`PlaceholderVisualMap.RoadSegments`, banner pairs flank it) instead of
+zone-rect checker / invisible wilds lines; spine banner cadence filled
+(y=-4 pair), shortcut pair added. Zone rects no longer overlap
+(approach starts at crater rim x=8, veywatch at south fence y=24;
+`ZoneAt` smallest-area-wins, aligned with tile zone). Banner-shrine
+rest before `remnant_broken` heals/discovers but holds respawn at the
+first sanctuary (no silent runback regression). Boss home (0,30.5) +
+first-engage aggro 7.5u gives a stair-crest arena read; north drop and
+south return are signposted from inside the arena. Meaningful-POI
+cadence (road micro-pulls excluded): longest nearest leg ~10 s,
+dead-time p90 ~8 s / max ~15 s — inside the ~30 s / p90 ≤45 s targets;
+the map is dense, not dead (final size still open decision 1).
 
 ## Conventions
 
@@ -84,18 +106,18 @@ Still placeholder only — no production art, no POCO verdict.
 | Subregion (zone ID) | Rect x,y,w,h (u) | Cells | Density class | Intensity | Natural boundary / edge | Status |
 |---|---|---|---|---|---|---|
 | Awakening crater (`crater`) | −8,−8,16,14 † | C1–2,1 | battlefield, teach | 0.15 | crater rim walls, NE gap exit | greybox placeholder (authored) |
-| Battlefield approach (`approach`) | 2,−4,14,11 † | C2,1 | battlefield | 0.35 | rubble/columns funnel east→north | greybox placeholder (authored) |
+| Battlefield approach (`approach`) | 8,−4,8,11 † | C2,1 | battlefield | 0.35 | rubble/columns funnel east→north | greybox placeholder (authored) |
 | First sanctuary terrace (`sanctuary`) | 10,8,12,10 † | C2,2 | rest | 0.10 | terrace band 1, retaining walls | greybox placeholder (authored) |
 | Causeway (`causeway`) | 0,14,10,4 † | C2,2 | battlefield corridor | 0.50 | resonance gate at east mouth | greybox placeholder (authored) |
 | Remnant clearing (`clearing`) | −8,22,16,12 † | C1–2,2 | arena, climax | 0.90 | terrace band 2, retaining walls | greybox placeholder (authored) |
 | Banner Road (`banner_road`) | 14,−26,12,34 ‡ | C2,1 | route corridor | 0.30 | banner line, ford crossing | greybox placeholder (schematic) |
 | Briarford (`briarford`) | 24,−42,24,22 ‡ | C2–3,0–1 | settlement, dense | 0.05 | river/ford, orchard edge | greybox placeholder (schematic) |
 | Millow (`millow`) | −12,−56,26,20 ‡ | C1–2,0 | settlement, dense | 0.10 | fields, mill race | greybox placeholder (schematic) |
-| Veywatch Post (`veywatch`) | 34,0,20,20 ‡ | C3,1–2 | settlement/outpost | 0.20 | palisade, watch hill | greybox placeholder (schematic) |
+| Veywatch Post (`veywatch`) | 34,24,22,18 | C3,1–2 | settlement/outpost | 0.20 | palisade, watch hill | greybox placeholder (schematic) |
 | Aldenmere approach (`aldenmere_approach`) | −18,36,34,24 ‡ | C1–2,3 | ruin approach | 0.65 | marble gate, corruption pools | greybox placeholder (schematic) |
 | Graves (`graves`) | −46,20,26,22 ‡ | C0–1,2 | quiet memorial | 0.35 | grave terraces, dead trees | greybox placeholder (schematic) |
 | Corruption front (`corruption_front`) | −64,−22,22,46 ‡ | C0,1–2 | danger edge | 0.75 | purple pool front (diegetic wall) | greybox placeholder (schematic) |
-| West wilds (`west_wilds`) | −64,−64,42,42 ‡ | C0–1,0 | wilds, sparse | 0.30 | coast/plains edge (TBD) | greybox placeholder (schematic) |
+| West wilds (`west_wilds`) | −64,−64,128,128 (fallback) | all | wilds, sparse | 0.25 | coast/plains edge (TBD) | greybox placeholder (schematic) |
 
 † Real authored rect from `Gate1ALevel.cs`. ‡ Schematic rect from the
 preview script, pending `WestMapLevel.cs` authoring; integrator reconciles
@@ -135,6 +157,8 @@ visible lures and diegetic barriers (level_design), never invisible walls.
 | Sanctuary → village | `sanctuary` → `banner_road` (sanctuary 02) → `briarford` | none; banner line + ford are the lure | ≈11 s |
 | Village loop | `briarford` → `millow` | none; fields/road | ≈8 s |
 | Village → outpost | `briarford` → `veywatch` | palisade gate, open in Ch.1 (proposal) | ≈9 s |
+| Boss → Briarford/Alba | `clearing` → causeway (south banner pair) → `sanctuary` breather → east stairs → banner spine south (shrine) → `briarford` north gate → Alba marker | none post-boss; north drop is the optional Aldenmere vista lure, signposted as one-way from inside | clearing→Alba ≈19 s BFS probe; banner rest holds respawn at first sanctuary until `remnant_broken` |
+| Shrine shortcut | `sanctuary_banner_road` → diagonal desire line (banner pair, road ribbon) → sanctuary east stairs | guarded by banner-road ambush pocket (risk route vs spine) | ≈6 s vs ≈8 s spine leg |
 | Boss → Aldenmere | `clearing` → one-way drop → `aldenmere_approach` road → vista precinct checkpoint → locked city gate | approach road explorable pre-boss; vista precinct sealed until `remnant_broken` (checkpoint gate, BFS-proved — Veywatch/corruption roads no longer bypass the boss to the vista); city gate closed in Ch.1, gate line pylon-to-wall so it cannot be walked around; opens Ch.2 | boss→vista ≈8 s BFS; drop landing→sanctuary return loop ≈13 s BFS |
 | Optional west loop | `clearing` → `graves` → `corruption_front` edge; `millow` → `west_wilds` ruin | corruption front is the barrier (lethal-readable, not invisible) | sanctuary→graves ≈13 s; Millow→wilds ruin ≈10 s |
 
@@ -160,6 +184,11 @@ fix the sightline, not the HUD. Map markers discovered-only (icon-vomit test).
   25-second-wide region. This is the top open decision below; do not
   silently stretch coordinates in a later ticket without re-running density,
   streaming-cell and camera-clamp checks.
+- Meaningful POIs (17 minus 6 road micro-pulls = 11): longest
+  nearest-POI leg ~10 s (Millow), dead-time p90 ~8 s, max ~15 s
+  (validator, road excluded) — cadence target met with margin; content
+  cadence now backed by encounter pockets in every combat zone
+  ≥0.30 except the causeway build beat.
 - 14 POIs over 16 cells ≈ 0.9 POI/cell, clustered centre-east; cells
   C3,3 / C1,3 / C0,3 (north) and C3,0 (south-east) are empty in the
   schematic — either intentional boundary/wilds or dead zones to fill/cut

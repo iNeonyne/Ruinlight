@@ -78,7 +78,8 @@ namespace Eclipsia.Presentation
         private TouchHud _hud;
         private GreyboxCamera _camera;
         private CombatLoop _loop;
-        private EnemyEncounter _encounter;
+        private readonly List<EnemyEncounter> _encounters =
+            new List<EnemyEncounter>();
         private BossRemnant _boss;
         private SanctuaryService _sanctuary;
         private StreamingDirector _streaming;
@@ -115,6 +116,13 @@ namespace Eclipsia.Presentation
             new List<SpriteRenderer>();
         private float _simAccumulator;
         private bool _inSanctuary;
+        // VFX flipbook view (slash/dawnbrand; sheets NOT final - re-QC
+        // FAIL, fix running - structure only) + final audio/shrine hooks.
+        private SpriteRenderer _vfxSr;
+        private string _vfxSheet = "";
+        private int _vfxRow;
+        private float _vfxStart;
+        private int _slashRow;
         private int _deathTicksLeft;
         // Performance wiring: pool host (cell prop/shadow nodes),
         // frame stats + FrameTimingManager capture, quality ladder
@@ -143,6 +151,7 @@ namespace Eclipsia.Presentation
             public Color BaseColour;
             public double LastHp;
             public float FlashUntil;
+            public bool WasTelegraphing;
         }
 
         private void Awake()
@@ -224,6 +233,12 @@ namespace Eclipsia.Presentation
 
             _elyra = BuildElyraPlaceholder();
             BuildFormPlaceholder(_elyra.transform);
+            BuildVfxView();
+            if (Application.isPlaying)
+            {
+                ProductionAudio.Ensure(transform);
+                ProductionAudio.PlayMusic("music_west_explore_stem");
+            }
             _elyra.Initialise(_level, built.Collision, built.HeightField);
             _elyra.DrivenExternally = true;
             _elyra.ResonanceGranted += OnResonanceGranted;
@@ -236,9 +251,9 @@ namespace Eclipsia.Presentation
             _input = new CompositeInputSource(_hud, new InputSystemAdapter());
             BuildDialogue();
 
-            BuildEnemyPack();
+            BuildEncounters();
             BuildBoss();
-            _encounterWasCleared = _encounter.Cleared;
+            _encounterWasCleared = AllEncountersCleared();
             ConsumePlaceholderDialogue();
             // Chapter 1 opening scenes, fresh chain only: a restored
             // save past awakening never replays wake/first fight even
@@ -377,6 +392,9 @@ namespace Eclipsia.Presentation
             // Gate opens for movement and sight together, always.
             _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
             Debug.Log("[Gate1A] Dawnbrand Arc unlocked by shrine resonance.");
+            ShrineStateView.SetAllState("resonance");
+            ProductionAudio.Play("sfx_sanctuary_resonance", 0.9f, true);
+            PlayVfx("unlock", 0);
             AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "shrine resonance");
             QueueDialogue("sanctuary_resonance");
             QueueDialogue("name_accept");
@@ -529,36 +547,71 @@ namespace Eclipsia.Presentation
         }
 
         /// <summary>
-        /// One standard Ch.1 pack in the crater teach zone (threat 9 of
-        /// 8-12, 1 attack token): front-line + rusher + 2 swarm + shield.
+        /// Authored West packs (WestEncounterPlacement, QC-01/QC-02):
+        /// teach-safe spine pack + banner/graves/corruption/aldenmere
+        /// pockets. Each pack is its own EnemyEncounter (own token
+        /// pool); placement separation beyond combined aggro ranges
+        /// means only one pool can engage at once, so the Ch.1
+        /// single-attacker rule stays structural. Actor ids are unique
+        /// across packs via cumulative idBase. Placement only here:
+        /// placeholder views, no character art.
         /// HP/strike damage priced by EnemyPricing (no placeholder 1.0).
         /// </summary>
-        private void BuildEnemyPack()
+        private void BuildEncounters()
         {
-            _encounter = new EnemyEncounter(
-                Chapter1Content.ChapterNumber, _difficulty);
-            var roles = new List<EnemyRole>
-            {
-                EnemyRole.FrontLine, EnemyRole.Rusher,
-                EnemyRole.Swarm, EnemyRole.Swarm, EnemyRole.Shield,
-            };
-            var homes = new List<Vec2>
-            {
-                new Vec2(4.5f, -2f), new Vec2(5.5f, 0.5f),
-                new Vec2(3f, 1.5f), new Vec2(6f, 2.5f), new Vec2(4f, -4.5f),
-            };
-            string error;
-            if (!_encounter.TrySpawnPack(roles, null, homes, false,
-                    _loop.Level, _loop.Health.MaxHp, out error))
-            {
-                Debug.LogError("[Gate1A] Enemy pack refused: " + error);
-                return;
-            }
-
             var root = new GameObject("Enemies");
-            for (int i = 0; i < _encounter.Actors.Count; i++)
+            int idBase = 0;
+            int liveTotal = 0;
+            List<WestPack> packs = WestEncounterPlacement.Build();
+            for (int p = 0; p < packs.Count; p++)
             {
-                EnemyActor actor = _encounter.Actors[i];
+                var encounter = new EnemyEncounter(
+                    Chapter1Content.ChapterNumber, _difficulty, idBase);
+                string error;
+                if (!encounter.TrySpawnPack(packs[p].Roles, null,
+                        packs[p].Homes, false,
+                        _loop.Level, _loop.Health.MaxHp, out error))
+                {
+                    Debug.LogError("[WestMap] Pack " + packs[p].Id
+                                   + " refused: " + error);
+                    continue;
+                }
+                idBase += packs[p].Roles.Count;
+                liveTotal += encounter.LiveCount;
+                _encounters.Add(encounter);
+                BuildEnemyViews(root, encounter);
+            }
+            SyncEnemyViews();
+            Debug.Log("[WestMap] Enemies wired: " + _encounters.Count
+                      + " packs, " + liveTotal + " live, attack tokens "
+                      + (_encounters.Count > 0
+                          ? _encounters[0].Tokens.TokenCap : 0)
+                      + " per pack (Ch.1, difficulty "
+                      + _difficulty.ActiveLabel
+                      + "), HP priced from TTK bands x difficulty.");
+        }
+
+        private bool AllEncountersCleared()
+        {
+            for (int i = 0; i < _encounters.Count; i++)
+                if (!_encounters[i].Cleared) return false;
+            return _encounters.Count > 0;
+        }
+
+        private int LiveEnemyCount()
+        {
+            int n = 0;
+            for (int i = 0; i < _encounters.Count; i++)
+                n += _encounters[i].LiveCount;
+            return n;
+        }
+
+        private void BuildEnemyViews(GameObject root,
+                                     EnemyEncounter encounter)
+        {
+            for (int i = 0; i < encounter.Actors.Count; i++)
+            {
+                EnemyActor actor = encounter.Actors[i];
                 var view = new EnemyView
                 {
                     Actor = actor,
@@ -597,12 +650,6 @@ namespace Eclipsia.Presentation
 
                 _enemyViews.Add(view);
             }
-            SyncEnemyViews();
-            Debug.Log("[Gate1A] Enemies wired: " + _encounter.LiveCount
-                      + " live, threat " + EncounterComposer.ThreatTotal(roles, null)
-                      + " (standard 8-12), attack tokens " + _encounter.Tokens.TokenCap
-                      + " (Ch.1, difficulty " + _difficulty.ActiveLabel
-                      + "), HP priced from TTK bands x difficulty.");
         }
 
         private void BuildBoss()
@@ -695,6 +742,7 @@ namespace Eclipsia.Presentation
             }
             _elyra.Render(_simAccumulator / ElyraMetrics.SimStep);
             SyncFormPlaceholder();
+            SyncVfxView();
             SyncEnemyViews();
             SyncBossViews();
             using (PerfMarkers.HudUpdate.Auto())
@@ -743,6 +791,17 @@ namespace Eclipsia.Presentation
                     + _loop.Verb.Forms.PendingForm + " (placeholder shards).");
             if (result.FormSwitchCompleted)
                 Debug.Log("[Gate1A] Crystal form: " + _loop.CurrentForm + ".");
+            if (result.HitsLanded > 0)
+            {
+                PlayVfx("slash", _slashRow);
+                _slashRow = (_slashRow + 1) % 4;
+                ProductionAudio.Play("sfx_blade_hit_1", 0.7f);
+            }
+            if (result.CastStarted)
+            {
+                PlayVfx("dawnbrand", 0);
+                ProductionAudio.Play("sfx_dawnbrand_arc", 0.85f, true);
+            }
             if (result.Kills > 0)
                 Debug.Log("[Gate1A] Kill x" + result.Kills
                           + " (repair " + (int)_loop.Repair.Current
@@ -755,10 +814,13 @@ namespace Eclipsia.Presentation
             bool bossBurnKilled;
             using (PerfMarkers.EnemyLoop.Auto())
             {
-                _encounter.Tick(_perceptionFor, OnEnemyStrike, OnEnemyDeath);
-                if (_encounter.Cleared && !_encounterWasCleared)
+                for (int i = 0; i < _encounters.Count; i++)
+                    _encounters[i].Tick(_perceptionFor, OnEnemyStrike,
+                                        OnEnemyDeath);
+                bool allCleared = AllEncountersCleared();
+                if (allCleared && !_encounterWasCleared)
                     ApplyDifficultyBoundary("encounter cleared");
-                _encounterWasCleared = _encounter.Cleared;
+                _encounterWasCleared = allCleared;
 
                 bossBurnKilled = _boss.Tick(
                     _elyra.GroundPosition,
@@ -798,8 +860,9 @@ namespace Eclipsia.Presentation
         private void RebuildTargets()
         {
             _targets.Clear();
-            for (int i = 0; i < _encounter.Actors.Count; i++)
-                _targets.Add(_encounter.Actors[i]);
+            for (int p = 0; p < _encounters.Count; p++)
+                for (int i = 0; i < _encounters[p].Actors.Count; i++)
+                    _targets.Add(_encounters[p].Actors[i]);
             if (!_boss.IsDead) _targets.Add(_boss);
         }
 
@@ -825,17 +888,35 @@ namespace Eclipsia.Presentation
             bool inSanctuary = sanctuaryId.Length > 0;
             if (inSanctuary && !_inSanctuary && !_loop.IsDead)
             {
-                RestResult rest = _sanctuary.Rest(sanctuaryId, _loop.Health);
+                // QC-03 respawn-regression guard: resting at the banner
+                // shrine before the remnant is broken heals/discovers
+                // but must not silently move the death point away from
+                // the boss (runback would double). Once the remnant is
+                // broken, banner rest moves respawn normally (Alba leg).
+                bool holdRespawn = sanctuaryId == "sanctuary_banner_road"
+                    && (_boss == null || !_boss.IsDead)
+                    && _sanctuary.LastSanctuaryId
+                        == SanctuaryService.Gate1ASanctuaryId;
+                RestResult rest = _sanctuary.Rest(sanctuaryId, _loop.Health,
+                                                  !holdRespawn);
                 _loop.ResetForSanctuary();
                 ApplyDifficultyBoundary("sanctuary rest");
                 if (rest != null)
                 {
                     Debug.Log("[Gate1A] Sanctuary rest: healed "
-                              + (int)rest.HealedAmount + ", respawn set.");
+                              + (int)rest.HealedAmount
+                              + (rest.RespawnMoved
+                                  ? ", respawn set."
+                                  : ", respawn held at first sanctuary "
+                                    + "until the remnant is broken."));
                     SanctuaryDef def;
-                    Vec2 safe = _sanctuary.TryGet(sanctuaryId, out def)
+                    string safeId = rest.RespawnMoved
+                        ? sanctuaryId : _sanctuary.LastSanctuaryId;
+                    Vec2 safe = _sanctuary.TryGet(safeId, out def)
                         ? def.RespawnPoint : _elyra.GroundPosition;
                     AutosaveAtSafeBoundary(safe, true, "sanctuary rest");
+                    ShrineStateView.SetAllState("secured");
+                    ProductionAudio.Play("sfx_sanctuary_heal", 0.8f, true);
                 }
             }
             _inSanctuary = inSanctuary;
@@ -849,8 +930,9 @@ namespace Eclipsia.Presentation
             _loop.ResetForSanctuary();
             _elyra.Teleport(plan.Position);
             if (_camera != null) _camera.Snap();
-            _encounter.ResetAll();
-            _encounterWasCleared = _encounter.Cleared;
+            for (int i = 0; i < _encounters.Count; i++)
+                _encounters[i].ResetAll();
+            _encounterWasCleared = AllEncountersCleared();
             _boss.ResetEncounter();
             _inSanctuary = _elyra.CurrentZoneId == "sanctuary";
             Debug.Log("[Gate1A] Respawn at "
@@ -1126,11 +1208,15 @@ namespace Eclipsia.Presentation
         /// </summary>
         private void ApplyDifficultyBoundary(string why)
         {
-            if (_encounter != null
-                && _encounter.ApplyDifficultyAtEncounterBoundary())
+            bool applied = false;
+            for (int i = 0; i < _encounters.Count; i++)
+                applied |= _encounters[i]
+                    .ApplyDifficultyAtEncounterBoundary();
+            if (applied)
                 Debug.Log("[Gate1A] Difficulty applied at " + why + ": "
                     + _difficulty.ActiveLabel + ", attack tokens "
-                    + _encounter.Tokens.TokenCap + ".");
+                    + (_encounters.Count > 0
+                        ? _encounters[0].Tokens.TokenCap : 0) + ".");
             else if (_difficulty != null
                      && _difficulty.ApplyAtEncounterBoundary())
                 Debug.Log("[Gate1A] Difficulty applied at " + why + ": "
@@ -1196,6 +1282,7 @@ namespace Eclipsia.Presentation
 
                 bool telegraphing = brain.IsTelegraphing;
                 view.Telegraph.enabled = telegraphing;
+                if (!telegraphing) view.WasTelegraphing = false;
                 if (telegraphing)
                 {
                     Vec2 origin = brain.TelegraphOrigin;
@@ -1213,13 +1300,37 @@ namespace Eclipsia.Presentation
                     view.TelegraphRoot.position =
                         new Vector3(originRender.X, originRender.Y - 0.04f, 0f);
                     float progress = (float)brain.ActiveTelegraph.Progress;
-                    float width = (reach + clippedReach)
-                        * (0.4f + 0.6f * progress);
-                    view.TelegraphRoot.localScale = new Vector3(width, width, 1f);
+                    // DRAWN == TRUE: full true radius from tick 0 (no
+                    // grow-in); only the fill/lock column advances.
+                    // Circle true radius 30 ground px = 0.625u at PPU48
+                    // (ch1-vfx.json true_geometry); scale = radius/0.625.
+                    float radius = Mathf.Max(0.2f, clippedReach);
+                    Sprite tele = ProductionArt.VfxFrame("telegraph", 0,
+                        ProductionArt.TelegraphColumn(progress));
+                    if (tele != null)
+                    {
+                        view.Telegraph.sprite = tele;
+                        view.Telegraph.color = Color.white;
+                        float sc = radius / 0.625f;
+                        view.TelegraphRoot.localScale =
+                            new Vector3(sc, sc, 1f);
+                    }
+                    else
+                    {
+                        view.Telegraph.sprite =
+                            GreyboxLevelBuilder.DiamondSprite;
+                        view.Telegraph.color = new Color(1f, 0f, 1f, 0.8f);
+                        view.TelegraphRoot.localScale =
+                            new Vector3(radius * 2f, radius * 2f, 1f);
+                    }
                     view.Telegraph.sortingOrder =
                         IsoMath.SortingOrder(origin, originHeight) + 1;
-                    view.Telegraph.color = new Color(
-                        0.95f, 0.35f, 0.15f, 0.35f + 0.4f * progress);
+                    if (!view.WasTelegraphing)
+                    {
+                        view.WasTelegraphing = true;
+                        ProductionAudio.Play(
+                            "sfx_enemy_frontline_telegraph", 0.75f, true);
+                    }
                 }
             }
         }
@@ -1256,17 +1367,30 @@ namespace Eclipsia.Presentation
                 Vec2 render = IsoMath.GroundToRender(centre, height);
                 sr.transform.position = new Vector3(render.X, render.Y - 0.04f, 0f);
                 float progress = (float)t.Telegraph.Progress;
-                float width = (t.Radius + clippedReach)
-                    * (0.4f + 0.6f * progress);
-                sr.transform.localScale = new Vector3(width, width, 1f);
+                // DRAWN == TRUE radius from tick 0; fill column only
+                // advances. Pool = ring row, sweep = cone row, slam =
+                // circle row (ch1-vfx.json true_geometry).
+                int row = t.Kind == BossAttackKind.Pool ? 3
+                    : t.Kind == BossAttackKind.Sweep ? 1 : 0;
+                float trueRadius = row == 1 ? 52f / 48f : 0.625f;
+                Sprite tele = ProductionArt.VfxFrame("telegraph", row,
+                    ProductionArt.TelegraphColumn(progress));
+                float radius = Mathf.Max(0.2f, clippedReach);
+                if (tele != null)
+                {
+                    sr.sprite = tele;
+                    sr.color = Color.white;
+                    float sc = radius / trueRadius;
+                    sr.transform.localScale = new Vector3(sc, sc, 1f);
+                }
+                else
+                {
+                    sr.sprite = GreyboxLevelBuilder.DiamondSprite;
+                    sr.color = new Color(1f, 0f, 1f, 0.8f);
+                    sr.transform.localScale =
+                        new Vector3(radius * 2f, radius * 2f, 1f);
+                }
                 sr.sortingOrder = IsoMath.SortingOrder(centre, height) + 1;
-                Color colour = t.Kind == BossAttackKind.Pool
-                    ? new Color(0.55f, 0.25f, 0.85f)
-                    : t.Kind == BossAttackKind.Slam
-                        ? new Color(0.95f, 0.25f, 0.10f)
-                        : new Color(1.00f, 0.46f, 0.56f);
-                colour.a = 0.35f + 0.4f * progress;
-                sr.color = colour;
                 sr.enabled = true;
             }
         }
@@ -1375,6 +1499,39 @@ namespace Eclipsia.Presentation
             _formEdge.color = edge; // element = edge glow only
         }
 
+        private void BuildVfxView()
+        {
+            var go = new GameObject("VfxFlipbook");
+            go.transform.SetParent(_elyra.transform, false);
+            go.transform.localPosition = new Vector3(0f, 0.75f, 0f);
+            _vfxSr = go.AddComponent<SpriteRenderer>();
+            _vfxSr.enabled = false;
+        }
+
+        /// <summary>Play a VFX flipbook row at Elyra (slash/dawnbrand/
+        /// unlock). Sheets are NOT final (re-QC FAIL); fixed sheets
+        /// drop in via Resources copies with no code change.</summary>
+        private void PlayVfx(string sheet, int row)
+        {
+            if (_vfxSr == null) return;
+            _vfxSheet = sheet; _vfxRow = row;
+            _vfxStart = Time.unscaledTime;
+            _vfxSr.sprite = ProductionArt.VfxFrame(sheet, row, 0);
+            _vfxSr.enabled = _vfxSr.sprite != null;
+        }
+
+        private void SyncVfxView()
+        {
+            if (_vfxSr == null || !_vfxSr.enabled) return;
+            int frames = ProductionArt.VfxFrames(_vfxSheet);
+            int frame = Mathf.FloorToInt((Time.unscaledTime - _vfxStart)
+                * ProductionArt.VfxFps(_vfxSheet));
+            if (frame >= frames) { _vfxSr.enabled = false; return; }
+            _vfxSr.sprite = ProductionArt.VfxFrame(_vfxSheet, _vfxRow, frame);
+            _vfxSr.sortingOrder = IsoMath.SortingOrder(
+                _elyra.GroundPosition, _elyra.Band) + 6;
+        }
+
         private static ElyraController BuildElyraPlaceholder()
         {
             var root = new GameObject("Elyra");
@@ -1397,7 +1554,7 @@ namespace Eclipsia.Presentation
             body.transform.SetParent(root.transform, false);
             var bodySr = body.AddComponent<SpriteRenderer>();
             bodySr.sortingOrder = 2;
-            body.AddComponent<ElyraPlaceholderSprite>();
+            body.AddComponent<ElyraPlaceholderSprite>().EnsureInitialized();
 
             return controller;
         }
@@ -1411,7 +1568,7 @@ namespace Eclipsia.Presentation
                 "Gate1A greybox | zone: " + _elyra.CurrentZoneId
                 + " | band: " + _elyra.Band
                 + " | HP " + (int)_loop.Health.CurrentHp + "/" + (int)_loop.Health.MaxHp
-                + " | enemies: " + _encounter.LiveCount
+                + " | enemies: " + LiveEnemyCount()
                 + " | boss: " + (_boss.IsDead ? "dead"
                     : (int)_boss.Vitals.CurrentHp + "hp p" + _boss.Phase)
                 + " | form: " + _loop.CurrentForm

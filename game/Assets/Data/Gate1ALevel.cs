@@ -40,7 +40,7 @@ namespace Eclipsia.Data
 
             // ---- Zones + pacing sawtooth (teach -> rest -> build -> climax) ----
             Zone(level, "crater", -8f, -8f, 16f, 14f, 0.15f, "teach", "");
-            Zone(level, "approach", 2f, -4f, 14f, 11f, 0.35f, "combat", "");
+            Zone(level, "approach", 8f, -4f, 8f, 11f, 0.35f, "combat", ""); // starts at crater rim x=8: no crater overlap (QC-07)
             Zone(level, "sanctuary", 10f, 8f, 12f, 10f, 0.10f, "rest", ResonanceFlag);
             Zone(level, "causeway", 0f, 14f, 10f, 4f, 0.50f, "combat", "");
             Zone(level, "clearing", -8f, 22f, 16f, 12f, 0.90f, "climax", "");
@@ -117,7 +117,7 @@ namespace Eclipsia.Data
             Prop(level, "stairs_clear_side_e", 2.4f, 18f, 0.6f, 4f, 0, true, true, 1.6f, "wall");
 
             // ---- Clearing arena: corrupted battlefield remnant placeholder ----
-            Prop(level, "remnant_boss", -1f, 29f, 2f, 2f, 2, true, true, 3.2f, "boss");
+            Prop(level, "remnant_boss", -1f, 29.5f, 2f, 2f, 2, true, true, 3.2f, "boss"); // home (0,30.5): stair-crest read, QC-04
             Prop(level, "clear_pillar_sw", -6f, 24f, 0.8f, 0.8f, 2, true, true, 3.0f, "column");
             Prop(level, "clear_pillar_se", 5.2f, 24f, 0.8f, 0.8f, 2, true, true, 3.0f, "column");
             Prop(level, "clear_pillar_nw", -6f, 32f, 0.8f, 0.8f, 2, true, true, 3.0f, "column");

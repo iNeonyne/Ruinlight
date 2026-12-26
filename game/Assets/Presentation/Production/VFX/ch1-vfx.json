@@ -1,0 +1,1698 @@
+{
+  "game": "Eclipsia",
+  "chapter": 1,
+  "gate": "1A-Production candidate (QC fix pass)",
+  "ppu": 48,
+  "spec": "ruinlight-design/chapter1-assets/SPEC.md s4 VFX 4 sets (V-01..V-04); Dual Blades + Dawnbrand only, no Sword/Scythe/ult/Twinfall/Waltz art; no characters",
+  "label": "PRODUCTION-CANDIDATE VFX \u2014 QC-VFX.md FAIL fixes applied, awaiting re-QC; not production, not in Final Assets until re-QC + Neonyne verdict",
+  "blend_policy": "normal alpha for every effect (no additive): opaque plum/dark-coral edge carries white/gold/coral on white, marble and dark; preview composite == in-game composite",
+  "iso_projection": "IsoMath.GroundToRender: render=(gx-gy, -(gx+gy)/2) screen px, ground px 48=1 unit; telegraph fill+outline classified per-pixel in ground space so drawn==true, spill impossible",
+  "occluder_fade": {
+    "art": "NONE - fade-mask sprite removed (QC V-04.3)",
+    "engine": "per-occluder material alpha 0.35 using the prop sprite's own alpha silhouette; fade never applies to telegraphs/Elyra (sorting band), occluders fade only when Elyra is behind them (QC-SORT walk-test owed in engine)"
+  },
+  "atlas_plan": "pack per set into <=2048x2048 atlases, >=4px padding, point filter, no compression; largest sheet 1920x192 (unlock); total residency to prove in engine (QC-PERF)",
+  "placeholder_inventory_notes": "Title-card backdrop = UI F-05; banner sway = E-09 prop frames; damage numbers = UI F-07. Ambient particles first cull layer if thermal tight.",
+  "palette_semantics": {
+    "white_crystal": [
+      "#FFFFFF",
+      "#F4F1EA",
+      "#D8DCE8"
+    ],
+    "plum_outline": "#1A0F24",
+    "gold_radiance_sanctuary": [
+      "#FFD98A",
+      "#F2C14E",
+      "#D9A441"
+    ],
+    "red_telegraph_only": [
+      "#FF5A4E",
+      "#FF7A5C",
+      "#FFD1C2",
+      "#B0201C dark edge step"
+    ],
+    "purple_corruption_only": [
+      "#D946EF",
+      "#6D28D9",
+      "#4C1D95",
+      "#1E1033",
+      "#F0ABFC"
+    ],
+    "analysis_proposal": "#8CDCF5plum-backedcyan-white,neverasignalcolour"
+  },
+  "particle_budget": {
+    "cap_normal": 300,
+    "cap_peak": 500,
+    "per_emitter_cap": 100,
+    "estimated_normal_combat": 24,
+    "estimated_absolute_peak_upper_bound": 96,
+    "note": "Flipbooks carry main shape; particles are breakup only. Verify on POCO."
+  },
+  "sorting": {
+    "telegraphs": "GroundDecals: above floor, below actors, edge above decorative VFX",
+    "ground": "corruption/sanctuary ring below actors",
+    "contact": "above actors, below HUD"
+  },
+  "effects": [
+    {
+      "id": "vfx_dawnbrand_arc",
+      "set": "V-01 CrystalDualBlades",
+      "folder": "CrystalDualBlades",
+      "cols": 8,
+      "rows": 1,
+      "cell": [
+        160,
+        160
+      ],
+      "pivot": [
+        0.3,
+        0.5
+      ],
+      "fps": 14,
+      "blend": "normal alpha (opaque plum outline + gold edge, white core)",
+      "role": "skill contact",
+      "owner": "Elyra",
+      "element": "Radiance",
+      "particles": 18,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.22,
+      "loop": false,
+      "wiring": "Skill1 Dawnbrand Arc; spawn at Elyra foot_center socket, pivot (0.30,0.5) = Elyra position, arcs cross east of her. Peak f3-4 = damage tick, startup 12t/recovery 18t",
+      "notes": "TWO crossing Radiance crescents (QC fix: cell 160x160 unclipped, no ring). White core, warm-gold edge, plum outline reads on white/marble/dark.",
+      "direction_policy": "authored facing screen-east reference; other facings re-authored parametrically from make_vfx.py in ground space, never bitmap-rotated/mirrored (SPEC s1)",
+      "file": "vfx_dawnbrand_arc_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 8,
+        "cell": [
+          160,
+          160
+        ],
+        "sheet_px": [
+          1280,
+          160
+        ],
+        "unique_colours": 6,
+        "opaque_px": 18888,
+        "semi_alpha_px": 6006,
+        "alpha_steps": [
+          130,
+          190,
+          210,
+          235,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 10,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        3.333,
+        3.333
+      ],
+      "duration_s": 0.571,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_dual_blade_slash",
+      "set": "V-01 CrystalDualBlades",
+      "folder": "CrystalDualBlades",
+      "cols": 6,
+      "rows": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.3,
+        0.5
+      ],
+      "fps": 16,
+      "blend": "normal alpha (opaque plum outline + gold edge)",
+      "role": "basic contact",
+      "owner": "Elyra",
+      "element": "Radiance (form)",
+      "particles": 8,
+      "pool": 3,
+      "worst": 1,
+      "fse": 0.1,
+      "loop": false,
+      "wiring": "Basic 4-hit chain rows 0-3, synced 0.92s chain; pivot (0.30,0.5) at Elyra foot_center, arc body east of pivot",
+      "notes": "Distinct silhouettes (QC fix): row0 down-arc, row1 reverse-arc, row2 thrust-cross X, row3 finisher crossing crescents + shard burst.",
+      "direction_policy": "authored facing screen-east reference; other facings re-authored parametrically from make_vfx.py in ground space, never bitmap-rotated/mirrored (SPEC s1)",
+      "file": "vfx_dual_blade_slash_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 24,
+        "cell": [
+          128,
+          128
+        ],
+        "sheet_px": [
+          768,
+          512
+        ],
+        "unique_colours": 6,
+        "opaque_px": 27093,
+        "semi_alpha_px": 7877,
+        "alpha_steps": [
+          130,
+          190,
+          205,
+          215,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 9,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        2.667
+      ],
+      "duration_s": 1.5,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_dash_trail",
+      "set": "V-01 CrystalDualBlades",
+      "folder": "CrystalDualBlades",
+      "cols": 5,
+      "rows": 1,
+      "cell": [
+        96,
+        64
+      ],
+      "pivot": [
+        0.92,
+        0.5
+      ],
+      "fps": 18,
+      "blend": "normal alpha (quantised steps)",
+      "role": "movement trail",
+      "owner": "Elyra",
+      "element": "Radiance (form)",
+      "particles": 0,
+      "pool": 5,
+      "worst": 5,
+      "fse": 0.05,
+      "loop": false,
+      "wiring": "Stamp every 2 sim ticks during dash i-frames, behind Elyra, head at right",
+      "notes": "Low ground-hugging streaks + shard afterimages; gone <0.35s, never a second Elyra.",
+      "direction_policy": "authored facing screen-east reference; other facings re-authored parametrically from make_vfx.py in ground space, never bitmap-rotated/mirrored (SPEC s1)",
+      "file": "vfx_dash_trail_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 5,
+        "cell": [
+          96,
+          64
+        ],
+        "sheet_px": [
+          480,
+          64
+        ],
+        "unique_colours": 6,
+        "opaque_px": 679,
+        "semi_alpha_px": 4172,
+        "alpha_steps": [
+          110,
+          140,
+          160,
+          200,
+          220,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 5,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.0,
+        1.333
+      ],
+      "duration_s": 0.278,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_shard_blades_states",
+      "set": "V-01 CrystalDualBlades",
+      "folder": "CrystalDualBlades",
+      "cols": 6,
+      "rows": 3,
+      "cell": [
+        64,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 14,
+      "blend": "normal (opaque white crystal, plum outline)",
+      "role": "weapon/shard rig",
+      "owner": "Elyra",
+      "element": "Radiance",
+      "particles": 6,
+      "pool": 1,
+      "worst": 1,
+      "fse": 0.06,
+      "loop": false,
+      "wiring": "Row0 assembly morph 0.35s/21 ticks (orbit->two blade lines), row1 states bright/cracked/dim/core-glow/repair/low-HP (blade silhouette in every state), row2 idle orbit LAYOUT REFERENCE ONLY - orbit itself is procedural pixel-snapped in engine (SPEC V-01), retime assembly to 21 ticks",
+      "notes": "Tapered shard-segments with gaps + pointed tips (QC fix); crack = 1px hairline + dim facet. Idle blades white, gold only on arcs/skill. No red/purple crystal.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_shard_blades_states_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 18,
+        "cell": [
+          64,
+          96
+        ],
+        "sheet_px": [
+          384,
+          288
+        ],
+        "unique_colours": 7,
+        "opaque_px": 13371,
+        "semi_alpha_px": 1453,
+        "alpha_steps": [
+          100,
+          150,
+          210,
+          230,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        2.0
+      ],
+      "duration_s": 1.286,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_death_respawn",
+      "set": "V-01 CrystalDualBlades (+V-03 fade)",
+      "folder": "CrystalDualBlades",
+      "cols": 10,
+      "rows": 1,
+      "cell": [
+        96,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.16
+      ],
+      "fps": 10,
+      "blend": "normal alpha; full-screen fade is UI overlay, not this sprite",
+      "role": "death/respawn presentation",
+      "owner": "Elyra",
+      "element": "Radiance",
+      "particles": 16,
+      "pool": 1,
+      "worst": 1,
+      "fse": 0.12,
+      "loop": false,
+      "wiring": "Cols0-4 shard dissolve at death point, col5 beat, cols6-9 reform at sanctuary. No in-story respawn explanation",
+      "notes": "No body silhouette; shards fragment/fall, then converge with gold motes.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_death_respawn_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 10,
+        "cell": [
+          96,
+          128
+        ],
+        "sheet_px": [
+          960,
+          128
+        ],
+        "unique_colours": 6,
+        "opaque_px": 1440,
+        "semi_alpha_px": 7452,
+        "alpha_steps": [
+          100,
+          140,
+          160,
+          200,
+          230,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 6,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.0,
+        2.667
+      ],
+      "duration_s": 1.0,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_enemy_telegraph",
+      "set": "V-02 CombatFeedback",
+      "folder": "CombatFeedback",
+      "cols": 4,
+      "rows": 5,
+      "cell": [
+        96,
+        48
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 8,
+      "blend": "normal alpha, GroundDecals band; edge above decorative VFX",
+      "role": "telegraph",
+      "owner": "enemy",
+      "element": "none",
+      "particles": 0,
+      "pool": 3,
+      "worst": 3,
+      "fse": 0.12,
+      "loop": false,
+      "wiring": "Rows circle/cone/lane/ring/targeted; cols fill 25/55/85/100%+lock. SAFETY: fill+outline classified from one ground-space shape (true_geometry), drawn==true; scale uniformly in ground space to true radius. >=0.45s floor, <=3 simultaneous, never culled/hidden under player VFX",
+      "notes": "RED only, zero purple. Opaque dark-coral edge inside true boundary (>=3:1 on marble), fill=time-to-impact, lock=pale inner band+ticks ON boundary. Cone/lane iso-projected (IsoMath), lane iso seams clipped inside.",
+      "direction_policy": "authored facing ground SE (screen-east) for cone, ground E for lane; other facings re-authored parametrically in ground space via IsoMath projection, never bitmap-rotated; uniform ground-space scale only",
+      "true_geometry": {
+        "circle": {
+          "shape": "circle",
+          "radius_ground_px": 30,
+          "edge_ground_px": 2.4
+        },
+        "cone": {
+          "shape": "sector",
+          "apex_ground_px": [
+            -18,
+            18
+          ],
+          "radius_ground_px": 52,
+          "half_angle_deg": 35,
+          "edge_ground_px": 2.4,
+          "facing": "ground SE (screen-east)"
+        },
+        "lane": {
+          "shape": "lane",
+          "length_ground_px": 56,
+          "width_ground_px": 24,
+          "edge_ground_px": 2.4,
+          "facing": "ground E (iso parallelogram)"
+        },
+        "ring": {
+          "shape": "ring",
+          "radius_ground_px": 30,
+          "inner_radius_ground_px": 16,
+          "edge_ground_px": 2.4
+        },
+        "targeted": {
+          "shape": "circle",
+          "radius_ground_px": 24,
+          "edge_ground_px": 2.4
+        }
+      },
+      "file": "vfx_enemy_telegraph_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 20,
+        "cell": [
+          96,
+          48
+        ],
+        "sheet_px": [
+          384,
+          240
+        ],
+        "unique_colours": 4,
+        "opaque_px": 10039,
+        "semi_alpha_px": 28773,
+        "alpha_steps": [
+          90,
+          150,
+          180,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 2,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.0,
+        1.0
+      ],
+      "duration_s": 2.5,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_boss_sweep_slam",
+      "set": "V-02 CombatFeedback (+V-03 corruption impact)",
+      "folder": "CombatFeedback",
+      "cols": 8,
+      "rows": 2,
+      "cell": [
+        192,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.46
+      ],
+      "fps": 10,
+      "blend": "normal alpha, GroundDecals band",
+      "role": "boss telegraph+impact",
+      "owner": "boss (corrupted remnant)",
+      "element": "corruption",
+      "particles": 20,
+      "pool": 2,
+      "worst": 2,
+      "fse": 0.35,
+      "loop": false,
+      "wiring": "Row0 sweep sector, row1 slam circle; cols0-4 red telegraph fill+lock, cols5-7 corruption impact INSIDE same true shape. Stretch cols0-4 to boss timing (>=0.85s heavy), never shorten",
+      "notes": "Danger=RED telegraph; impact=black-violet/magenta ONLY (QC fix: no white/gold Radiance colours), ground-projected, unclipped.",
+      "direction_policy": "authored facing ground SE (screen-east) for cone, ground E for lane; other facings re-authored parametrically in ground space via IsoMath projection, never bitmap-rotated; uniform ground-space scale only",
+      "true_geometry": {
+        "sweep": {
+          "shape": "sector",
+          "apex_ground_px": [
+            -36,
+            36
+          ],
+          "radius_ground_px": 104,
+          "half_angle_deg": 35,
+          "edge_ground_px": 3.6,
+          "facing": "ground SE (screen-east)"
+        },
+        "slam": {
+          "shape": "circle",
+          "radius_ground_px": 60,
+          "edge_ground_px": 3.6
+        }
+      },
+      "file": "vfx_boss_sweep_slam_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 16,
+        "cell": [
+          192,
+          96
+        ],
+        "sheet_px": [
+          1536,
+          192
+        ],
+        "unique_colours": 7,
+        "opaque_px": 33025,
+        "semi_alpha_px": 110295,
+        "alpha_steps": [
+          90,
+          180,
+          235,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 5,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        4.0,
+        2.0
+      ],
+      "duration_s": 1.6,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_hit_spark",
+      "set": "V-02 CombatFeedback",
+      "folder": "CombatFeedback",
+      "cols": 5,
+      "rows": 4,
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 18,
+      "blend": "normal alpha (plum-backed strokes)",
+      "role": "contact",
+      "owner": "Elyra/enemy",
+      "element": "Radiance",
+      "particles": 10,
+      "pool": 12,
+      "worst": 6,
+      "fse": 0.04,
+      "loop": false,
+      "wiring": "Rows normal/weakness-crit/block/resist at confirmed contact point",
+      "notes": "Shape encodes result (fan/cross-star+ring/deflect fan/grey thud), not colour alone.",
+      "direction_policy": "authored facing screen-east reference; other facings re-authored parametrically from make_vfx.py in ground space, never bitmap-rotated/mirrored (SPEC s1)",
+      "file": "vfx_hit_spark_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 20,
+        "cell": [
+          64,
+          64
+        ],
+        "sheet_px": [
+          320,
+          256
+        ],
+        "unique_colours": 7,
+        "opaque_px": 4614,
+        "semi_alpha_px": 3867,
+        "alpha_steps": [
+          140,
+          215,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.333
+      ],
+      "duration_s": 1.111,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_feedback_extra",
+      "set": "V-02 CombatFeedback",
+      "folder": "CombatFeedback",
+      "cols": 6,
+      "rows": 3,
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 12,
+      "blend": "normal alpha",
+      "role": "feedback",
+      "owner": "enemy/Elyra",
+      "element": "none",
+      "particles": 8,
+      "pool": 6,
+      "worst": 3,
+      "fse": 0.04,
+      "loop": false,
+      "wiring": "Rows stagger stars+break chevron / analysis iso-footprint outline sweep / pickup-XP round motes rising. Enemy hit flash=material flash, guard-break=block+stagger",
+      "notes": "Analysis = plum-backed cyan-white footprint+posts (QC fix: readable on white/marble/dark, not a plain rectangle, never a signal colour). Pickup discs vs stagger stars differentiated by shape+motion.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_feedback_extra_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 18,
+        "cell": [
+          64,
+          64
+        ],
+        "sheet_px": [
+          384,
+          192
+        ],
+        "unique_colours": 5,
+        "opaque_px": 6904,
+        "semi_alpha_px": 1374,
+        "alpha_steps": [
+          140,
+          170,
+          210,
+          225,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 4,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.333
+      ],
+      "duration_s": 1.5,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_levelup_shard_orbit",
+      "set": "V-02 CombatFeedback",
+      "folder": "CombatFeedback",
+      "cols": 12,
+      "rows": 1,
+      "cell": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 12,
+      "blend": "normal alpha",
+      "role": "progression",
+      "owner": "Elyra",
+      "element": "Radiance",
+      "particles": 18,
+      "pool": 1,
+      "worst": 1,
+      "fse": 0.14,
+      "loop": true,
+      "wiring": "Level-up/crystal upgrade: 12f orbit loop x2 + expanding ring first pass; orbit radius 42px, shards never cover face/core",
+      "notes": "6 white shards orbit iso ellipse, gold ring/motes.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_levelup_shard_orbit_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 12,
+        "cell": [
+          128,
+          128
+        ],
+        "sheet_px": [
+          1536,
+          128
+        ],
+        "unique_colours": 6,
+        "opaque_px": 10092,
+        "semi_alpha_px": 15926,
+        "alpha_steps": [
+          85,
+          110,
+          135,
+          160,
+          185,
+          190,
+          210,
+          220,
+          230,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 13,
+        "loop_first_last_diff_px": 1883
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        2.667
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_sanctuary_heal",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 8,
+      "rows": 1,
+      "cell": [
+        96,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.19
+      ],
+      "fps": 10,
+      "blend": "normal alpha",
+      "role": "status/ambient",
+      "owner": "world/Elyra",
+      "element": "Radiance/sanctuary",
+      "particles": 14,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.1,
+      "loop": true,
+      "wiring": "Sanctuary rest/heal loop at shrine crystal + Elyra repair; pivot at ground ring",
+      "notes": "Gold motes + white shards + slow ring. No purple, no red.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_sanctuary_heal_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 8,
+        "cell": [
+          96,
+          128
+        ],
+        "sheet_px": [
+          768,
+          128
+        ],
+        "unique_colours": 6,
+        "opaque_px": 5016,
+        "semi_alpha_px": 16777,
+        "alpha_steps": [
+          80,
+          140,
+          170,
+          190,
+          230,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": 245
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.0,
+        2.667
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_shrine_unlock_burst",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 10,
+      "rows": 1,
+      "cell": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 12,
+      "blend": "normal alpha",
+      "role": "story burst",
+      "owner": "world",
+      "element": "Radiance",
+      "particles": 28,
+      "pool": 1,
+      "worst": 1,
+      "fse": 0.3,
+      "loop": false,
+      "wiring": "Resonance/Dawnbrand unlock beat centred on shrine crystal; resonance build 10-16f synced to dialogue beats, fires once, skip-safe (engine wiring); reduced-flash = frames 0,3,6,9 half alpha",
+      "notes": "Expanding gold ring, straight rays, 6 white shards. One-off spectacle, below ult.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_shrine_unlock_burst_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 10,
+        "cell": [
+          192,
+          192
+        ],
+        "sheet_px": [
+          1920,
+          192
+        ],
+        "unique_colours": 6,
+        "opaque_px": 15784,
+        "semi_alpha_px": 28259,
+        "alpha_steps": [
+          95,
+          155,
+          170,
+          205,
+          215,
+          235,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        4.0,
+        4.0
+      ],
+      "duration_s": 0.833,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_corruption_pool",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.53
+      ],
+      "fps": 8,
+      "blend": "normal (opaque core), GroundDecals",
+      "role": "hazard/ambient",
+      "owner": "world",
+      "element": "corruption (not an element)",
+      "particles": 6,
+      "pool": 8,
+      "worst": 6,
+      "fse": 0.08,
+      "loop": true,
+      "wiring": "Ground hazard decal; scale to pool footprint, 2:1 iso",
+      "notes": "PURPLE only: black core, violet-magenta rim, cracks, eyes. Irregular edge != telegraph geometry. Zero coral.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_corruption_pool_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 4,
+        "cell": [
+          128,
+          64
+        ],
+        "sheet_px": [
+          512,
+          64
+        ],
+        "unique_colours": 5,
+        "opaque_px": 14497,
+        "semi_alpha_px": 8,
+        "alpha_steps": [
+          200,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": 1954
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        1.333
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_world_extra",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 8,
+      "rows": 3,
+      "cell": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 10,
+      "blend": "normal alpha (glow row soft alpha falloff, glow exception)",
+      "role": "world",
+      "owner": "world/boss",
+      "element": "Radiance/corruption",
+      "particles": 12,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.16,
+      "loop": true,
+      "wiring": "Row0 shrine idle glow 8f breathe + safe-boundary ring with diamond ticks (secured=steady, stop breathe), row1 tapered corruption wisps loop, row2 resonance gate closed->open (white-gold seam fading, open frame seal-free)",
+      "notes": "QC conditional fixes: gate seam white-gold zero purple in gate row; wisps tapered+magenta edge; glow soft falloff 8f; boundary shape+icon backup. Gold/violet never swap.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_world_extra_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 24,
+        "cell": [
+          128,
+          128
+        ],
+        "sheet_px": [
+          1024,
+          384
+        ],
+        "unique_colours": 12,
+        "opaque_px": 38998,
+        "semi_alpha_px": 72897,
+        "alpha_steps": [
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          144,
+          152,
+          165,
+          190,
+          210,
+          215,
+          220,
+          225,
+          235,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": 7309
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        2.667
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_boss_defeat_dispersal",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 12,
+      "rows": 1,
+      "cell": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 10,
+      "blend": "normal alpha",
+      "role": "boss defeat",
+      "owner": "boss",
+      "element": "corruption",
+      "particles": 16,
+      "pool": 1,
+      "worst": 1,
+      "fse": 0.2,
+      "loop": false,
+      "wiring": "Boss defeat: 12f dispersal (SPEC 10+), wisps burst -> dull fragments fall -> pool shrinks; sanctuary-secured steady light follows",
+      "notes": "Black-violet/magenta only, gradual dispersal (QC fix, was ~3 dot frames).",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_boss_defeat_dispersal_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 12,
+        "cell": [
+          128,
+          128
+        ],
+        "sheet_px": [
+          1536,
+          128
+        ],
+        "unique_colours": 5,
+        "opaque_px": 703,
+        "semi_alpha_px": 16214,
+        "alpha_steps": [
+          89,
+          104,
+          119,
+          134,
+          149,
+          164,
+          179,
+          190,
+          194,
+          209,
+          215,
+          224,
+          239,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 5,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        2.667
+      ],
+      "duration_s": 1.2,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_shadow_small",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 1,
+      "rows": 1,
+      "cell": [
+        64,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 1,
+      "blend": "normal alpha, dark-plum translucent",
+      "role": "contact shadow",
+      "owner": "world",
+      "element": "none",
+      "particles": 0,
+      "pool": 24,
+      "worst": 12,
+      "fse": 0.02,
+      "loop": false,
+      "wiring": "Static single sprite under small actors/props, separate layer never baked; scale per footprint",
+      "notes": "Neutral dark-plum alpha 115/150 core (QC fix: was identical grey frames packed with large shadow).",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_shadow_small_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 1,
+        "cell": [
+          64,
+          32
+        ],
+        "sheet_px": [
+          64,
+          32
+        ],
+        "unique_colours": 1,
+        "opaque_px": 0,
+        "semi_alpha_px": 593,
+        "alpha_steps": [
+          115,
+          150
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        0.667
+      ],
+      "duration_s": 1.0,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_shadow_large",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 1,
+      "rows": 1,
+      "cell": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 1,
+      "blend": "normal alpha, dark-plum translucent",
+      "role": "contact shadow",
+      "owner": "world",
+      "element": "none",
+      "particles": 0,
+      "pool": 12,
+      "worst": 6,
+      "fse": 0.04,
+      "loop": false,
+      "wiring": "Static single sprite under large actors/props/boss, separate layer never baked",
+      "notes": "Dark-plum alpha 100/135 core, iso ellipse.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_shadow_large_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 1,
+        "cell": [
+          128,
+          64
+        ],
+        "sheet_px": [
+          128,
+          64
+        ],
+        "unique_colours": 1,
+        "opaque_px": 0,
+        "semi_alpha_px": 4205,
+        "alpha_steps": [
+          100,
+          135
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        1.333
+      ],
+      "duration_s": 1.0,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_cast_shadow_blob",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 1,
+      "rows": 1,
+      "cell": [
+        120,
+        50
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 1,
+      "blend": "normal alpha, dark-plum translucent",
+      "role": "cast shadow",
+      "owner": "world",
+      "element": "none",
+      "particles": 0,
+      "pool": 8,
+      "worst": 6,
+      "fse": 0.04,
+      "loop": false,
+      "wiring": "Tall-prop cast blob, offset SE of prop foot (locked light above/front-left), separate layer",
+      "notes": "Softer/lighter than contact shadow; direction fixed by locked light.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_cast_shadow_blob_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 1,
+        "cell": [
+          120,
+          50
+        ],
+        "sheet_px": [
+          120,
+          50
+        ],
+        "unique_colours": 1,
+        "opaque_px": 0,
+        "semi_alpha_px": 2763,
+        "alpha_steps": [
+          80,
+          115
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.5,
+        1.042
+      ],
+      "duration_s": 1.0,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_dust",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 6,
+      "rows": 1,
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 8,
+      "blend": "normal alpha",
+      "role": "ambient particles",
+      "owner": "world",
+      "element": "none",
+      "particles": 10,
+      "pool": 4,
+      "worst": 2,
+      "fse": 0.03,
+      "loop": true,
+      "wiring": "Dust motes loop, first cull layer",
+      "notes": "Desaturated warm dots, lowest contrast.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_dust_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 6,
+        "cell": [
+          64,
+          64
+        ],
+        "sheet_px": [
+          384,
+          64
+        ],
+        "unique_colours": 1,
+        "opaque_px": 0,
+        "semi_alpha_px": 240,
+        "alpha_steps": [
+          150
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 6,
+        "loop_first_last_diff_px": 80
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.333
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_leaves",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 6,
+      "rows": 1,
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 8,
+      "blend": "normal alpha",
+      "role": "ambient particles",
+      "owner": "world",
+      "element": "none",
+      "particles": 4,
+      "pool": 4,
+      "worst": 2,
+      "fse": 0.03,
+      "loop": true,
+      "wiring": "Falling leaves loop, first cull layer",
+      "notes": "Leaf shapes with vein (QC fix: not green plus-sparkles).",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_leaves_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 6,
+        "cell": [
+          64,
+          64
+        ],
+        "sheet_px": [
+          384,
+          64
+        ],
+        "unique_colours": 2,
+        "opaque_px": 264,
+        "semi_alpha_px": 816,
+        "alpha_steps": [
+          225,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": 268
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.333
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_steam",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 3,
+      "rows": 1,
+      "cell": [
+        64,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "fps": 6,
+      "blend": "normal alpha",
+      "role": "ambient",
+      "owner": "world",
+      "element": "none",
+      "particles": 3,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.03,
+      "loop": true,
+      "wiring": "Soup steam 3f loop at pot socket, pivot at base",
+      "notes": "Grey-blue shade step + pale core (QC fix: visible on white and dark).",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_steam_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 3,
+        "cell": [
+          64,
+          96
+        ],
+        "sheet_px": [
+          192,
+          96
+        ],
+        "unique_colours": 2,
+        "opaque_px": 0,
+        "semi_alpha_px": 4338,
+        "alpha_steps": [
+          165,
+          185
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": 1425
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        2.0
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_hearth",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 3,
+      "rows": 1,
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "fps": 8,
+      "blend": "normal alpha (low glow)",
+      "role": "ambient",
+      "owner": "world",
+      "element": "none",
+      "particles": 4,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.04,
+      "loop": true,
+      "wiring": "Hearth flame 3f loop + logs + low glow, pivot at hearth base",
+      "notes": "Desaturated amber (QC fix: below signal strength, not sanctuary gold).",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_hearth_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 3,
+        "cell": [
+          64,
+          64
+        ],
+        "sheet_px": [
+          192,
+          64
+        ],
+        "unique_colours": 5,
+        "opaque_px": 1249,
+        "semi_alpha_px": 3006,
+        "alpha_steps": [
+          34,
+          240,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": 0
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.333
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_ford_shimmer",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        96,
+        48
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 6,
+      "blend": "normal alpha, GroundDecals",
+      "role": "ambient",
+      "owner": "world",
+      "element": "none",
+      "particles": 0,
+      "pool": 4,
+      "worst": 2,
+      "fse": 0.03,
+      "loop": true,
+      "wiring": "Ford water shimmer decal loop, first cull layer",
+      "notes": "Muted blue-grey iso-diagonal shimmer, region water only.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_ford_shimmer_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 4,
+        "cell": [
+          96,
+          48
+        ],
+        "sheet_px": [
+          384,
+          48
+        ],
+        "unique_colours": 2,
+        "opaque_px": 0,
+        "semi_alpha_px": 2148,
+        "alpha_steps": [
+          160,
+          195
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 4,
+        "loop_first_last_diff_px": 757
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.0,
+        1.0
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_splash",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        64,
+        48
+      ],
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "fps": 12,
+      "blend": "normal alpha",
+      "role": "ambient feedback",
+      "owner": "world",
+      "element": "none",
+      "particles": 7,
+      "pool": 6,
+      "worst": 3,
+      "fse": 0.03,
+      "loop": false,
+      "wiring": "Ford step splash at foot point, pivot at waterline",
+      "notes": "Droplet arc + expanding ripple ring.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_splash_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 4,
+        "cell": [
+          64,
+          48
+        ],
+        "sheet_px": [
+          256,
+          48
+        ],
+        "unique_colours": 2,
+        "opaque_px": 0,
+        "semi_alpha_px": 1266,
+        "alpha_steps": [
+          200,
+          225
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 2,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.0
+      ],
+      "duration_s": 0.333,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_grass_sway",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "fps": 6,
+      "blend": "normal alpha",
+      "role": "ambient",
+      "owner": "world",
+      "element": "none",
+      "particles": 0,
+      "pool": 8,
+      "worst": 4,
+      "fse": 0.03,
+      "loop": true,
+      "wiring": "Grass sway support loop, pivot at tuft base, first cull layer; banner sway is E-09 prop frames, title backdrop UI F-05 (recorded, not duplicated here)",
+      "notes": "Desaturated reclaim green blades.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_grass_sway_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 4,
+        "cell": [
+          64,
+          64
+        ],
+        "sheet_px": [
+          256,
+          64
+        ],
+        "unique_colours": 4,
+        "opaque_px": 1221,
+        "semi_alpha_px": 2064,
+        "alpha_steps": [
+          225,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 5,
+        "loop_first_last_diff_px": 1013
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        1.333,
+        1.333
+      ],
+      "duration_s": null,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    },
+    {
+      "id": "vfx_ambient_night_pool",
+      "set": "V-04 AmbientStaging",
+      "folder": "AmbientStaging",
+      "cols": 1,
+      "rows": 1,
+      "cell": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 1,
+      "blend": "normal alpha soft falloff (glow exception)",
+      "role": "ambient staging",
+      "owner": "world",
+      "element": "none",
+      "particles": 0,
+      "pool": 4,
+      "worst": 2,
+      "fse": 0.05,
+      "loop": false,
+      "wiring": "Night-close window/hearth light pool decal (L-04), GroundDecals",
+      "notes": "Warm low-alpha pool below sanctuary-gold signal strength.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_ambient_night_pool_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 1,
+        "cell": [
+          128,
+          64
+        ],
+        "sheet_px": [
+          128,
+          64
+        ],
+        "unique_colours": 3,
+        "opaque_px": 0,
+        "semi_alpha_px": 4205,
+        "alpha_steps": [
+          48,
+          72,
+          95
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        1.333
+      ],
+      "duration_s": 1.0,
+      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+    }
+  ]
+}

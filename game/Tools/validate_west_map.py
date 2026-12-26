@@ -34,7 +34,11 @@ sealed pre-boss (checkpoint gate keyed to remnant_broken) and open
 post-boss with the locked city gate never bypassable, resonance gate
 sealing crater->clearing, and streaming-seam residency (every
 prop/terrace/stair owner cell within the radius-1 load ring of every
-cell it intersects, so no border visual pops at a seam).
+cell it intersects, so no border visual pops at a seam), zone-rect
+overlaps (QC-07), meaningful-POI cadence excluding road micro-pulls
+(QC-02), encounter placement (QC-01/QC-02: standard-pack threat,
+spawn/respawn aggro margins, pack separation beyond combined aggro,
+combat-zone coverage) and boss entry read (QC-04).
 BFS states are (resonance gate open, remnant broken). Exit 0 = PASS.
 """
 import math
@@ -469,6 +473,138 @@ p90 = vals[int(len(vals) * 0.9)]
 check(p90 <= 45 * 5.2 and vals[-1] <= 45 * 5.2,
       f"dead-time coverage: p90 {secs(p90)}, max {secs(vals[-1])} "
       "from nearest POI (p90 target <=45s; corners are boundary wilds)")
+
+# --- Zone overlaps (QC-07): only the west_wilds fallback may overlap ---
+overlaps = []
+for i, a in enumerate(zones):
+    for b in zones[i + 1:]:
+        if "west_wilds" in (a["id"], b["id"]):
+            continue
+        ox = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
+        oy = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
+        if ox > 0 and oy > 0:
+            overlaps.append(f"{a['id']}/{b['id']} {ox:.0f}x{oy:.0f}")
+check(not overlaps, f"zone rects overlap only via west_wilds: {overlaps}")
+
+# --- Meaningful POI cadence (QC-02): road POIs are micro-pulls and do
+# not reset the ~30s beat clock, so re-run cadence/coverage without them.
+meaningful = [p for p in pois if p["kind"] != "road"]
+worst_m = (0, "")
+for p in meaningful:
+    dist = bfs(poi_at[p["id"]], True, True)
+    nearest = min(dist[poi_at[q["id"]]] for q in meaningful
+                  if q["id"] != p["id"])
+    if nearest > worst_m[0]:
+        worst_m = (nearest, p["id"])
+check(worst_m[0] <= 30 * 5.2,
+      f"meaningful POI cadence (road excluded): longest nearest leg "
+      f"{worst_m[1]} {secs(worst_m[0])} (target <=30s)")
+coverage_m = {poi_at[p["id"]]: 0 for p in meaningful}
+queue = deque(coverage_m)
+while queue:
+    cx, cy = queue.popleft()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        n = (cx + dx, cy + dy)
+        if n in coverage_m or n in blocked:
+            continue
+        if not (-63 <= n[0] <= 63 and -63 <= n[1] <= 63):
+            continue
+        if BAND[n] > BAND[(cx, cy)] and not (STAIR_CELL[(cx, cy)]
+                                             or STAIR_CELL[n]):
+            continue
+        coverage_m[n] = coverage_m[(cx, cy)] + 1
+        queue.append(n)
+vals_m = sorted(coverage_m.values())
+p90_m = vals_m[int(len(vals_m) * 0.9)]
+check(p90_m <= 45 * 5.2,
+      f"meaningful dead-time coverage (road excluded): p90 "
+      f"{secs(p90_m)}, max {secs(vals_m[-1])} (p90 target <=45s)")
+
+# --- Encounter placement (QC-01/QC-02) ---
+role_src = (ROOT / "Assets/Gameplay/Enemies/EnemyRole.cs").read_text()
+profiles = {}
+for m in re.finditer(
+        r"new EnemyRoleProfile\(EnemyRole\.(\w+),\s*(\d+),\s*"
+        r"[\d.]+f,\s*([\d.]+)f,", role_src):
+    profiles[m.group(1)] = (int(m.group(2)), float(m.group(3)))
+check(len(profiles) == 10, f"enemy role profiles parsed: {len(profiles)}")
+placement_src = (ROOT / "Assets/Gameplay/Enemies/"
+                 "WestEncounterPlacement.cs").read_text()
+homes = [dict(pack=m.group(1), zone=m.group(2), role=m.group(3),
+              x=num(m.group(4)), y=num(m.group(5)))
+         for m in re.finditer(
+             r'(?m)^\s+Add\(packs,\s*"([^"]+)",\s*"([^"]+)",\s*'
+             r'EnemyRole\.(\w+),\s*([-\d.]+)f,\s*([-\d.]+)f\);',
+             placement_src)]
+packs = {}
+for h in homes:
+    packs.setdefault(h["pack"], []).append(h)
+check(len(packs) == 5 and len(homes) == 23,
+      f"encounter packs/homes authored: {len(packs)} packs, "
+      f"{len(homes)} homes")
+for pack_id, members in sorted(packs.items()):
+    threat = sum(profiles[m["role"]][0] for m in members)
+    roles = [m["role"] for m in members]
+    check(8 <= threat <= 12 and len(members) <= 6
+          and all(roles.count(r) <= 2 for r in set(roles)),
+          f"pack {pack_id}: threat {threat} in 8..12, "
+          f"{len(members)} live, roles {roles}")
+banner_respawn = (38.15, -6.2)
+sanctuary_respawn = (16.0, 11.0)
+for h in homes:
+    aggro = profiles[h["role"]][1]
+    who = f"{h['pack']} {h['role']} ({h['x']},{h['y']})"
+    check(math.dist((h["x"], h["y"]), spawn) > aggro + 1.5,
+          f"{who} cannot aggro spawn (QC-01)")
+    check(math.dist((h["x"], h["y"]), banner_respawn) > aggro + 1.5,
+          f"{who} cannot camp banner respawn")
+    check(math.dist((h["x"], h["y"]), sanctuary_respawn) > aggro,
+          f"{who} outside sanctuary respawn aggro")
+    containing = [z for z in zones
+                  if z["x"] <= h["x"] <= z["x"] + z["w"]
+                  and z["y"] <= h["y"] <= z["y"] + z["h"]]
+    smallest = min(containing, key=lambda z: z["w"] * z["h"])
+    check(smallest["id"] == h["zone"],
+          f"{who} home zone {smallest['id']} == authored {h['zone']}")
+    cell = (round(h["x"]), round(h["y"]))
+    inside_prop = [p["id"] for p in props if p["blocking"]
+                   and p["x"] <= h["x"] <= p["x"] + p["w"]
+                   and p["y"] <= h["y"] <= p["y"] + p["h"]]
+    check(cell not in BLOCKED[(True, True)] and not inside_prop,
+          f"{who} home walkable, not in blocking prop {inside_prop}")
+pack_ids = sorted(packs)
+for i, a in enumerate(pack_ids):
+    for b in pack_ids[i + 1:]:
+        worst_sep = min(
+            math.dist((x["x"], x["y"]), (y["x"], y["y"]))
+            - profiles[x["role"]][1] - profiles[y["role"]][1]
+            for x in packs[a] for y in packs[b])
+        check(worst_sep > 0,
+              f"packs {a}/{b} separated beyond combined aggro "
+              f"(margin {worst_sep:.1f}u, one token pool engages)")
+covered_zones = {h["zone"] for h in homes}
+for z in zones:
+    if z["beat"] == "combat" and z["intensity"] >= 0.30:
+        check(z["id"] in covered_zones or z["id"] == "causeway",
+              f"combat zone {z['id']} {z['intensity']} has a pack "
+              "(causeway exempt: authored build beat)")
+
+# --- Boss entry read (QC-04) + arena signposting props ---
+boss_src = (ROOT / "Assets/Gameplay/Enemies/BossRemnant.cs").read_text()
+aggro_range = float(re.search(r"AggroRange = ([\d.]+)f", boss_src).group(1))
+boss_prop = next(p for p in props if p["id"] == "remnant_boss")
+boss_home = (boss_prop["x"] + boss_prop["w"] / 2,
+             boss_prop["y"] + boss_prop["h"] / 2)
+crest = (1.0, 22.0)
+check(math.dist(boss_home, crest) > aggro_range,
+      f"boss home {boss_home} does not first-engage at stair crest "
+      f"{crest} (dist {math.dist(boss_home, crest):.1f} > aggro "
+      f"{aggro_range}, QC-04)")
+for needed in ("signpost_clear_north_inside", "banner_clear_south_a",
+               "banner_clear_south_b", "signpost_clear_south",
+               "signpost_sanct_west", "cause_banner_north",
+               "banner_spine_m_a", "banner_shortcut_a"):
+    check(needed in prop_ids, f"signposting prop present: {needed}")
 
 print(f"INFO walkable cells fresh={len(fresh)} pre-boss={len(pre_boss)} "
       f"post-boss={len(post_boss)} props={len(props)} zones={len(zones)} "

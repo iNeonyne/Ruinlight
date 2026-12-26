@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Data;
 
 namespace Eclipsia.Gameplay.Enemies
 {
@@ -114,7 +115,95 @@ namespace Eclipsia.Gameplay.Enemies
                 && bruiserPool.TokensHeld == 0 && bruiserPool.ActiveTelegraphs == 0,
                 "death frees token and telegraph");
 
+            WestPlacement(failures);
+
             return failures;
+        }
+
+        // QC-01/QC-02 placement proof, mirroring validate_west_map.py:
+        // standard packs, teach-safe spawn/respawn aggro margins, pack
+        // separation beyond combined aggro (one token pool engages),
+        // homes inside their authored zone and outside blocking props.
+        private static void WestPlacement(List<string> failures)
+        {
+            LevelDef level = WestMapLevel.Build();
+            List<WestPack> packs = WestEncounterPlacement.Build();
+            Check(failures, packs.Count == 5,
+                "west packs authored: " + packs.Count);
+            Vec2 spawn = level.Spawn;
+            Vec2 bannerRespawn = new Vec2(38.15f, -6.2f);
+            Vec2 sanctuaryRespawn = new Vec2(16f, 11f);
+            var seenIds = new HashSet<string>();
+            for (int p = 0; p < packs.Count; p++)
+            {
+                WestPack pack = packs[p];
+                Check(failures, seenIds.Add(pack.Id),
+                    "pack id unique: " + pack.Id);
+                string error;
+                Check(failures, EncounterComposer.Validate(
+                        pack.Roles, null, false, out error),
+                    "pack " + pack.Id + " standard threat: " + error);
+                for (int i = 0; i < pack.Roles.Count; i++)
+                {
+                    float aggro = EnemyRoles.Profile(pack.Roles[i]).AggroRange;
+                    Vec2 home = pack.Homes[i];
+                    string who = pack.Id + " " + pack.Roles[i] + " " + home;
+                    Check(failures, (home - spawn).Length > aggro + 1.5f,
+                        who + " cannot aggro spawn (QC-01)");
+                    Check(failures,
+                        (home - bannerRespawn).Length > aggro + 1.5f,
+                        who + " cannot camp banner respawn");
+                    Check(failures,
+                        (home - sanctuaryRespawn).Length > aggro,
+                        who + " outside sanctuary respawn aggro");
+                    ZoneDef zone = level.ZoneAt(home);
+                    Check(failures, zone != null
+                        && (zone.Id == pack.ZoneId
+                            || (pack.Id == "spine_teach"
+                                && (zone.Id == "crater"
+                                    || zone.Id == "approach"))),
+                        who + " home zone " + (zone != null ? zone.Id : "?"));
+                    for (int j = 0; j < level.Props.Count; j++)
+                    {
+                        PropDef prop = level.Props[j];
+                        if (prop.Blocking
+                            && prop.Footprint.Contains(home))
+                            failures.Add(who + " home inside blocking prop "
+                                         + prop.Id);
+                    }
+                }
+            }
+            // Pack separation: no player point can be inside two packs'
+            // aggro ranges at once (single token pool engages).
+            for (int a = 0; a < packs.Count; a++)
+            for (int b = a + 1; b < packs.Count; b++)
+            for (int i = 0; i < packs[a].Roles.Count; i++)
+            for (int j = 0; j < packs[b].Roles.Count; j++)
+            {
+                float need = EnemyRoles.Profile(packs[a].Roles[i]).AggroRange
+                    + EnemyRoles.Profile(packs[b].Roles[j]).AggroRange;
+                float dist = (packs[a].Homes[i] - packs[b].Homes[j]).Length;
+                Check(failures, dist > need,
+                    "packs " + packs[a].Id + "/" + packs[b].Id
+                    + " separated " + dist.ToString("0.0")
+                    + " > aggro sum " + need.ToString("0.0"));
+            }
+            // Unique actor ids across packs via cumulative idBase.
+            var ids = new HashSet<int>();
+            int idBase = 0;
+            for (int p = 0; p < packs.Count; p++)
+            {
+                var encounter = new EnemyEncounter(1, null, idBase);
+                string error;
+                Check(failures, encounter.TrySpawnPack(packs[p].Roles,
+                        null, packs[p].Homes, false, out error),
+                    "pack spawns " + packs[p].Id + ": " + error);
+                for (int i = 0; i < encounter.Actors.Count; i++)
+                    Check(failures, ids.Add(encounter.Actors[i].Id),
+                        "actor id unique across packs: "
+                        + encounter.Actors[i].Id);
+                idBase += packs[p].Roles.Count;
+            }
         }
     }
 }

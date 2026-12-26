@@ -1,0 +1,1323 @@
+{
+ "set": "Eclipsia Ch1 UI FINAL",
+ "status": "FINAL (Neonyne final-only scope 2026-12-26); HUD buttons wired in TouchHud OnGUI, remaining UI loader-ready",
+ "style": "navy-black plate / gold trim / white crystal (canon s26); purple = corruption only (boss bar/marker, corruption icon); flat palette, supersampled edges; UI tier (not 48PPU world sprites)",
+ "filtering_decision": "AA UI tier: BILINEAR + mipmaps in Unity (filterMode=1 installed UI .meta); world pixel sprites point/PPU48. QC-UI-AUDIO #7.",
+ "palette": {
+  "plate_navy_black": "#101422",
+  "plate2_navy": "#1C243A",
+  "gold": "#D9A441",
+  "gold_light": "#F5D68C",
+  "corruption_purple_only": "#6E40A4",
+  "crystal_white": "#FFFFFF",
+  "crystal_shade": "#A8B8E8"
+ },
+ "assets": [
+  {
+   "id": "btn_basic",
+   "file": "btn_basic.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_basic_pressed",
+   "file": "btn_basic_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_basic_disabled",
+   "file": "btn_basic_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_dash",
+   "file": "btn_dash.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_dash_pressed",
+   "file": "btn_dash_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_dash_disabled",
+   "file": "btn_dash_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill1_dawnbrand",
+   "file": "btn_skill1_dawnbrand.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill1_dawnbrand_pressed",
+   "file": "btn_skill1_dawnbrand_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill1_dawnbrand_disabled",
+   "file": "btn_skill1_dawnbrand_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill2",
+   "file": "btn_skill2.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill2_pressed",
+   "file": "btn_skill2_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill2_disabled",
+   "file": "btn_skill2_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill3",
+   "file": "btn_skill3.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill3_pressed",
+   "file": "btn_skill3_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_skill3_disabled",
+   "file": "btn_skill3_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_ultimate",
+   "file": "btn_ultimate.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_ultimate_pressed",
+   "file": "btn_ultimate_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_ultimate_disabled",
+   "file": "btn_ultimate_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_form",
+   "file": "btn_form.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_form_pressed",
+   "file": "btn_form_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_form_disabled",
+   "file": "btn_form_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_repair",
+   "file": "btn_repair.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_repair_pressed",
+   "file": "btn_repair_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "btn_repair_disabled",
+   "file": "btn_repair_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "256px authored; display ~144-152 ref-px (HudLayout), >=64dp target"
+  },
+  {
+   "id": "cooldown_overlay",
+   "file": "cooldown_overlay.png",
+   "kind": "overlay",
+   "size": [
+    256,
+    256
+   ],
+   "note": "Unity Image Radial360 fill = cooldown fraction remaining"
+  },
+  {
+   "id": "ready_flash_ring",
+   "file": "ready_flash_ring.png",
+   "kind": "overlay",
+   "size": [
+    256,
+    256
+   ],
+   "note": "cooldown-ready pop (flash+sound per spec)"
+  },
+  {
+   "id": "icon_sanctuary",
+   "file": "icon_sanctuary.png",
+   "kind": "icon",
+   "size": [
+    192,
+    192
+   ],
+   "note": "silhouette-readable; pair with label, never colour-alone"
+  },
+  {
+   "id": "icon_objective",
+   "file": "icon_objective.png",
+   "kind": "icon",
+   "size": [
+    192,
+    192
+   ],
+   "note": "silhouette-readable; pair with label, never colour-alone"
+  },
+  {
+   "id": "icon_interact",
+   "file": "icon_interact.png",
+   "kind": "icon",
+   "size": [
+    192,
+    192
+   ],
+   "note": "silhouette-readable; pair with label, never colour-alone"
+  },
+  {
+   "id": "icon_pause",
+   "file": "icon_pause.png",
+   "kind": "icon",
+   "size": [
+    192,
+    192
+   ],
+   "note": "silhouette-readable; pair with label, never colour-alone"
+  },
+  {
+   "id": "icon_map",
+   "file": "icon_map.png",
+   "kind": "icon",
+   "size": [
+    192,
+    192
+   ],
+   "note": "silhouette-readable; pair with label, never colour-alone"
+  },
+  {
+   "id": "marker_player",
+   "file": "marker_player.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "heading arrow in ring; rotate to facing"
+  },
+  {
+   "id": "marker_sanctuary",
+   "file": "marker_sanctuary.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "shrine arch; same glyph family as HUD sanctuary icon; gold=safe"
+  },
+  {
+   "id": "marker_objective",
+   "file": "marker_objective.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "crystal pin; edge-clamp + distance in HUD; fade when close"
+  },
+  {
+   "id": "marker_boss",
+   "file": "marker_boss.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "spiked corruption star; purple=corruption, shape distinct from all others"
+  },
+  {
+   "id": "marker_settlement",
+   "file": "marker_settlement.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "house silhouette"
+  },
+  {
+   "id": "marker_fast_travel",
+   "file": "marker_fast_travel.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "portal ring; sanctuary-only fast travel (Ch1 single-node locked)"
+  },
+  {
+   "id": "marker_secret",
+   "file": "marker_secret.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "key silhouette; undiscovered = hidden by default"
+  },
+  {
+   "id": "marker_enemy_pack",
+   "file": "marker_enemy_pack.png",
+   "kind": "map_marker",
+   "size": [
+    128,
+    128
+   ],
+   "note": "three claw slashes (no red X); encounter/debug + analysis use"
+  },
+  {
+   "id": "bar_hp_frame",
+   "file": "bar_hp_frame.png",
+   "kind": "bar_frame",
+   "size": [
+    640,
+    72
+   ],
+   "note": "HP: white crystal fill (shape+position, not colour-alone)",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_hp_fill",
+   "file": "bar_hp_fill.png",
+   "kind": "bar_fill",
+   "size": [
+    640,
+    72
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_hp_ghost",
+   "file": "bar_hp_ghost.png",
+   "kind": "bar_ghost",
+   "size": [
+    640,
+    72
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_repair_frame",
+   "file": "bar_repair_frame.png",
+   "kind": "bar_frame",
+   "size": [
+    640,
+    64
+   ],
+   "note": "Repair energy: GOLD fill (SPEC F-01; purple is corruption, never a resource)",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_repair_fill",
+   "file": "bar_repair_fill.png",
+   "kind": "bar_fill",
+   "size": [
+    640,
+    64
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_repair_ghost",
+   "file": "bar_repair_ghost.png",
+   "kind": "bar_ghost",
+   "size": [
+    640,
+    64
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_ult_frame",
+   "file": "bar_ult_frame.png",
+   "kind": "bar_frame",
+   "size": [
+    640,
+    64
+   ],
+   "note": "Ultimate gauge: white-violet fill, LOCKED in Ch1 (Ch.8) - use bar_ult_locked_fill + reason label",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_ult_fill",
+   "file": "bar_ult_fill.png",
+   "kind": "bar_fill",
+   "size": [
+    640,
+    64
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_ult_ghost",
+   "file": "bar_ult_ghost.png",
+   "kind": "bar_ghost",
+   "size": [
+    640,
+    64
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_boss_frame",
+   "file": "bar_boss_frame.png",
+   "kind": "bar_frame",
+   "size": [
+    960,
+    60
+   ],
+   "note": "Boss: corruption-purple, phase ticks (3 phases Ch1 remnant)",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_boss_fill",
+   "file": "bar_boss_fill.png",
+   "kind": "bar_fill",
+   "size": [
+    960,
+    60
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_boss_ghost",
+   "file": "bar_boss_ghost.png",
+   "kind": "bar_ghost",
+   "size": [
+    960,
+    60
+   ],
+   "note": "clip/fillAmount from left; ghost = recent-loss drain",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "dialogue_plate",
+   "file": "dialogue_plate.png",
+   "kind": "plate",
+   "size": [
+    1280,
+    360
+   ],
+   "note": "9-slice; text safe inset >=56px sides; speaker name plate overlaps top-left",
+   "sprite_border_lrtb": [
+    64,
+    48,
+    64,
+    48
+   ]
+  },
+  {
+   "id": "dialogue_name_plate",
+   "file": "dialogue_name_plate.png",
+   "kind": "plate",
+   "size": [
+    460,
+    96
+   ],
+   "note": "speaker name; overlaps dialogue_plate top edge",
+   "sprite_border_lrtb": [
+    48,
+    32,
+    48,
+    32
+   ]
+  },
+  {
+   "id": "dialogue_choice_plate",
+   "file": "dialogue_choice_plate.png",
+   "kind": "plate",
+   "size": [
+    760,
+    110
+   ],
+   "note": "choice row (fixed story: confirm/advance only, no branching)",
+   "sprite_border_lrtb": [
+    48,
+    36,
+    48,
+    36
+   ]
+  },
+  {
+   "id": "dialogue_advance_chevron",
+   "file": "dialogue_advance_chevron.png",
+   "kind": "icon",
+   "size": [
+    96,
+    96
+   ],
+   "note": "pulse on ready-to-advance; tap anywhere also advances"
+  },
+  {
+   "id": "stick_base",
+   "file": "stick_base.png",
+   "kind": "stick",
+   "size": [
+    320,
+    320
+   ],
+   "note": "left thumb; mirrored layout option reuses same art"
+  },
+  {
+   "id": "stick_knob",
+   "file": "stick_knob.png",
+   "kind": "stick",
+   "size": [
+    192,
+    192
+   ],
+   "note": ""
+  },
+  {
+   "id": "btn_basic_locked",
+   "file": "btn_basic_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_dash_locked",
+   "file": "btn_dash_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_skill1_dawnbrand_locked",
+   "file": "btn_skill1_dawnbrand_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_skill2_locked",
+   "file": "btn_skill2_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_skill3_locked",
+   "file": "btn_skill3_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_ultimate_locked",
+   "file": "btn_ultimate_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_form_locked",
+   "file": "btn_form_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_repair_locked",
+   "file": "btn_repair_locked.png",
+   "kind": "hud_button_locked",
+   "size": [
+    256,
+    256
+   ],
+   "note": "SPEC F-01: Skill2/3=CRYSTAL UPGRADE, Ult=CH.8, Form hidden in Ch1; reason label required beside icon"
+  },
+  {
+   "id": "btn_interact",
+   "file": "btn_interact.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": "F-01 interact button"
+  },
+  {
+   "id": "btn_interact_pressed",
+   "file": "btn_interact_pressed.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": ""
+  },
+  {
+   "id": "btn_interact_disabled",
+   "file": "btn_interact_disabled.png",
+   "kind": "hud_button",
+   "size": [
+    256,
+    256
+   ],
+   "note": ""
+  },
+  {
+   "id": "bar_hp_shield_overlay",
+   "file": "bar_hp_shield_overlay.png",
+   "kind": "bar_overlay",
+   "size": [
+    640,
+    72
+   ],
+   "note": "shield segment over HP fill, clip by shield fraction",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_hp_low_pulse_frame",
+   "file": "bar_hp_low_pulse_frame.png",
+   "kind": "bar_overlay",
+   "size": [
+    640,
+    72
+   ],
+   "note": "LOW <=30% pulse frame (warm white-gold, not telegraph coral); pair with LOW label",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "bar_repair_cost_tick",
+   "file": "bar_repair_cost_tick.png",
+   "kind": "bar_marker",
+   "size": [
+    32,
+    80
+   ],
+   "note": "place at 25-energy cost point on repair bar; READY label when >=25"
+  },
+  {
+   "id": "bar_ult_locked_fill",
+   "file": "bar_ult_locked_fill.png",
+   "kind": "bar_fill",
+   "size": [
+    640,
+    64
+   ],
+   "note": "Ch1 locked gauge (hatched grey, greyscale-readable) + CH.8 label",
+   "sprite_border_lrtb": [
+    40,
+    12,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "objective_line_plate",
+   "file": "objective_line_plate.png",
+   "kind": "plate",
+   "size": [
+    900,
+    110
+   ],
+   "note": "F-01 objective text backing, 9-slice",
+   "sprite_border_lrtb": [
+    48,
+    36,
+    48,
+    36
+   ]
+  },
+  {
+   "id": "icon_sanctuary_safe",
+   "file": "icon_sanctuary_safe.png",
+   "kind": "icon",
+   "size": [
+    192,
+    192
+   ],
+   "note": "F-01 safe indicator: gold=safe + SANCTUARY label"
+  },
+  {
+   "id": "bar_enemy_frame",
+   "file": "bar_enemy_frame.png",
+   "kind": "bar_frame",
+   "size": [
+    256,
+    40
+   ],
+   "note": "F-06 enemy/analysis indicator frame",
+   "sprite_border_lrtb": [
+    24,
+    12,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "bar_enemy_fill",
+   "file": "bar_enemy_fill.png",
+   "kind": "bar_fill",
+   "size": [
+    256,
+    40
+   ],
+   "note": "clip by HP fraction; analysis state = outline colour + label",
+   "sprite_border_lrtb": [
+    24,
+    12,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "dialogue_backlog_panel",
+   "file": "dialogue_backlog_panel.png",
+   "kind": "plate",
+   "size": [
+    1100,
+    640
+   ],
+   "note": "F-02 backlog panel 9-slice",
+   "sprite_border_lrtb": [
+    64,
+    48,
+    64,
+    48
+   ]
+  },
+  {
+   "id": "menu_button_plate",
+   "file": "menu_button_plate.png",
+   "kind": "plate",
+   "size": [
+    720,
+    120
+   ],
+   "note": "F-03/F-04 menu+service button 9-slice (pressed = tint 0.85 + scale .98)",
+   "sprite_border_lrtb": [
+    48,
+    36,
+    48,
+    36
+   ]
+  },
+  {
+   "id": "save_slot_plate",
+   "file": "save_slot_plate.png",
+   "kind": "plate",
+   "size": [
+    900,
+    200
+   ],
+   "note": "F-03 save slot; empty/occupied/corrupt = label+icon state",
+   "sprite_border_lrtb": [
+    56,
+    44,
+    56,
+    44
+   ]
+  },
+  {
+   "id": "sanctuary_menu_panel",
+   "file": "sanctuary_menu_panel.png",
+   "kind": "plate",
+   "size": [
+    1100,
+    700
+   ],
+   "note": "F-04 sanctuary panel 9-slice",
+   "sprite_border_lrtb": [
+    64,
+    52,
+    64,
+    52
+   ]
+  },
+  {
+   "id": "card_plate",
+   "file": "card_plate.png",
+   "kind": "plate",
+   "size": [
+    1400,
+    520
+   ],
+   "note": "F-05 chapter/unlock/complete card 9-slice, icon slot centre-top",
+   "sprite_border_lrtb": [
+    72,
+    56,
+    72,
+    56
+   ]
+  },
+  {
+   "id": "boss_nameplate",
+   "file": "boss_nameplate.png",
+   "kind": "plate",
+   "size": [
+    1200,
+    150
+   ],
+   "note": "F-05/F-06 boss intro nameplate; corruption-violet edge is in bar_boss, text white",
+   "sprite_border_lrtb": [
+    56,
+    40,
+    56,
+    40
+   ]
+  },
+  {
+   "id": "toggle_on",
+   "file": "toggle_on.png",
+   "kind": "control",
+   "size": [
+    160,
+    88
+   ],
+   "note": "label beside toggle always (never colour/state alone)"
+  },
+  {
+   "id": "toggle_off",
+   "file": "toggle_off.png",
+   "kind": "control",
+   "size": [
+    160,
+    88
+   ],
+   "note": "label beside toggle always (never colour/state alone)"
+  },
+  {
+   "id": "slider_track",
+   "file": "slider_track.png",
+   "kind": "control",
+   "size": [
+    640,
+    64
+   ],
+   "note": "9-slice",
+   "sprite_border_lrtb": [
+    32,
+    16,
+    32,
+    16
+   ]
+  },
+  {
+   "id": "slider_knob",
+   "file": "slider_knob.png",
+   "kind": "control",
+   "size": [
+    96,
+    96
+   ],
+   "note": ""
+  },
+  {
+   "id": "icon_skip",
+   "file": "icon_skip.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-02 skip (labelled)"
+  },
+  {
+   "id": "icon_auto",
+   "file": "icon_auto.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-02 auto-play (labelled)"
+  },
+  {
+   "id": "icon_backlog",
+   "file": "icon_backlog.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-02 backlog (labelled)"
+  },
+  {
+   "id": "icon_close",
+   "file": "icon_close.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "close/back"
+  },
+  {
+   "id": "icon_heal",
+   "file": "icon_heal.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-04 heal service"
+  },
+  {
+   "id": "icon_save",
+   "file": "icon_save.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-04/F-07 save = crystal set down"
+  },
+  {
+   "id": "icon_skills_tree",
+   "file": "icon_skills_tree.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-04/F-08 crystal upgrade"
+  },
+  {
+   "id": "icon_reset",
+   "file": "icon_reset.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-04 respec/reset"
+  },
+  {
+   "id": "icon_fast_travel",
+   "file": "icon_fast_travel.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-04 fast travel (Ch1 single-node locked honestly)"
+  },
+  {
+   "id": "icon_radiance",
+   "file": "icon_radiance.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-07 Radiance element (warm white-gold)"
+  },
+  {
+   "id": "icon_corruption",
+   "file": "icon_corruption.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-07 corruption rift - NOT an element, never in element row"
+  },
+  {
+   "id": "icon_material_shards",
+   "file": "icon_material_shards.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-07 Shards material"
+  },
+  {
+   "id": "icon_material_core",
+   "file": "icon_material_core.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-07 Resonant Core"
+  },
+  {
+   "id": "icon_material_filament",
+   "file": "icon_material_filament.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-07 Divine Filament"
+  },
+  {
+   "id": "status_shield",
+   "file": "status_shield.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-06 shield status"
+  },
+  {
+   "id": "status_analysis",
+   "file": "status_analysis.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-06 analysis status"
+  },
+  {
+   "id": "status_burn",
+   "file": "status_burn.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-06 burn (icon-only Ch1)"
+  },
+  {
+   "id": "status_mark",
+   "file": "status_mark.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-06 mark: gold diamond + ! (no red; icon-only Ch1)"
+  },
+  {
+   "id": "status_slow",
+   "file": "status_slow.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-06 slow (icon-only Ch1)"
+  },
+  {
+   "id": "status_freeze",
+   "file": "status_freeze.png",
+   "kind": "icon",
+   "size": [
+    128,
+    128
+   ],
+   "note": "F-06 freeze (icon-only Ch1)"
+  },
+  {
+   "id": "tree_node_locked",
+   "file": "tree_node_locked.png",
+   "kind": "tree_node",
+   "size": [
+    160,
+    160
+   ],
+   "note": "F-08 Should; state also labelled in UI"
+  },
+  {
+   "id": "tree_node_available",
+   "file": "tree_node_available.png",
+   "kind": "tree_node",
+   "size": [
+    160,
+    160
+   ],
+   "note": "F-08 Should; state also labelled in UI"
+  },
+  {
+   "id": "tree_node_owned",
+   "file": "tree_node_owned.png",
+   "kind": "tree_node",
+   "size": [
+    160,
+    160
+   ],
+   "note": "F-08 Should; state also labelled in UI"
+  },
+  {
+   "id": "map_panel_plate",
+   "file": "map_panel_plate.png",
+   "kind": "plate",
+   "size": [
+    1200,
+    900
+   ],
+   "note": "F-08 Should map frame; illustrated West fragment is separate art",
+   "sprite_border_lrtb": [
+    64,
+    56,
+    64,
+    56
+   ]
+  },
+  {
+   "id": "logo_eclipsia",
+   "file": "logo_eclipsia.png",
+   "kind": "logo",
+   "size": [
+    1600,
+    460
+   ],
+   "note": "F-03 wordmark: filled gold + navy outline + white crystal; proof on dark+light in preview_logo_proof.png; no character"
+  },
+  {
+   "id": "app_icon_1024",
+   "file": "app_icon_1024.png",
+   "kind": "app_icon",
+   "size": [
+    1024,
+    1024
+   ],
+   "note": "F-03 shrine/white-crystal motif, no character"
+  },
+  {
+   "id": "damage_numbers_atlas",
+   "file": "damage_numbers_atlas.png",
+   "kind": "font_atlas",
+   "size": [
+    1056,
+    256
+   ],
+   "note": "F-07 cells 96x128, row0 normal white, row1 crit gold, '!' crit suffix; Liberation Sans Bold (OFL)"
+  }
+ ],
+ "spec_alignment": "SPEC F-01..F-09 (F-08 Should partial: nodes+map frame; F-09 font = Liberation Sans/Serif SIL OFL 1.1, font/ + FONT-README.md)",
+ "purple_rule": "Purple = corruption only: bar_boss, marker_boss, icon_corruption (+ pale white-violet ult fill per SPEC F-01, locked-grey in Ch1). No purple UI trim."
+}

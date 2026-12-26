@@ -43,12 +43,69 @@ namespace Eclipsia.Data
         /// <summary>Placeholder ground-tile sprite key for one 1x1 ground
         /// cell in a zone. Checker + coordinate hash only: deterministic
         /// across cells, reloads and streaming seams.</summary>
+        // Authored road centrelines (ground units), mirroring the
+        // banner-pair lines in WestMapLevel/Gate1ALevel. Roads read as
+        // a ~4.4u tile ribbon inside the banner pairs, not as a whole
+        // zone rect of road checker (banner_road rect is 30x44) and not
+        // as invisible lines across the wilds (south/north/Aldenmere/
+        // Millow roads had no ground read at all). Settlement plaza,
+        // sanctuary floor and village streets keep their zone tiles.
+        // Segment endpoints: ax, ay, bx, by. Keep in sync with the
+        // banner pairs; PlaceholderVisualSelfTests samples the lines.
+        private static readonly float[,] RoadSegments =
+        {
+            { 42f, -22f, 42f, 24f },      // banner spine Briarford<->Veywatch
+            { 22f, 13f, 42f, 13f },       // sanctuary east stairs -> spine
+            { 38.5f, -6f, 27f, 12.8f },   // shrine shortcut desire line
+            { -30f, -38f, 32f, -38f },    // south road Millow->graves->Briarford
+            { -42f, -19f, -42f, 33f },    // north road Millow->corruption
+            { -32f, 44f, 2f, 44f },       // Aldenmere approach road
+            { 2f, 44f, 16f, 47.5f },      // vista checkpoint road
+            { 0f, 34.5f, 0f, 44f },       // clearing drop landing road
+            { 35f, 32.5f, 20.5f, 44f },   // Veywatch -> Aldenmere road
+            { -8.5f, -8.5f, -30f, -24f }, // crater SW breach -> Millow
+            { 1f, 3.5f, 15f, 3.5f },      // crater exit -> approach
+            { 15f, 3.5f, 15f, 8f },       // approach -> sanctuary stairs
+            { 9.5f, 16f, 1.2f, 16f },     // causeway
+            { 1.2f, 16f, 1.2f, 24f },     // clearing stairs + arena axis
+        };
+
+        private const float RoadHalfWidth = 2.2f;
+
+        /// <summary>True when the 1u cell centre sits on an authored
+        /// road centreline (see RoadSegments). Pure + deterministic, so
+        /// streaming seams agree on both sides of a border.</summary>
+        public static bool OnRoad(float gx, float gy)
+        {
+            float px = gx + 0.5f, py = gy + 0.5f;
+            for (int i = 0; i < RoadSegments.GetLength(0); i++)
+            {
+                float ax = RoadSegments[i, 0], ay = RoadSegments[i, 1];
+                float dx = RoadSegments[i, 2] - ax;
+                float dy = RoadSegments[i, 3] - ay;
+                float len2 = dx * dx + dy * dy;
+                float t = len2 > 0f
+                    ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0f;
+                if (t < 0f) t = 0f; else if (t > 1f) t = 1f;
+                float ex = px - (ax + dx * t), ey = py - (ay + dy * t);
+                if (ex * ex + ey * ey <= RoadHalfWidth * RoadHalfWidth)
+                    return true;
+            }
+            return false;
+        }
+
         public static string TileKeyFor(string zoneId, float gx, float gy)
         {
             int ix = (int)Math.Floor(gx);
             int iy = (int)Math.Floor(gy);
             bool alt = ((ix + iy) & 1) == 0;
             int hash = Mod(ix * 73856093 ^ iy * 19349663, 997);
+            // Road ribbon wins over zone checker except where the zone
+            // floor is the read (settlement plaza / sanctuary floor).
+            if (zoneId != "briarford" && zoneId != "millow"
+                && zoneId != "veywatch" && zoneId != "sanctuary"
+                && OnRoad(gx, gy))
+                return hash % 7 == 0 ? "tile_dirt_path" : "tile_road";
             switch (zoneId)
             {
                 case "crater":
@@ -63,8 +120,10 @@ namespace Eclipsia.Data
                     return hash % 13 == 0 ? "tile_crater"
                         : alt ? "tile_grass" : "tile_stone";
                 case "banner_road":
+                    // Off-ribbon banner fields: grass/dirt so the road
+                    // ribbon above is the only road read in the zone.
                     return hash % 9 == 0 ? "tile_stone"
-                        : alt ? "tile_road" : "tile_dirt_path";
+                        : alt ? "tile_grass" : "tile_dirt_path";
                 case "briarford":
                     return hash % 5 == 0 ? "tile_grass"
                         : alt ? "tile_village_plaza" : "tile_stone";

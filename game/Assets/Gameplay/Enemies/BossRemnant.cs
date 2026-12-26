@@ -82,7 +82,12 @@ namespace Eclipsia.Gameplay.Enemies
         public const float SweepArcDegrees = 130f;
         public const float SlamRadius = 3.4f;
         public const float PoolRadius = 1.8f;
-        public const float AggroRange = 10f;
+        // First-engage trigger only (anchored boss; once engaged the
+        // whole arena keeps the fight live). 7.5u + home at (0,30.5)
+        // gives an arena read at the stair crest (1,22) instead of
+        // instant engage (QC-04); still >2x sweep/slam reach, and Ch.1
+        // has no ranged form to chip from outside it.
+        public const float AggroRange = 7.5f;
         public const double Phase2Fraction = 0.66;
         public const double Phase3Fraction = 0.33;
 

@@ -97,6 +97,29 @@ namespace Eclipsia.Data
             if (inBriarford == inWilds)
                 failures.Add("tile choice not zone-driven at 42,-30: " +
                              inBriarford);
+            // Road ribbon: centrelines read as road, off-line zone
+            // fields do not (route readability, not zone checker).
+            Expect(failures, "spine road tile",
+                PlaceholderVisualMap.TileKeyFor("banner_road", 42f, 0f),
+                "tile_road");
+            if (PlaceholderVisualMap.TileKeyFor("banner_road", 24f, -18f)
+                    == "tile_road")
+                failures.Add("banner field off-ribbon reads as road");
+            Expect(failures, "south road tile in wilds",
+                PlaceholderVisualMap.TileKeyFor("west_wilds", -18f, -38f),
+                "tile_road");
+            Expect(failures, "north road tile in wilds",
+                PlaceholderVisualMap.TileKeyFor("west_wilds", -42f, 10f),
+                "tile_road");
+            if (!PlaceholderVisualMap.OnRoad(34f, 3f))
+                failures.Add("shortcut desire line not on road ribbon");
+            if (PlaceholderVisualMap.OnRoad(24f, -18f))
+                failures.Add("banner field wrongly on road ribbon");
+            // Settlement plaza keeps its floor on the spine line.
+            if (PlaceholderVisualMap.TileKeyFor("briarford", 42f, -30f)
+                    == "tile_road")
+                failures.Add("Briarford plaza overridden by road ribbon");
+
             // Determinism (streaming seams must agree).
             if (PlaceholderVisualMap.TileKeyFor("millow", -42f, -30f) !=
                 PlaceholderVisualMap.TileKeyFor("millow", -42f, -30f))

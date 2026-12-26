@@ -136,8 +136,8 @@ Rules for every segment:
 | `ch1_naming` | `name_accept` | Naming at the sanctuary, immediately after resonance | Name "Elyra" set on the `[Accept the name]` choice step; HUD/register name updates after the segment | Fired |
 | `ch1_boss_intro` | `remnant_boss_intro` | Corrupted battlefield remnant rises on the causeway (lines `ch1_boss_001`–`005`) | Boss frozen during segment; health bar + combat unpause at segment end | Fired |
 | `ch1_boss_outro` | `remnant_boss_outro` | Remnant defeated (lines `ch1_boss_006`–`010`) | Sanctuary-secured flag + save at segment end, once | Fired |
-| `ch1_briarford` | `first_meal` | Alba's first meal in Briarford (herb run / register) | Recipe/register flags at segment end | **Defined, not fired** — no Alba interaction in Gate 1A greybox; segment is authored and validated only |
-| `ch1_close` | `chapter1_close` | Night close; chapter end | Chapter-complete card + save when wired | **Defined, not fired** — same Gate 1A note as `first_meal` |
+| `ch1_briarford` | `first_meal` | Alba's first meal in Briarford (herb run / register) | Recipe/register flags at segment end | Fired — proximity to `marker_alba` in Briarford, gated on naming + remnant done (`AlbaInteraction`); an early open-world visit fires nothing |
+| `ch1_close` | `chapter1_close` | Night close; chapter end | Chapter-complete card + save when wired | Fired — chains onto `first_meal` ending (finished or skipped), autosave between scenes; returning to Alba recovers it if quit mid-close. No chapter-complete card yet; HUD objective shows chapter complete |
 
 The boss is split intro/outro because pre- and post-fight lines cannot
 play in one box sequence: the fight happens between the two segments.

@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using Eclipsia.Core;
 using Eclipsia.Data;
+using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Streaming;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -59,6 +60,7 @@ namespace Eclipsia.Editor
                     throw new InvalidOperationException("GreyboxBootstrap.Awake missing");
                 awake.Invoke(bootstrap, null);
                 SettleStreamingForCapture();
+                StageFinalAssetProof();
 
                 Camera cam = Camera.main;
                 if (cam == null)
@@ -93,7 +95,7 @@ namespace Eclipsia.Editor
                           + " (merged ground chunks: " + mergedGround
                           + ", budget 2000)");
                 Debug.Log("[Gate1A] Screenshot written: " + outPath
-                          + " (" + Width + "x" + Height + ", greybox placeholder)");
+                          + " (" + Width + "x" + Height + ", greybox, FINAL env/shrine/UI/audio, VFX not final)");
                 EditorApplication.Exit(0);
             }
             catch (Exception e)
@@ -160,6 +162,41 @@ namespace Eclipsia.Editor
             }
             Debug.Log("[Gate1A] Screenshot streaming settled: currentCellReady="
                       + director.CurrentCellReady);
+        }
+
+        /// <summary>Capture-only staging (labelled, not gameplay):
+        /// place the wired telegraph (drawn==true circle, lock column)
+        /// and slash flipbook frame beside Elyra so the screenshot
+        /// proves the final-environment world + VFX structure render
+        /// in-engine. VFX sheets are NOT final (re-QC FAIL).</summary>
+        private static void StageFinalAssetProof()
+        {
+            GameObject elyra = GameObject.Find("Elyra");
+            Vector3 at = elyra != null
+                ? elyra.transform.position : Vector3.zero;
+            Sprite tele = ProductionArt.VfxFrame("telegraph", 0, 3);
+            if (tele != null)
+            {
+                var go = new GameObject("CaptureProof_Telegraph");
+                go.transform.position = at + new Vector3(2.2f, -0.6f, 0f);
+                float sc = 1.6f / 0.625f;
+                go.transform.localScale = new Vector3(sc, sc, 1f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = tele;
+                sr.sortingOrder = 9000;
+            }
+            Sprite slash = ProductionArt.VfxFrame("slash", 3, 3);
+            if (slash != null)
+            {
+                var go = new GameObject("CaptureProof_Slash");
+                go.transform.position = at + new Vector3(0f, 0.75f, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = slash;
+                sr.sortingOrder = 9001;
+            }
+            Debug.Log("[Gate1A] Capture staging: telegraph+slash proof "
+                + "sprites placed at Elyra (VFX not final, re-QC FAIL); "
+                + "environment/shrine/UI/audio are FINAL wired.");
         }
 
         private static string ArgValue(string flag)

@@ -176,6 +176,34 @@ namespace Eclipsia.Data
             if (edgeSegments != 16)
                 failures.Add("boundary wall segments != 16: " + edgeSegments);
 
+            // Zone resolution (QC-07): no authored overlap shadows a
+            // decision point; smallest containing zone wins.
+            ZoneDef atCrater = level.ZoneAt(new Vec2(4f, 0f));
+            if (atCrater == null || atCrater.Id != "crater")
+                failures.Add("ZoneAt crater interior != crater");
+            ZoneDef atApproach = level.ZoneAt(new Vec2(12f, 0f));
+            if (atApproach == null || atApproach.Id != "approach")
+                failures.Add("ZoneAt approach corridor != approach");
+            ZoneDef atVeyGate = level.ZoneAt(new Vec2(42f, 22f));
+            if (atVeyGate == null || atVeyGate.Id != "banner_road")
+                failures.Add("ZoneAt Veywatch gate approach != banner_road");
+            ZoneDef atVeywatch = level.ZoneAt(new Vec2(44f, 30f));
+            if (atVeywatch == null || atVeywatch.Id != "veywatch")
+                failures.Add("ZoneAt Veywatch interior != veywatch");
+            // Return-route / arena signposting props (QC-03/QC-04).
+            string[] signposting =
+            {
+                "signpost_sanct_west", "cause_banner_north",
+                "signpost_clear_north_inside", "banner_clear_south_a",
+                "banner_clear_south_b", "signpost_clear_south",
+                "banner_spine_m_a", "banner_spine_m_b",
+                "banner_shortcut_a", "banner_shortcut_b",
+            };
+            for (int i = 0; i < signposting.Length; i++)
+                if (FindProp(level, signposting[i]) == null)
+                    failures.Add("signposting prop missing: "
+                                 + signposting[i]);
+
             // Gate1A itself untouched by the WestMap mutation.
             LevelDef gate1a = Gate1ALevel.Build();
             ZoneDef gateClearing = FindZone(gate1a, "clearing");

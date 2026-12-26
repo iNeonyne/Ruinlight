@@ -1,5 +1,6 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
 
+- 2026-12-26 Ch1 FINAL integration: env/shrine/UI/audio FINAL wired (PPU48 scale 1, no placeholder fallback, shrine states, HUD final buttons, pooled audio+ducking); VFX structure wired NOT final (re-QC FAIL, fix running; telegraph drawn==true, slash flipbook). Screenshot your_files/ch1-integrated-screenshot.png. Characters remain placeholder (out of scope). Gate 1A not passed; no publish/APK/Final Assets.
 > **Canonical roadmap (Neonyne, 2026-12-26):** this handoff roadmap replaces
 > the previous roadmap. Canonical source:
 > `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`

@@ -80,11 +80,23 @@ namespace Eclipsia.Data
         public string StartZone;
         public string GoalZone;
 
+        /// <summary>Smallest containing zone wins (same rule as
+        /// PlaceholderVisualMap.ZoneIdAt, so gameplay zone and tile
+        /// zone can never disagree). Authored rects should not overlap
+        /// except the full-bounds west_wilds fallback, which loses to
+        /// every real zone by area; validate_west_map.py reports any
+        /// other overlap (QC-07).</summary>
         public ZoneDef ZoneAt(Vec2 p)
         {
+            ZoneDef best = null;
+            float bestArea = float.MaxValue;
             for (int i = 0; i < Zones.Count; i++)
-                if (Zones[i].Rect.Contains(p)) return Zones[i];
-            return null;
+            {
+                if (!Zones[i].Rect.Contains(p)) continue;
+                float area = Zones[i].Rect.W * Zones[i].Rect.H;
+                if (area < bestArea) { bestArea = area; best = Zones[i]; }
+            }
+            return best;
         }
     }
 
