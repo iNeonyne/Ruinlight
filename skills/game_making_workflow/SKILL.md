@@ -448,4 +448,5 @@ After each milestone (or on request), present in one short message:
 - `final-gap-story-workflow.md`: localization process, exploratory QA charters, post-launch support. Open before localization, QA charter, or support planning.
 - `continuous-improvement-merge.md`: standing better-stuff loop — PDCA, improvement ledger (declined remembered), bounded retrospectives, benchmarking, pre-registered A/B, horizon scan for better tools/skills, standardise-the-win. Open at milestone close, repeated failure, tool/skill adoption, or "is there a better way?".
 - `agent-orchestration.md`: coordinator owns agent count/roles/parallelism/tickets; Neonyne gates only verdict/publish/spend/delete; status digest, no spam. Open before dispatching agents or reporting status.
+- `game-creator-merge.md`: agent-readable state snapshot beside screenshots, scripted input replay for QA/promo, one-highest-impact improve pass. Open before headless QA/promo capture or an improve pass.
 - `agents-md-merge.md`: minimal high-signal AGENTS.md creation/audit, exact tested commands, reference-don't-embed. Open when creating/updating AGENTS.md.

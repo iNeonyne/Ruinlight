@@ -130,3 +130,6 @@ Own wording, gaps only, no install/router/code/text copied.
 
 ## AGENTS.md merge 2026-12-26
 SkillMD create-agents-md plugin, licence unverified: generic ideas only, own wording.
+
+## Game Creator merge 2026-12-26 (game-creator-merge.md)
+SkillMD playableintelligence/game-creator, 27 skills; no LICENSE file upstream (GitHub API license null, README reportedly MIT, AGPL audio dep noted) — generic ideas only, own wording. Rejected Phaser/Three.js, paid generation, monetization/gateables, multiplayer, viral/quick, browser deploy, templates.
