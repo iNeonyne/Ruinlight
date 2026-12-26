@@ -110,16 +110,24 @@ Source folders under `~/workspace/ruinlight-godot/assets_final/` (folder
 name historical; assets are Unity inputs). Unity `FinalArt` held 742 PNGs
 at last count; Final Assets Space shows 826 assets incl. audio.
 
-- **Elyra (`elyra/`, 109 frames):** literal **16-direction idle** (authored
-  turnaround, none mirrored, uniform height/foot baseline), walk/run
-  8 directions × 4 frames, action set (dash, melee chain/finisher,
-  Dawnbrand charge/release/recovery, hit/heavy hit, low-health, death),
-  6 portraits (expression-only changes), separate purple/red/gold shards,
-  slash arcs, contact shadow, core glow — shards/shadow/glow never baked
-  into body frames. Atlas + metadata (rects/pivots/timings/palette/sockets).
-  Known limits: idle is one pose/direction (breathing is procedural),
-  walk/run 8-dir not 16, actions SE-facing only — do not mirror without
-  asymmetry audit.
+- **Elyra (current integrated base: `game/Assets/Presentation/Production/Elyra/`, 48 frames):**
+  8 authored directions × (idle 2 + walk 4), 96×128 cell, 48×72 body,
+  48 PPU, foot pivot (0.5, 0.125), point filtering. Current identity is
+  production v3 colder/less-gold: short white bob, half-lidded red eyes,
+  flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt
+  accents only, black segmented armour dress with gunmetal/silver trim,
+  purple lining only, red eyes/gems only, mechanical gloves/legs.
+  White crystal shards are a separate rig/VFX layer, never baked into
+  body frames. Runtime sheet is 576×1024 and its Resources copy is
+  hash-identical. This is a **base movement set**, not a complete
+  production character.
+  **Deferred completion target (109-frame plan):** 16-direction authored
+  idle/turnaround, run, dash, melee/finisher, Dawnbrand charge/release/
+  recovery, hit/heavy hit, low-health/damage, death, interaction and
+  remaining portraits/actions. The 109-frame target is planned scope,
+  not delivered content. Do not mark the complete character production
+  set done until these frames, identity/turnaround checks, crystal rig,
+  and cast-wide QA are complete.
 - **Supporting cast, unified set (`supporting_unified/` — use this; old
   `supporting/` is replaced/excluded):** Nia + Maren (8-dir idle/walk,
   portraits; Nia brown braid/red cloak/cream dress/flower, Maren teal
@@ -206,22 +214,30 @@ showcase of record for finished production assets. Keep it organized and add
 any new final/production assets there when they finish. Exclude placeholders,
 old/replaced sets, and source/tool files from the Space.
 
-## Elyra — visual identity (Confirmed; production v2, Neonyne approved 2026-12-26)
+## Elyra — visual identity (Confirmed; production v3 colder/less-gold, Neonyne approved 2026-12-26)
 
-**Production design v2 (improved uploaded design, Neonyne: "Yes like
-this"):** short white bob, red eyes, gold halo circlet + red forehead
-gem, round gold ear units, black/gold segmented armour dress, purple
-lining, red chest gem, mechanical gloves/legs, **white** floating
-crystal shards (separate rig/VFX layer, never baked into body frames).
-Purple = lining only, red = eyes/gems only; crystals stay white so
-corruption stays distinct (gdd-canon §26). Production sprite v2
-integrated (`Assets/Presentation/Production/Elyra/elyra_production_sheet.png`,
-8 dirs idle/walk, 96x128 cell, 48 PPU, foot pivot 0.5/0.125; runtime
-copy hash-identical). Supersedes A3 Cloak Wanderer and porcelain-mourner
-identity (history/replaced sets only).
+**Current approved identity — production v3:** short white bob,
+half-lidded sharp red eyes, flat closed mouth, pale porcelain skin,
+thin muted antique-gold halo circlet with red forehead gem, round
+antique-gold ear units, black segmented armour dress with matte
+gunmetal/silver trim, purple lining only, red chest gem, mechanical
+gloves/legs. Gold is restricted to the halo, ear units and belt clasp;
+purple is lining only; red is eyes/gems only. White floating crystal
+shards are a separate rig/VFX layer, never baked into body frames or
+allowed to cover the face/core. Corruption remains visually distinct
+from the white crystals.
 
-- Do not redesign without Neonyne's approval. Concept picture first,
-  approval, fresh identity sheet/turnaround lock, then production batch.
+**Integrated base asset:** `game/Assets/Presentation/Production/Elyra/elyra_production_sheet.png`,
+48 frames (8 directions × idle 2 + walk 4), 576×1024 sheet, 96×128
+cell, 48×72 body, 48 PPU, foot pivot (0.5,0.125). This does not satisfy
+the complete 109-frame character target above. Run, dash, combat, hit,
+low-health/damage, death, interaction and full 16-direction turnaround
+remain deferred. The old A3 Cloak Wanderer / porcelain-mourner
+twin-tail design and v2 are replaced history, not current identity.
+
+- Do not redesign without Neonyne's approval. The identity itself is
+  locked to v3; any future refinement still requires concept/identity
+  sheet review before a production batch.
 - **Crystal forms (gdd §27, Neonyne 2026-12-26) — placeholder art only
   for now** (labelled placeholder, never Final Assets/production):
   shards visibly assemble into the weapon. **Dual Blades:** two short
