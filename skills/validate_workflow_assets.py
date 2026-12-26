@@ -37,12 +37,15 @@ for path in [WORKFLOW / name for name in REQUIRED]:
 
 # Ensure the index routes the new process entry points.
 index = (SKILLS / "INDEX.md").read_text(encoding="utf-8")
-for term in ("quality-gates.md", "visual-regression.md", "asset-lifecycle.md", "agent-decision-protocol.md"):
+for term in ("quality-gates.md", "visual-regression.md", "asset-lifecycle.md", "agent-decision-protocol.md", "templates/asset-manifest-entry.yaml"):
     if term not in index:
         errors.append(f"skills/INDEX.md does not route to {term}")
 
 # The process skill must stay portable: no vendor-specific runtime is required.
 entry = (WORKFLOW / "SKILL.md").read_text(encoding="utf-8")
+for term in ("quality-gates.md", "visual-regression.md", "asset-lifecycle.md", "agent-decision-protocol.md"):
+    if term not in entry:
+        errors.append(f"game_making_workflow/SKILL.md does not route to {term}")
 for forbidden in ("Muse subagents", "Muse edition", "muse.skill_search", "/opt/muse/skills"):
     if forbidden.casefold() in entry.casefold():
         errors.append(f"game_making_workflow/SKILL.md contains vendor-specific dependency: {forbidden}")
