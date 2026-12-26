@@ -2,12 +2,12 @@
 
 > Bible-gap ticket 1/5, 2026-12-26. Status: **candidate** (maker
 > cannot self-final; independent QC + in-engine playtest still owed).
-> Authority: doc 04 art bible (§4 palette, §6 two-tier PPU) and
+> Authority: doc 04 art bible (§4 palette, §6 pixel density/migration) and
 > `isometric-merge.md` (conditional-diagonal 47-tile default) win on
 > conflict. This doc is the measured tile spec the integrator folds
 > into doc 04 §6/§11; it does not change canon or the PPU standard.
 
-## 1. Tile geometry (measured, locked tiers)
+## 1. Tile geometry (measured; legacy inventory vs new standard)
 
 One ground cell is **1×1 ground units**. Through the one transform
 (`IsoMath.GroundToRender`) it renders as a diamond exactly
@@ -21,40 +21,25 @@ compression, no mipmaps, binary alpha — both tiers.
 | Tier | PPU | Authored size | World size |
 |---|---|---|---|
 | All new production sprites | 256 | **512×256 px** | 2×1 u ground diamond |
-| HD detailed-pixel | 128 | **256×128 px** | 2×1 u |
+| Legacy HD detailed-pixel inventory | 128 | **256×128 px** | 2×1 u; existing only, migrate/re-author for new production |
 
 Code authority: `Assets/Core/Terrain/IsoTileSpec.cs` (geometry,
 cell-centre mapping, picking inverse, tier validation, deterministic
 weighted interior variants). Asset authority:
 `Tools/validate_iso_tiles.py` over the PNGs + `.meta` files.
 
-### ⚠ PPU conflict — flagged, not resolved
+### ⚠ Historical PPU conflict — retained as migration evidence, not current policy
 
-The pasted art-bible structure specifies a **64×32 px** diamond.
-64×32 is also 2:1, but it is **not** Eclipsia's cell at either locked
-tier: 1.333×0.667 u at PPU 48, 0.5×0.25 u at PPU 128. Making it
-2×1 u requires **PPU 32 — a third density tier**, which doc 04 §6
-forbids ("the exception does not extend to … any undeclared/third
-density"). Resolution adopted here, without silently changing the
-shared standard: **64×32 is the reference ratio; the authored sizes
-are 96×48 (×1.5) and 256×128 (×4)**, the identical geometry at the
-locked tiers. `IsoTileSpec.ValidateTilePixels` rejects 64×32 at
-every PPU so the third tier cannot drift in. If Neonyne/coordinator
-ever wants literal 64×32 authoring, that is a PPU-standard decision
-touching characters/UI/VFX, not a tile ticket.
+The former 48/128 PPU sets and 64×32 investigation below are historical implementation evidence. The current standard is **256 PPU**: a 2×1 world-unit ground diamond is **512×256 px**. `IsoTileSpec.ValidateTilePixels` and import validation must be updated to accept the new standard and explicitly identify legacy assets; this document does not claim that runtime code or existing assets have already migrated.
 
-Second flagged inconsistency: doc 04 §6 reserves HD PPU 128 for
-declared props, yet 16 HD ground tiles at 256×128 already exist and
-are wired (`ProductionArt.HdTiles`). They are geometrically correct
-(2×1 u); whether tiles join the HD exception formally is a doc 04
-decision for the integrator. Nothing was re-tiered in this ticket.
+Legacy inventory note: 16 ground tiles at 256×128@128 were previously wired (`ProductionArt.HdTiles`). They are legacy assets and must not be mistaken for compliance with the new 256 PPU standard. Their migration/re-authoring remains an implementation task.
 
 ## 2. Measured state of the current tile set
 
 `python3 Tools/validate_iso_tiles.py` (2026-12-26): **30 Production
 tiles, 0 hard failures, 4 gaps.**
 
-- 14 tiles 96×48@48, 16 tiles 256×128@128; all centre pivot, point
+- 14 legacy tiles 96×48@48, 16 legacy tiles 256×128@128; all centre pivot, point
   filter, uncompressed, binary alpha. Geometry spec is met.
 - **Gap:** the PPU-48 family shares one alpha mask, but it is inset
   ~1 px from the exact diamond: 190 gap px per 4608 interior px
@@ -174,8 +159,7 @@ fallback or a magenta regression. When pieces land, integration is:
 
 ## 6. Decisions for coordinator/Neonyne
 
-- Literal 64×32 authoring vs locked tiers (§1): recommend keeping
-  96×48/256×128; 64×32 stays reference ratio.
+- Literal 64×32 authoring vs locked tiers (§1): the new production ground diamond is 512×256@256 PPU; migrate legacy 96×48@48 and 256×128@128 content.
 - Formalise HD tiles in doc 04 §6 exception, or re-author tiles at
   PPU 48 (density-gap decision already open for Elyra/cast).
 - Simplified 8-piece vs full 20-piece sets per pair (§4), and pair

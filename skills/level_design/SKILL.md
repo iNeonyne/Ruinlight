@@ -8,7 +8,7 @@
 - **Procedure:** greybox, playtest uncoached, art last.
 - **Constraints:** no clipping, camera follows, no soft-lock, depth readable.
 - **Expected outputs:** greybox + playtest evidence.
-- **References (load selectively):** `poi-placement-merge.md`, `open-world-streaming.md`.
+- **References (load selectively):** `poi-placement-merge.md`, `open-world-streaming.md`, `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (mandatory for Eclipsia environment art, composition, wall/terrain kits or first-area improvements).
 
 Use for any game level, zone, arena, hub or dungeon layout: blockout/
 greybox, metrics, landmarks, pacing, gating, camera/collision/sorting
@@ -23,7 +23,7 @@ no wholesale install; this skill is the selective merge.
 
 ## Fast route
 
-Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md`. Combat numbers → not here, project skill.
+Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
 
 - [Rule zero](#rule-zero)
 - [Pipeline with gates](#pipeline-with-gates)
@@ -44,6 +44,18 @@ Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/came
 - [Isometric / encounter summaries](#isometric--encounter-summaries)
 - [Reference](#reference)
 
+
+## Eclipsia comparative art and level-design standard
+
+For Eclipsia environment art, wall/terrain kits, area composition, encounter layout or first-area improvements, read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` before proposing changes. Use its benchmark set as a source of principles, not assets to imitate:
+- Children of Morta: rich isometric environment craft, animation quality and modular wall geometry.
+- Hyper Light Drifter: silhouette/value hierarchy and restrained visual signals.
+- Eastward: environmental storytelling and material-specific detail.
+- Unsighted: meaningful loops, multiple approaches and spatial reward.
+
+Translate those principles into Eclipsia's own palette, Elyra identity, 256 PPU world-art standard, first-area reference and pure-2D constraints. Do not copy another game's art motifs or introduce generic procedural clutter.
+
+A level-art proposal must identify: focal landmark, route grammar, quiet combat ground, story evidence, secondary silhouette, material language, optional branch payoff and repetition risks. A level proposal must also prove route graph, actor fit, camera framing, collision/sorting, telegraph visibility and uncoached playtest behavior. More detail alone is not an improvement.
 
 ## Rule zero
 
@@ -264,6 +276,10 @@ metrics; invisible collision; dressing before playtest.
 - [ ] Intensity sawtooth, breather before climax, teach-first beats
 - [ ] Arena sightlines/flanks/release valves match threat ranges
 - [ ] Value hierarchy, height layers, contact shadows: not flat
+- [ ] Landmark hierarchy, route grammar, authored story evidence and intentional negative space
+- [ ] Repetition audit: no distinctive prop/landmark stamping or random scatter
+- [ ] Optional branches show a promise and deliver a meaningful payoff
+- [ ] Combat-safe ground, telegraph visibility and dodge clearance verified at phone size
 - [ ] Foot-box collision + foot-Y sorting walk-tested, no clipping
 - [ ] Camera follow/deadzone/lookahead/clamp tested all directions
 - [ ] Uncoached playtest logged; hesitations/deaths/skips fixed in grey

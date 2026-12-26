@@ -25,6 +25,51 @@ for s in SKILLS:
         target = (d / ref).resolve()
         if not target.exists() and not (ROOT / ref).exists():
             warnings.append(f"{s}/SKILL.md unresolved reference {ref}")
+
+# Current Eclipsia visual-policy checks. Historical/legacy inventory is allowed
+# to mention old densities, but active production contracts must agree.
+policy_files = {
+    "eclipsia_game_dev/SKILL.md": ("256 PPU", "ART_AND_LEVEL_DESIGN_BENCHMARK.md"),
+    "eclipsia_game_dev/pixel-rig-spec.md": ("256 PPU", "legacy migration inputs"),
+    "eclipsia_game_dev/workflow-deltas.md": ("direct 2D pixel",),
+    "eclipsia_game_dev/vfx-deep-merge.md": ("256 PPU",),
+    "eclipsia_game_dev/templates/asset-spec.md": ("256 PPU",),
+    "level_design/SKILL.md": ("ART_AND_LEVEL_DESIGN_BENCHMARK.md", "meaningful"),
+}
+for rel, required in policy_files.items():
+    path = ROOT / rel
+    if not path.exists():
+        errors.append(f"visual policy file missing: {rel}")
+        continue
+    text = path.read_text(encoding="utf-8")
+    for phrase in required:
+        if phrase.lower() not in text.lower():
+            errors.append(f"{rel} missing current visual-policy phrase: {phrase}")
+# These strings are forbidden as active production instructions. Historical
+# references may remain only in explicitly superseded/archive documents.
+active_visual_files = [
+    "eclipsia_game_dev/SKILL.md",
+    "eclipsia_game_dev/pixel-rig-spec.md",
+    "eclipsia_game_dev/workflow-deltas.md",
+    "eclipsia_game_dev/vfx-deep-merge.md",
+    "eclipsia_game_dev/performance-and-packages.md",
+    "eclipsia_game_dev/templates/asset-spec.md",
+    "eclipsia_game_dev/templates/character-spec.md",
+]
+for rel in active_visual_files:
+    path = ROOT / rel
+    if not path.exists():
+        continue
+    text = path.read_text(encoding="utf-8").lower()
+    for forbidden in ("48 ppu game-wide", "128 ppu exception", "sculta-first props", "blender fallback"):
+        if forbidden in text:
+            errors.append(f"{rel} contains superseded production instruction: {forbidden}")
+benchmark = ROOT.parent / "docs" / "ART_AND_LEVEL_DESIGN_BENCHMARK.md"
+if not benchmark.exists():
+    errors.append("missing docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md")
+if "ART_AND_LEVEL_DESIGN_BENCHMARK.md" not in (ROOT / "INDEX.md").read_text():
+    errors.append("INDEX.md missing art/level benchmark route")
+
 # duplicate long lines across entry files
 seen = {}
 for s, lines in entry_lines.items():

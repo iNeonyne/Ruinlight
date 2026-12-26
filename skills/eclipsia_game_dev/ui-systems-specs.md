@@ -475,7 +475,7 @@ capabilities with design contracts, not scope added to the demo.
 
 ## SFX registry, audio accessibility, UI motion, uGUI cost (final-gap/top-shortlist/plugin fold 2026-12-26)
 
-Existing rules win (48 PPU, authored frames, no VO, −18 LUFS ±2 /
+Existing rules win (256 PPU for new world-space art; UI uses screen-space scaling, authored frames, no VO, −18 LUFS ±2 /
 −1 dBTP, pooled one-shots, UI transitions 120–250 ms interruptible,
 cutscene captions, reduced flash/motion). Audio cue classes with
 priority/duck/voice cap and a visual equivalent for every cue.

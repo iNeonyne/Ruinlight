@@ -140,7 +140,7 @@ Change one variable at a time; compare before/after.
   branching, combat timing/rules, save format, progression, or gates.
   Input System feeds the 200 ms buffer/60 Hz sim; Cinemachine follow
   stays isometric with manual view clamp, no Confiner2D
-  (`design-specs.md` Camera follow; side camera parked); Pixel Perfect preserves 48 PPU integer
+  (`design-specs.md` Camera follow; side camera parked); Pixel Perfect/camera mapping must be revalidated for 256 PPU world sprites
   presentation and white/light readability; Addressables is for Phase 2/8
   content packs, not a Gate 1A blocker; Ink is dialogue text, while JSON
   quest/encounter packs and flags remain authority unless deliberately
@@ -215,7 +215,7 @@ Change one variable at a time; compare before/after.
   adds nothing), oversized non-pixel textures (max size per platform), duplicated pack assets, debug
   folders.
 - Pixel exemption: hero/cast sprites, tiles, UI pixel art and telegraph shapes are never shrunk, resampled
-  or block-compressed to chase size. They stay 1x-authored at 48 PPU, point-filtered, uncompressed, mipmaps
+  or block-compressed to chase size. New world-space sprites are authored at 256 PPU, point-filtered, uncompressed, no mipmaps
   off, packed in co-use atlases at or under 2048x2048. Size wins come from atlas discipline (only resident
   region/encounter atlases, no duplicate frames, palette/part swaps for variants), audio and pack layout,
   not from degrading pixels.

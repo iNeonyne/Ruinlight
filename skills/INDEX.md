@@ -10,7 +10,8 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | Combat feel, balance, TTK, boss, telegraph, weakness, skill numbers (Eclipsia) | `eclipsia_game_dev` | `design-specs.md`, `encounters-balance-merge.md` |
 | Story, lore, canon, character truth, who knows what | `eclipsia_game_dev` | `canon-guardrails.md` (wins), `story-world-reference.md` |
 | Writing craft, voice cards, quests, naming, narrative packet | `eclipsia_game_dev` | `lore-writing.md` (Chapter 1 dialogue authorised; later chapters no drafting until Neonyne says) |
-| Sprite, pixel art, cast consistency, silhouette, identity sheet | `eclipsia_game_dev` | `character-design-merge.md`, `pixel-design-deep-merge.md`, `model-pixel-merge.md` |
+| Sprite, pixel art, cast consistency, silhouette, identity sheet | `eclipsia_game_dev` | `docs/PIXEL_ART_PRODUCTION_BIBLE.md`, `character-design-merge.md`, `pixel-design-deep-merge.md`, `pixel-rig-spec.md` |
+| Eclipsia environment art, visual benchmark, wall/terrain kit, area composition | `eclipsia_game_dev` + `level_design` | `docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`, `game/Docs/WALL-CONNECTIVITY-AND-VARIATION.md` |
 | VFX, telegraph look, element identity, weather look | `eclipsia_game_dev` | `vfx-deep-merge.md` |
 | HUD, UI, menus, tutorial, accessibility, save/input systems | `eclipsia_game_dev` | `ui-systems-specs.md` |
 | Music, SFX, soundtrack, adaptive audio | `eclipsia_game_dev` (+ `game_making_workflow` audio team) | `soundtrack-deep-merge.md`, `atmosphere-input-audio-merge.md`, `teams.md` audio section |
@@ -35,7 +36,7 @@ domain). Canonical owners: full rule lives with its owner; others point.
 1. Match by symptom/trigger words above, not by guessing a tool name.
 2. Read SKILL.md fast route first; open only the routed detail file(s).
 3. Process skill (`game_making_workflow`) before domain skill when both fit.
-4. If nothing matches: `muse.skill_search` by task, vet licence/fit,
+4. If nothing matches: use available repository/skill search by task, vet licence/fit,
    auto-merge gaps only (standing rule), update this index + skill.yaml
    trigger words in the same ticket.
 5. New detail file = add one routing row here and in its SKILL.md, or it

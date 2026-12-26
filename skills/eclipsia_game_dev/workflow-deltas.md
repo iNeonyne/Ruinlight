@@ -14,9 +14,9 @@
   (save/updater/permissions/network/licences/secrets). Process, review freeze and release gate:
   `game_making_workflow`.
 - App pipeline (one app per job; versions/paths/licences in `~/workspace/tools/APPS.md`):
-  LibreSprite sprites, Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+  LibreSprite/Aseprite-compatible direct 2D sprite authoring, Tiled maps (LDtk cut), Inkscape
   icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer only, oxipng PNG
-  shrink, Git LFS large binaries. Pin tool versions; Sculta is a standalone GPL tool only, never
+  shrink, Git LFS large binaries. Pin tool versions; production artwork is direct 2D pixel art only;
   vendor its code. Ticket evidence names the app gate run or why it was skipped.
 - Roadmap order after Gate 1A and its POCO verdict: Phase 2 open-world foundation, Phase 3
   progression, Phases 4–6 Arcs I–III, Phase 7 art/audio/UI, Phase 8 release plumbing, Phase 9

@@ -2,7 +2,7 @@
 
 ## Pure 2D art rule (2026-12-26)
 
-All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. The existing 48 PPU and declared HD prop exception remain unchanged.
+All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. New world-space production art uses 256 PPU; the standard 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs only. Never blindly upscale them. Read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` when planning environment art, wall kits, area composition or level improvements.
 
 ## Contract
 
@@ -100,7 +100,7 @@ combat timing, save format or gates; unapproved plugins need a
 tool-evaluation ticket first. Reject paid generation routes named in
 the routed art files.
 
-**Story freedom, bounded:** dark fantasy is locked. Muse may change
+**Story freedom, bounded:** dark fantasy is locked. The custom agent may change
 the story as it sees fit, records changes in canon/docs, and tells
 Neonyne when done, without batch-asking — but locked invariants and
 Neonyne's decisions are never silently broken; craft never creates canon.
@@ -215,7 +215,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   grid/cell/foot row, palette hex ramps, face module coordinates, 1–3
   signature details + side/mirror policy — plus do-not-change vs
   allowed-variation lists. Approve cardinal turnaround (S/E/N/W) before diagonals; shared guide rows every view; back view has no face.
-- Pixel/rig detail: `pixel-rig-spec.md` (identity sheets, cell/pivot/light/outline, 16-direction rig, parts/sockets, frame budgets, readability gates — open before any sprite batch). Always-loaded core: hero 48x72px in 96x128 cell; **two PPU tiers — 48 characters/tiles/UI/VFX, 128 HD detailed props** (declared height, foot pivot 0.5/0.02, HD painterly-gradient exception per QC rubric, palette semantics hard); Elyra-vs-HD density gap open (approx.192px proposed, not approved); concept first, cast side-by-side before production/final claims; label placeholder vs production/candidate/final on every image.
+- Pixel/rig detail: `pixel-rig-spec.md` (identity sheets, cell/pivot/light/outline, 16-direction rig, parts/sockets, frame budgets, readability gates — open before any sprite batch). Always-loaded core: **256 PPU for new world-space pixel art**, 512×256 px for the 2×1 world-unit ground diamond; UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs, not new production tiers. Preserve world dimensions, foot pivots, identity and palette semantics during re-authoring; never blindly upscale. Concept first, cast side-by-side before production/final claims; label placeholder vs production/candidate/final on every image.
 
 ## Combat, level and performance invariants
 
@@ -303,5 +303,5 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
 | Scope caps/ledger | `scope-budget.md` |
 | Workflow/evidence deltas | `workflow-deltas.md` |
 
-Beyond this: `muse.connector_search` / `muse.skill_search`; if nothing
+Beyond this: use the agent's available repository search and skill-discovery tools; if nothing
 fits, set up a maintained API/MCP via the custom-connector skill.
