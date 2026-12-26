@@ -65,6 +65,30 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
   Headless proof only — not POCO, APK, production-art, 1A-Greybox or
   1A-Production proof.
+- **Bigger West map greybox started (Neonyne, 2026-12-26):** 128x128u
+  West region around the Gate 1A opening (`Assets/Data/WestMapLevel.cs`:
+  13 zones, 17 POIs, 294 placeholder props; banner road, Briarford,
+  Millow, Veywatch Post, Aldenmere approach/gate vista (Gate-Widow stays
+  Ch.2), graves + corruption-front secrets; second sanctuary Banner Road
+  Shrine rest-wired). Streaming cells integrated: 16 cells of 32u
+  (`CellPartition` + `WestCellLoader` + `StreamingDirector` ground-plane
+  provider; global collision/heightfield, residency-driven cell visual
+  activation — greybox proof, Addressables memory streaming still later).
+  No-climb enforced (stairs only gain height; clearing north gap is a
+  one-way drop). Proof: compile 6/6, self-tests 15/15 suites,
+  validators 65/65 + `validate_west_map.py` ALL PASS (resonance gate
+  closed = clearing unreachable). Master list `Docs/WEST-MAP.md`,
+  preview `~/workspace/your_files/west-map/west-map-greybox-preview.png`
+  (placeholder, not production/Unity screenshot). Gate 1A scope/verdict
+  unchanged; final West map size open (128u ~25s crossing, dense).
+- **Story asset list (Neonyne, 2026-12-26):**
+  `~/workspace/ruinlight-design/story-asset-list.md` — full production
+  manifest needed for the story: cast (29 named + entity, variants),
+  bosses/trials/enemy families, crystal forms/skills/abilities, 5
+  regions/settlements/tiles/props/dungeons, chapter-unique staging,
+  UI/HUD/icons/map/bestiary/skill trees, VFX, music/SFX/ambience,
+  gate order and open items. Planning list, not canon; scope caps bind
+  each chapter ticket; deleted pre-restart assets count as not existing.
 - **Ticket D docs/GitHub prep (2026-12-26):** folder READMEs stale-fixed
   (project README audit items 14–18: layout incl. HUD/Placeholder/Tools
   suite, touch-primary controls, full package pins, gate identity,

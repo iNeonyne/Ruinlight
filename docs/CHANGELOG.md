@@ -159,3 +159,5 @@ Dated milestones, newest first. Detail in `roadmap.md`.
 
 - 2026-12-26 story review fix-all 12 (delegated): gdd §24 recorded; 12-chapter sync in gdd §22.6/doc02/doc06+mirror; Severance limit, unstacking, Nia life, Ashkar challenge, Morvain reaction, Maren reliquary cause, route gating, soup/table want, cast demotions/10 quests/compact voice cards, finale verbs/cost, travelling-alone deleted. No building. Docs/Roadmap Spaces need batch refresh.
 - 2026-12-26 rework proposal approved and applied to docs; mirror synced.
+
+- 2026-12-26: Added `story-asset-list.md` (full story production asset manifest) + roadmap STATE pointer.
