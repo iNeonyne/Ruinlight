@@ -8,7 +8,7 @@ Dark-fantasy story action RPG. Isometric pixel-action, Unity + C#, Android, 120 
 1. `AGENTS.md` — working conventions (parallel subagents, skill-check, pure 2D pixel-art-only, agents-only dev; owner directs/playtests/publishes)
 2. `skills/eclipsia_game_dev/SKILL.md` + canon guardrails
 3. `docs/gdd-canon.md` — source of truth on story/design conflict (§25 story, §26 Elyra redesign, §27 crystal forms, §28 story polish latest)
-4. `docs/00_MASTER_GDD.md` … `docs/07_DECISIONS_NEEDED.md`
+4. `docs/00_MASTER_GDD.md` … `docs/07_DECISIONS_NEEDED.md`; before art tickets, also read `docs/PIXEL_ART_PRODUCTION_BIBLE.md` and `game/Docs/PIXEL-ART-UNITY-PIPELINE.md`
 5. `docs/06_ROADMAP_AND_ACCEPTANCE.md` — canonical roadmap (mirror: `docs/roadmap-mirror.md`)
 6. `docs/framework-v2-proposal.md` — start-from-0 framework (approved direction; Framework V2 building authorised under coordinator tickets, publish/APK/spend/delete still owner go)
 7. `story/` — chapter outlines, voice cards, side quests/environment, Ch.1 draft (DRAFT, flagged rewrites)
