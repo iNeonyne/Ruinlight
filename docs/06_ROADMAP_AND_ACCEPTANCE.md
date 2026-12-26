@@ -316,14 +316,11 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 
 **Current reality:** see STATE digest at top — fresh Framework V2
 project `~/workspace/Eclipsia`, greybox + mechanics built and
-integrator-proven headless (954/954 self-tests), Elyra Option A
-porcelain-mourner white-crystal placeholder, old project/assets
-deleted/archived, neither 1A-Greybox nor 1A-Production passed, no
-POCO/APK/publish. (The
-pre-V2 "current reality" paragraph that stood here — old
-`ruinlight-demo` project, production assets done — was deleted in the
-2026-12-26 next-gate docs cleanup as stale; it survives only in the
-labelled history snapshot above.)
+integrator-proven headless (954/954 self-tests); Elyra production v3
+48-frame base sheet integrated (8-dir idle/walk), with full character
+actions and cast-wide approval still outstanding; old project/assets
+deleted/archived; neither 1A-Greybox nor 1A-Production passed, no
+POCO/APK/publish. This paragraph supersedes the older pre-V2 snapshot.
 
 **Working model:** agents-only development — agents handle code, scenes,
 art/assets, builds, tests, screenshots, docs, and release preparation;
