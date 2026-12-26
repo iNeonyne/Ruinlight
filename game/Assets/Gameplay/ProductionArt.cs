@@ -44,16 +44,6 @@ namespace Eclipsia.Gameplay
             return _shrine;
         }
 
-        /// <summary>State/frame variant: state in
-        /// {idle,resonance,secured}, frame 1..3. HD shrine has no
-        /// state/flicker frames yet, so every state returns the
-        /// canonical HD sprite; the replaced v3 frames are never
-        /// swapped back in during play.</summary>
-        public static Sprite SanctuaryShrine(string state, int frame)
-        {
-            return SanctuaryShrine();
-        }
-
         /// <summary>Uniform scale so the shrine's authored height
         /// matches the prop's HeightUnits (main/banner shrines:
         /// 4.0/3.88 = 1.03; smaller shrines scale down).
