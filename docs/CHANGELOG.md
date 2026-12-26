@@ -161,3 +161,5 @@ Dated milestones, newest first. Detail in `roadmap.md`.
 - 2026-12-26 rework proposal approved and applied to docs; mirror synced.
 
 - 2026-12-26: Added `story-asset-list.md` (full story production asset manifest) + roadmap STATE pointer.
+
+- 2026-12-26 Chapter 1 dialogue v1 (Neonyne: "Write chapter 1 dialog first"): `content/dialogue/chapter1.ink` 103 lines/7 knots, stable IDs, inklecate 1.2.1 compile clean, readable `chapter1-dialogue.md` generated, blind voice attribution 17/20 (85%). Canon staging §25.7/§28 held (resonance unlock, no "El" in Ch.1, hint tier only, no respawn). Not integrated into Unity yet; later chapters await go.

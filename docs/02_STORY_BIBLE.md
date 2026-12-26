@@ -15,7 +15,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 - Unity + C#, POCO Android, touch + keyboard; isometric dimetric only for now, side camera parked outside demo/first-area scope — do not write side-camera story segments for the current slice.
 - 120 FPS render + 60 Hz combat simulation. Current gate: Gate 1A (formerly Phase 1A), Chapter 1 *Ashes of the West* Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, placeholder allowed if labelled) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
 - Agents-only development; Neonyne directs/decides/playtests; publishing only on explicit go. Repo `iNeonyne/Eclipsia`.
-- Chapter 1 draft v2 (`~/workspace/ruinlight-design/content/chapter1-ashes-of-the-west-draft.md`) stays a draft (Neonyne, 2026-12-26): lore may change, it is not locked canon or final dialogue, and its dialogue must not be integrated into the demo yet — no dialogue is drafted or integrated until Neonyne says so.
+- Chapter 1 draft v2 (`~/workspace/ruinlight-design/content/chapter1-ashes-of-the-west-draft.md`) stays a draft (Neonyne, 2026-12-26): lore may change, it is not locked canon or final dialogue, and its dialogue must not be integrated into the demo yet — superseded as the dialogue source by `content/dialogue/chapter1.ink` (Ch.1 dialogue v1, authorised by Neonyne 2026-12-26, inklecate-compiled, blind voice test 17/20); later chapters' dialogue not yet authorised.
 
 ## Narrative rules
 
@@ -68,7 +68,7 @@ private-canon knowledge to fill a scene; that would be new canon.
 
 - **Decided 2026-12-26:** girl names her **Elyra** (replacing working name Mira).
 - **Confirmed names (Neonyne, 2026-12-26):** girl **Nia**; healer **Maren Holt**; Supreme God **Aevon**. **Working-canon proposal:** original name **Aurelith**, name fragment recovered at the Ch.8 Eclipse memory; Elyra chooses the name Elyra again herself at the Ch.9 grave prologue (gdd §24.3).
-- **Naming staging settled (gdd §25.7); dialogue not drafted** — do not invent wording in implementation or dialogue.
+- **Naming staging settled (gdd §25.7); Ch.1 dialogue drafted** in `content/dialogue/chapter1.ink` v1 (Neonyne, 2026-12-26) — implementation uses those lines/IDs, does not invent wording.
 
 **Confirmed personality:** Start — cold, reserved, little understanding of emotions, distant, instinctively protective. End — still quiet/reserved, more expressive, more emotionally human, understands relationships and loss, chooses her own purpose over her programming. Appearance (redesign 2026-12-26, Option A porcelain mourner, gdd §26): silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating shards (not red); supersedes the old bob/gold-halo/purple/red-core design; per-character consistency hard rule. **Body / ordinary life (Neonyne, 2026-12-26):** Elyra can eat, drink, and rest, and she learns to enjoy food and rest as part of becoming a person — not merely as optional functions or bodily needs (Neonyne, 2026-12-26).
 
@@ -607,9 +607,7 @@ trial/no boss, Corvin lives, Vey road-warden, naming, Ashwing,
 serve-then-open, clue/route forms, epilogue measure, travel
 companions Runa/Branka-Kaizhar/Letha/Maren). Remaining open items
 are deliberate mysteries only: entity origin/return, Seraphine
-form/motive. Dialogue remains **not drafted** (Neonyne); voice
-blind test 26/34 without cast functions (§25.11), retest with
-functions before dialogue. Elyra appearance per §26.
+form/motive. Ch.1 dialogue v1 drafted (Neonyne, 2026-12-26; `content/dialogue/chapter1.ink`, blind attribution 17/20 = 85%); later chapters not yet authorised. Elyra appearance per §26.
 
 ## Rework applied (Neonyne approved 2026-12-26)
 
@@ -644,7 +642,7 @@ explicit go each time. Outline decision: selective 1px dark-plum outline
 wins (2px chunk grid rejected for outline; chunky clusters still allowed).
 No-parry: Stoneheart/Frostveil are modifiers, not parry/perfect-dodge verbs.
 
-## Story polish (gdd §28) — 2026-12-26, no dialogue
+## Story polish (gdd §28) — 2026-12-26
 
 Delegated outline polish; beats authored in
 `content/chapter-outlines-detail.md`, decision record gdd §28.
@@ -662,5 +660,8 @@ mimicry off the high gate. Vexara's offer moves before Thalor and
 tempts with maker-answers/table safety. Gods pay costs, not
 notices. Finale: absorption threat is corruption surging to the
 anchorless core; Garden Rows is the chosen home, Briarford grave
-visited not duplicated. `sq_east_cold_forge` Ch.10 only. No
-dialogue drafted.
+visited not duplicated. `sq_east_cold_forge` Ch.10 only.
+
+## Chapter 1 dialogue v1 — 2026-12-26
+
+Neonyne authorised dialogue starting with Chapter 1. `content/dialogue/chapter1.ink` (103 tagged lines, stable IDs, 7 knots: wake → first fight → found → sanctuary/Dawnbrand/Dual Blades → naming → remnant boss → Briarford meal → close) compiles clean with inklecate 1.2.1; readable script `content/dialogue/chapter1-dialogue.md` is generated from it. Voice bands: Elyra 5.3, Nia 9.4, Maren 12.5, Alba 8.9 avg words/line; blind attribution 17/20 (85%, target ≥80%). Guardrails held: hint tier only, Dawnbrand by resonance not protection, no "El" in Ch.1 (§25.7), no respawn/creator/entity reference. Not yet integrated into Unity; later chapters await Neonyne's go.
