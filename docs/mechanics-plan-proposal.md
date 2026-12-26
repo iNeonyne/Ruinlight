@@ -1,7 +1,26 @@
 # Eclipsia — Game Mechanics Plan (Proposal)
 
-Status: recommended §11 decisions APPLIED 2026-12-26 (Framework V2 ticket C) to gdd-canon §§3.3/4.3/4.5/5.7/6.1 and handoff doc 03; enemy roles/telegraph/tokens implemented in ~/workspace/Eclipsia/Assets/Gameplay/Enemies/. Remaining scope counts (§11.7) stay trimmable proposal. Numbers are tuning data.
+Status: recommended §11 decisions APPLIED 2026-12-26 (Framework V2 ticket C) to gdd-canon §§3.3/4.3/4.5/5.7/6.1 and handoff doc 03; enemy roles/telegraph/tokens implemented in ~/workspace/Eclipsia/Assets/Gameplay/Enemies/; attack/save/sanctuary/streaming modules implemented 2026-12-26 (see Implementation status below) — [unproven: Unity compile + self-test verdict pending integrator]. Remaining scope counts (§11.7) stay trimmable proposal. Numbers are tuning data.
 Skills used: eclipsia_game_dev (combat/balance/VFX/story), level_design (open world), game_making_workflow (planning/roadmap). Coordinator + 4 parallel planners.
+
+## Implementation status (2026-12-26)
+
+Implemented in `~/workspace/Eclipsia` (repo `game/`), each with
+framework-free self-tests; **[unproven: Unity compile pending
+integrator]** for all four — no compile/POCO claim yet:
+
+- **Attack** (§§2–3,5): `Assets/Core/Combat/` rules + `AttackChain`/
+  `HitResolution`, `Assets/Gameplay/Combat/ElyraAttackVerb.cs`,
+  `Assets/Gameplay/Enemies/` roles/tokens/brains.
+- **Save** (§7): `Assets/Core/Save/` atomic, versioned, backup fallback.
+- **Sanctuary** (§7): `Assets/Gameplay/Sanctuary/` discover/rest/
+  fast-travel/death-return on stable IDs.
+- **Streaming** (§8): `Assets/Core/Streaming/` residency authority +
+  `Assets/Gameplay/Streaming/` adapter with fake loader; Addressables
+  scene loader, persistent base scene and POCO residency trace remain.
+
+Not yet: skills/ult verbs in gameplay, progression/trees (§6),
+dungeons (§8), boss controllers, production art, Android packaging.
 
 ## 0. Locked rules kept
 Story-driven 12 chapters, isometric pixel, Unity Android 120 FPS render / 60 Hz sim, Elyra crystal shards, 3 skills + ult fixed elements, dash + soft auto-aim, NO parry/lock-on/stamina/gear/4th skill, death -> last sanctuary (gameplay only), everything scales, no dialogue/voice yet.

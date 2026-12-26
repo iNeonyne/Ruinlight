@@ -172,7 +172,10 @@ namespace Eclipsia.Core.Streaming
                         report.MaxResident = manager.ResidentCount;
 
                     if (legIndex == 0 && legTime >= 1.0f) warmedUp = true;
-                    if (legIndex == 5 && teleportTick >= 0 && manager.CurrentCellReady
+                    // Recovery = view-ready, the honest commit gate: the
+                    // current cell alone can activate before a delayed
+                    // view neighbour lands.
+                    if (legIndex == 5 && teleportTick >= 0 && manager.ViewReady(pos)
                         && report.TeleportRecoveryTicks == 0)
                     {
                         report.TeleportRecoveryTicks = tick - teleportTick;
@@ -182,7 +185,7 @@ namespace Eclipsia.Core.Streaming
                     if (warmedUp)
                     {
                         if (!manager.CurrentCellReady) report.StallTicks++;
-                        if (HasViewGap(manager, config, pos)) report.ViewGapTicks++;
+                        if (!manager.ViewReady(pos)) report.ViewGapTicks++;
                     }
 
                     now += dt;
@@ -211,24 +214,5 @@ namespace Eclipsia.Core.Streaming
             }
         }
 
-        /// <summary>Every cell intersecting the camera ground view must be
-        /// at least CollisionReady: visible ground always exists and is
-        /// solid. This is the no-missing-floor seam invariant.</summary>
-        private static bool HasViewGap(StreamingManager manager, StreamingConfig config, Vec2 pos)
-        {
-            var view = new Rect2(
-                pos.X - config.CameraHalfWidth, pos.Y - config.CameraHalfHeight,
-                config.CameraHalfWidth * 2f, config.CameraHalfHeight * 2f);
-            CellCoord min = CellCoord.FromWorld(new Vec2(view.X, view.Y), config.CellSize);
-            CellCoord max = CellCoord.FromWorld(new Vec2(view.MaxX, view.MaxY), config.CellSize);
-            for (int y = min.Y; y <= max.Y; y++)
-                for (int x = min.X; x <= max.X; x++)
-                {
-                    CellState state = manager.StateOf(new CellCoord(x, y));
-                    if (state != CellState.CollisionReady && state != CellState.Active)
-                        return true;
-                }
-            return false;
-        }
     }
 }

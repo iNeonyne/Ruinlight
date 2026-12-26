@@ -11,8 +11,10 @@ and process assumptions. Do not follow those parts.
 
 - **Title:** Eclipsia (formerly Ruinlight; use the old name only historically).
 - **Production engine:** Unity + C#.
-- **Production project:** `~/workspace/ruinlight-demo`
-  (legacy folder name; do not rename casually).
+- **Production project:** `~/workspace/Eclipsia` (fresh Framework V2
+  Unity 6000.3.31f1 project; repo copy `game/`). The old
+  `ruinlight-demo` project was archived to recoverable trash
+  `20261226-053205` on 2026-12-26 — not the production tree.
 - **Repository:** `iNeonyne/Eclipsia` (public).
 - **Godot:** stopped. The Godot project/fork research is reference and a
   reusable-assets source only — never the production path, never a dependency
@@ -32,10 +34,13 @@ and process assumptions. Do not follow those parts.
   Western Awakening Battlefield (awakening, Nia and Maren, one sanctuary,
   bounded exploration/combat, Dawnbrand Arc, corrupted battlefield remnant
   boss).
-- **Assets:** production assets are done for Elyra, Nia, Maren, enemies, boss,
-  environment, VFX, UI, and audio. Unity integration and the demo build are in
-  progress. Nothing is POCO-proven until it has run and been profiled/played
-  on the device; do not claim otherwise.
+- **Assets/code state (2026-12-26):** earlier production/final assets were
+  deleted (recoverable trash); current tree is Gate 1A greybox + Elyra
+  white-crystal placeholder sprites (placeholder, not production) + touch
+  HUD + enemy pack. Attack, save, sanctuary and streaming modules are
+  implemented in code with self-tests — **[unproven: Unity compile +
+  self-test verdict pending integrator]**. Nothing is POCO-proven, no APK,
+  no publish without Neonyne's explicit go. Detail: doc 06 STATE digest.
 - **Development model:** agents-only. Agents do all development work — code,
   scenes, art, builds, tests, screenshots, docs, release preparation.
   Neonyne is director, decider, playtester, and gives publish go/no-go. Never

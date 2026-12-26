@@ -142,6 +142,31 @@ namespace Eclipsia.Core.Streaming
             get { return _hasCurrentCell && StateOf(_currentCell) == CellState.Active; }
         }
 
+        /// <summary>True when every cell intersecting the camera ground
+        /// view at pos is at least CollisionReady: visible ground exists
+        /// and is solid. This, not CurrentCellReady alone, is the commit
+        /// gate for fast travel/death — the current cell can activate a
+        /// few ticks before a jitter-delayed view neighbour lands, and
+        /// committing then would show missing ground at the screen edge
+        /// (found by the seam-walk simulation).</summary>
+        public bool ViewReady(Vec2 pos)
+        {
+            CellCoord min = CellCoord.FromWorld(new Vec2(
+                pos.X - _config.CameraHalfWidth,
+                pos.Y - _config.CameraHalfHeight), _config.CellSize);
+            CellCoord max = CellCoord.FromWorld(new Vec2(
+                pos.X + _config.CameraHalfWidth,
+                pos.Y + _config.CameraHalfHeight), _config.CellSize);
+            for (int y = min.Y; y <= max.Y; y++)
+                for (int x = min.X; x <= max.X; x++)
+                {
+                    CellState state = StateOf(new CellCoord(x, y));
+                    if (state != CellState.CollisionReady && state != CellState.Active)
+                        return false;
+                }
+            return true;
+        }
+
         /// <summary>Declare a cell's shared dependencies before it loads.
         /// Authored data calls this for every cell in the region at setup.</summary>
         public void DeclareDependencies(CellCoord cell, string[] dependencyIds)

@@ -16,4 +16,4 @@ Dark-fantasy story action RPG. Isometric pixel-action, Unity + C#, Android, 120 
 
 **Apps needed**: Unity 6000.3.31f1, Sculta (props first), Blender fallback, LibreSprite, Tiled, Inkscape, LMMS, Audacity, ffmpeg, Git/GitHub/LFS. Versions/recipes in `tools/APPS.md`. Free only; DOTween/Asset Store files never committed.
 
-**State at upload (2026-12-26)**: story outline complete (no dialogue), assets deleted by owner (recoverable trash locally, not in repo), GitHub cleared, Framework V2 approved but building paused until owner go. Publishing/APK needs owner explicit go each time.
+**State at upload (2026-12-26)**: story outline complete (no dialogue), old assets/project archived/deleted (recoverable trash locally, not in repo). Framework V2 fresh Unity project in `game/`: Gate 1A greybox + touch HUD + enemy pack + Elyra white-crystal placeholder; **attack, save, sanctuary and streaming modules implemented with self-tests — [unproven: Unity compile pending integrator]**, no POCO proof. Roadmap: `docs/06_ROADMAP_AND_ACCEPTANCE.md` STATE digest (mirror `docs/roadmap-mirror.md`, identical). Publishing/APK needs owner explicit go each time — none published/sent.

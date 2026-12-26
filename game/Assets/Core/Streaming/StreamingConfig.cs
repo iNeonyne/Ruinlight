@@ -81,6 +81,8 @@ namespace Eclipsia.Core.Streaming
             if (MinResidencySeconds < 0f) errors.Add("MinResidencySeconds must be >= 0");
             if (ActivationBudgetPerTick < 1)
                 errors.Add("ActivationBudgetPerTick must be >= 1 or nothing ever activates");
+            if (LoadRadius * CellSize < CameraHalfWidth + ElyraMetrics.CameraLookahead)
+                errors.Add("Load ring does not cover camera half-width + lookahead from a cell edge: visible cells would be undesired");
             if (OverlapMargin < CameraHalfWidth + ElyraMetrics.CameraLookahead)
                 errors.Add("OverlapMargin must cover camera half-width + lookahead, or seams show missing ground");
             if (OverlapMargin >= CellSize)

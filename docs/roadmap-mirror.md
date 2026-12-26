@@ -14,46 +14,74 @@
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## STATE digest (2026-12-26 — Framework V2 started)
+## STATE digest (2026-12-26 — Framework V2 mechanics implemented, compile pending integrator)
 
 Cold-start orientation; this digest supersedes the snapshot below where
 they conflict (snapshot retained as pre-Framework-V2 history). Live
 detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 
-- **Current position: Framework V2 started (2026-12-26).** Start-from-0
-  framework per `~/workspace/ruinlight-design/framework-v2/PROPOSAL.md`:
-  canon/story, Elyra identity, isometric dimetric pixel (48 PPU), Unity +
-  C# Built-in RP, 120 FPS render + 60 Hz sim, 3 skills + ultimate, and
-  the 4 custom skills/apps pipeline are kept, not restarted. Phase 1A
-  Western Awakening Battlefield slice remains the first playable gate,
-  now to be reached through Framework V2 (R0 audit/licence/packaging
-  proof → greybox proof → Gate 1A POCO verdict), not the old project.
+- **Current position: Framework V2 greybox + mechanics code landed
+  (2026-12-26), integration/compile verdict pending.** Fresh Unity
+  6000.3.31f1 project at `~/workspace/Eclipsia` (repo copy: `game/` in
+  `iNeonyne/Eclipsia`): Gate 1A greybox (crater → sanctuary terrace →
+  causeway → remnant clearing, exact iso footprints, Elyra controller
+  60 Hz sim + interpolation, camera rig, touch HUD, Ch.1 enemy pack),
+  Elyra white-crystal placeholder sprite set (placeholder, not
+  production art), and the mechanics modules below. Phase 1A Western
+  Awakening Battlefield remains the first playable gate; it is **not**
+  passed — no POCO verdict, no production art, no APK.
+- **Implemented in code [unproven: Unity compile pending integrator]:**
+  - *Attack* — `Assets/Core/Combat/` (stats, fixed-element skill
+    catalog + independent cooldowns, dash, telegraphs, TTK/balance,
+    validator) + `AttackChain`/`HitResolution` and
+    `Assets/Gameplay/Combat/ElyraAttackVerb.cs` (3-hit shard chain
+    90/100/140% ATK over 70 ticks, 120 ms buffer, soft-aim arc,
+    one hit per target per swing); enemy roles/tokens/brains in
+    `Assets/Gameplay/Enemies/`.
+  - *Save* — `Assets/Core/Save/`: versioned envelope + SHA-256,
+    refuse-newer, migrations, atomic write + backup fallback, corrupt
+    quarantine, separate throttled autosave. Pure C#, no package owns
+    the format.
+  - *Sanctuary* — `Assets/Gameplay/Sanctuary/`: discover / rest-heal /
+    fast-travel gating / death-return state machine on stable IDs,
+    wired to save sync; death→last sanctuary is gameplay only.
+  - *Streaming* — `Assets/Core/Streaming/` pure residency authority
+    (predictive load ring, pins/refcounts, epoch, delta persistence by
+    stable ID, seam-walk simulation) + `Assets/Gameplay/Streaming/`
+    adapter (`ICellLoader`, fake loader, `StreamingDirector`). No
+    Addressables scene loader or scene wiring yet — residency proof
+    scaffolding, not production content.
+  Each module carries framework-free self-tests (`RunAll()`); their
+  results and the Unity compile are **pending the integrator** — do
+  not claim compile/test/POCO proof until that verdict lands.
 - **Old project archived:** the previous Unity project was archived to
-  recoverable trash `20261226-053205` (2026-12-26). It is not the
-  production project anymore; do not build in it or present its builds
-  as current. Recovery is possible from that trash entry if needed.
-- **Assets deleted earlier:** production/final assets were deleted
-  earlier on 2026-12-26 (recoverable trash, per Framework V2 proposal);
-  fresh art only under the Framework V2 pipeline (greybox → style lock →
-  pilot → batch) when that work is ticketed. Do not treat deleted asset
-  sets as available or final.
-- **GitHub:** docs/skills uploaded to GitHub (`iNeonyne/Eclipsia`,
-  2026-12-26). No APK published or sent by this update; publishing or
-  sending any build still needs Neonyne's explicit go for that build.
+  recoverable trash `20261226-053205` (2026-12-26) and production/final
+  assets were deleted earlier that day (recoverable trash). Neither is
+  the production tree; fresh art only via the Framework V2 pipeline
+  (greybox → style lock → pilot → batch). Elyra is the porcelain-mourner
+  redesign (silver twin-tails, white crystal core/shards; dark red is
+  dress lining only) — concept/identity approval before production art.
+- **GitHub:** docs, skills and Framework V2 game code uploaded to
+  `iNeonyne/Eclipsia` (2026-12-26). **No publish, no APK** — publishing
+  or sending any build still needs Neonyne's explicit go for that build.
 - **Binding decisions:** agents-only development; Neonyne directs,
-  decides, playtests, publish go/no-go. Canon in `gdd-canon.md` (§23–§25
-  latest) wins on story/design conflict; doc 06 is the only roadmap,
-  `roadmap.md` its identical mirror. No side camera, Godot production,
-  gear/parry/stamina/lock-on, placeholder art in gate builds, or
-  dialogue drafts for now.
-- **Blockers / open:** Framework V2 proposal decisions still to confirm
-  in tickets (fresh project vs salvage after R0 audit, combat numbers as
-  starting tune, Elyra redraw route); no Framework V2 code built yet —
-  this update is docs only, no building code.
-- **Stopped at / next up:** stopped at Framework V2 kickoff docs. Next
-  unit of work is the first Framework V2 ticket batch (R0 audit/
-  packaging proof and greybox proof planning) when dispatched; no code
-  building until that ticket is approved/dispatched.
+  decides, playtests, publish go/no-go. Canon in `gdd-canon.md` (§25
+  story, §26 Elyra) wins on story/design conflict; doc 06 is the only
+  roadmap, `roadmap.md` its identical mirror. Mechanics §11 decisions
+  applied (repair-energy converter, neutral basic shards, level cap 50,
+  free sanctuary respec, time-only death penalty, ult Ch.8); remaining
+  scope counts stay trimmable proposal. No side camera, Godot
+  production, gear/parry/stamina/lock-on, placeholder art in gate
+  builds, or dialogue drafting for now.
+- **Blockers / open:** integrator compile + self-test verdict for the
+  attack/save/sanctuary/streaming modules; Addressables streaming
+  loader + persistent base scene; sanctuary respawn-point authoring;
+  Elyra concept/identity sheet; Android packaging proof and POCO
+  Gate 1A verdict still ahead.
+- **Stopped at / next up:** stopped at docs refresh after the mechanics
+  modules landed. Next unit of work is the integrator pass (compile,
+  self-tests, greybox screenshot) and then the R0 packaging proof /
+  greybox-proof tickets when dispatched.
 
 ## Current status snapshot (2026-12-26, pre-Framework-V2 — history)
 

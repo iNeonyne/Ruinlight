@@ -83,6 +83,12 @@ namespace Eclipsia.Core.Streaming
             Check(failures, "cells crossed faster than load latency refused",
                 tinyCells.Validate().Count > 0);
 
+            var blindRing = new StreamingConfig();
+            blindRing.CellSize = 12f;
+            blindRing.OverlapMargin = 11f;
+            Check(failures, "ring not covering camera view refused",
+                blindRing.Validate().Count > 0);
+
             var noBudget = new StreamingConfig();
             noBudget.ActivationBudgetPerTick = 0;
             Check(failures, "zero activation budget refused", noBudget.Validate().Count > 0);
@@ -91,35 +97,47 @@ namespace Eclipsia.Core.Streaming
         private static void TestPredictiveLoad(List<string> failures)
         {
             var manager = NewManager(null);
-            // Near the east edge of cell (0,0), running east: cell (2,0)
-            // is outside the load ring but entered within the 2 s horizon
-            // (30 + 5.2*2 = 40.4, still cell 1... use dash-averaged cap:
-            // velocity input above cap is clamped, reach 30+16.6=46.6).
-            // Place at x=50 (cell 1, near edge 64): ring reaches x=2,
-            // prediction at capped speed reaches 66.6 -> cell (3,0) path.
-            var pos = new Vec2(50f, 16f);
+            var pos = new Vec2(50f, 16f); // cell (1,0)
             HashSet<CellCoord> still = manager.ComputeDesired(pos, Vec2.Zero);
-            Check(failures, "standing still does not request predicted cell",
-                !still.Contains(new CellCoord(3, 0)));
             Check(failures, "ring requested when standing",
                 still.Contains(new CellCoord(2, 0)) && still.Count == 9);
 
-            HashSet<CellCoord> running = manager.ComputeDesired(
-                pos, new Vec2(ElyraMetrics.RunSpeed, 0f));
-            // 50 + 5.2*2 = 60.4: still cell 1, path adds nothing beyond ring.
-            Check(failures, "run prediction inside ring adds nothing",
-                running.Count == 9);
-
+            // At the default 32 u cell size the load ring already covers
+            // the full 2 s prediction reach: prediction is margin for
+            // faster traversal / smaller cells, and must never shrink or
+            // skew the desired set. Desired always contains the path cell.
             HashSet<CellCoord> dashing = manager.ComputeDesired(
-                pos, new Vec2(16.25f, 0f));
-            Check(failures, "dash prediction requests cell ahead of ring",
-                dashing.Contains(new CellCoord(3, 0)));
+                new Vec2(63f, 16f), new Vec2(16.25f, 0f));
+            Check(failures, "desired contains predicted path cell",
+                dashing.Contains(CellCoord.FromWorld(new Vec2(63f + 16.64f, 16f), 32f)));
 
-            HashSet<CellCoord> westward = manager.ComputeDesired(
-                pos, new Vec2(-16.25f, 0f));
+            // Where prediction bites: dense-area 16 u cells, 2.5 s horizon.
+            // Ring around cell (1,0) reaches x<48; capped dash prediction
+            // from x=31 reaches x=51.8, entering cell (3,0) in horizon.
+            var dense = new StreamingConfig();
+            dense.CellSize = 16f;
+            dense.PredictSeconds = 2.5f;
+            Check(failures, "dense config valid", dense.Validate().Count == 0);
+            var denseManager = new StreamingManager(dense, null);
+            var densePos = new Vec2(31f, 8f);
+            HashSet<CellCoord> denseStill = denseManager.ComputeDesired(densePos, Vec2.Zero);
+            Check(failures, "standing still does not request predicted cell",
+                !denseStill.Contains(new CellCoord(3, 0)));
+            HashSet<CellCoord> denseDash = denseManager.ComputeDesired(
+                densePos, new Vec2(16.25f, 0f));
+            Check(failures, "dash prediction requests cell ahead of ring",
+                denseDash.Contains(new CellCoord(3, 0)));
+            // Near the west edge of cell (1,0): capped westward reach
+            // 17 - 20.8 = -3.8 enters cell (-1,0), outside the ring.
+            HashSet<CellCoord> denseWest = denseManager.ComputeDesired(
+                new Vec2(17f, 8f), new Vec2(-16.25f, 0f));
             Check(failures, "prediction follows velocity direction",
-                westward.Contains(new CellCoord(-1, 0))
-                && !westward.Contains(new CellCoord(3, 0)));
+                denseWest.Contains(new CellCoord(-1, 0))
+                && !denseWest.Contains(new CellCoord(3, 0)));
+            HashSet<CellCoord> denseRun = denseManager.ComputeDesired(
+                densePos, new Vec2(ElyraMetrics.RunSpeed, 0f));
+            Check(failures, "run prediction stays within ring at this horizon",
+                !denseRun.Contains(new CellCoord(3, 0)));
 
             // Tick issues Load commands for the whole desired set, current
             // cell first.
