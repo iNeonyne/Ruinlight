@@ -29,7 +29,7 @@ sexualised splash framing, or named-character/artist imitation.
 - Shape language is a starting bias, not a label: rounded reads
   softer, squared reads sturdy, pointed reads dangerous. Mix one
   contrasting shape so characters are not one-note (Elyra: soft
-  twin-tails + sharp white shards).
+  twin-tails (superseded A3/porcelain design, not v3) + sharp white shards).
 - Explore silhouettes cheaply (small thumbnails, black only)
   before costume detail; pick by lineup distinctness, then add
   internal detail. Detail that disappears at 48×72 is portrait

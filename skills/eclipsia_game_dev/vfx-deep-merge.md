@@ -1,5 +1,7 @@
 # VFX deep merge (2026-12-26) — pixel/elemental/corruption/boss/weather
 
+> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+
 Own wording, gaps only beyond `design-specs.md` VFX section and
 `batch1-tech-merge.md` (timing/layers/shader contract). Sources/licences
 in `THIRD_PARTY.md`. Built-in RP, 48 PPU, 120 FPS render / 60 Hz sim.

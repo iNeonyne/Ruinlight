@@ -90,3 +90,15 @@ depth/volume feel. Evidence is real in-game screenshots/video only,
 labelled placeholder/candidate/production; never mock or composite
 substitutes. File bug tickets for broken, and separate feel notes
 for the user's verdict; do not declare look/feel passed yourself.
+
+## Coordinator (main agent)
+
+Owns task understanding, skill routing, plan, dispatch briefs, integration, digest, gate escalation. Does not ask user to control agents. Addresses reviewer findings before DONE; adjudicates implementer/reviewer disagreement or escalates verdict/publish/spend/delete gates.
+
+## Integrator
+
+Owns merge/compile/conflict resolution of frozen work, verifies integrated revision matches reviewed revision, secret-audits before push. Distinct from implementer on non-trivial batches.
+
+## Reviewer scope
+
+Load domain skill/canon for the ticket, re-run cheap checks, check requirements, regressions, security/perf/art consistency as applicable. Report blocking vs non-blocking; never repeat implementer conclusions without independent evidence.

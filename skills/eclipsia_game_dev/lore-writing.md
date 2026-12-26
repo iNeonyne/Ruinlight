@@ -714,7 +714,7 @@ prescribing scenes — the fix differs per failure.
 Adapted in own wording from revfactory `game-narrative`
 (Apache-2.0, revfactory/harness-100 via SkillMD; see THIRD_PARTY.md).
 Only the staging discipline is taken — no agent-team harness, no
-branching, and **no dialogue drafting until Neonyne says so**; canon
+branching, and **Chapter 1 dialogue authorised; later chapters no dialogue drafting until Neonyne says so**; canon
 and the sections above govern all content.
 
 - **Input packet first:** before a chapter/region narrative ticket,

@@ -1,7 +1,17 @@
 # Eclipsia Game Development
 
+## Contract
+
+- **Purpose:** Eclipsia canon, gameplay, story, art direction, project constraints.
+- **Activation:** any Eclipsia/Elyra/crystal/sanctuary/Gate 1A work. Routing: `../SKILL_ROUTING.md`.
+- **Required inputs:** ticket + canon docs named in routing table.
+- **Procedure:** read invariants, open routed detail file, implement, verify.
+- **Constraints:** canon/gdd wins over this skill; final only, no new placeholders; publish/APK needs Neonyne go.
+- **Expected outputs:** verified change + honest status (candidate vs final).
+- **References (load selectively):** routing table below; `../SKILL_ROUTING.md`.
+
 Eclipsia (named by Neonyne 2026-12-26, formerly Ruinlight) is a
-dark-fantasy pixel action RPG in **Unity + C#** for the POCO X6 Pro 5G.
+dark-fantasy pixel action RPG in **Unity + C#** for most mobiles (120 FPS target; Neonyne's current phone is only the optimisation/test target).
 Use this skill for every Eclipsia ticket: design, lore/story/dialogue,
 characters, pixel art/sprites, levels/maps, combat/skills/balance,
 Unity C# code, shaders/VFX, UI, audio, cutscenes, weather/atmosphere,
@@ -20,6 +30,12 @@ only; never build production in Godot.
 
 This file holds invariants and routing only. Open the routed detail
 file before acting; never work from this summary or memory alone.
+
+## Status words (never blur these)
+
+- **Placeholder:** test-only, labelled, inventory-tracked; no new placeholders (Neonyne 2026-12-26) except explicitly authorised greybox/form tests.
+- **Candidate / production candidate:** integrated, QC-pending or verdict/device-pending. **Production:** approved direction, integrated. **Final:** QC-passed + Neonyne verdict + sorting/device gates passed; only final assets enter Final Assets. Strictly-final count is recorded in docs/PROGRESS, not assumed here.
+- **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting Neonyne verdict.
 
 ## Fast route (read first, 10 seconds)
 
@@ -68,7 +84,7 @@ sets/source files stay out.
 
 **Dialogue scope, no voices:** Chapter 1 dialogue authorised by Neonyne
 2026-12-26 (`content/dialogue/chapter1.ink`, game format in
-`GAME-FORMAT.md`, Ink runtime integrated); later chapters' dialogue
+`~/workspace/ruinlight-design/content/dialogue/GAME-FORMAT.md`, Ink runtime integrated); later chapters' dialogue
 not authorised until Neonyne says so. Text only, no voice acting.
 
 **Free only:** free assets, packages, tools and fonts only, each with
@@ -146,8 +162,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
 ## Crystals and forms (gdd §26–§27, Neonyne 2026-12-26)
 
 - **White crystals (§26):** Elyra's crystal core, floating shards and
-  crystal effects are white — never red, coral or purple. Dark red is
-  dress lining only. Corruption is not an element and stays visually
+  crystal effects are white — never red, coral or purple. Purple is dress lining only; dark red is eyes/gems/telegraph only. Corruption is not an element and stays visually
   distinct from the white crystals. Floating white shards are a
   separate rig/VFX layer, never baked into body frames, never covering
   face or core.
@@ -194,52 +209,8 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   per enemy family) with five exact anchors — silhouette dimensions,
   grid/cell/foot row, palette hex ramps, face module coordinates, 1–3
   signature details + side/mirror policy — plus do-not-change vs
-  allowed-variation lists. Approve cardinal turnaround (S/E/N/W) before
-  diagonals; shared guide rows every view; back view has no face.
-- Pixel specs (decided 2026-12-26; change only by re-approving the
-  turnaround): fixed isometric dimetric angle, 2:1 ground-diamond
-  logic; hero body **48×72 px in 96×128 px cell** (128×160 wide
-  skill/ult poses), NPCs 44–56×68–80, small enemies 32–48 tall, bosses
-  scale by silhouette; **two locked PPU tiers (2026-12-26 HD approval): 48 characters/tiles/UI/VFX** (72 px = 1.5 u) **and 128 HD detailed props** (foot pivot 0.5/0.02, one declared world height per kind, scale = declared ÷ (pxAbovePivot ÷ 128), never per-instance; Elyra-vs-HD density gap open — Elyra ≈192 px proposed, not done/approved);
-  pivot = foot centre, stored in metadata, never eyeballed; author/
-  export 1× PNG, integer scale only, nearest-neighbour, no bilinear,
-  no arbitrary bitmap rotation, no JPEG; one locked light
-  (above/front-left) that must not flip on mirror; selective 1 px
-  dark-plum outline, no pillow shading/gradients/blur/AA inside
-  sprites; 3–4-value hue-shifted ramps per material; backgrounds
-  narrower in value/saturation than characters; no new colour for one
-  pose/skill/enemy without palette approval; colour never carries
-  critical info alone (pair shape/icon/motion/label), gameplay-critical
-  shapes ≥3:1 local value contrast; elements keep strong contrast and
-  must not blend together.
-- 16-direction rig: facing quantized 16 directions @22.5° with
-  hysteresis, fixed order `E,ESE,SE,SSE,S,SSW,SW,WSW,W,WNW,NW,NNW,N,NNE,NE,ENE`;
-  art facing separate from continuous movement/aim. Elyra/major bosses
-  draw all 16 (twin-tails, face cracks, core, dress, shard orbit make
-  mirroring risky — never mirror Elyra); mirror 9→16 only after an
-  asymmetry audit; minor enemies/NPCs may use 8, data format still
-  supports 16. Parts are directional sprites swapped by facing with
-  integer-pixel offsets (no mesh deformation stretching pixels);
-  shards/cloth/core pulse procedural, pixel-snapped, follow-through lag
-  1–2 frames settling 3→2→1→0 px; expressions are face-module swaps only.
-  Parts: cloth back, leg/boot far+near, torso, skirt panels, belt,
-  arm/glove far+near, head, hair back/front, face, hanging crystal, core
-  glow overlay, shards[], per-skill weapon form, damage overlay; shadow
-  separate. Sockets: foot_center, core, hand_near/far, shard_orbit_center,
-  head_top, face_center, hit_center. Frame budgets/direction: idle 4–6,
-  walk 6 (100–140 ms/f), run 6–8, dash 3–5, basic melee 4–6/hit, skill
-  6–10, ult transform 10–16, hit react 2–4, death 6–10, interact 4–8;
-  held pose ≥80 ms; player anticipation tiny, enemy long/clear. Naming
-  `char_elyra_walk_se_03_cape_back.png` + metadata JSON (cell, PPU, pivot,
-  palette/direction/mirror/parts/layer order/sockets/timings/identity
-  version). Readability gates: actual POCO size + HUD, 50%/25% shrink,
-  silhouette, grayscale, busy background, 0.7 s glance, colour-vision sim,
-  low/bright light, 16-direction turn, thermal/FPS with full VFX.
-- Props/environment have 3D-like volume/depth inside isometric pixel
-  sprites (Neonyne: "doesn't feel flat"); 3D behind the scenes to make
-  sprites, sprites in game, no real 3D in game unless Neonyne changes
-  direction. Sculta first always for props, Blender fallback only if
-  Sculta is blocked; pilot 3 props for review before batching.
+  allowed-variation lists. Approve cardinal turnaround (S/E/N/W) before diagonals; shared guide rows every view; back view has no face.
+- Pixel/rig detail: `pixel-rig-spec.md` (identity sheets, cell/pivot/light/outline, 16-direction rig, parts/sockets, frame budgets, readability gates — open before any sprite batch). Always-loaded core: hero 48x72px in 96x128 cell; **two PPU tiers — 48 characters/tiles/UI/VFX, 128 HD detailed props** (declared height, foot pivot 0.5/0.02, HD painterly-gradient exception per QC rubric, palette semantics hard); Elyra-vs-HD density gap open (approx.192px proposed, not approved); concept first, cast side-by-side before production/final claims; label placeholder vs production/candidate/final on every image.
 
 ## Combat, level and performance invariants
 
@@ -266,85 +237,13 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   Assets fit the proven greybox, never before it. No random prop
   scatter. Detail: `level_design` skill + `isometric-merge.md`.
 
-## Scope budget (fix audit item 2, 2026-12-26 — kept here; no detail file holds it)
+## Scope budget
 
-Production caps, not new canon; they bound what agents may start and never override
-Neonyne/canon. Every chapter/content ticket carries a one-line ledger (planned/used/remaining)
-at brief, greybox and art-batch start: forecast >90% of a cap warns, >100% stops new starts in
-that category until a cut plan brings it back under.
-
-| Category | Whole-game cap | Per-chapter cap |
-|---|---|---|
-| Chapters | 12 (3 arcs × 4) | 1 main-region focus + ≤1 revisit/transition |
-| Regions / settlements | 5 regions, no 6th; ≤4 named settlements/region | ≤1 region debut, ≤1 new settlement |
-| Sanctuaries | 15 (3/region) | ≤2 new (1 story + 1 optional/corrupted); Ch.1/finale 1 |
-| Enemy families | 24 base; ≤1 rare + 1 corrupted variant each | ≤2 new base families (finale 0) |
-| Bosses | ≤11 main (Ch.8 Echo trial boss-free) + 5 optional (1/region, incl. Ashwing) | ≤1 main boss/trial, ≤1 optional unlock |
-| Side quests | 10 (2/region, §24.10) | ≤1 newly unlocked (finale 0); environmental micro-beats get no quest UI/rewards |
-| Speaking cast | existing production cast (§24.10) | ≤2 newly speaking characters |
-| New production assets | sum of chapter caps, no separate pool | ≤80 new manifest entries (100 region-debut/finale, 40 pure revisit); sub-caps 12 env prop/tile families, 4 VFX sets, 1 music track, 12 SFX |
-
-Asset counting: 1 manifest entry = 1 authored production deliverable (character/enemy/boss set,
-prop, tile family, VFX set, UI element, track, SFX); frames/directions inside a set don't
-multiply it, a palette/material variant is 1 entry not a new family, and placeholders scheduled
-to become production that chapter count against the cap.
-
-Cut rules if over, in order: (1) freeze new starts in that category and count the overrun in
-units; (2) cut optional first (side quest → environmental beat, optional boss → variant/rematch,
-extra sanctuary/settlement merged, no new fast-travel node); (3) reuse before authoring
-(variant/reskin, shared tiles, existing telegraph/music); (4) merge beats/subzones, demote
-speaking NPCs to one-scene locals, fold quest-givers into existing characters; (5) defer post-
-launch only if story/save/progression don't depend on it, no placeholder hooks shipped; (6)
-budget raise last — explicit Neonyne/coordinator decision naming equal units cut elsewhere or
-the accepted cost; borrowing names its repayment chapter; splitting to evade a cap is
-prohibited; cross-category offsets need that same explicit swap. Never cut locked canon beats,
-telegraph clarity, sanctuary save/death loop, accessibility, art consistency or 120 FPS/60 Hz to
-meet budget — cut breadth before depth/quality; a genuine cap-vs-canon conflict goes to the
-coordinator, neither is broken quietly.
+Caps are hard (chapter-count cap vs 'not a hard limit' is an open Neonyne decision — report, do not silently exceed 12): >90% of a cap = warn, >100% = stop and cut optional/reuse/merge before any budget raise; never cut canon, telegraph fairness, save integrity, accessibility, art consistency or FPS. Full cap table + ledger rules: `scope-budget.md` (open before scoping/roadmap tickets).
 
 ## Workflow, evidence and architecture invariants
-- Parallel subagents, disjoint files, one integrator, reviewer + playtester; coordinator decides
-  count/roles/tickets (Neonyne does not control agents); one status digest, no per-agent spam;
-  art batches run the seven-role art team (Neonyne, 2026-12-26): Descriptor → Concept
-  (Neonyne verdict before batching) → Makers → Consistency → QC → Integrator → Playtest,
-  makers never checking their own batch (`game_making_workflow` SKILL.md §7);
-  review code up front, no whack-a-mole fix cycles. Small approved tickets: goal in player
-  terms, acceptance checks, files in/out of scope, canon/performance constraints,
-  build/test/screenshot commands, risk flags
-  (save/updater/permissions/network/licences/secrets). Process, review freeze and release gate:
-  `game_making_workflow`.
-- App pipeline (one app per job; versions/paths/licences in `~/workspace/tools/APPS.md`):
-  LibreSprite sprites, Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
-  icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer only, oxipng PNG
-  shrink, Git LFS large binaries. Pin tool versions; Sculta is a standalone GPL tool only, never
-  vendor its code. Ticket evidence names the app gate run or why it was skipped.
-- Roadmap order after Gate 1A and its POCO verdict: Phase 2 open-world foundation, Phase 3
-  progression, Phases 4–6 Arcs I–III, Phase 7 art/audio/UI, Phase 8 release plumbing, Phase 9
-  post-launch. Planning detail: `game_making_workflow/planning-roadmap-merge.md`; planning never
-  invents features or canon, and there is no Phase 0 restart.
-- Evidence before "done": compile clean, QA/autotest pass, in-game screenshot/video at phone
-  size, POCO FPS/thermal numbers for feel/perf claims. Prove Android packaging early with a
-  throwaway APK at milestone start and after engine/package/Gradle/import changes, same
-  user/environment/init scripts/caches as the final build. Compile, autotest and Linux builds
-  never prove APK packaging. Freeze the project during packaging/screenshots/autotests, record
-  the state built from, label packages built while fix agents were editing as stale, and audit
-  partial untested edits after a stopped fix pass before resuming. Internal checks alone never
-  make a demo "ready". Prove a smaller playable slice on device before scaling content when
-  feel/readability/performance is the open question.
-- Data-driven everything with stable string IDs; validation fails the build on missing
-  refs/canon violations; story content separate from world/system data. Unity architecture:
-  separate story/world data, gameplay rules and presentation; small components, no giant
-  manager; ScriptableObjects/validated JSON → typed C#; no story text in combat code or chapter
-  logic in generic systems; semantic Input System actions only; C# events/interfaces at module
-  boundaries; versioned saves resilient to added/missing fields (atomic writes + backup, refuse-
-  newer/migrate-older, plain-data stable IDs validated before applying, autosave separate file
-  at safe boundaries); centralised pixel import policy (declared PPU tier 48/128, point, no compression);
-  reproducible tests for cooldown independence, resource separation, save/load and sanctuary
-  behaviour. No DI container/router/DOTS/URP migration, second dialogue system, FMOD/Wwise or
-  NavMesh/behaviour-tree adoption without a tool-evaluation decision.
-- Gate 1A acceptance: fresh-save playthrough start→boss→sanctuary, no soft-locks; skill elements
-  immutable at runtime; cooldowns independent, repair/ultimate separate; ultimate never below 1
-  HP; bestiary closed in combat; rare variants unmarked (no sting); known issues documented.
+
+Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets). Process rules are owned by `game_making_workflow`; this file holds only Eclipsia deltas (Gate 1A acceptance, save rules, app routing).
 
 ## Ticket checklist
 
@@ -371,7 +270,7 @@ coordinator, neither is broken quietly.
 | Ticket type | Read first |
 |---|---|
 | Story, lore, character, content, mystery pacing, species, camera guardrails | `canon-guardrails.md` (wins over other detail files on canon), `story-world-reference.md` (gods/church/regions/Exodus, fix-all pointers) |
-| Lore/writing craft, voice cards, quests, environment, naming, entity, narrative packet | `lore-writing.md` (dialogue craft only — no drafting until Neonyne says so; no voices) |
+| Lore/writing craft, voice cards, quests, environment, naming, entity, narrative packet | `lore-writing.md` (dialogue craft only — Chapter 1 dialogue authorised; later chapters no drafting until Neonyne says so; no voices) |
 | Level, camera, asset pipeline, VFX basics, combat/movement tuning, skill trees, balance, procedural | `design-specs.md` + `level_design` skill for maps |
 | Encounters, bosses, dungeons, balance/TTK, slice ladder | `encounters-balance-merge.md` |
 | Boss selector, combat generosity/latency, POCO playtest method, probes, narrative craft | `gap-skills-merge.md` |
@@ -395,6 +294,9 @@ coordinator, neither is broken quietly.
 | Spec templates (substantial content only) | `templates/README.md`, `templates/character-spec.md`, `templates/encounter-spec.md`, `templates/skill-spec.md`, `templates/quest-spec.md`, `templates/asset-spec.md`, `templates/feature-spec.md`, `templates/level-beat-map.md`, `templates/playtest-probes.md`, `templates/prototype-brief.md` |
 | Helper scripts (vendored; check licence header before reuse) | `scripts/check_unity_project.py` (broken .meta/missing script refs), `scripts/check_test_results.py` (NUnit XML), `scripts/build_report.py` (Build Report summary) |
 | Skill trigger metadata (do not duplicate into this file) | `skill.yaml` |
+| Pixel/rig/identity-sheet detail | `pixel-rig-spec.md` |
+| Scope caps/ledger | `scope-budget.md` |
+| Workflow/evidence deltas | `workflow-deltas.md` |
 
 Beyond this: `muse.connector_search` / `muse.skill_search`; if nothing
 fits, set up a maintained API/MCP via the custom-connector skill.

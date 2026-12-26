@@ -9,7 +9,7 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | Eclipsia, Elyra, Nia, Maren, Seraphine, Aevon, gods, corruption, sanctuary, crystal shards/forms, dual blades, sword, scythe, Dawnbrand, Cinder, Umbral, Eclipse, ultimate, Gate 1A, West map, Briarford, Aldenmere, placeholder/production art for this game | `eclipsia_game_dev` | SKILL.md fast route → routed detail file |
 | Combat feel, balance, TTK, boss, telegraph, weakness, skill numbers (Eclipsia) | `eclipsia_game_dev` | `design-specs.md`, `encounters-balance-merge.md` |
 | Story, lore, canon, character truth, who knows what | `eclipsia_game_dev` | `canon-guardrails.md` (wins), `story-world-reference.md` |
-| Writing craft, voice cards, quests, naming, narrative packet | `eclipsia_game_dev` | `lore-writing.md` (no dialogue drafting until Neonyne says) |
+| Writing craft, voice cards, quests, naming, narrative packet | `eclipsia_game_dev` | `lore-writing.md` (Chapter 1 dialogue authorised; later chapters no drafting until Neonyne says) |
 | Sprite, pixel art, cast consistency, silhouette, identity sheet | `eclipsia_game_dev` | `character-design-merge.md`, `pixel-design-deep-merge.md`, `model-pixel-merge.md` |
 | VFX, telegraph look, element identity, weather look | `eclipsia_game_dev` | `vfx-deep-merge.md` |
 | HUD, UI, menus, tutorial, accessibility, save/input systems | `eclipsia_game_dev` | `ui-systems-specs.md` |
@@ -21,6 +21,10 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | POI, point of interest, open world, streaming cells, chunk seam, dead time, route graph, settlement placement | `level_design` | `poi-placement-merge.md`, open-world section |
 | Tickets, roadmap, milestones, gates, scope budget, cut list, split between agents, parallel, coordinator, keep working, review, playtest method, release gate, find/merge/dedupe/optimize skills, continuous improvement | `game_making_workflow` | SKILL.md §0–§5; dispatch `agent-orchestration.md`; roadmap `planning-roadmap-merge.md` |
 | APK, Gradle, signing, keystore, Unity licence, IL2CPP, ARM64, install on POCO, updater/delta, packaging failed, demo ready | `unity_android_game_builds` | SKILL.md; Eclipsia budgets in `performance-and-packages.md` |
+| Skill architecture/routing/validation, refactor skills | `game_making_workflow` | `SKILLS_ARCHITECTURE.md`, `SKILL_ROUTING.md`, `skill-meta.md`, `validate_skills.py` |
+| Art team roles, review lifecycle | `game_making_workflow` | `art-team.md`, `review-lifecycle.md`, `templates/roles.md` |
+| Pixel/rig spec, scope budget (Eclipsia) | `eclipsia_game_dev` | `pixel-rig-spec.md`, `scope-budget.md` |
+| Open-world streaming/gaps detail | `level_design` | `open-world-streaming.md`, `open-world-gaps.md` |
 | Genshin / Silver Palace news | none of these | web search; label leaks unconfirmed |
 | Other game, no Eclipsia content | `game_making_workflow` / `level_design` / `unity_android_game_builds` as fits | never `eclipsia_game_dev` |
 
