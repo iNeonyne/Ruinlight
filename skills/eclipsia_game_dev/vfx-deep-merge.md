@@ -4,7 +4,7 @@
 
 Own wording, gaps only beyond `design-specs.md` VFX section and
 `batch1-tech-merge.md` (timing/layers/shader contract). Sources/licences
-in `THIRD_PARTY.md`. Built-in RP, 48 PPU, 120 FPS render / 60 Hz sim.
+in `THIRD_PARTY.md`. Built-in RP, 256 PPU for new world-space sprite art, 120 FPS render / 60 Hz sim.
 No building, no canon change. Colour language already fixed in
 design-specs is not repeated; this file adds identity, production and
 budget discipline per effect family.
@@ -37,7 +37,7 @@ flashing effects. An effect not in the registry does not ship.
 
 ## Pixel flipbook production
 
-- Author at final pixel size on the 48 PPU grid; one canvas/pivot per
+- Author new world-space VFX sprites at 256 PPU; UI overlays use independent screen-space rules. One canvas/pivot per
   effect family, foot/ground pivot for ground effects, contact pivot
   for hit effects. Frames in reading order, power-of-two atlas,
   2–4 px gutter, point filtering, no compression, integer scale only.
