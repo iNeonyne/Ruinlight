@@ -32,6 +32,7 @@ using Eclipsia.Core;
 using Eclipsia.Core.Combat;
 using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
+using Eclipsia.Data;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Sanctuary;
@@ -127,10 +128,12 @@ namespace Eclipsia.Gameplay
             {
                 bool fromBackup =
                     newest.Status == SaveLoadStatus.LoadedFromBackup;
+                SaveData data = newest.Data.Clone();
+                ReconcileRemnantFlag(data);
                 return new GameSaveSession(store,
                     fromBackup ? SaveSessionState.LoadedFromBackup
                                : SaveSessionState.Loaded,
-                    newest.Detail, newest.Data.Clone());
+                    newest.Detail, data);
             }
 
             if (autosave.Status == SaveLoadStatus.NoValidSave
@@ -211,9 +214,34 @@ namespace Eclipsia.Gameplay
                 if (loop.Level > Data.PlayerLevel) Data.PlayerLevel = loop.Level;
                 UnionInto(Data.UnlockedSkillIds, UnlockedSkillSaveIds(loop));
             }
-            UnionInto(Data.StoryFlags, liveStoryFlags);
-            if (bossCleared) UnionInto(Data.ClearedEncounterIds,
-                new[] { Gate1ABossClearedId });
+            // remnant_broken is granted on boss DEFEAT only, never on
+            // clearing-zone entry (the West graph's GrantsFlag is a
+            // reachability annotation, not a runtime grant). Filter it
+            // out of live flags until the clear is a fact, so entering
+            // the arena, dying there, or a legacy entry-granted flag
+            // can never open the Aldenmere checkpoint gate early. A
+            // previously cleared remnant stays cleared even if a later
+            // capture passes bossCleared=false.
+            bool remnantBroken = bossCleared || IsBossCleared;
+            if (liveStoryFlags != null)
+            {
+                var filtered = new List<string>();
+                foreach (string flag in liveStoryFlags)
+                    if (flag != WestMapLevel.RemnantBrokenFlag)
+                        filtered.Add(flag);
+                UnionInto(Data.StoryFlags, filtered);
+            }
+            if (remnantBroken)
+            {
+                UnionInto(Data.ClearedEncounterIds,
+                    new[] { Gate1ABossClearedId });
+                UnionInto(Data.StoryFlags,
+                    new[] { WestMapLevel.RemnantBrokenFlag });
+            }
+            else
+            {
+                Data.StoryFlags.Remove(WestMapLevel.RemnantBrokenFlag);
+            }
             if (sessionPlaytimeSeconds > _playtimeCapturedSeconds)
             {
                 Data.PlaytimeSeconds +=
@@ -353,6 +381,30 @@ namespace Eclipsia.Gameplay
                 case "hard": preset = DifficultyPreset.Hard; return true;
                 case "custom": preset = DifficultyPreset.Custom; return true;
                 default: preset = DifficultyPreset.Standard; return false;
+            }
+        }
+
+        /// <summary>
+        /// remnant_broken &lt;=&gt; remnant cleared, in both directions:
+        /// a cleared remnant always carries the flag (legacy saves
+        /// written before the flag existed), and the flag without a
+        /// clear is stripped (legacy entry-grant bug / hand-edited
+        /// save) so the checkpoint gate never opens pre-boss.
+        /// </summary>
+        private static void ReconcileRemnantFlag(SaveData data)
+        {
+            if (data == null) return;
+            if (data.ClearedEncounterIds.Contains(Gate1ABossClearedId))
+            {
+                if (!data.StoryFlags.Contains(WestMapLevel.RemnantBrokenFlag))
+                {
+                    data.StoryFlags.Add(WestMapLevel.RemnantBrokenFlag);
+                    data.StoryFlags.Sort(StringComparer.Ordinal);
+                }
+            }
+            else
+            {
+                data.StoryFlags.Remove(WestMapLevel.RemnantBrokenFlag);
             }
         }
 

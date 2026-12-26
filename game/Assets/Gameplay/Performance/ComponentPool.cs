@@ -9,11 +9,10 @@
 // collectionCheck on in editor/dev builds so double-release throws
 // in testing instead of corrupting the pool silently.
 //
-// Integrator wiring (deliberately not done here — bootstrap, HUD/
-// combat and prop-rendering files belong to parallel tickets):
-// create pools under a persistent pool host at region load, call
-// Prewarm(budget) behind the loading/sanctuary boundary, Get/Release
-// instead of new GameObject/Destroy, ShedIdle() on low memory.
+// Wired (performance ticket): bootstrap creates the pool host and
+// prewarms at the load boundary; the cell builder/loader Get/Release
+// instead of new GameObject/Destroy; ShedIdle() on low memory.
+// Combat/HUD spawns (damage numbers, telegraphs) are still to come.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

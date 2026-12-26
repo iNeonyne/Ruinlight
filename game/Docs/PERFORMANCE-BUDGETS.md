@@ -1,7 +1,8 @@
 # Eclipsia performance budgets — open world, pooling, streaming safeguards
 
-Status: **budgets + audit + pooling infrastructure. Placeholder greybox,
-not production, not a POCO result.** No FPS/thermal number in this
+Status: **budgets + audit + pooling infrastructure, now wired into
+bootstrap/streaming loader (performance-wiring ticket 2026-12-26).
+Placeholder greybox, not production, not a POCO result.** No FPS/thermal number in this
 document is measured on device; every budget is a target to prove in
 the thermal soak (below). POCO X6 Pro 5G target: **120 FPS render +
 60 Hz sim**, quality ladder by panel divisor **120 → 60 → 40** (never
@@ -13,8 +14,8 @@ Code mirror: `Assets/Gameplay/Performance/PerformanceBudgets.cs`
 (same numbers, headless-tested — edit both together).
 
 World facts this is priced against (`Docs/WEST-MAP.md`): West map
-128×128 u, 16 streaming cells of 32 u, 294 greybox props (293 parsed
-by script + 1 authored elsewhere), residency logic proven headless,
+128×128 u, 16 streaming cells of 32 u, 313 greybox props (parsed by
+`Tools/validate_west_map.py`), residency logic proven headless,
 cell visuals activate/deactivate today; Addressables loader is a
 separate ticket.
 
@@ -53,40 +54,53 @@ manager can issue several Load commands in one tick; `Unload`/
 `CancelLoad` `Destroy(root)` the whole subtree, so border re-entry
 rebuilds ~1100 nodes from scratch. Activation budget (2 cells/tick)
 bounds `SetActive`, not build. Unmeasured spike; the loader header
-already flags it. **Safeguards landed here:** `CellBuildScheduler`
-(128 nodes/frame slice, nearest-first, epoch-cancel, dedupe) +
-`ComponentPool`/`PooledSpriteNode`/`PooledMeshNode` (release instead
-of Destroy). Wiring them into the loader/builder is the integrator
-step below — those files belong to parallel tickets.
+already flags it. **Fixed (wiring ticket):** `WestCellLoader` now plans each cell via
+`GreyboxLevelBuilder.BeginCellVisuals` (weighted steps: 1 unit ~=
+1 renderer node or ~8 ground-tile merge iterations; typical cell
+233–331 units, worst observed 527) and drives it through
+`CellBuildScheduler` at 128 work units per 60 Hz Pump tick, in the
+manager's nearest-first Load order. DataReady reports only when the
+build is complete AND simulated latency elapsed, so a partial cell
+never activates; cancel/unload returns pooled prop/shadow/diamond/
+cliff nodes to `PerformancePoolHost` (prewarmed 160+160 at bootstrap
+load boundary, play mode only — editor bake never pools) instead of
+Destroy-ing every node. Editor capture: 9 ring cells built in
+2–5 slices each, most 4–9 ms total build CPU in editor after sprite
+lookup caching (first cell / terrace cell higher: first-use sheet/
+shader/JIT; editor numbers, not POCO). Active renderers in capture
+**1,117 (23 merged ground chunks) vs 2,000 budget**; screenshot
+byte-identical before/after the sprite-cache change.
 
 ### 3. Per-tick allocations in streaming residency (60 Hz)
 
-`StreamingManager.Tick` allocates a `HashSet` (ComputeDesired) + 4
-`List`s + sort delegates **every tick**, `BumpEpoch` 2 lists;
-`StreamingDirector.TickOnce` iterates the returned list;
-`WestCellLoader` `RemoveAll(delegate…)` per Cancel/Unload. Small
-objects, but 60 Hz forever = GC pressure against the 0 B/frame
-budget. **Interface needed from streaming owner:**
-`TickInto(float now, Vec2 pos, Vec2 vel, List<StreamingCommand> buffer)`
-with reused desired/toLoad/toActivate/resident buffers and cached
-comparers; same for `ComputeDesiredInto(HashSet<CellCoord>)`.
-Not edited here (streaming files are parallel-owned).
+**Fixed (wiring ticket):** `StreamingManager.TickInto` /
+`BumpEpochInto` / `ComputeDesiredInto` with reused desired/toLoad/
+toActivate/resident/cancelled buffers and delegate-free insertion
+sorts (identical command order, proven over a 600-tick walk against
+`Tick`); `StreamingDirector` reuses one command buffer and caps its
+accumulator at 0.25 s; `WestCellLoader`/`FakeCellLoader` pending
+sweeps are manual loops. Resident/active counts are O(1) counters.
+Measured (Mono harness, stationary ring): **0 B allocated over
+6,000 steady-state ticks**, ~4.7 µs/tick. Allocating `Tick`/
+`BumpEpoch`/`ComputeDesired` wrappers remain for tests/simulation.
 
 ### 4. Global linear scans per tick (no spatial partition)
 
-Collision/height/LOS stay global across seams (correct for seam
-safety) but scan everything: `CollisionWorld.Move` ×2 axes over
-**275 blocking props** per Elyra tick (plus 2 slide retries on
-terrace edges); `LineOfSightWorld.Query` over **127 occluders** per
-enemy perception/strike; `ElyraController.UpdateZoneAndFlags` scans
-all ~294 props for the shrine **every tick until resonance**;
-`ZoneAt`/`HeightAt`/`BandAt` scan zones/terraces/stairs per call
-(ApplyRender also calls HeightAt per rendered frame). Each scan is
-cheap and allocation-free; the sum at 6 enemies + boss is the risk,
-and it grows with every region. **Interface needed:** spatial hash/
-cell-bucket broadphase behind the same `Move`/`Query`/`ZoneAt`
-signatures, or cache the shrine prop at init (one-line integrator
-fix). Not edited here (combat/bootstrap parallel-owned).
+**Fixed (wiring ticket):** `RectBroadphase` (8 u spatial hash,
+large-rect side list, stamp dedupe, caller-reused candidate list)
+behind the same `CollisionWorld.Move/IsFree`,
+`LineOfSightWorld.Query` and `HeightField.HeightAt/IsOnStair`
+signatures; sets stay global across seams, exact narrowphase rules
+unchanged (graze/heights/endpoint exemption/escape-if-inside,
+nearest-hit and first-stair ties break on insertion index).
+`Find(id)` is a dictionary lookup. Shrine prop cached at
+`ElyraController.Initialise`; sanctuary POIs+ radii cached at
+bootstrap Awake; height sampled once per movement tick.
+Equivalence vs brute force proven in `PerformanceSelfTests` over
+the West sets. Measured (20,000 random samples, Mono): blockers
+**295 -> avg 1.98 candidates** (max 22), occluders **147 -> avg
+2.07** (max 20), height avg 0.09. `ZoneAt` still scans 13 zones
+per tick (cheap, Data-owned; revisit if zones grow).
 
 ### 5. Fake shadows + parallax overdraw; no shadow maps (good)
 
@@ -119,15 +133,15 @@ pivot sets).
 
 ### 7. Leaks / unbounded caches in the builder
 
-`CliffFace` creates a **new Mesh per face, never destroyed** —
-Destroy(root) on cell unload frees GameObjects, not Mesh assets, so
-every cell rebuild leaks cliff/riser meshes. `DiamondMeshes` static
-cache is unbounded (key includes colour) and never cleared;
-`UnitSprite`/`DiamondSprite` textures are static for process life
-(intended, but unnamed owner). **Rule:** every runtime
-`Mesh/Material/Texture2D` gets a named owner + Destroy on teardown;
-cliff faces should join the diamond cache or be pooled with owner-
-destroy. Builder file is parallel-owned; flagged, not edited.
+**Fixed (wiring ticket):** cliff/riser meshes are shared from a
+bounded cache (512, exact geometry+colour key; authored faces hit
+on every rebuild), diamond cache bounded at 512 likewise; overflow
+meshes are job-tracked and destroyed on cell return/unload with an
+owner-component backstop. Ground-merger group key is a struct (was
+a string allocation per tile) with a last-group cache; tile/prop
+sprite lookups are cached by visual key. `UnitSprite`/
+`DiamondSprite` textures remain process-life statics (intended,
+single owner: GreyboxLevelBuilder).
 
 ### 8. Per-frame presentation costs (bootstrap/HUD, parallel-owned)
 
@@ -140,10 +154,19 @@ OnGUI** (layout+repaint events, no batching) — CF-2 ticket owns the
 replacement; budget below assumes it lands. `StreamingDirector`
 accumulator is **uncapped**: a long hitch runs many residency ticks
 in one frame (Elyra/bootstrap cap at 0.25 s; director should too).
-`Application.targetFrameRate = 120` is set, but there is **no
-dynamic resolution, no quality ladder, no Optimized Frame Pacing
-check** in code/settings yet — `QualityLadder` (here) is the
-decision logic; applying it is integrator wiring.
+**Partly fixed (wiring ticket):** bootstrap now owns
+`PerformancePoolHost` + `FrameTimingCapture` + `FrameStats` +
+`QualityLadder`: panel Hz detected, FPS cap from the divisor
+ladder, render scale via `ScalableBufferManager` +
+`Camera.allowDynamicResolution`, dialogue caps at 60 FPS and
+restores the ladder cap, markers wrap sim/enemy/HUD/streaming/
+cell-build sections. Ladder auto-steps **only on mobile** from
+FrameTimingManager CPU main-thread work time (never the vsync
+interval, never in editor). Shadow/post steps are honest no-ops
+today (blob shadows, no post); cosmetic particle cap is recorded
+for admission when particles land. Still open: IMGUI HUD
+replacement (CF-2), release `Debug.Log` stripping, Optimized Frame
+Pacing verification on device.
 
 ### 9. What is already right (keep)
 
@@ -316,31 +339,37 @@ load/sanctuary.
   excluded from pure phase (minimal edit; parallel tickets also
   edit this file — integrator merges).
 
-## Integrator wiring deliberately left (parallel-owned files)
+## Wiring landed (performance ticket 2026-12-26) + remainder
 
-1. **Bootstrap:** add `PerformancePoolHost` + `FrameTimingCapture`
-   to the persistent scene, `PrewarmAll()` behind load/sanctuary,
-   apply `QualityLadder` steps (render scale, caps, FPS cap),
-   wrap sim/enemy/HUD sections in `PerfMarkers`, strip event
-   `Debug.Log` concatenation in release, cache shrine prop.
-2. **Streaming loader (Addressables ticket):** route cell build
-   through `CellBuildScheduler.RunSlice(128, …)` per frame; obtain/
-   return prop/shadow nodes via pools instead of `new`/`Destroy(root)`;
-   cap resident built cells ≤13 or re-justify; `TickInto` buffer
-   reuse in `StreamingManager`; cap `StreamingDirector` accumulator.
-3. **Prop rendering:** ground merge done (above); remaining:
-   cliff-face mesh ownership/cache, bounded `DiamondMeshes`,
-   fake-shadow merge at production art.
-4. **PlaceholderArt:** import preset (Sprite type, Point, mips off,
+Landed: bootstrap pool host/prewarm + frame timing/stats + ladder
+apply + markers + dialogue 60 FPS cap; sliced pooled cell build in
+`WestCellLoader`; alloc-free streaming tick; spatial broadphase for
+collision/LOS/height; cliff/diamond mesh cache bounds; shrine +
+sanctuary caching. Proof: self-tests 20/20 suites, EditMode 27/27,
+validators 65/65, Unity capture 1,117 active renderers, identical
+screenshot hash across the sprite-cache change. No APK/publish.
+
+Still left (other tickets):
+1. **PlaceholderArt:** import preset (Sprite type, Point, mips off,
    uncompressed pixel sheets), leave `Resources/` with placeholders.
-5. **Combat/HUD (CF-2):** damage numbers/telegraph/VFX spawns via
+2. **Combat/HUD (CF-2):** damage numbers/telegraph/VFX spawns via
    pools at the prewarm counts above; IMGUI HUD replacement;
-   particle admission via `PerformanceBudgets.AdmitParticles`.
+   particle admission via `PerformanceBudgets.AdmitParticles`;
+   strip event `Debug.Log` concatenation in release.
+3. **Production art:** fake-shadow merge into prop sprite/mesh;
+   mist coverage cap as first cosmetic ladder cut.
+4. **Device:** POCO soak verdict (below) incl. whether 128 work
+   units/tick fits the 0.5 ms slice budget on IL2CPP, ladder
+   behaviour, Optimized Frame Pacing, draw calls/overdraw.
 
 ## Unproven remainder
 
-POCO FPS/thermal, cell build/activate ms, draw calls/batching,
-GPU/overdraw, texture memory and ladder behaviour on device are all
-**unproven until the POCO soak**. Headless proof covers budget
-arithmetic, ladder logic, scheduler pacing, frame-stat maths and
-the pool reset contract (fake) + compile of the Unity pools.
+POCO FPS/thermal, cell build/activate ms on device, draw calls/
+batching, GPU/overdraw, texture memory and ladder behaviour on
+device are all **unproven until the POCO soak**. Headless/editor
+proof covers budget arithmetic, ladder logic, scheduler pacing +
+grants, frame-stat maths, pool reset contract (fake + EditMode
+real GameObjects), broadphase equivalence + candidate counts,
+streaming alloc-free ticks, sliced cell build completing in
+capture, and active renderer count. Editor build-CPU timings are
+relative evidence only.

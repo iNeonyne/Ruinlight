@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Streaming;
+using Eclipsia.Gameplay.Performance;
 using UnityEngine;
 
 namespace Eclipsia.Gameplay.Streaming
@@ -11,7 +12,7 @@ namespace Eclipsia.Gameplay.Streaming
     /// executes its commands through an ICellLoader. Owns no residency
     /// rules itself — every decision lives in Core and is headless-tested.
     ///
-    /// Not wired into any scene yet (ticket C is the logic proof). To use
+    /// Wired into GreyboxBootstrap (persistent base scene). To use
     /// in a greybox scene: add to the persistent base scene, set
     /// GroundPositionProvider to Elyra's ground-plane Vec2 (her transform
     /// is render space, NOT ground space — reading it as X/Z would stream
@@ -46,6 +47,10 @@ namespace Eclipsia.Gameplay.Streaming
         private bool _hasLastPos;
         private CellCoord _teleportPin;
         private bool _hasTeleportPin;
+        // Reused command buffer: 60 Hz residency allocates 0 B in
+        // steady state (StreamingManager.TickInto/BumpEpochInto).
+        private readonly List<StreamingCommand> _commands =
+            new List<StreamingCommand>();
 
         public StreamingManager Manager { get { return _manager; } }
         public WorldDeltaStore Deltas { get { return _deltas; } }
@@ -85,8 +90,9 @@ namespace Eclipsia.Gameplay.Streaming
             if (loader == null) return;
             _loader = loader;
             if (_manager == null) return; // pre-Awake: Awake keeps this loader
-            foreach (StreamingCommand cmd in _manager.BumpEpoch())
-                _loader.Execute(cmd, _manager);
+            _manager.BumpEpochInto(_commands);
+            for (int i = 0; i < _commands.Count; i++)
+                _loader.Execute(_commands[i], _manager);
         }
 
         /// <summary>Configure the loader before the first tick (the
@@ -103,8 +109,9 @@ namespace Eclipsia.Gameplay.Streaming
         /// before the player is committed there.</summary>
         public void PrepareTeleport(Vec2 destination)
         {
-            foreach (StreamingCommand cmd in _manager.BumpEpoch())
-                _loader.Execute(cmd, _manager);
+            _manager.BumpEpochInto(_commands);
+            for (int i = 0; i < _commands.Count; i++)
+                _loader.Execute(_commands[i], _manager);
             _teleportPin = CellCoord.FromWorld(destination, _manager.Config.CellSize);
             _hasTeleportPin = true;
             _manager.SetPinned(_teleportPin, true);
@@ -126,8 +133,10 @@ namespace Eclipsia.Gameplay.Streaming
             if (GroundPositionProvider == null && Player == null) return;
 
             // Fixed 60 Hz residency decisions, matching the combat sim;
-            // render rate never changes streaming behaviour.
-            _tickAccumulator += Time.deltaTime;
+            // render rate never changes streaming behaviour. Accumulator
+            // capped like the bootstrap sim (0.25 s): a long hitch must
+            // not run a burst of residency ticks in one frame.
+            _tickAccumulator += Mathf.Min(Time.deltaTime, 0.25f);
             while (_tickAccumulator >= ElyraMetrics.SimStep)
             {
                 _tickAccumulator -= ElyraMetrics.SimStep;
@@ -151,10 +160,13 @@ namespace Eclipsia.Gameplay.Streaming
             _lastPos = pos;
             _hasLastPos = true;
 
-            _loader.Pump(_simTime, _manager);
-            List<StreamingCommand> commands = _manager.Tick(_simTime, pos, velocity);
-            foreach (StreamingCommand cmd in commands)
-                _loader.Execute(cmd, _manager);
+            using (PerfMarkers.StreamingResidency.Auto())
+            {
+                _loader.Pump(_simTime, _manager);
+                _manager.TickInto(_simTime, pos, velocity, _commands);
+                for (int i = 0; i < _commands.Count; i++)
+                    _loader.Execute(_commands[i], _manager);
+            }
         }
     }
 }

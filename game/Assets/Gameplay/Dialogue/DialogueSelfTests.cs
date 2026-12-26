@@ -3,6 +3,7 @@
 // Chapter 1 trigger map). Real chapter1.json is walked by
 // Tools/validate_dialogue.py; empty list = pass.
 using System.Collections.Generic;
+using Eclipsia.Core;
 
 namespace Eclipsia.Gameplay.Dialogue
 {
@@ -17,6 +18,8 @@ namespace Eclipsia.Gameplay.Dialogue
             TriggerMap(f);
             WalkChoiceAndSeen(f);
             SkipAndQueue(f);
+            AlbaStagingGate(f);
+            ChainFromSceneFinished(f);
             return f;
         }
 
@@ -97,6 +100,122 @@ namespace Eclipsia.Gameplay.Dialogue
                 && s.Current.Text == "Later.");
             s.SkipScene();
             Check(f, "skip closes + seen", !s.IsOpen
+                && s.HasSeen("first_combat"));
+        }
+
+        // Alba gate: meal only after naming + remnant, close only
+        // after meal, seen-once, zone + radius respected. Seen flags
+        // are injected the way a restored save presents them.
+        private static void AlbaStagingGate(List<string> f)
+        {
+            var alba = new Vec2(44.75f, -27.25f); // marker_alba centre
+            var atAlba = new Vec2(44f, -27.25f);
+            var far = new Vec2(42f, -30f); // Briarford POI, out of range
+
+            var early = new DialogueSession(FixtureJson, null);
+            Check(f, "alba early visit fires nothing",
+                AlbaInteraction.NextTrigger(early, "briarford",
+                    atAlba, alba, false, false) == null);
+            Check(f, "alba early blocked on naming",
+                AlbaInteraction.BlockedReason(early, "briarford",
+                    atAlba, alba, false, false).Contains("naming"));
+            Check(f, "alba naming alone is not enough",
+                AlbaInteraction.NextTrigger(early, "briarford",
+                    atAlba, alba, true, false) == null);
+            Check(f, "alba blocked on remnant after naming",
+                AlbaInteraction.BlockedReason(early, "briarford",
+                    atAlba, alba, true, false).Contains("remnant"));
+            Check(f, "alba remnant alone is not enough",
+                AlbaInteraction.NextTrigger(early, "briarford",
+                    atAlba, alba, false, true) == null);
+            Check(f, "alba meal after naming + remnant (world proofs)",
+                AlbaInteraction.NextTrigger(early, "briarford",
+                    atAlba, alba, true, true)
+                    == AlbaInteraction.MealTrigger);
+            Check(f, "alba wrong zone fires nothing",
+                AlbaInteraction.NextTrigger(early, "banner_road",
+                    atAlba, alba, true, true) == null);
+            Check(f, "alba out of range fires nothing",
+                AlbaInteraction.NextTrigger(early, "briarford",
+                    far, alba, true, true) == null);
+            Check(f, "alba radius is the interact metric",
+                AlbaInteraction.InRange(atAlba, alba)
+                && !AlbaInteraction.InRange(far, alba)
+                && AlbaInteraction.Radius == ElyraMetrics.InteractRadius);
+
+            var seenBeats = new DialogueSession(FixtureJson, new[]
+            {
+                "dialogue_seen.name_accept",
+                "dialogue_seen.remnant_boss_outro",
+            });
+            Check(f, "alba meal after naming + outro seen flags",
+                AlbaInteraction.NextTrigger(seenBeats, "briarford",
+                    atAlba, alba, false, false)
+                    == AlbaInteraction.MealTrigger);
+            Check(f, "objective points to Alba after remnant",
+                AlbaInteraction.ObjectiveOverride(seenBeats, false)
+                    .Contains("Sister Alba"));
+            Check(f, "no objective override before remnant",
+                AlbaInteraction.ObjectiveOverride(early, false) == "");
+
+            var mealSeen = new DialogueSession(FixtureJson, new[]
+            {
+                "dialogue_seen.name_accept",
+                "dialogue_seen.remnant_boss_outro",
+                "dialogue_seen.first_meal",
+            });
+            Check(f, "alba close recovery after meal seen",
+                AlbaInteraction.NextTrigger(mealSeen, "briarford",
+                    atAlba, alba, false, false)
+                    == AlbaInteraction.CloseTrigger);
+            Check(f, "chain close only from meal finish",
+                AlbaInteraction.ShouldChainClose("first_meal",
+                    seenBeats)
+                && !AlbaInteraction.ShouldChainClose("first_meal",
+                    new DialogueSession(FixtureJson,
+                        new[] { "dialogue_seen.chapter1_close" }))
+                && !AlbaInteraction.ShouldChainClose(
+                    "chapter1_close", seenBeats));
+
+            var done = new DialogueSession(FixtureJson, new[]
+            {
+                "dialogue_seen.first_meal",
+                "dialogue_seen.chapter1_close",
+            });
+            Check(f, "alba seen-once: both seen fires nothing",
+                AlbaInteraction.NextTrigger(done, "briarford",
+                    atAlba, alba, true, true) == null);
+            Check(f, "objective after close",
+                AlbaInteraction.ObjectiveOverride(done, true)
+                    .Contains("Chapter 1 complete"));
+
+            var open = new DialogueSession(FixtureJson, null);
+            open.QueueTrigger("game_start");
+            Check(f, "alba never interrupts an open scene",
+                open.IsOpen && AlbaInteraction.NextTrigger(open,
+                    "briarford", atAlba, alba, true, true) == null);
+        }
+
+        // Bootstrap chains chapter1_close from the SceneFinished
+        // handler; the session must not clobber that scene when the
+        // outer FinishScene resumes (reentrancy regression test,
+        // wake -> first fight standing in for meal -> close).
+        private static void ChainFromSceneFinished(List<string> f)
+        {
+            var s = new DialogueSession(FixtureJson, null);
+            s.SceneFinished += finished =>
+            {
+                if (finished == "game_start")
+                    s.QueueTrigger("first_combat");
+            };
+            Check(f, "chain queue first", s.QueueTrigger("game_start"));
+            s.SkipScene(); // skip still chains, like meal -> close
+            Check(f, "chained scene survives handler queue",
+                s.IsOpen && s.ActiveTrigger == "first_combat"
+                && s.Current != null && s.Current.Text == "Later.");
+            s.SkipScene();
+            Check(f, "chained scene closes cleanly",
+                !s.IsOpen && s.HasSeen("game_start")
                 && s.HasSeen("first_combat"));
         }
 

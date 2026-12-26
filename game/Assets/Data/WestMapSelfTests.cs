@@ -105,8 +105,15 @@ namespace Eclipsia.Data
             if (sanctuary == null || sanctuary.GrantsFlag != Gate1ALevel.ResonanceFlag)
                 failures.Add("sanctuary no longer grants dawnbrand_resonance");
             ZoneDef clearing = FindZone(level, "clearing");
-            if (clearing == null || clearing.GrantsFlag != WestMapLevel.RemnantBrokenFlag)
-                failures.Add("clearing does not grant remnant_broken in WestMap");
+            // remnant_broken is granted on boss defeat only
+            // (GreyboxBootstrap/ElyraController.GrantRemnantBroken),
+            // never on zone entry: no zone may grant it.
+            if (clearing == null || clearing.GrantsFlag.Length != 0)
+                failures.Add("clearing grants a flag on entry in WestMap");
+            for (int i = 0; i < level.Zones.Count; i++)
+                if (level.Zones[i].GrantsFlag == WestMapLevel.RemnantBrokenFlag)
+                    failures.Add("zone grants remnant_broken on entry: " +
+                                 level.Zones[i].Id);
             if (FindProp(level, Gate1ALevel.ResonanceGateId) == null)
                 failures.Add("resonance gate prop missing");
             if (FindProp(level, "remnant_boss") == null)
@@ -119,6 +126,55 @@ namespace Eclipsia.Data
                 failures.Add("clearing->aldenmere_approach remnant_broken edge missing");
             if (HasEdge(level, "aldenmere_approach", "clearing", ""))
                 failures.Add("aldenmere_approach->clearing open edge must not exist (one-way drop)");
+
+            // Aldenmere vista precinct sealed pre-boss: checkpoint gate
+            // prop present and blocking (GrantRemnantBroken on boss
+            // defeat disables its blocker); physical sealing is BFS-proved by
+            // Tools/validate_west_map.py.
+            PropDef checkpoint = FindProp(level, WestMapLevel.AldenmereCheckpointGateId);
+            if (checkpoint == null || !checkpoint.Blocking)
+                failures.Add("Aldenmere checkpoint gate missing or non-blocking");
+            if (FindProp(level, "gate_aldenmere_vista") == null)
+                failures.Add("locked Aldenmere city gate prop missing");
+
+            // Banner-road shrine POI aligned to its prop: rest radius
+            // is 3u (GreyboxBootstrap SanctuaryDef), so touching the
+            // shrine's west face (foot centre 0.3u west of it) must
+            // already rest, and the POI/respawn point must sit just
+            // east of the prop, not inside it or 3.3u away on the road.
+            PropDef shrineProp = FindProp(level, "shrine_banner_road");
+            PoiDef shrinePoi = null;
+            for (int i = 0; i < level.Pois.Count; i++)
+                if (level.Pois[i].Id == "sanctuary_banner_road")
+                    shrinePoi = level.Pois[i];
+            if (shrineProp == null || shrinePoi == null)
+                failures.Add("banner road shrine prop/POI missing");
+            else
+            {
+                Vec2 westTouch = new Vec2(shrineProp.Footprint.X - 0.3f,
+                                          shrineProp.Footprint.Center.Y);
+                if ((shrinePoi.Position - westTouch).LengthSquared > 9f)
+                    failures.Add("banner shrine west-side touch outside " +
+                                 "3u rest radius of its POI");
+                if (shrineProp.Footprint.Contains(shrinePoi.Position))
+                    failures.Add("banner shrine POI inside shrine prop " +
+                                 "(respawn would land in the blocker)");
+            }
+
+            // Streaming-seam residency: no prop may span more than one
+            // 32u cell in either axis, or its centre-owner cell can sit
+            // >1 load ring from a cell it intersects and pop at a seam
+            // (boundary walls are authored per-cell for this reason).
+            int edgeSegments = 0;
+            for (int i = 0; i < level.Props.Count; i++)
+            {
+                PropDef p = level.Props[i];
+                if (p.Footprint.W > 32f || p.Footprint.H > 32f)
+                    failures.Add("prop spans >1 streaming cell: " + p.Id);
+                if (p.Id.StartsWith("west_edge_")) edgeSegments++;
+            }
+            if (edgeSegments != 16)
+                failures.Add("boundary wall segments != 16: " + edgeSegments);
 
             // Gate1A itself untouched by the WestMap mutation.
             LevelDef gate1a = Gate1ALevel.Build();

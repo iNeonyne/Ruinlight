@@ -36,14 +36,28 @@ namespace Eclipsia.Data
     ///     under the HeightField band rule, so the clearing stays enterable
     ///     only via the causeway stairs behind the resonance gate.
     ///     Graph edge clearing -> aldenmere_approach requires flag
-    ///     "remnant_broken" (granted by the clearing zone in WestMap only;
-    ///     Gate1A clearing still grants ""). TODO wiring (integrator):
-    ///     grant remnant_broken on boss defeat rather than zone entry,
-    ///     enforce no-climb/drop-only band changes in the controller
-    ///     (HeightField.BandAt alone does not stop movement today), and/or
-    ///     wire a blocking gate prop "gate_aldenmere_road" in the gap
-    ///     until the boss is cleared. Until then the graph documents the
-    ///     intent and Tools/validate_west_map.py proves the band rule.
+    ///     "remnant_broken", granted ONLY on boss defeat
+    ///     (GreyboxBootstrap boss-clear -> ElyraController.
+    ///     GrantRemnantBroken; GameSaveSession reconciles it with the
+    ///     cleared-remnant save state). No zone grants it: entering the
+    ///     clearing grants nothing (Gate1A and WestMap clearing both
+    ///     grant ""). The controller enforces no-climb/drop-only band
+    ///     changes (height rise without stairs slides along the edge);
+    ///     Tools/validate_west_map.py BFS-proves the same band rule.
+    ///  4. Aldenmere vista precinct is sealed pre-boss (route audit
+    ///     2026-12-26): the approach road stays explorable in Ch.1
+    ///     (approach only, Gate-Widow is Ch.2), but the vista itself —
+    ///     the post-boss drop's payoff — sits in a walled precinct whose
+    ///     only entry is the checkpoint gate "gate_aldenmere_checkpoint",
+    ///     keyed to remnant_broken. Without it the vista was reachable
+    ///     pre-boss via Veywatch/corruption and the locked city gate
+    ///     could simply be walked around to the spires behind it; the
+    ///     gate line now runs pylon-to-precinct-wall so the city side
+    ///     stays unreachable in Ch.1. Wired: GrantRemnantBroken (boss
+    ///     defeat / cleared-save restore) disables the checkpoint
+    ///     gate's movement blocker and the bootstrap disables its sight
+    ///     blocker, same pattern as the resonance gate; the validator
+    ///     BFS-proves sealed pre-boss / open post-boss.
     ///  3. Crater SW rim -> Millow road: rim segments replaced leaving a
     ///     corner breach flanked by rubble/banners.
     /// The Dawnbrand resonance gate remains the only way crater -> boss.
@@ -56,12 +70,15 @@ namespace Eclipsia.Data
     ///   Zone(level, "id", x, y, w, h, intensity, "beat", "grantsFlag")
     ///   Edge(level, "from", "to", "requiresFlag")
     ///   Poi(level, "id", "Name", "kind", x, y, "zoneId")
-    ///   RemoveProp(level, "id") / SetGrantsFlag(level, "zone", "flag")
+    ///   RemoveProp(level, "id")
     /// </summary>
     public static class WestMapLevel
     {
         public const string RegionId = "west";
         public const string RemnantBrokenFlag = "remnant_broken";
+        // Vista precinct checkpoint: blocker disabled on remnant_broken
+        // (boss defeat), same wiring pattern as Gate1ALevel.ResonanceGateId.
+        public const string AldenmereCheckpointGateId = "gate_aldenmere_checkpoint";
 
         public static LevelDef Build()
         {
@@ -75,7 +92,7 @@ namespace Eclipsia.Data
             RemoveProp(level, "clear_wall_n");
             RemoveProp(level, "crater_rim_s");
             RemoveProp(level, "crater_rim_w");
-            SetGrantsFlag(level, "clearing", "remnant_broken");
+            // No SetGrantsFlag: remnant_broken is boss-defeat only.
 
             // Reverse graph edges for the opening (physically two-way;
             // causeway return still passes the resonance gate).
@@ -138,7 +155,7 @@ namespace Eclipsia.Data
             Poi(level, "sanctuary_awakening", "First Sanctuary", "sanctuary", 16f, 12f, "sanctuary");
             Poi(level, "remnant_clearing", "Remnant Clearing", "boss", 0f, 27f, "clearing");
             Poi(level, "banner_road_east", "Banner Road East", "road", 34f, 13f, "banner_road");
-            Poi(level, "sanctuary_banner_road", "Banner Road Shrine", "sanctuary", 40f, -6f, "banner_road");
+            Poi(level, "sanctuary_banner_road", "Banner Road Shrine", "sanctuary", 38.15f, -6.2f, "banner_road"); // aligned to shrine prop east face: west-side touch (35.2,-6.2) is within the 3u rest radius; respawn just east of the prop
             Poi(level, "banner_road_south", "Banner Road South", "road", 42f, -16f, "banner_road");
             Poi(level, "briarford", "Briarford", "village", 42f, -30f, "briarford");
             Poi(level, "veywatch_road", "Veywatch Road", "road", 42f, 22f, "banner_road");
@@ -152,11 +169,29 @@ namespace Eclipsia.Data
             Poi(level, "aldenmere_road", "Aldenmere Road", "road", 0f, 44f, "aldenmere_approach");
             Poi(level, "aldenmere_gate_vista", "Aldenmere Gate Vista", "landmark", 16f, 50f, "aldenmere_approach");
 
-            // ---- Region edge: 4 long boundary walls/cliffs, no gaps ----
-            Prop(level, "west_edge_n", -64f, 63f, 128f, 1f, 0, true, true, 3.5f, "wall");
-            Prop(level, "west_edge_s", -64f, -64f, 128f, 1f, 0, true, true, 3.5f, "wall");
-            Prop(level, "west_edge_w", -64f, -63f, 1f, 126f, 0, true, true, 3.5f, "wall");
-            Prop(level, "west_edge_e", 63f, -63f, 1f, 126f, 0, true, true, 3.5f, "wall");
+            // ---- Region edge: boundary walls/cliffs, no gaps, authored
+            // as one segment per 32u streaming cell. A single 128u wall
+            // is owned by its centre cell (CellPartition centre rule), so
+            // at a map corner its owner sits >1 load ring away and the
+            // wall visual would pop out while still in camera view;
+            // per-cell segments keep every segment's owner within the
+            // load ring of any cell it intersects (validator-proved).
+            Prop(level, "west_edge_n_0", -64f, 63f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_n_1", -32f, 63f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_n_2", 0f, 63f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_n_3", 32f, 63f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_s_0", -64f, -64f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_s_1", -32f, -64f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_s_2", 0f, -64f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_s_3", 32f, -64f, 32f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_w_0", -64f, -63f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_w_1", -64f, -31.5f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_w_2", -64f, 0f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_w_3", -64f, 31.5f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_e_0", 63f, -63f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_e_1", 63f, -31.5f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_e_2", 63f, 0f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_e_3", 63f, 31.5f, 1f, 31.5f, 0, true, true, 3.5f, "wall");
 
             // ---- Exit 1: sanctuary east gap + stairs down to banner road
             Stair(level, "stairs_sanctuary_east", 22.6f, 11f, 4f, 4f, 1, 0, "x");
@@ -390,10 +425,21 @@ namespace Eclipsia.Data
             Prop(level, "banner_clear_road_a", -3f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_clear_road_b", 2.7f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_vista_road_a", 7f, 45.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "banner_vista_road_b", 10f, 50.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vista_road_b", 13f, 45.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "signpost_alden_vista", 12f, 47.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
             Prop(level, "column_alden_ruin_a", 5f, 52f, 0.9f, 0.9f, 0, true, true, 4.5f, "column");
-            Prop(level, "column_alden_ruin_b", 26f, 48f, 0.9f, 0.9f, 0, true, true, 5f, "column");
+            Prop(level, "column_alden_ruin_b", 24f, 50f, 0.9f, 0.9f, 0, true, true, 5f, "column");
+            // Vista precinct cordon (see header exit 4): marble walls
+            // x4..28 / y48..north edge, checkpoint gate is the only
+            // entry; city gate line runs pylon-to-wall so the locked
+            // gate cannot be walked around. Signpost stays outside.
+            Prop(level, "vista_wall_s_west", 4f, 48f, 10f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "vista_wall_s_east", 18f, 48f, 10f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "vista_wall_w", 4f, 48f, 0.6f, 15f, 0, true, true, 1.6f, "wall");
+            Prop(level, "vista_wall_e", 27.4f, 48f, 0.6f, 15f, 0, true, true, 1.6f, "wall");
+            Prop(level, "gate_aldenmere_checkpoint", 14f, 48f, 4f, 0.6f, 0, true, true, 2.6f, "gate");
+            Prop(level, "vista_gate_wall_west", 4.6f, 54f, 6.2f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "vista_gate_wall_east", 21.2f, 54f, 6.2f, 0.6f, 0, true, true, 1.6f, "wall");
             Prop(level, "gate_aldenmere_vista", 12f, 54f, 8f, 0.8f, 0, true, true, 3f, "gate");
             Prop(level, "column_vista_pylon_w", 10.8f, 53.5f, 1f, 1f, 0, true, true, 6f, "column");
             Prop(level, "column_vista_pylon_e", 20.2f, 53.5f, 1f, 1f, 0, true, true, 6f, "column");
@@ -479,10 +525,5 @@ namespace Eclipsia.Data
             level.Props.RemoveAll(p => p.Id == id);
         }
 
-        private static void SetGrantsFlag(LevelDef level, string zoneId, string flag)
-        {
-            for (int i = 0; i < level.Zones.Count; i++)
-                if (level.Zones[i].Id == zoneId) level.Zones[i].GrantsFlag = flag;
-        }
     }
 }

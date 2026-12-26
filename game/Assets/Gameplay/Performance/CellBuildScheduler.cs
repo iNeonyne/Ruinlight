@@ -5,9 +5,8 @@
 // cancelled by epoch, never built late. This scheduler owns only
 // the pacing arithmetic: the loader (Addressables ticket) supplies
 // jobs with node estimates and executes the slices it is granted.
-// It deliberately does not touch Assets/Gameplay/Streaming/* or
-// CellPartition.cs; the integrator wires it between the manager's
-// Load commands and the loader's build step.
+// Wired by WestCellLoader (performance ticket): Load enqueues,
+// Pump grants one slice per sim tick, Cancel/Unload cancels.
 using System.Collections.Generic;
 
 namespace Eclipsia.Gameplay.Performance
@@ -25,6 +24,18 @@ namespace Eclipsia.Gameplay.Performance
 
         public int NodesLeft { get { return NodesTotal - NodesDone; } }
         public bool Complete { get { return NodesDone >= NodesTotal; } }
+    }
+
+    /// <summary>Work granted to one job in one RunSlice: the loader
+    /// executes exactly this many work units for that cell (a single
+    /// indivisible step may overshoot; completion then cancels the
+    /// scheduler remainder).</summary>
+    public struct CellBuildGrant
+    {
+        public int CellX;
+        public int CellY;
+        public int Epoch;
+        public int Nodes;
     }
 
     public sealed class CellBuildScheduler
@@ -103,6 +114,17 @@ namespace Eclipsia.Gameplay.Performance
         /// </summary>
         public int RunSlice(int nodeBudget, List<CellBuildJob> completedOut)
         {
+            return RunSlice(nodeBudget, completedOut, null);
+        }
+
+        /// <summary>RunSlice with per-job grant reporting (grantsOut
+        /// cleared first, caller-owned/reused). The streaming loader
+        /// wiring needs to know how much work each cell may execute
+        /// this slice, not just the total.</summary>
+        public int RunSlice(int nodeBudget, List<CellBuildJob> completedOut,
+                            List<CellBuildGrant> grantsOut)
+        {
+            if (grantsOut != null) grantsOut.Clear();
             if (nodeBudget <= 0 || _queue.Count == 0) return 0;
             int granted = 0;
             while (granted < nodeBudget && _queue.Count > 0)
@@ -115,6 +137,14 @@ namespace Eclipsia.Gameplay.Performance
                 if (take > nodeBudget - granted) take = nodeBudget - granted;
                 job.NodesDone += take;
                 granted += take;
+                if (grantsOut != null)
+                    grantsOut.Add(new CellBuildGrant
+                    {
+                        CellX = job.CellX,
+                        CellY = job.CellY,
+                        Epoch = job.Epoch,
+                        Nodes = take,
+                    });
                 if (job.Complete)
                 {
                     _queue.RemoveAt(best);

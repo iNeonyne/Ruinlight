@@ -21,12 +21,40 @@
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## STATE digest (2026-12-26 — Framework V2 + CF-2/West placeholder/Addressables-proof/perf-budgets integration; neither 1A-Greybox nor 1A-Production passed)
+## STATE digest (2026-12-26 — Framework V2 + Chapter 1 parallel-ticket integration (gameplay/West/dialogue/performance); neither 1A-Greybox nor 1A-Production passed)
 
 Cold-start orientation; this digest supersedes the snapshot below where
 they conflict (snapshot retained as pre-Framework-V2 history). Live
 detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 
+- **Chapter 1 parallel-ticket integration 2026-12-26 (integrator proof at
+  merge freeze: compile 8/8 assemblies, self-tests 20/20 suites,
+  validators 65/65, `validate_west_map` ALL PASS (313 props),
+  `validate_dialogue` 14/14, EditMode 27/27, real Unity screenshot
+  capture world visible with 1,117 active renderers vs 2,000 budget —
+  placeholder greybox editor capture, not a device result):**
+  - *Gameplay:* `remnant_broken` granted only on boss defeat
+    (GameSaveSession / `ElyraController.GrantRemnantBroken` /
+    GreyboxBootstrap; clearing entry grants nothing, asserted in
+    WestMapSelfTests + `validate_west_map`), boss arena-corner reset,
+    objective-stick fix, teleport zone sync, sanctuary
+    radius/no-aggro/autosave at any sanctuary.
+  - *West:* Aldenmere vista precinct sealed pre-boss via
+    `gate_aldenmere_checkpoint` keyed to `remnant_broken` (blocker
+    disabled on boss defeat), boundary walls as per-cell segments,
+    313 props, banner-road shrine POI aligned to its prop
+    (38.15,-6.2; west-side touch within the 3u rest radius). Baked
+    Addressables proof-subset cell scenes regenerated with merged
+    ground; Addressables content bundle not rebuilt.
+  - *Dialogue:* Alba interaction wired, `first_meal` +
+    `chapter1_close` fire (all 9 triggers), staging gate, chain fix,
+    Briarford autosave boundary, objective updates.
+  - *Performance:* sliced/pooled cell builds, cliff cache, zero-alloc
+    streaming tick, `RectBroadphase` (collision ~295→~2 candidates),
+    quality-ladder wiring, 1,117 renderers vs 2,000 budget.
+  Unproven: POCO FPS/thermal/feel and device playtest. **Gate 1A
+  (1A-Greybox and 1A-Production) not passed**; no publish, no APK.
+  Elyra A3 production art is separate-agent WIP, not in this sync.
 - **Current position: Framework V2 greybox + mechanics code landed
   and integrator-proven headless (2026-12-26).** Fresh Unity
   6000.3.31f1 project at `~/workspace/Eclipsia` (repo copy: `game/` in
@@ -93,7 +121,7 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   1A-Production proof.
 - **Bigger West map greybox started (Neonyne, 2026-12-26):** 128x128u
   West region around the Gate 1A opening (`Assets/Data/WestMapLevel.cs`:
-  13 zones, 17 POIs, 294 placeholder props; banner road, Briarford,
+  13 zones, 17 POIs, 313 placeholder props (count updated at Chapter 1 integration); banner road, Briarford,
   Millow, Veywatch Post, Aldenmere approach/gate vista (Gate-Widow stays
   Ch.2), graves + corruption-front secrets; second sanctuary Banner Road
   Shrine rest-wired). Streaming cells integrated: 16 cells of 32u

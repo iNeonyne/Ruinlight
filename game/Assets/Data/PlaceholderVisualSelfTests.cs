@@ -65,7 +65,7 @@ namespace Eclipsia.Data
             ExpectProp(failures, gate, Gate1ALevel.ResonanceGateId,
                 "prop_gate_marble");
             ExpectProp(failures, west, "briar_fence_n_w", "prop_fence_wood");
-            ExpectProp(failures, west, "west_edge_n", "prop_wall_marble");
+            ExpectProp(failures, west, "west_edge_n_0", "prop_wall_marble");
             ExpectProp(failures, west, "rubble_briar_stall_a",
                 "prop_stall_market");
             ExpectProp(failures, west, "marker_alba", "prop_marker_villager");

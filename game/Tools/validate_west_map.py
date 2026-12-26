@@ -3,7 +3,7 @@
 
 Parses the one-line authoring calls in Assets/Data/Gate1ALevel.cs +
 Assets/Data/WestMapLevel.cs (Prop/Terrace/Stair/Zone/Edge/Poi, plus
-WestMap's RemoveProp/SetGrantsFlag mutations of the Gate 1A opening),
+WestMap's RemoveProp mutations of the Gate 1A opening),
 then BFS-proves walkability on a 1u grid with blocking props and the
 HeightField band rule simplified to cells:
 
@@ -18,15 +18,24 @@ HeightField band rule simplified to cells:
 That band rule is what keeps the clearing enterable only via the
 causeway stairs behind the Dawnbrand resonance gate even though its
 north retaining wall now has a drop exit to the Aldenmere road, and the
-crater SW breach + banner road open the rest of the West. NOTE: the
-runtime controller does not enforce no-climb yet (BandAt only samples);
-integrator TODO is recorded in WestMapLevel.cs header.
+crater SW breach + banner road open the rest of the West. The runtime
+controller enforces the same no-climb rule (height rise without stairs
+slides along the edge). remnant_broken is granted on boss defeat only
+(GreyboxBootstrap/ElyraController.GrantRemnantBroken), never on zone
+entry; this validator asserts no zone grants it.
 
 Checks: bounds/ids/kinds, POI count + zone containment, flag-ordered
-zone graph, spawn->sanctuary, sanctuary->Briarford, crater->Millow,
-clearing->Aldenmere approach via the north drop, spawn->every POI
-(gate open), and resonance gate sealing crater->clearing (gate closed)
-with a path once open. Exit 0 = PASS.
+zone graph, Ch.1 route legs with travel budgets (crater->sanctuary->
+causeway->boss, sanctuary->Briarford/Millow/Veywatch), POI cadence
+(BFS nearest-POI leg per POI) and dead-time coverage, one-way drop
+correctness (clearing->Aldenmere road, no ascent back, return loop to
+sanctuary so the drop cannot soft-lock), Aldenmere vista precinct
+sealed pre-boss (checkpoint gate keyed to remnant_broken) and open
+post-boss with the locked city gate never bypassable, resonance gate
+sealing crater->clearing, and streaming-seam residency (every
+prop/terrace/stair owner cell within the radius-1 load ring of every
+cell it intersects, so no border visual pops at a seam).
+BFS states are (resonance gate open, remnant broken). Exit 0 = PASS.
 """
 import math
 import re
@@ -117,7 +126,7 @@ spawn = (float(re.search(r"SpawnX = ([-\d.]+)f", gate_src).group(1)),
 
 gate_clearing_grants = next(z["grants"] for z in zones if z["id"] == "clearing")
 check(gate_clearing_grants == "",
-      "Gate1A clearing grants '' before WestMap mutation")
+      "Gate1A clearing grants '' (remnant_broken is boss-defeat only)")
 
 # Apply WestMap mutations, then its authored additions.
 removed = re.findall(r'(?m)^\s+RemoveProp\(level,\s*"([^"]+)"\)', west_src)
@@ -144,10 +153,14 @@ prop_ids = [p["id"] for p in props]
 check(len(set(prop_ids)) == len(prop_ids), f"prop ids unique ({len(props)} props)")
 check(not (set(removed) & set(prop_ids)), "removed opening walls absent")
 for needed in ("gate_resonance", "remnant_boss", "shrine", "shrine_banner_road",
-               "gate_aldenmere_vista", "marker_alba", "marker_tomas", "marker_vey"):
+               "gate_aldenmere_vista", "gate_aldenmere_checkpoint",
+               "marker_alba", "marker_tomas", "marker_vey"):
     check(needed in prop_ids, f"prop present: {needed}")
 check("gate_aldenmere_road" not in prop_ids,
-      "no unwired gate_aldenmere_road prop (graph flag documents intent)")
+      "no unwired gate_aldenmere_road prop (checkpoint gate is the wired one)")
+edge_segments = [i for i in prop_ids if i.startswith("west_edge_")]
+check(len(edge_segments) == 16,
+      f"boundary walls authored per streaming cell: {len(edge_segments)} segments")
 
 PROP_KINDS = {"wall", "column", "shrine", "banner", "pool", "rubble",
               "crystal", "marker", "boss", "gate",
@@ -159,6 +172,30 @@ outside = [p["id"] for p in props
            or p["x"] + p["w"] > 64 or p["y"] + p["h"] > 64]
 check(not outside, f"all props inside 128x128 bounds: outside={outside}")
 
+# Streaming-seam residency (logic): CellPartition owns each item by its
+# footprint-centre cell and keeps it whole; the load ring is radius 1
+# (StreamingConfig). An item intersecting a cell whose owner is >1 ring
+# away would pop out while in camera view at that seam (the old single
+# 128u boundary walls did exactly this at map corners).
+def seam_violations(items):
+    bad = []
+    for it in items:
+        owner = (math.floor((it["x"] + it["w"] / 2) / 32),
+                 math.floor((it["y"] + it["h"] / 2) / 32))
+        for cx in range(math.floor(it["x"] / 32),
+                        math.floor((it["x"] + it["w"] - 1e-6) / 32) + 1):
+            for cy in range(math.floor(it["y"] / 32),
+                            math.floor((it["y"] + it["h"] - 1e-6) / 32) + 1):
+                if max(abs(cx - owner[0]), abs(cy - owner[1])) > 1:
+                    bad.append(it["id"])
+    return sorted(set(bad))
+
+for label, items in (("props", props), ("terraces", terraces),
+                     ("stairs", stairs)):
+    bad = seam_violations(items)
+    check(not bad, f"seam residency: every {label[:-1]} owner cell within "
+                   f"load ring 1 of all cells it intersects: bad={bad}")
+
 zone_by_id = {z["id"]: z for z in zones}
 check(len(zone_by_id) == len(zones), f"zone ids unique ({len(zones)} zones)")
 expected_zones = {"crater", "approach", "sanctuary", "causeway", "clearing",
@@ -169,8 +206,10 @@ check(set(zone_by_id) == expected_zones,
       f"zone set: {sorted(zone_by_id)}")
 check(zone_by_id["sanctuary"]["grants"] == "dawnbrand_resonance",
       "sanctuary grants dawnbrand_resonance (Ch.1 intact)")
-check(zone_by_id["clearing"]["grants"] == "remnant_broken",
-      "clearing grants remnant_broken in WestMap only")
+check(zone_by_id["clearing"]["grants"] == "",
+      "clearing grants nothing on entry in WestMap (boss-defeat grant)")
+check(not any(z["grants"] == "remnant_broken" for z in zones),
+      "no zone grants remnant_broken on entry")
 check(("clearing", "aldenmere_approach", "remnant_broken") in edges,
       "edge clearing->aldenmere_approach requires remnant_broken")
 check(not any(f == "aldenmere_approach" and t == "clearing"
@@ -205,6 +244,17 @@ check(counts["sanctuary"] == 2 and counts["village"] == 3 and counts["boss"] == 
       f"sanctuary/village/boss POIs: {counts} (caps 3/region, <=4/region, no new boss)")
 check(any(p["id"] == "sanctuary_banner_road" and p["kind"] == "sanctuary"
           for p in pois), "sanctuary_banner_road POI present")
+_shrine_prop = next(p for p in props if p["id"] == "shrine_banner_road")
+_shrine_poi = next(p for p in pois if p["id"] == "sanctuary_banner_road")
+_west_touch = (_shrine_prop["x"] - 0.3, _shrine_prop["y"] + _shrine_prop["h"] / 2)
+check(math.dist(_west_touch, (_shrine_poi["x"], _shrine_poi["y"])) <= 3.0,
+      f"banner shrine west-side touch {_west_touch} within 3u rest "
+      f"radius of POI ({_shrine_poi['x']}, {_shrine_poi['y']})")
+check(not (_shrine_prop["x"] <= _shrine_poi["x"]
+           <= _shrine_prop["x"] + _shrine_prop["w"]
+           and _shrine_prop["y"] <= _shrine_poi["y"]
+           <= _shrine_prop["y"] + _shrine_prop["h"]),
+      "banner shrine POI/respawn outside shrine prop footprint")
 poi_bad_zone = []
 for p in pois:
     z = zone_by_id.get(p["zone"])
@@ -212,10 +262,7 @@ for p in pois:
                          and z["y"] <= p["y"] <= z["y"] + z["h"]):
         poi_bad_zone.append(p["id"])
 check(not poi_bad_zone, f"every POI inside its zone rect: bad={poi_bad_zone}")
-nearest = max(min(math.hypot(p["x"] - q["x"], p["y"] - q["y"])
-                  for q in pois if q is not p) for p in pois)
-check(nearest <= 80, f"POI spacing: farthest nearest-neighbour leg {nearest:.0f}u "
-                     f"(~{nearest / 5.2:.0f}s at run 5.2u/s, target <=30s)")
+# POI cadence is BFS-proved below (walkable legs, not Euclidean).
 
 # ---- BFS on 1u grid with blocking props + band rule ----
 def height_at(x, y):
@@ -240,10 +287,14 @@ BAND = {c: round(height_at(*c)) for c in CELLS}
 STAIR_CELL = {c: on_stair(*c) for c in CELLS}
 
 
-def blocked_cells(gate_open):
+def blocked_cells(resonance_open, remnant_broken):
     blocked = set()
     for p in props:
-        if not p["blocking"] or (gate_open and p["id"] == "gate_resonance"):
+        if not p["blocking"]:
+            continue
+        if resonance_open and p["id"] == "gate_resonance":
+            continue
+        if remnant_broken and p["id"] == "gate_aldenmere_checkpoint":
             continue
         for x in range(math.ceil(p["x"]), math.floor(p["x"] + p["w"]) + 1):
             for y in range(math.ceil(p["y"]), math.floor(p["y"] + p["h"]) + 1):
@@ -253,14 +304,18 @@ def blocked_cells(gate_open):
     return blocked
 
 
-BLOCKED = {False: blocked_cells(False), True: blocked_cells(True)}
+# States: (resonance_open, remnant_broken). Pre-boss exploration is
+# (True, False) once Dawnbrand resonance is held; (False, False) is the
+# fresh spawn; (True, True) is post-boss.
+BLOCKED = {(r, b): blocked_cells(r, b)
+           for r in (False, True) for b in (False, True)}
 
 
-def bfs(start, gate_open):
+def bfs(start, resonance_open, remnant_broken=False):
     start = (round(start[0]), round(start[1]))
     dist = {start: 0}
     queue = deque([start])
-    blocked = BLOCKED[gate_open]
+    blocked = BLOCKED[(resonance_open, remnant_broken)]
     while queue:
         cx, cy = queue.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -280,46 +335,144 @@ def bfs(start, gate_open):
 
 poi_at = {p["id"]: (round(p["x"]), round(p["y"])) for p in pois}
 for pid, cell in poi_at.items():
-    check(cell not in BLOCKED[True], f"POI cell walkable: {pid} {cell}")
+    check(cell not in BLOCKED[(True, True)], f"POI cell walkable: {pid} {cell}")
 
-closed = bfs(spawn, gate_open=False)
-opened = bfs(spawn, gate_open=True)
-
-
-def route(dist, target):
-    return dist.get((round(target[0]), round(target[1])))
+fresh = bfs(spawn, False, False)          # no resonance, boss alive
+pre_boss = bfs(spawn, True, False)        # resonance held, boss alive
+post_boss = bfs(spawn, True, True)        # remnant broken
 
 
-d = route(closed, poi_at["sanctuary_awakening"])
-check(d is not None, f"BFS spawn -> sanctuary (gate closed): {d} steps")
-d = bfs(poi_at["sanctuary_awakening"], gate_open=False).get(poi_at["briarford"])
-check(d is not None and d <= 90,
-      f"BFS sanctuary -> Briarford (east exit + banner road): {d} steps")
-d = bfs(poi_at["awakening_crater"], gate_open=False).get(poi_at["millow"])
-check(d is not None and d <= 80,  # 4-dir Manhattan; ~50u diagonal
-      f"BFS crater -> Millow (SW breach): {d} steps")
-for pid in ("briarford", "millow", "veywatch_post", "aldenmere_gate_vista",
-            "graves_secret", "corruption_front_secret"):
-    check(route(closed, poi_at[pid]) is not None,
-          f"BFS spawn -> {pid} explorable before boss (gate closed)")
-check(route(closed, poi_at["remnant_clearing"]) is None,
+def leg(dist, pid):
+    return dist.get(poi_at[pid])
+
+
+def secs(steps):
+    # 4-dir BFS steps overestimate diagonal travel; run speed 5.2u/s.
+    return f"{steps} steps (~{steps / 5.2:.0f}s at run, Manhattan)"
+
+
+# --- Ch.1 spine readability: crater -> sanctuary -> causeway -> boss ---
+d = leg(fresh, "sanctuary_awakening")
+check(d is not None and d <= 45,
+      f"route crater -> sanctuary (fresh spawn): {secs(d) if d else d}")
+check(leg(fresh, "remnant_clearing") is None,
       "resonance gate closed: clearing unreachable from spawn "
       "(SW breach / banner road / north drop give no alternate entry)")
-check(route(closed, (5, 16)) is None,
-      "resonance gate closed: causeway sealed")
-check(route(opened, poi_at["remnant_clearing"]) is not None,
-      f"resonance gate open: spawn -> clearing {route(opened, poi_at['remnant_clearing'])} steps")
-unreached = [pid for pid, cell in poi_at.items() if route(opened, cell) is None]
-check(not unreached, f"BFS spawn -> every POI (gate open): unreached={unreached}")
-d = bfs(poi_at["remnant_clearing"], gate_open=True).get(poi_at["aldenmere_road"])
+check(fresh.get((5, 16)) is None, "resonance gate closed: causeway sealed")
+from_sanctuary = bfs(poi_at["sanctuary_awakening"], True, False)
+d = leg(from_sanctuary, "remnant_clearing")
+check(d is not None and d <= 45,
+      f"route sanctuary -> causeway -> boss (resonance open): "
+      f"{secs(d) if d else d}")
+
+# --- Sanctuary spokes: Briarford / Millow / Veywatch all readable ---
+for pid, budget in (("briarford", 90), ("veywatch_post", 70),
+                    ("sanctuary_banner_road", 60)):
+    d = leg(from_sanctuary, pid)
+    check(d is not None and d <= budget,
+          f"route sanctuary -> {pid}: {secs(d) if d else d} (budget {budget})")
+# Millow reads via the crater SW breach, not the banner road.
+d = bfs(poi_at["awakening_crater"], False, False).get(poi_at["millow"])
+check(d is not None and d <= 80,
+      f"route crater -> Millow (SW breach): {secs(d) if d else d}")
+d = leg(from_sanctuary, "millow")
+check(d is not None and d <= 130,
+      f"route sanctuary -> Millow (loop either way round): "
+      f"{secs(d) if d else d}")
+for a, b, budget in (("briarford", "millow", 120),
+                     ("briarford", "veywatch_post", 90)):
+    d = bfs(poi_at[a], True, False).get(poi_at[b])
+    check(d is not None and d <= budget,
+          f"route {a} -> {b}: {secs(d) if d else d} (budget {budget})")
+
+# --- Pre-boss exploration: settlements/secrets/approach open, vista not
+for pid in ("briarford", "millow", "veywatch_post", "aldenmere_road",
+            "graves_secret", "corruption_front_secret"):
+    check(leg(pre_boss, pid) is not None,
+          f"pre-boss explorable: spawn -> {pid}")
+check(leg(fresh, "aldenmere_gate_vista") is None
+      and leg(pre_boss, "aldenmere_gate_vista") is None,
+      "Aldenmere vista sealed pre-boss (checkpoint gate; Veywatch and "
+      "corruption roads reach the approach, not the precinct)")
+d = bfs(poi_at["veywatch_post"], True, False).get(poi_at["aldenmere_gate_vista"])
+check(d is None, "Veywatch -> vista impossible pre-boss")
+
+# --- Post-boss: drop -> road -> checkpoint -> vista; city stays shut ---
+from_clearing = bfs(poi_at["remnant_clearing"], True, True)
+d = leg(from_clearing, "aldenmere_road")
 check(d is not None and d <= 30,
-      f"BFS clearing -> Aldenmere approach via north drop: {d} steps "
+      f"one-way drop clearing -> Aldenmere road: {secs(d) if d else d} "
       "(short = drop exit, not the long way round)")
-d = bfs(poi_at["aldenmere_road"], gate_open=False).get(poi_at["remnant_clearing"])
+d = leg(from_clearing, "aldenmere_gate_vista")
+check(d is not None and d <= 60,
+      f"post-boss clearing -> vista via drop + checkpoint: "
+      f"{secs(d) if d else d}")
+check(leg(post_boss, "aldenmere_gate_vista") is not None,
+      "post-boss spawn -> vista reachable (checkpoint open)")
+for label, dist in (("pre-boss", pre_boss), ("post-boss", post_boss)):
+    check(dist.get((16, 58)) is None,
+          f"{label}: behind locked Aldenmere city gate unreachable "
+          "(gate line pylon-to-wall, no walk-around)")
+
+# --- One-way drop correctness: no ascent back, but no soft-lock ---
+# Direct ascent back up the drop is impossible; with the resonance gate
+# shut there is no path from the drop landing into the clearing at all.
+# (Post-resonance the long loop road->Veywatch->sanctuary->causeway
+# re-enters legitimately — that is the return loop proved next.)
+d = bfs((0, 36), False, False).get(poi_at["remnant_clearing"])
 check(d is None,
-      "Aldenmere road -> clearing impossible (band-2 ascent without stairs)")
-print(f"INFO walkable cells gate-closed={len(closed)} gate-open={len(opened)} "
-      f"props={len(props)} zones={len(zones)} pois={len(pois)} stairs={len(stairs)}")
+      "drop landing -> clearing impossible without resonance "
+      "(band-2 ascent without stairs; no alternate boss entry)")
+d = bfs(poi_at["aldenmere_road"], True, True).get(poi_at["sanctuary_awakening"])
+check(d is not None and d <= 130,
+      f"drop landing -> sanctuary return loop (Veywatch/banner road): "
+      f"{secs(d) if d else d} (drop cannot soft-lock)")
+d = leg(from_clearing, "sanctuary_awakening")
+check(d is not None and d <= 60,
+      f"clearing -> sanctuary back via causeway: {secs(d) if d else d}")
+
+unreached = [pid for pid in poi_at if leg(post_boss, pid) is None]
+check(not unreached,
+      f"post-boss spawn -> every POI: unreached={unreached}")
+
+# --- POI cadence / dead time (level_design: beat ~every 30s, p90 <=45s)
+# Nearest-POI walkable leg from every POI (post-boss state, all open).
+worst = (0, "")
+for pid in poi_at:
+    dist = bfs(poi_at[pid], True, True)
+    nearest = min(dist[poi_at[q]] for q in poi_at if q != pid)
+    if nearest > worst[0]:
+        worst = (nearest, pid)
+check(worst[0] <= 30 * 5.2,
+      f"POI cadence: longest nearest-POI leg {worst[1]} {secs(worst[0])} "
+      "(target <=30s of route travel)")
+# Dead-time coverage: multi-source BFS from all POIs over walkable cells
+# (direction-agnostic approximation; drops only shorten real routes).
+coverage = {poi_at[pid]: 0 for pid in poi_at}
+queue = deque(coverage)
+blocked = BLOCKED[(True, True)]
+while queue:
+    cx, cy = queue.popleft()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        n = (cx + dx, cy + dy)
+        if n in coverage or n in blocked:
+            continue
+        if not (-63 <= n[0] <= 63 and -63 <= n[1] <= 63):
+            continue
+        if BAND[n] > BAND[(cx, cy)] and not (STAIR_CELL[(cx, cy)]
+                                             or STAIR_CELL[n]):
+            continue
+        coverage[n] = coverage[(cx, cy)] + 1
+        queue.append(n)
+vals = sorted(coverage.values())
+p90 = vals[int(len(vals) * 0.9)]
+check(p90 <= 45 * 5.2 and vals[-1] <= 45 * 5.2,
+      f"dead-time coverage: p90 {secs(p90)}, max {secs(vals[-1])} "
+      "from nearest POI (p90 target <=45s; corners are boundary wilds)")
+
+print(f"INFO walkable cells fresh={len(fresh)} pre-boss={len(pre_boss)} "
+      f"post-boss={len(post_boss)} props={len(props)} zones={len(zones)} "
+      f"pois={len(pois)} stairs={len(stairs)}")
 
 print("\n" + ("ALL PASS" if not FAIL else f"{len(FAIL)} FAILURES"))
 sys.exit(1 if FAIL else 0)

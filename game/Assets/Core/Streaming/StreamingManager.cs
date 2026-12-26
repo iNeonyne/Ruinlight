@@ -77,7 +77,7 @@ namespace Eclipsia.Core.Streaming
             public CellState State = CellState.Absent;
             public int Epoch;
             public float RequestedAt;
-            public string[] Dependencies = new string[0];
+            public string[] Dependencies = EmptyDeps;
         }
 
         private readonly StreamingConfig _config;
@@ -93,6 +93,25 @@ namespace Eclipsia.Core.Streaming
         private int _epoch = 1;
         private CellCoord _currentCell;
         private bool _hasCurrentCell;
+        private int _residentCount;
+        private int _activeCount;
+
+        // Reused tick buffers (performance wiring): TickInto /
+        // BumpEpochInto / ComputeDesiredInto allocate nothing in
+        // steady state once these have grown to the ring size.
+        // The allocating Tick/BumpEpoch/ComputeDesired wrappers
+        // stay for tests/simulation callers. Not thread-safe:
+        // residency ticks on the main thread at 60 Hz.
+        private readonly HashSet<CellCoord> _desiredBuffer =
+            new HashSet<CellCoord>();
+        private readonly List<CellCoord> _toLoadBuffer = new List<CellCoord>();
+        private readonly List<CellCoord> _toActivateBuffer =
+            new List<CellCoord>();
+        private readonly List<CellCoord> _residentBuffer =
+            new List<CellCoord>();
+        private readonly List<CellCoord> _cancelledBuffer =
+            new List<CellCoord>();
+        private static readonly string[] EmptyDeps = new string[0];
 
         public StreamingManager(StreamingConfig config, WorldDeltaStore deltas)
         {
@@ -105,26 +124,21 @@ namespace Eclipsia.Core.Streaming
         public int Epoch { get { return _epoch; } }
         public CellCoord CurrentCell { get { return _currentCell; } }
 
-        public int ResidentCount
-        {
-            get
-            {
-                int n = 0;
-                foreach (KeyValuePair<CellCoord, CellRecord> pair in _cells)
-                    if (pair.Value.State != CellState.Absent) n++;
-                return n;
-            }
-        }
+        /// <summary>O(1) counters maintained on every state
+        /// transition (SetState); previously a dictionary scan per
+        /// read. Resident = any non-Absent state.</summary>
+        public int ResidentCount { get { return _residentCount; } }
+        public int ActiveCount { get { return _activeCount; } }
 
-        public int ActiveCount
+        private void SetState(CellRecord rec, CellState next)
         {
-            get
-            {
-                int n = 0;
-                foreach (KeyValuePair<CellCoord, CellRecord> pair in _cells)
-                    if (pair.Value.State == CellState.Active) n++;
-                return n;
-            }
+            CellState prev = rec.State;
+            if (prev == next) return;
+            if (prev == CellState.Absent) _residentCount++;
+            else if (next == CellState.Absent) _residentCount--;
+            if (prev == CellState.Active) _activeCount--;
+            else if (next == CellState.Active) _activeCount++;
+            rec.State = next;
         }
 
         public CellState StateOf(CellCoord cell)
@@ -171,7 +185,7 @@ namespace Eclipsia.Core.Streaming
         /// Authored data calls this for every cell in the region at setup.</summary>
         public void DeclareDependencies(CellCoord cell, string[] dependencyIds)
         {
-            _declaredDeps[cell] = dependencyIds ?? new string[0];
+            _declaredDeps[cell] = dependencyIds ?? EmptyDeps;
         }
 
         public int DependencyRefCount(string dependencyId)
@@ -201,21 +215,33 @@ namespace Eclipsia.Core.Streaming
         /// </summary>
         public List<StreamingCommand> BumpEpoch()
         {
-            _epoch++;
             var commands = new List<StreamingCommand>();
-            var cancelled = new List<CellCoord>();
+            BumpEpochInto(commands);
+            return commands;
+        }
+
+        /// <summary>Alloc-free BumpEpoch: cancel commands appended
+        /// to the caller-owned buffer (cleared first). Reuse one
+        /// buffer per adapter for 0 B steady state.</summary>
+        public void BumpEpochInto(List<StreamingCommand> commands)
+        {
+            if (commands == null) throw new ArgumentNullException("commands");
+            commands.Clear();
+            _epoch++;
+            _cancelledBuffer.Clear();
             foreach (KeyValuePair<CellCoord, CellRecord> pair in _cells)
-                if (pair.Value.State == CellState.Requested) cancelled.Add(pair.Key);
-            cancelled.Sort();
-            foreach (CellCoord cell in cancelled)
+                if (pair.Value.State == CellState.Requested)
+                    _cancelledBuffer.Add(pair.Key);
+            SortCoords(_cancelledBuffer);
+            for (int i = 0; i < _cancelledBuffer.Count; i++)
             {
+                CellCoord cell = _cancelledBuffer[i];
                 CellRecord rec = _cells[cell];
                 ReleaseDependencies(rec);
-                rec.State = CellState.Absent;
+                SetState(rec, CellState.Absent);
                 commands.Add(new StreamingCommand(
                     StreamingCommandKind.CancelLoad, cell, rec.Epoch));
             }
-            return commands;
         }
 
         /// <summary>Adapter reports cell data arrived. Accepted only for a
@@ -228,7 +254,7 @@ namespace Eclipsia.Core.Streaming
             if (!_cells.TryGetValue(cell, out rec)) return false;
             if (rec.State != CellState.Requested) return false;
             if (epoch != _epoch || rec.Epoch != epoch) return false;
-            rec.State = CellState.DataReady;
+            SetState(rec, CellState.DataReady);
             return true;
         }
 
@@ -240,7 +266,7 @@ namespace Eclipsia.Core.Streaming
             CellRecord rec;
             if (!_cells.TryGetValue(cell, out rec)) return false;
             if (rec.State != CellState.DataReady) return false;
-            rec.State = CellState.CollisionReady;
+            SetState(rec, CellState.CollisionReady);
             return true;
         }
 
@@ -251,6 +277,18 @@ namespace Eclipsia.Core.Streaming
         public HashSet<CellCoord> ComputeDesired(Vec2 pos, Vec2 velocity)
         {
             var desired = new HashSet<CellCoord>();
+            ComputeDesiredInto(pos, velocity, desired);
+            return desired;
+        }
+
+        /// <summary>Alloc-free ComputeDesired into a caller-owned set
+        /// (cleared first). The 60 Hz tick uses the manager's own
+        /// reused buffer; external callers may pass theirs.</summary>
+        public void ComputeDesiredInto(Vec2 pos, Vec2 velocity,
+                                       HashSet<CellCoord> desired)
+        {
+            if (desired == null) throw new ArgumentNullException("desired");
+            desired.Clear();
             CellCoord current = CellCoord.FromWorld(pos, _config.CellSize);
             AddRing(desired, current, _config.LoadRadius);
 
@@ -268,7 +306,6 @@ namespace Eclipsia.Core.Streaming
             }
 
             foreach (CellCoord pin in _pins) desired.Add(pin);
-            return desired;
         }
 
         private void AddRing(HashSet<CellCoord> set, CellCoord center, int radius)
@@ -278,36 +315,87 @@ namespace Eclipsia.Core.Streaming
                     set.Add(center.Offset(dx, dy));
         }
 
+        // Insertion sorts (lists are ring-sized, <= ~25): same
+        // deterministic order as the old List.Sort delegates, with
+        // no delegate/comparer allocation per tick.
+        private static void SortCoords(List<CellCoord> cells)
+        {
+            for (int i = 1; i < cells.Count; i++)
+            {
+                CellCoord key = cells[i];
+                int j = i - 1;
+                while (j >= 0 && cells[j].CompareTo(key) > 0)
+                {
+                    cells[j + 1] = cells[j];
+                    j--;
+                }
+                cells[j + 1] = key;
+            }
+        }
+
+        private void SortNearestFirst(List<CellCoord> cells)
+        {
+            for (int i = 1; i < cells.Count; i++)
+            {
+                CellCoord key = cells[i];
+                int keyDist = key.ChebyshevDistance(_currentCell);
+                int j = i - 1;
+                while (j >= 0)
+                {
+                    int dist = cells[j].ChebyshevDistance(_currentCell);
+                    if (dist < keyDist
+                        || (dist == keyDist && cells[j].CompareTo(key) <= 0))
+                        break;
+                    cells[j + 1] = cells[j];
+                    j--;
+                }
+                cells[j + 1] = key;
+            }
+        }
+
         /// <summary>Advance residency one tick. Returns commands in
         /// execution order: loads (nearest first), activations (current
         /// cell first, within budget), deactivations, evictions.</summary>
         public List<StreamingCommand> Tick(float now, Vec2 pos, Vec2 velocity)
         {
             var commands = new List<StreamingCommand>();
+            TickInto(now, pos, velocity, commands);
+            return commands;
+        }
+
+        /// <summary>Alloc-free Tick: commands appended to the
+        /// caller-owned buffer (cleared first), desired/toLoad/
+        /// toActivate/resident work lists are the manager's reused
+        /// buffers. Steady-state 60 Hz residency allocates 0 B once
+        /// buffers reach ring size (new cell records/deps are the
+        /// only first-visit allocations, by design). Command order
+        /// and residency rules are identical to Tick.</summary>
+        public void TickInto(float now, Vec2 pos, Vec2 velocity,
+                             List<StreamingCommand> commands)
+        {
+            if (commands == null) throw new ArgumentNullException("commands");
+            commands.Clear();
             _currentCell = CellCoord.FromWorld(pos, _config.CellSize);
             _hasCurrentCell = true;
-            HashSet<CellCoord> desired = ComputeDesired(pos, velocity);
+            ComputeDesiredInto(pos, velocity, _desiredBuffer);
+            HashSet<CellCoord> desired = _desiredBuffer;
 
             // 1. Request newly desired cells, nearest first so a bounded
             //    adapter queue spends its budget closest to the player.
-            var toLoad = new List<CellCoord>();
+            _toLoadBuffer.Clear();
             foreach (CellCoord cell in desired)
-                if (StateOf(cell) == CellState.Absent) toLoad.Add(cell);
-            toLoad.Sort(delegate(CellCoord a, CellCoord b)
+                if (StateOf(cell) == CellState.Absent) _toLoadBuffer.Add(cell);
+            SortNearestFirst(_toLoadBuffer);
+            for (int i = 0; i < _toLoadBuffer.Count; i++)
             {
-                int da = a.ChebyshevDistance(_currentCell);
-                int db = b.ChebyshevDistance(_currentCell);
-                return da != db ? da.CompareTo(db) : a.CompareTo(b);
-            });
-            foreach (CellCoord cell in toLoad)
-            {
+                CellCoord cell = _toLoadBuffer[i];
                 CellRecord rec = GetOrCreate(cell);
-                rec.State = CellState.Requested;
+                SetState(rec, CellState.Requested);
                 rec.Epoch = _epoch;
                 rec.RequestedAt = now;
                 string[] deps;
                 rec.Dependencies = _declaredDeps.TryGetValue(cell, out deps)
-                    ? deps : new string[0];
+                    ? deps : EmptyDeps;
                 AcquireDependencies(rec);
                 commands.Add(new StreamingCommand(
                     StreamingCommandKind.Load, cell, _epoch));
@@ -316,21 +404,18 @@ namespace Eclipsia.Core.Streaming
             // 2. Activate collision-ready desired cells within budget.
             //    Current cell first, then nearest: the floor under the
             //    player outranks decoration two cells away.
-            var toActivate = new List<CellCoord>();
+            _toActivateBuffer.Clear();
             foreach (CellCoord cell in desired)
-                if (StateOf(cell) == CellState.CollisionReady) toActivate.Add(cell);
-            toActivate.Sort(delegate(CellCoord a, CellCoord b)
-            {
-                int da = a.ChebyshevDistance(_currentCell);
-                int db = b.ChebyshevDistance(_currentCell);
-                return da != db ? da.CompareTo(db) : a.CompareTo(b);
-            });
+                if (StateOf(cell) == CellState.CollisionReady)
+                    _toActivateBuffer.Add(cell);
+            SortNearestFirst(_toActivateBuffer);
             int budget = _config.ActivationBudgetPerTick;
-            foreach (CellCoord cell in toActivate)
+            for (int i = 0; i < _toActivateBuffer.Count; i++)
             {
                 if (budget <= 0) break;
                 budget--;
-                _cells[cell].State = CellState.Active;
+                CellCoord cell = _toActivateBuffer[i];
+                SetState(_cells[cell], CellState.Active);
                 commands.Add(new StreamingCommand(
                     StreamingCommandKind.Activate, cell, _epoch));
             }
@@ -340,10 +425,13 @@ namespace Eclipsia.Core.Streaming
             //    cheap to reactivate on a border re-cross.
             // 4. Evict cells beyond the unload ring once minimum residency
             //    has passed, unless pinned or holding unflushed deltas.
-            var resident = new List<CellCoord>(_cells.Keys);
-            resident.Sort();
-            foreach (CellCoord cell in resident)
+            _residentBuffer.Clear();
+            foreach (KeyValuePair<CellCoord, CellRecord> pair in _cells)
+                _residentBuffer.Add(pair.Key);
+            SortCoords(_residentBuffer);
+            for (int i = 0; i < _residentBuffer.Count; i++)
             {
+                CellCoord cell = _residentBuffer[i];
                 CellRecord rec = _cells[cell];
                 if (rec.State == CellState.Absent || desired.Contains(cell)) continue;
 
@@ -356,13 +444,13 @@ namespace Eclipsia.Core.Streaming
                 if (evictable && rec.State != CellState.Requested)
                 {
                     ReleaseDependencies(rec);
-                    rec.State = CellState.Absent;
+                    SetState(rec, CellState.Absent);
                     commands.Add(new StreamingCommand(
                         StreamingCommandKind.Unload, cell, _epoch));
                 }
                 else if (rec.State == CellState.Active)
                 {
-                    rec.State = CellState.CollisionReady;
+                    SetState(rec, CellState.CollisionReady);
                     commands.Add(new StreamingCommand(
                         StreamingCommandKind.Deactivate, cell, _epoch));
                 }
@@ -372,8 +460,6 @@ namespace Eclipsia.Core.Streaming
                 // band exists to protect. They deactivate/evict by the
                 // same rules once their data lands.
             }
-
-            return commands;
         }
 
         private CellRecord GetOrCreate(CellCoord cell)
@@ -401,7 +487,7 @@ namespace Eclipsia.Core.Streaming
                 if (n <= 0) _depRefCounts.Remove(dep);
                 else _depRefCounts[dep] = n;
             }
-            rec.Dependencies = new string[0];
+            rec.Dependencies = EmptyDeps;
         }
     }
 }

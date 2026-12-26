@@ -25,19 +25,48 @@ namespace Eclipsia.Core
         public bool BlocksBand(int band) { return Enabled && (Tall || Band == band); }
     }
 
+    /// <summary>Global foot-box blockers behind a spatial-hash
+    /// broadphase (RectBroadphase): the set stays global across
+    /// streaming seams, but a move/is-free query only narrowphases
+    /// footprints near the foot box instead of scanning every
+    /// blocker in the region per tick. Exact rules unchanged;
+    /// Enabled/band are still checked per candidate, so gate
+    /// toggles need no re-index. Not thread-safe (main thread).</summary>
     public sealed class CollisionWorld
     {
         private readonly List<Blocker> _blockers = new List<Blocker>();
+        private readonly Dictionary<string, Blocker> _byId =
+            new Dictionary<string, Blocker>();
+        private readonly RectBroadphase _broadphase = new RectBroadphase();
+        private readonly List<int> _candidates = new List<int>();
         public IReadOnlyList<Blocker> Blockers { get { return _blockers; } }
+        /// <summary>Diagnostics: candidates narrowphased by the last
+        /// query vs Blockers.Count (pruning evidence, not gameplay).</summary>
+        public int LastQueryCandidateCount
+        {
+            get { return _broadphase.LastQueryCandidateCount; }
+        }
 
-        public void Add(Blocker b) { _blockers.Add(b); }
-        public void Clear() { _blockers.Clear(); }
+        public void Add(Blocker b)
+        {
+            if (b == null) throw new ArgumentNullException("b");
+            _broadphase.Add(b.Footprint); // index == _blockers index
+            _blockers.Add(b);
+            if (b.Id != null && !_byId.ContainsKey(b.Id)) _byId[b.Id] = b;
+        }
+
+        public void Clear()
+        {
+            _blockers.Clear();
+            _byId.Clear();
+            _broadphase.Clear();
+            _candidates.Clear();
+        }
 
         public Blocker Find(string id)
         {
-            for (int i = 0; i < _blockers.Count; i++)
-                if (_blockers[i].Id == id) return _blockers[i];
-            return null;
+            Blocker b;
+            return id != null && _byId.TryGetValue(id, out b) ? b : null;
         }
 
         private static Rect2 FootBoxAt(Vec2 footCentre)
@@ -51,9 +80,10 @@ namespace Eclipsia.Core
         public bool IsFree(Vec2 footCentre, int band)
         {
             Rect2 box = FootBoxAt(footCentre);
-            for (int i = 0; i < _blockers.Count; i++)
+            _broadphase.Query(box, _candidates);
+            for (int i = 0; i < _candidates.Count; i++)
             {
-                Blocker b = _blockers[i];
+                Blocker b = _blockers[_candidates[i]];
                 if (b.BlocksBand(band) && box.Overlaps(b.Footprint)) return false;
             }
             return true;
@@ -82,9 +112,10 @@ namespace Eclipsia.Core
                 Math.Min(startBox.X, endBox.X), Math.Min(startBox.Y, endBox.Y),
                 Math.Max(startBox.MaxX, endBox.MaxX) - Math.Min(startBox.X, endBox.X),
                 Math.Max(startBox.MaxY, endBox.MaxY) - Math.Min(startBox.Y, endBox.Y));
-            for (int i = 0; i < _blockers.Count; i++)
+            _broadphase.Query(swept, _candidates);
+            for (int i = 0; i < _candidates.Count; i++)
             {
-                Blocker b = _blockers[i];
+                Blocker b = _blockers[_candidates[i]];
                 if (!b.BlocksBand(band)) continue;
                 // Already overlapping this blocker (spawned/placed inside):
                 // let the move escape instead of trapping the foot forever.
@@ -139,24 +170,75 @@ namespace Eclipsia.Core
     }
 
     /// <summary>Samples Elyra's height: stairs interpolate, otherwise the
-    /// highest terrace under the foot centre, else band 0 ground.</summary>
+    /// highest terrace under the foot centre, else band 0 ground.
+    /// Point queries go through spatial-hash broadphases (one per
+    /// set) instead of scanning every stair/terrace per call —
+    /// HeightAt runs per sim tick and per rendered frame. Semantics
+    /// preserved exactly, including first-stair-wins on overlap
+    /// (tie-break on insertion index, bucket order is not authored
+    /// order). Not thread-safe (main thread).</summary>
     public sealed class HeightField
     {
         private readonly List<Stair> _stairs = new List<Stair>();
         private readonly List<Terrace> _terraces = new List<Terrace>();
+        private readonly RectBroadphase _stairIndex = new RectBroadphase();
+        private readonly RectBroadphase _terraceIndex = new RectBroadphase();
+        private readonly List<int> _candidates = new List<int>();
 
-        public void AddStair(Stair s) { _stairs.Add(s); }
-        public void AddTerrace(Terrace t) { _terraces.Add(t); }
-        public void Clear() { _stairs.Clear(); _terraces.Clear(); }
+        public int StairCount { get { return _stairs.Count; } }
+        public int TerraceCount { get { return _terraces.Count; } }
+        /// <summary>Diagnostics: candidates checked by the last
+        /// HeightAt/IsOnStair point query (pruning evidence).</summary>
+        public int LastQueryCandidateCount { get; private set; }
+
+        public void AddStair(Stair s)
+        {
+            if (s == null) throw new ArgumentNullException("s");
+            _stairIndex.Add(s.Rect);
+            _stairs.Add(s);
+        }
+
+        public void AddTerrace(Terrace t)
+        {
+            if (t == null) throw new ArgumentNullException("t");
+            _terraceIndex.Add(t.Rect);
+            _terraces.Add(t);
+        }
+
+        public void Clear()
+        {
+            _stairs.Clear();
+            _terraces.Clear();
+            _stairIndex.Clear();
+            _terraceIndex.Clear();
+            _candidates.Clear();
+        }
 
         public float HeightAt(Vec2 p)
         {
-            for (int i = 0; i < _stairs.Count; i++)
-                if (_stairs[i].Rect.Contains(p)) return _stairs[i].HeightAt(p);
+            _stairIndex.QueryPoint(p, _candidates);
+            int checkedCount = _candidates.Count;
+            int bestStair = -1;
+            for (int i = 0; i < _candidates.Count; i++)
+            {
+                int index = _candidates[i];
+                if (_stairs[index].Rect.Contains(p)
+                    && (bestStair < 0 || index < bestStair))
+                    bestStair = index;
+            }
+            if (bestStair >= 0)
+            {
+                LastQueryCandidateCount = checkedCount;
+                return _stairs[bestStair].HeightAt(p);
+            }
+            _terraceIndex.QueryPoint(p, _candidates);
+            LastQueryCandidateCount = checkedCount + _candidates.Count;
             int band = 0;
-            for (int i = 0; i < _terraces.Count; i++)
-                if (_terraces[i].Rect.Contains(p) && _terraces[i].Band > band)
-                    band = _terraces[i].Band;
+            for (int i = 0; i < _candidates.Count; i++)
+            {
+                Terrace t = _terraces[_candidates[i]];
+                if (t.Rect.Contains(p) && t.Band > band) band = t.Band;
+            }
             return band;
         }
 
@@ -174,8 +256,10 @@ namespace Eclipsia.Core
         /// one-way drop, validator-proved).</summary>
         public bool IsOnStair(Vec2 p)
         {
-            for (int i = 0; i < _stairs.Count; i++)
-                if (_stairs[i].Rect.Contains(p)) return true;
+            _stairIndex.QueryPoint(p, _candidates);
+            LastQueryCandidateCount = _candidates.Count;
+            for (int i = 0; i < _candidates.Count; i++)
+                if (_stairs[_candidates[i]].Rect.Contains(p)) return true;
             return false;
         }
     }

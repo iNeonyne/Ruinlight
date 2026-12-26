@@ -11,6 +11,7 @@ using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
+using Eclipsia.Gameplay.Performance;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Streaming;
@@ -89,6 +90,9 @@ namespace Eclipsia.Presentation
         private Chapter1Slice _chapter1;
         private DialogueSession _dialogue;
         private DialogueBox _dialogueBox;
+        private Vec2 _albaPosition;
+        private bool _albaFound;
+        private bool _albaHintLogged;
         private DifficultySelection _difficulty;
         private string _placeholderLabel = "";
         private string _lastZoneId = "";
@@ -112,6 +116,22 @@ namespace Eclipsia.Presentation
         private float _simAccumulator;
         private bool _inSanctuary;
         private int _deathTicksLeft;
+        // Performance wiring: pool host (cell prop/shadow nodes),
+        // frame stats + FrameTimingManager capture, quality ladder
+        // (120 -> 60 -> 40 panel-divisor caps, render scale first;
+        // sim/input/telegraph fairness never degrade). Ladder
+        // auto-steps only on mobile from CPU work time, never from
+        // the vsync interval and never in the editor.
+        private PerformancePoolHost _poolHost;
+        private FrameTimingCapture _frameTiming;
+        private QualityLadder _qualityLadder;
+        private readonly FrameStats _frameStats = new FrameStats(7200);
+        private bool _dialogueFpsCapped;
+        private int _dialogueFpsCap = 60; // panel divisor (45 on 90 Hz)
+        // Sanctuary POIs cached at Awake (CurrentSanctuaryId runs
+        // per tick; previously scanned every POI + a service lookup).
+        private readonly List<PoiDef> _sanctuaryPois = new List<PoiDef>();
+        private readonly List<float> _sanctuaryRadii = new List<float>();
 
         private sealed class EnemyView
         {
@@ -127,7 +147,7 @@ namespace Eclipsia.Presentation
 
         private void Awake()
         {
-            Application.targetFrameRate = 120;
+            SetupPerformance();
 
             // Bigger West map greybox (Neonyne 2026-12-26): Gate 1A
             // opening embedded in a 128x128 region, 16 streaming cells.
@@ -193,6 +213,12 @@ namespace Eclipsia.Presentation
                     continue;
                 _sanctuary.Register(new SanctuaryDef(
                     poi.Id, WestMapLevel.RegionId, poi.Position) { Radius = 3f });
+                // Cache for the per-tick CurrentSanctuaryId check,
+                // with the authored SanctuaryDef radius.
+                SanctuaryDef def;
+                _sanctuaryPois.Add(poi);
+                _sanctuaryRadii.Add(_sanctuary.TryGet(poi.Id, out def)
+                    ? def.Radius : 3f);
             }
             if (_save.HasLoadedSave) _sanctuary.LoadFromSave(_save.Data);
 
@@ -243,6 +269,10 @@ namespace Eclipsia.Presentation
             }
             _camera = cam.GetComponent<GreyboxCamera>();
             if (_camera == null) _camera = cam.gameObject.AddComponent<GreyboxCamera>();
+            // Dynamic resolution is the ladder's first lever (game
+            // view scales, UI stays native). Built-in RP: camera
+            // opt-in + ScalableBufferManager in ApplyQualityStep.
+            cam.allowDynamicResolution = true;
             _camera.Initialise(_elyra, built.RenderBounds);
             // Depth layers (background ruins/mist + foreground edge
             // occluders, parallax) so the greybox never reads flat.
@@ -250,8 +280,96 @@ namespace Eclipsia.Presentation
                 gameObject.AddComponent<DepthLayers>();
         }
 
+        /// <summary>Performance budgets/pooling/frame-stats/ladder
+        /// wiring. Pool prewarm happens here, at the load boundary,
+        /// never mid-combat. Edit-mode capture creates no pools and
+        /// never steps the ladder.</summary>
+        private void SetupPerformance()
+        {
+            int panelHz = Mathf.RoundToInt(
+                (float)Screen.currentResolution.refreshRateRatio.value);
+            if (panelHz <= 0) panelHz = 120; // POCO target; divisor caps stay safe
+            _qualityLadder = new QualityLadder(panelHz);
+            int[] caps = QualityLadder.FpsCapLadder(panelHz);
+            _dialogueFpsCap = caps.Length > 1
+                ? System.Math.Min(60, caps[1] == 45 ? 45 : 60)
+                : caps[0];
+            if (_dialogueFpsCap > caps[0]) _dialogueFpsCap = caps[0];
+            Application.targetFrameRate = _qualityLadder.CurrentFpsCap;
+            if (!Application.isPlaying) return;
+            _poolHost = gameObject.AddComponent<PerformancePoolHost>();
+            GreyboxLevelBuilder.SetPoolHost(_poolHost);
+            _poolHost.PrewarmAll();
+            _frameTiming = gameObject.AddComponent<FrameTimingCapture>();
+            Debug.Log("[Perf] panel " + panelHz + " Hz, fps cap "
+                + _qualityLadder.CurrentFpsCap + " (ladder "
+                + string.Join("->", QualityLadder.FpsCapLadder(panelHz))
+                + "), pools prewarmed sprite "
+                + _poolHost.SpriteNodes.CountInactive + " mesh "
+                + _poolHost.MeshNodes.CountInactive
+                + ", budgets: active renderers <= "
+                + PerformanceBudgets.MaxActiveRenderers
+                + ", resident built cells <= "
+                + PerformanceBudgets.MaxResidentBuiltCells
+                + ", cell build slice "
+                + PerformanceBudgets.CellBuildNodesPerFrame + " work/tick.");
+        }
+
+        /// <summary>Apply the ladder's current step: render scale
+        /// (GPU-bound lever), then cosmetic caps (no particle system
+        /// yet — cap is recorded for its admission check), shadow/
+        /// post steps are no-ops today (blob shadows, no post), FPS
+        /// cap last by panel divisor. Sim 60 Hz, input buffer and
+        /// telegraph/enemy caps are never touched. Every step logs.</summary>
+        private void ApplyQualityStep()
+        {
+            if (_qualityLadder == null) return;
+            float scale = _qualityLadder.CurrentRenderScale;
+            ScalableBufferManager.ResizeBuffers(scale, scale);
+            if (!_dialogueFpsCapped)
+                Application.targetFrameRate = _qualityLadder.CurrentFpsCap;
+            Debug.Log("[Perf] quality step " + _qualityLadder.Step
+                + ": renderScale " + scale.ToString("0.00")
+                + ", fpsCap " + _qualityLadder.CurrentFpsCap
+                + ", cosmeticParticleCap " + _qualityLadder.CosmeticParticleCap
+                + " (sim " + _qualityLadder.SimHz + " Hz, buffer "
+                + _qualityLadder.InputBufferMs + " ms unchanged)"
+                + (_frameTiming != null
+                    ? " | " + _frameTiming.Summarise(
+                        1000f / _qualityLadder.CurrentFpsCap)
+                    : ""));
+        }
+
+        /// <summary>Per rendered frame: frame-interval stats
+        /// (missed-refresh/hitch census) + FrameTimingManager
+        /// capture; the ladder observes CPU main-thread work time
+        /// on mobile only. Editor/desktop timings never step it.</summary>
+        private void ObservePerformance()
+        {
+            _frameStats.Record(Time.unscaledDeltaTime * 1000f);
+            if (_frameTiming == null) return;
+            _frameTiming.CaptureFrame();
+            if (!Application.isMobilePlatform || !_frameTiming.HasTimings)
+                return;
+            float cpuMs = _frameTiming.LastCpuMainMs;
+            if (cpuMs >= 0f && _qualityLadder.ObserveFrame(cpuMs))
+                ApplyQualityStep();
+        }
+
+        private void OnDestroy()
+        {
+            if (_poolHost != null)
+                GreyboxLevelBuilder.ClearPoolHost(_poolHost);
+        }
+
         private void OnResonanceGranted()
         {
+            // Resonance fires inside SimulateTick, before this tick's
+            // FeedChapterZone: feed the sanctuary entry first, or a
+            // restore beside the shrine would notify Dawnbrand while
+            // the chain still expects SanctuaryReached and the
+            // objective would stick on "Resonate" forever.
+            FeedChapterZone();
             _loop.Unlock(SkillId.Dawnbrand);
             if (_chapter1.NotifyDawnbrandResonated())
                 OnChapterStepAdvanced("shrine resonance");
@@ -299,6 +417,15 @@ namespace Eclipsia.Presentation
                 Blocker gate = _collision.Find(Gate1ALevel.ResonanceGateId);
                 if (gate != null) gate.Enabled = false;
                 _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
+            }
+            // remnant_broken restores only from a cleared remnant,
+            // never from the flag alone (GameSaveSession strips a
+            // legacy entry-granted flag on load): checkpoint gate
+            // opens for movement and sight together.
+            if (_save.IsBossCleared)
+            {
+                _elyra.GrantRemnantBroken();
+                _los.SetEnabled(WestMapLevel.AldenmereCheckpointGateId, false);
             }
 
             Vec2 restore = _level.Spawn;
@@ -366,13 +493,16 @@ namespace Eclipsia.Presentation
         }
 
         /// <summary>Backgrounding must not invent a safe boundary:
-        /// pause/quit autosaves only from sanctuary or a cleared
-        /// arena. Mid-field progress since the last boundary is lost
-        /// if the process dies - the same contract as death return.</summary>
+        /// pause/quit autosaves only from sanctuary, a cleared arena,
+        /// or Briarford (rest village, no authored enemies; this is
+        /// what persists the first_meal/chapter1_close seen flags).
+        /// Mid-field progress since the last boundary is lost if the
+        /// process dies - the same contract as death return.</summary>
         private void AutosaveIfSafe(string why)
         {
             if (_elyra == null || _loop == null || _loop.IsDead) return;
-            bool safe = _elyra.CurrentZoneId == "sanctuary"
+            bool safe = CurrentSanctuaryId().Length > 0
+                || _elyra.CurrentZoneId == AlbaInteraction.ZoneId
                 || (_boss != null && _boss.IsDead
                     && _elyra.CurrentZoneId == "clearing");
             if (safe) AutosaveAtSafeBoundary(_elyra.GroundPosition, true, why);
@@ -391,7 +521,9 @@ namespace Eclipsia.Presentation
                 PlayerVisible = LevelLineOfSight.Sight(
                     _los, _heightField, brain.Position,
                     _elyra.GroundPosition).Clear,
-                PlayerInSanctuary = _elyra.CurrentZoneId == "sanctuary",
+                // Any sanctuary (terrace zone or shrine radius, kept
+                // current by UpdateSanctuary before the encounter tick).
+                PlayerInSanctuary = _inSanctuary,
                 PlayerDead = _loop.IsDead,
             };
         }
@@ -517,18 +649,38 @@ namespace Eclipsia.Presentation
         private void Update()
         {
             if (_elyra == null || _loop == null) return;
+            ObservePerformance();
             // Dialogue pauses the sim and hides combat HUD: taps are
             // advance/choose/skip only, never attack/dash/stick.
+            // Static dialogue caps at 60 FPS (heat); combat/exploration
+            // restore the ladder cap. Input stays responsive either way.
             if (_dialogue != null && _dialogue.IsOpen)
             {
                 _hud.Visible = false;
+                if (!_dialogueFpsCapped)
+                {
+                    _dialogueFpsCapped = true;
+                    Application.targetFrameRate = _dialogueFpsCap;
+                }
                 return;
             }
             QueueZoneDialogue();
+            QueueAlbaDialogue();
             if (_dialogue != null && _dialogue.IsOpen)
             {
                 _hud.Visible = false;
+                if (!_dialogueFpsCapped)
+                {
+                    _dialogueFpsCapped = true;
+                    Application.targetFrameRate = _dialogueFpsCap;
+                }
                 return;
+            }
+            if (_dialogueFpsCapped)
+            {
+                _dialogueFpsCapped = false;
+                if (_qualityLadder != null)
+                    Application.targetFrameRate = _qualityLadder.CurrentFpsCap;
             }
             _hud.Visible = true;
             ElyraInput input = _input.Read();
@@ -538,13 +690,15 @@ namespace Eclipsia.Presentation
             while (_simAccumulator >= ElyraMetrics.SimStep)
             {
                 _simAccumulator -= ElyraMetrics.SimStep;
-                TickSim(input);
+                using (PerfMarkers.SimTick.Auto())
+                    TickSim(input);
             }
             _elyra.Render(_simAccumulator / ElyraMetrics.SimStep);
             SyncFormPlaceholder();
             SyncEnemyViews();
             SyncBossViews();
-            PushHudState();
+            using (PerfMarkers.HudUpdate.Auto())
+                PushHudState();
         }
 
         private void QueuePresses(ElyraInput input)
@@ -598,22 +752,34 @@ namespace Eclipsia.Presentation
             FeedChapterZone();
             UpdateSanctuary();
 
-            _encounter.Tick(_perceptionFor, OnEnemyStrike, OnEnemyDeath);
-            if (_encounter.Cleared && !_encounterWasCleared)
-                ApplyDifficultyBoundary("encounter cleared");
-            _encounterWasCleared = _encounter.Cleared;
+            bool bossBurnKilled;
+            using (PerfMarkers.EnemyLoop.Auto())
+            {
+                _encounter.Tick(_perceptionFor, OnEnemyStrike, OnEnemyDeath);
+                if (_encounter.Cleared && !_encounterWasCleared)
+                    ApplyDifficultyBoundary("encounter cleared");
+                _encounterWasCleared = _encounter.Cleared;
 
-            bool bossBurnKilled = _boss.Tick(
-                _elyra.GroundPosition,
-                _elyra.CurrentZoneId == "clearing",
-                _loop.IsDead,
-                OnBossStrike);
+                bossBurnKilled = _boss.Tick(
+                    _elyra.GroundPosition,
+                    _elyra.CurrentZoneId == "clearing",
+                    _loop.IsDead,
+                    OnBossStrike);
+            }
             if (bossBurnKilled) ClaimBossReward();
             if (_boss.IsDead && !_bossClearAutosaved)
             {
                 // However the remnant died (basic/cast/burn), the clear
                 // is a safe boundary and must persist exactly once.
                 _bossClearAutosaved = true;
+                // remnant_broken is granted here, on boss defeat -
+                // never on clearing entry. Opens the Aldenmere
+                // checkpoint gate (movement via controller, sight
+                // here) before the boss-clear autosave captures it.
+                _elyra.GrantRemnantBroken();
+                _los.SetEnabled(WestMapLevel.AldenmereCheckpointGateId, false);
+                Debug.Log("[Gate1A] remnant_broken granted; "
+                          + "Aldenmere checkpoint gate open.");
                 if (_chapter1.NotifyRemnantDefeated())
                     OnChapterStepAdvanced("remnant defeated");
                 ApplyDifficultyBoundary("boss clear");
@@ -641,12 +807,14 @@ namespace Eclipsia.Presentation
         {
             if (_elyra.CurrentZoneId == "sanctuary")
                 return SanctuaryService.Gate1ASanctuaryId;
-            for (int i = 0; i < _level.Pois.Count; i++)
+            // Cached sanctuary POIs + authored radii (Awake); this
+            // runs per tick, so no full POI scan or service lookup.
+            for (int i = 0; i < _sanctuaryPois.Count; i++)
             {
-                PoiDef poi = _level.Pois[i];
-                if (poi.Kind == "sanctuary" && poi.Id != "sanctuary_awakening"
-                    && (poi.Position - _elyra.GroundPosition).Length <= 3f)
-                    return poi.Id;
+                float radius = _sanctuaryRadii[i];
+                if ((_sanctuaryPois[i].Position - _elyra.GroundPosition)
+                        .LengthSquared <= radius * radius)
+                    return _sanctuaryPois[i].Id;
             }
             return "";
         }
@@ -775,9 +943,14 @@ namespace Eclipsia.Presentation
             }
         }
 
-        /// <summary>HUD objective is the Chapter 1 chain's current step.</summary>
+        /// <summary>HUD objective is the Chapter 1 chain's current
+        /// step; once the remnant is broken the chain is terminal, so
+        /// the Alba closing beats own the objective instead.</summary>
         private string Objective()
         {
+            string closing = AlbaInteraction.ObjectiveOverride(
+                _dialogue, _boss != null && _boss.IsDead);
+            if (closing != "") return closing;
             return _chapter1 != null ? _chapter1.ObjectiveText : "";
         }
 
@@ -811,6 +984,19 @@ namespace Eclipsia.Presentation
         /// </summary>
         private void BuildDialogue()
         {
+            // Alba interaction anchor: authored marker prop, read
+            // once (West map data itself is not edited here).
+            for (int i = 0; i < _level.Props.Count; i++)
+            {
+                if (_level.Props[i].Id != AlbaInteraction.MarkerPropId)
+                    continue;
+                _albaPosition = _level.Props[i].Footprint.Center;
+                _albaFound = true;
+            }
+            if (!_albaFound)
+                Debug.LogError("[Gate1A] Alba marker missing from level: "
+                    + AlbaInteraction.MarkerPropId
+                    + " (first_meal/chapter1_close cannot fire)");
             TextAsset asset = Resources.Load<TextAsset>(
                 Chapter1Dialogue.ResourcePath);
             if (asset == null)
@@ -856,12 +1042,66 @@ namespace Eclipsia.Presentation
                 QueueDialogue("remnant_boss_intro");
         }
 
+        /// <summary>
+        /// Alba interaction: proximity to marker_alba in Briarford
+        /// (greybox idiom, like shrine resonance; no talk verb yet).
+        /// AlbaInteraction owns the canon gate - naming before meal,
+        /// remnant before meal, close after meal - so an early
+        /// open-world visit fires nothing and invents no lines; the
+        /// reason logs once per approach. Firing here inherits the
+        /// Update contract: sim paused, combat HUD hidden, Skip in
+        /// the box, seen-once in the session.
+        /// </summary>
+        private void QueueAlbaDialogue()
+        {
+            if (_dialogue == null || !_albaFound || _dialogue.IsOpen)
+                return;
+            bool namingReached = _elyra.HasResonance;
+            bool remnantDefeated = _boss != null && _boss.IsDead;
+            string next = AlbaInteraction.NextTrigger(
+                _dialogue, _elyra.CurrentZoneId,
+                _elyra.GroundPosition, _albaPosition,
+                namingReached, remnantDefeated);
+            if (next != null)
+            {
+                _albaHintLogged = false;
+                QueueDialogue(next);
+                return;
+            }
+            string blocked = AlbaInteraction.BlockedReason(
+                _dialogue, _elyra.CurrentZoneId,
+                _elyra.GroundPosition, _albaPosition,
+                namingReached, remnantDefeated);
+            if (blocked == "")
+            {
+                _albaHintLogged = false;
+                return;
+            }
+            if (!_albaHintLogged)
+            {
+                _albaHintLogged = true;
+                Debug.Log("[Gate1A] Alba: first_meal held - " + blocked
+                    + ".");
+            }
+        }
+
         private void OnDialogueSceneFinished(string triggerId)
         {
             // Persist seen-state with the next safe-boundary autosave
             // (story flags union); autosave now when already safe.
             _elyra.Flags.Add(Chapter1Dialogue.SeenFlag(triggerId));
             Debug.Log("[Gate1A] Dialogue finished: " + triggerId);
+            if (AlbaInteraction.ShouldChainClose(triggerId, _dialogue))
+            {
+                // Quiet close follows the meal (finished or skipped).
+                // Autosave between scenes first, while no scene is
+                // open, so first_meal seen-state persists even if
+                // the player quits mid-close; Briarford is a safe
+                // boundary, and returning to Alba recovers the close.
+                AutosaveIfSafe("dialogue " + triggerId);
+                QueueDialogue(AlbaInteraction.CloseTrigger);
+                return;
+            }
             if (_dialogue != null && !_dialogue.IsOpen)
                 AutosaveIfSafe("dialogue " + triggerId);
         }
@@ -1151,8 +1391,8 @@ namespace Eclipsia.Presentation
             shadowSr.color = new Color(0f, 0f, 0f, 0.45f);
             shadowSr.sortingOrder = 1;
 
-            // Body: PLACEHOLDER Elyra sprite, 48x72 in 96x128 cell at
-            // 48 PPU, foot pivot. Greybox only, not production art.
+            // Body: PRODUCTION Elyra sprite v2 (improved uploaded design, Neonyne approved), 96x128 cell at
+            // 48 PPU, foot pivot.
             var body = new GameObject("BodyPlaceholder");
             body.transform.SetParent(root.transform, false);
             var bodySr = body.AddComponent<SpriteRenderer>();

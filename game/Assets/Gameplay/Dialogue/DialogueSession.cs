@@ -82,9 +82,10 @@ namespace Eclipsia.Gameplay.Dialogue
 
     /// <summary>
     /// Chapter 1 trigger -> knot map. Triggers are gameplay events;
-    /// knots are Ink scenes. first_meal / chapter1_close are defined
-    /// but not fired by the Gate 1A greybox yet (no Alba interaction
-    /// in the slice); firing them later needs no format change.
+    /// knots are Ink scenes. first_meal fires at the Alba marker in
+    /// Briarford and chapter1_close chains onto it (AlbaInteraction
+    /// owns the staging gate); all 9 triggers are fired by the
+    /// greybox slice.
     /// </summary>
     public static class Chapter1Dialogue
     {
@@ -205,7 +206,12 @@ namespace Eclipsia.Gameplay.Dialogue
 
         private void StartNext()
         {
-            if (_queue.Count == 0) { _activeTrigger = null; return; }
+            // Empty queue: leave _activeTrigger alone. FinishScene
+            // already cleared it before firing SceneFinished, and a
+            // handler may chain the next scene from that event
+            // (first_meal -> chapter1_close); nulling here would
+            // kill the scene the handler just started.
+            if (_queue.Count == 0) return;
             _activeTrigger = _queue.Dequeue();
             _linesThisScene = 0;
             _story.ChoosePathString(

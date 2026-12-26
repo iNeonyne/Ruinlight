@@ -4,8 +4,8 @@
 // density -> FPS cap by panel divisor (120 Hz panel: 120 -> 60 -> 40,
 // NEVER 90). Never reduce: 60 Hz sim tick, input polling/timestamp/
 // buffer, interpolation, telegraph clarity/duration, enemy fairness,
-// hit-feedback minimums. This class only DECIDES the step; applying
-// render scale / caps is the integrator's wiring (bootstrap-owned).
+// hit-feedback minimums. This class only DECIDES the step;
+// GreyboxBootstrap applies render scale / caps (mobile only).
 using System.Collections.Generic;
 
 namespace Eclipsia.Gameplay.Performance

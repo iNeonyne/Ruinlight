@@ -59,11 +59,13 @@ namespace Eclipsia.Gameplay.Performance
         /// residency at 13 (active ring + one hysteresis row) and the
         /// loader ticket must enforce or re-justify it with POCO data.</summary>
         public const int MaxResidentBuiltCells = 13;
-        /// <summary>Cell build/activate work spread per rendered frame.
-        /// After the ground merge one cell is ~162 renderer nodes worst
-        /// case (<=2 ground + 160 props); the 1024-tile CPU merge loop
-        /// still runs inside the synchronous build, so slice pacing
-        /// stays until build ms is measured on device.</summary>
+        /// <summary>Cell build work spread per slice. Wired:
+        /// WestCellLoader grants this many weighted work units per
+        /// 60 Hz Pump tick (1 unit ~= 1 renderer node created or
+        /// ~8 ground-tile merge iterations; typical West cell
+        /// 233-331 units, worst observed 527, so 2-5 slices/cell).
+        /// Whether a slice fits CellBuildSliceMs on the POCO is
+        /// unproven until the device soak.</summary>
         public const int CellBuildNodesPerFrame = 128;
         public const float CellBuildSliceMs = 0.5f;
         public const float CellLoadActivateMsTarget = 500f;

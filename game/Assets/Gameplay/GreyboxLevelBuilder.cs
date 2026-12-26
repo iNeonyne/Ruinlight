@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Data;
+using Eclipsia.Gameplay.Performance;
 using UnityEngine;
 
 namespace Eclipsia.Gameplay
@@ -22,6 +24,71 @@ namespace Eclipsia.Gameplay
     /// </summary>
     public static class GreyboxLevelBuilder
     {
+        // ---- Performance wiring (pooling + sliced cell build) ----
+        // PoolHost is set by GreyboxBootstrap in play mode only.
+        // Pooled sprite/mesh nodes replace new GameObject +
+        // AddComponent for prop/shadow/diamond/cliff nodes in the
+        // streaming cell path, and WestCellLoader returns them on
+        // unload/cancel instead of Destroy-ing the whole subtree's
+        // nodes. Edit-mode baking (Addressables cell scenes) and
+        // the synchronous whole-level build never pool: baked
+        // scenes must not serialize pooled-node components, and a
+        // non-streaming build has no unload to return nodes at.
+        private static PerformancePoolHost _poolHost;
+
+        public static void SetPoolHost(PerformancePoolHost host)
+        {
+            _poolHost = host;
+        }
+
+        public static void ClearPoolHost(PerformancePoolHost host)
+        {
+            if (_poolHost == host) _poolHost = null;
+        }
+
+        private static bool PoolingActive(CellVisualBuildJob job)
+        {
+            return job != null && job.UsePools && _poolHost != null
+                && Application.isPlaying;
+        }
+
+        private static SpriteRenderer CreateSpriteNode(
+            Transform parent, string name, CellVisualBuildJob job)
+        {
+            if (PoolingActive(job))
+            {
+                PooledSpriteNode node = _poolHost.SpriteNodes.Get();
+                job.TrackSpriteNode(node);
+                node.transform.SetParent(parent, false);
+                node.gameObject.name = name;
+                node.gameObject.SetActive(true);
+                return node.Renderer;
+            }
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            return go.AddComponent<SpriteRenderer>();
+        }
+
+        private static MeshRenderer CreateMeshNode(
+            Transform parent, string name, CellVisualBuildJob job,
+            out MeshFilter filter)
+        {
+            if (PoolingActive(job))
+            {
+                PooledMeshNode node = _poolHost.MeshNodes.Get();
+                job.TrackMeshNode(node);
+                node.transform.SetParent(parent, false);
+                node.gameObject.name = name;
+                node.gameObject.SetActive(true);
+                filter = node.Filter;
+                return node.Renderer;
+            }
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            filter = go.AddComponent<MeshFilter>();
+            return go.AddComponent<MeshRenderer>();
+        }
+
         private static Sprite _unitSprite;
 
         public static Sprite UnitSprite
@@ -161,9 +228,139 @@ namespace Eclipsia.Gameplay
             BuildVisuals(cellLevel, parent, sourceZones);
         }
 
-        private static void BuildVisuals(LevelDef level, Transform parent,
-                                         IList<ZoneDef> zones)
+        /// <summary>
+        /// Resumable cell-visual build (performance wiring): the
+        /// same node-creation order as the synchronous build, cut
+        /// into weighted steps so WestCellLoader can spread it over
+        /// sim ticks under CellBuildScheduler's slice budget
+        /// instead of building ~160 renderer nodes + the 1024-tile
+        /// ground-merge loop in one Load command. Work units are
+        /// weighted: 1 unit ~= 1 renderer node created, or ~8
+        /// ground-tile merge iterations. A single step may exceed
+        /// the slice budget (a long wall's segments); Step always
+        /// executes at least one step, so progress is guaranteed
+        /// and the overshoot is charged to that slice.
+        /// Pooled nodes created by this job are tracked here and
+        /// returned via ReturnPooledNodes on unload/cancel.
+        /// </summary>
+        public sealed class CellVisualBuildJob
         {
+            private struct PlanStep
+            {
+                public int Work;
+                public Action Run;
+            }
+
+            private readonly List<PlanStep> _steps = new List<PlanStep>();
+            private readonly List<PooledSpriteNode> _spriteNodes =
+                new List<PooledSpriteNode>();
+            private readonly List<PooledMeshNode> _meshNodes =
+                new List<PooledMeshNode>();
+            private readonly List<Mesh> _ownedMeshes = new List<Mesh>();
+            private int _next;
+
+            internal CellVisualBuildJob(bool usePools) { UsePools = usePools; }
+
+            public bool UsePools { get; private set; }
+            public int TotalWork { get; private set; }
+            public int WorkDone { get; private set; }
+            public int StepsTotal { get { return _steps.Count; } }
+            public int StepsDone { get { return _next; } }
+            public bool Complete { get { return _next >= _steps.Count; } }
+            public int PooledNodeCount
+            {
+                get { return _spriteNodes.Count + _meshNodes.Count; }
+            }
+
+            internal void AddStep(int work, Action run)
+            {
+                if (work < 1) work = 1;
+                _steps.Add(new PlanStep { Work = work, Run = run });
+                TotalWork += work;
+            }
+
+            internal void TrackSpriteNode(PooledSpriteNode node)
+            {
+                _spriteNodes.Add(node);
+            }
+
+            internal void TrackMeshNode(PooledMeshNode node)
+            {
+                _meshNodes.Add(node);
+            }
+
+            /// <summary>Uncached runtime mesh (cache-cap overflow):
+            /// destroyed when the cell's nodes are returned, never
+            /// leaked across rebuilds.</summary>
+            internal void TrackOwnedMesh(Mesh mesh)
+            {
+                if (mesh != null) _ownedMeshes.Add(mesh);
+            }
+
+            /// <summary>Execute steps until the work budget is met
+            /// (always at least one step). Returns work consumed,
+            /// which may exceed the budget by one indivisible step.</summary>
+            public int Step(int workBudget)
+            {
+                int consumed = 0;
+                while (_next < _steps.Count
+                       && (consumed == 0 || consumed < workBudget))
+                {
+                    PlanStep step = _steps[_next++];
+                    step.Run();
+                    consumed += step.Work;
+                    WorkDone += step.Work;
+                }
+                return consumed;
+            }
+
+            public void RunToCompletion()
+            {
+                while (!Complete) Step(int.MaxValue);
+            }
+
+            /// <summary>Return every pooled node this job created to
+            /// the pool host (reset + deactivate + reparent there).
+            /// Call on cell unload/cancel BEFORE destroying the cell
+            /// root, which then only holds merged-ground meshes
+            /// (freed by their owner) and any unpooled nodes. If the
+            /// host is gone (scene teardown) the nodes die with the
+            /// root instead; releasing into a dead pool would throw.</summary>
+            public int ReturnPooledNodes()
+            {
+                int returned = 0;
+                PerformancePoolHost host = _poolHost;
+                if (host != null)
+                {
+                    for (int i = 0; i < _spriteNodes.Count; i++)
+                        if (_spriteNodes[i] != null
+                            && host.SpriteNodes.Release(_spriteNodes[i]))
+                            returned++;
+                    for (int i = 0; i < _meshNodes.Count; i++)
+                        if (_meshNodes[i] != null
+                            && host.MeshNodes.Release(_meshNodes[i]))
+                            returned++;
+                }
+                for (int i = 0; i < _ownedMeshes.Count; i++)
+                    if (_ownedMeshes[i] != null)
+                        UnityEngine.Object.Destroy(_ownedMeshes[i]);
+                _ownedMeshes.Clear();
+                _spriteNodes.Clear();
+                _meshNodes.Clear();
+                return returned;
+            }
+        }
+
+        /// <summary>Plan a sliced cell-visual build. The caller
+        /// (WestCellLoader) drives Step() under the scheduler slice
+        /// and must not activate the root until Complete: a partial
+        /// cell is never shown. usePools only for the streaming
+        /// path in play mode (see SetPoolHost).</summary>
+        public static CellVisualBuildJob BeginCellVisuals(
+            LevelDef cellLevel, Transform parent, IList<ZoneDef> sourceZones,
+            bool usePools)
+        {
+            var job = new CellVisualBuildJob(usePools);
             // Ground merge (renderer-budget fix): all ground + terrace-top
             // tiles collect into combined meshes, grouped by sheet texture,
             // sorting order and 32x32 world chunk (= one streaming cell),
@@ -171,14 +368,69 @@ namespace Eclipsia.Gameplay
             // renderers in a 3x3 ring vs the 2000 budget). A cell now
             // costs <=2 ground renderers; see Docs/PERFORMANCE-BUDGETS.md.
             var ground = new GroundMerger(parent);
-            BuildGround(level, ground, zones);
-            for (int i = 0; i < level.Terraces.Count; i++)
-                BuildTerrace(level.Terraces[i], parent, zones, ground);
-            ground.Flush();
-            for (int i = 0; i < level.Stairs.Count; i++)
-                BuildStair(level.Stairs[i], parent);
-            for (int i = 0; i < level.Props.Count; i++)
-                BuildProp(level.Props[i], parent, zones);
+            Rect2 b = cellLevel.GroundBounds;
+            int groundRows = Math.Max(1, (int)Math.Ceiling(b.H));
+            for (float gx = b.X; gx < b.MaxX; gx += 8f)
+            {
+                float x0 = gx, x1 = Math.Min(gx + 8f, b.MaxX);
+                int tiles = (int)Math.Ceiling(x1 - x0) * groundRows;
+                job.AddStep(Math.Max(1, tiles / 8),
+                    delegate { BuildGroundColumns(cellLevel, ground, sourceZones, x0, x1); });
+            }
+            for (int i = 0; i < cellLevel.Terraces.Count; i++)
+            {
+                Terrace terrace = cellLevel.Terraces[i];
+                job.AddStep(3, delegate { BuildTerraceHead(terrace, parent, job); });
+                int terraceRows = Math.Max(1, (int)Math.Ceiling(terrace.Rect.H));
+                for (float gx = terrace.Rect.X; gx < terrace.Rect.MaxX; gx += 8f)
+                {
+                    float x0 = gx, x1 = Math.Min(gx + 8f, terrace.Rect.MaxX);
+                    int tiles = (int)Math.Ceiling(x1 - x0) * terraceRows;
+                    job.AddStep(Math.Max(1, tiles / 8),
+                        delegate { BuildTerraceTileColumns(terrace, ground, sourceZones, x0, x1); });
+                }
+            }
+            job.AddStep(16, ground.Flush);
+            for (int i = 0; i < cellLevel.Stairs.Count; i++)
+            {
+                Stair stair = cellLevel.Stairs[i];
+                for (int step = 0; step < 5; step++)
+                {
+                    int stairStep = step;
+                    job.AddStep(2,
+                        delegate { BuildStairStep(stair, parent, job, stairStep); });
+                }
+            }
+            for (int i = 0; i < cellLevel.Props.Count; i++)
+            {
+                PropDef prop = cellLevel.Props[i];
+                job.AddStep(PropWorkEstimate(prop, sourceZones),
+                    delegate { BuildProp(prop, parent, sourceZones, job); });
+            }
+            return job;
+        }
+
+        private static int PropWorkEstimate(PropDef prop, IList<ZoneDef> zones)
+        {
+            if (prop.Kind == "pool") return 2;
+            if (prop.Kind == "wall")
+            {
+                string zoneId = PlaceholderVisualMap.ZoneIdAt(
+                    zones, prop.Footprint.Center);
+                Sprite sprite = PropSpriteFor(
+                    PlaceholderVisualMap.PropKeyFor(prop, zoneId));
+                if (sprite != null) return 2 + WallSegmentCount(prop);
+            }
+            return 5; // shadows + body/face/top worst case
+        }
+
+        private static void BuildVisuals(LevelDef level, Transform parent,
+                                         IList<ZoneDef> zones)
+        {
+            // Synchronous path (editor bake, whole-level build):
+            // identical plan/order to the sliced streaming build,
+            // run to completion, never pooled.
+            BeginCellVisuals(level, parent, zones, false).RunToCompletion();
         }
 
         public static Rect2 RenderBoundsOf(Rect2 ground)
@@ -200,14 +452,19 @@ namespace Eclipsia.Gameplay
             return new Rect2(minX, minY, maxX - minX, maxY - minY);
         }
 
-        private static void BuildGround(LevelDef level, GroundMerger ground,
-                                        IList<ZoneDef> zones)
+        // One column band of ground tiles. Column chunking preserves
+        // the synchronous build's exact tile insertion order into
+        // the merger (gx outer, gy inner), so sliced and sync
+        // builds produce identical merged meshes.
+        private static void BuildGroundColumns(LevelDef level, GroundMerger ground,
+                                               IList<ZoneDef> zones,
+                                               float gxMin, float gxMax)
         {
             // PLACEHOLDER tiles by authored zone (not production): 1x1
             // ground diamond = 96x48 tile at 48 PPU, centre pivot,
             // unscaled. Falls back to grey diamonds if a sheet is missing.
             Rect2 b = level.GroundBounds;
-            for (float gx = b.X; gx < b.MaxX; gx += 1f)
+            for (float gx = gxMin; gx < gxMax; gx += 1f)
             for (float gy = b.Y; gy < b.MaxY; gy += 1f)
             {
                 string zoneId = PlaceholderVisualMap.ZoneIdAt(zones,
@@ -257,7 +514,39 @@ namespace Eclipsia.Gameplay
             }
         }
 
+
+        // Sprite lookup caches: TileSpriteFor runs per ground tile
+        // (~1024/cell) and PlaceholderArt.Tile builds a string cache
+        // key per call; caching by visual key removes that per-tile
+        // allocation + dictionary work after the first cell. Null
+        // (missing sheet) is cached too. Process-life, bounded by
+        // the fixed visual-key set.
+        private static readonly Dictionary<string, Sprite> TileSpriteCache =
+            new Dictionary<string, Sprite>();
+        private static readonly Dictionary<string, Sprite> PropSpriteCache =
+            new Dictionary<string, Sprite>();
+
         private static Sprite TileSpriteFor(string key)
+        {
+            Sprite sprite;
+            if (key != null && TileSpriteCache.TryGetValue(key, out sprite))
+                return sprite;
+            sprite = TileSpriteForUncached(key);
+            if (key != null) TileSpriteCache[key] = sprite;
+            return sprite;
+        }
+
+        private static Sprite PropSpriteFor(string key)
+        {
+            Sprite sprite;
+            if (key != null && PropSpriteCache.TryGetValue(key, out sprite))
+                return sprite;
+            sprite = PropSpriteForUncached(key);
+            if (key != null) PropSpriteCache[key] = sprite;
+            return sprite;
+        }
+
+        private static Sprite TileSpriteForUncached(string key)
         {
             switch (key)
             {
@@ -275,9 +564,8 @@ namespace Eclipsia.Gameplay
             }
         }
 
-        private static void BuildTerrace(Terrace t, Transform parent,
-                                         IList<ZoneDef> zones,
-                                         GroundMerger ground)
+        private static void BuildTerraceHead(Terrace t, Transform parent,
+                                             CellVisualBuildJob job)
         {
             int order = -900 + t.Band * 10;
             // Depth (not flat): extruded cliff faces on the two front
@@ -290,15 +578,22 @@ namespace Eclipsia.Gameplay
                 Vec2 se = new Vec2(t.Rect.MaxX, t.Rect.Y);
                 Vec2 nw = new Vec2(t.Rect.X, t.Rect.MaxY);
                 CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_se",
-                    sw, se, t.Band, new Color(0.20f, 0.19f, 0.23f), order - 2);
+                    sw, se, t.Band, new Color(0.20f, 0.19f, 0.23f), order - 2, -1f, job);
                 CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_nw",
-                    nw, sw, t.Band, new Color(0.27f, 0.26f, 0.30f), order - 2);
+                    nw, sw, t.Band, new Color(0.27f, 0.26f, 0.30f), order - 2, -1f, job);
             }
             Diamond(parent, "terrace_" + t.Id, t.Rect, t.Band,
-                    new Color(0.30f, 0.29f, 0.33f), order);
+                    new Color(0.30f, 0.29f, 0.33f), order, job);
+        }
+
+        private static void BuildTerraceTileColumns(Terrace t, GroundMerger ground,
+                                                    IList<ZoneDef> zones,
+                                                    float gxMin, float gxMax)
+        {
+            int order = -900 + t.Band * 10;
             // PLACEHOLDER zone tiles on the terrace top at band height
             // (cliff faces above keep the height readable).
-            for (float gx = t.Rect.X; gx < t.Rect.MaxX; gx += 1f)
+            for (float gx = gxMin; gx < gxMax; gx += 1f)
             for (float gy = t.Rect.Y; gy < t.Rect.MaxY; gy += 1f)
             {
                 string zoneId = PlaceholderVisualMap.ZoneIdAt(zones,
@@ -313,10 +608,10 @@ namespace Eclipsia.Gameplay
             }
         }
 
-        private static void BuildStair(Stair s, Transform parent)
+        private static void BuildStairStep(Stair s, Transform parent,
+                                           CellVisualBuildJob job, int i)
         {
             int steps = 5;
-            for (int i = 0; i < steps; i++)
             {
                 float t0 = i / (float)steps;
                 float t1 = (i + 1) / (float)steps;
@@ -327,7 +622,7 @@ namespace Eclipsia.Gameplay
                 int order = IsoMath.SortingOrder(slice.Center, height) - 400;
                 float v = 0.34f + 0.05f * i;
                 Diamond(parent, "stair_" + s.Id, slice, height,
-                        new Color(v, v, v + 0.03f), order);
+                        new Color(v, v, v + 0.03f), order, job);
                 // Riser: dark vertical face under the tread's front
                 // edge so steps read as steps, not a ramp decal.
                 float rise = Mathf.Abs(s.ToBand - s.FromBand) / steps;
@@ -339,13 +634,14 @@ namespace Eclipsia.Gameplay
                         : new Vec2(slice.MaxX, slice.Y);
                     CliffFace(parent, "stair_" + s.Id + "_riser_" + i,
                         a, b, height, new Color(0.16f, 0.15f, 0.19f),
-                        order - 1, rise);
+                        order - 1, rise, job);
                 }
             }
         }
 
         private static void BuildProp(PropDef prop, Transform parent,
-                                      IList<ZoneDef> zones)
+                                      IList<ZoneDef> zones,
+                                      CellVisualBuildJob job)
         {
             Vec2 centre = prop.Footprint.Center;
             Vec2 frontCorner = new Vec2(prop.Footprint.X, prop.Footprint.Y); // min x+y = front
@@ -355,17 +651,16 @@ namespace Eclipsia.Gameplay
             {
                 // PLACEHOLDER corruption pool sprite over purple diamond.
                 Diamond(parent, prop.Id, prop.Footprint, prop.Band,
-                        new Color(0.35f, 0.10f, 0.55f, 0.85f), order - 300);
+                        new Color(0.35f, 0.10f, 0.55f, 0.85f), order - 300, job);
                 Sprite pool = PlaceholderArt.Environment(PlaceholderArt.PropPool);
                 if (pool != null)
                 {
-                    var poolGo = new GameObject(prop.Id + "_placeholder");
-                    poolGo.transform.SetParent(parent, false);
+                    SpriteRenderer poolSr = CreateSpriteNode(
+                        parent, prop.Id + "_placeholder", job);
                     Vec2 pc = IsoMath.GroundToRender(centre, prop.Band);
-                    poolGo.transform.position = new Vector3(pc.X, pc.Y - 0.25f, 0f);
-                    poolGo.transform.localScale = new Vector3(
+                    poolSr.transform.position = new Vector3(pc.X, pc.Y - 0.25f, 0f);
+                    poolSr.transform.localScale = new Vector3(
                         Mathf.Max(0.8f, prop.Footprint.W * 0.8f), 0.55f, 1f);
-                    var poolSr = poolGo.AddComponent<SpriteRenderer>();
                     poolSr.sprite = pool;
                     poolSr.sortingOrder = order - 299;
                 }
@@ -383,9 +678,9 @@ namespace Eclipsia.Gameplay
                 prop.Footprint.W + castLen * 0.5f,
                 prop.Footprint.H + castLen * 0.5f);
             Diamond(parent, prop.Id + "_cast_shadow", castRect, prop.Band,
-                    new Color(0f, 0f, 0f, 0.20f), order - 2);
+                    new Color(0f, 0f, 0f, 0.20f), order - 2, job);
             Diamond(parent, prop.Id + "_shadow", prop.Footprint, prop.Band,
-                    new Color(0f, 0f, 0f, 0.38f), order - 1);
+                    new Color(0f, 0f, 0f, 0.38f), order - 1, job);
 
             // PLACEHOLDER sprite by zone/kind/id (PlaceholderVisualMap);
             // grey volume only if the sheet/key is missing.
@@ -400,15 +695,15 @@ namespace Eclipsia.Gameplay
             // card. Footprint/collision are authored and unchanged.
             if (placeholder != null && prop.Kind == "wall")
             {
-                BuildWallSegments(prop, parent, placeholder);
+                BuildWallSegments(prop, parent, placeholder, job);
                 return;
             }
 
-            var go = new GameObject(prop.Id + "_placeholder");
-            go.transform.SetParent(parent, false);
+            SpriteRenderer sr = CreateSpriteNode(
+                parent, prop.Id + "_placeholder", job);
+            GameObject go = sr.gameObject;
             Vec2 footRender = IsoMath.GroundToRender(centre, prop.Band);
             go.transform.position = new Vector3(footRender.X, footRender.Y, 0f);
-            var sr = go.AddComponent<SpriteRenderer>();
             sr.sortingOrder = order;
 
             if (placeholder != null)
@@ -432,19 +727,18 @@ namespace Eclipsia.Gameplay
                     footRender.X - bodyWidth * 0.25f, footRender.Y, 0f);
                 sr.sprite = UnitSprite;
                 sr.color = baseColour;
-                var rightGo = new GameObject(prop.Id + "_face_r");
-                rightGo.transform.SetParent(parent, false);
-                rightGo.transform.position = new Vector3(
+                SpriteRenderer rightSr = CreateSpriteNode(
+                    parent, prop.Id + "_face_r", job);
+                rightSr.transform.position = new Vector3(
                     footRender.X + bodyWidth * 0.25f, footRender.Y, 0f);
-                rightGo.transform.localScale =
+                rightSr.transform.localScale =
                     new Vector3(bodyWidth * 0.5f, prop.HeightUnits, 1f);
-                var rightSr = rightGo.AddComponent<SpriteRenderer>();
                 rightSr.sprite = UnitSprite;
                 rightSr.color = baseColour * 0.62f;
                 rightSr.sortingOrder = order;
                 Diamond(parent, prop.Id + "_top", prop.Footprint,
                     prop.Band + prop.HeightUnits / ElyraMetrics.HeightBandLift,
-                    baseColour * 1.25f, order + 1);
+                    baseColour * 1.25f, order + 1, job);
             }
         }
 
@@ -453,16 +747,22 @@ namespace Eclipsia.Gameplay
         /// Segments overlap ~half a sprite width so the boundary is
         /// continuous; each sorts by its own foot point (front segments
         /// draw in front), matching the foot-Y rule for tall props.</summary>
-        private static void BuildWallSegments(PropDef prop, Transform parent,
-                                              Sprite sprite)
+        private static int WallSegmentCount(PropDef prop)
         {
             bool alongX = prop.Footprint.W >= prop.Footprint.H;
             float length = alongX ? prop.Footprint.W : prop.Footprint.H;
             float scale = Mathf.Clamp(prop.HeightUnits / 2.667f, 0.5f, 1.6f);
-            // Sprite is 2u wide at scale 1; advance less than that in
-            // ground units along the axis (render dx = ground step).
             float step = Mathf.Max(0.7f, 2f * scale * 0.55f);
-            int count = Mathf.Max(1, Mathf.CeilToInt(length / step));
+            return Mathf.Max(1, Mathf.CeilToInt(length / step));
+        }
+
+        private static void BuildWallSegments(PropDef prop, Transform parent,
+                                              Sprite sprite,
+                                              CellVisualBuildJob job)
+        {
+            bool alongX = prop.Footprint.W >= prop.Footprint.H;
+            float scale = Mathf.Clamp(prop.HeightUnits / 2.667f, 0.5f, 1.6f);
+            int count = WallSegmentCount(prop);
             for (int i = 0; i < count; i++)
             {
                 float t = count == 1 ? 0.5f : (i + 0.5f) / count;
@@ -471,12 +771,11 @@ namespace Eclipsia.Gameplay
                                prop.Footprint.Center.Y)
                     : new Vec2(prop.Footprint.Center.X,
                                prop.Footprint.Y + prop.Footprint.H * t);
-                var go = new GameObject(prop.Id + "_placeholder_seg" + i);
-                go.transform.SetParent(parent, false);
+                SpriteRenderer sr = CreateSpriteNode(
+                    parent, prop.Id + "_placeholder_seg" + i, job);
                 Vec2 foot = IsoMath.GroundToRender(ground, prop.Band);
-                go.transform.position = new Vector3(foot.X, foot.Y, 0f);
-                go.transform.localScale = new Vector3(scale, scale, 1f);
-                var sr = go.AddComponent<SpriteRenderer>();
+                sr.transform.position = new Vector3(foot.X, foot.Y, 0f);
+                sr.transform.localScale = new Vector3(scale, scale, 1f);
                 sr.sprite = sprite;
                 sr.sortingOrder = IsoMath.SortingOrder(
                     new Vec2(ground.X - prop.Footprint.W * 0.5f / count,
@@ -532,7 +831,7 @@ namespace Eclipsia.Gameplay
             return Color.white;
         }
 
-        private static Sprite PropSpriteFor(string key)
+        private static Sprite PropSpriteForUncached(string key)
         {
             switch (key)
             {
@@ -582,21 +881,73 @@ namespace Eclipsia.Gameplay
             }
         }
 
-        /// <summary>Vertical cliff/riser face: quad from ground edge
-        /// a-b at height band down by dropBands (default: to ground).
-        /// Render-space quad, vertex-coloured, sorted with its terrace.</summary>
-        private static void CliffFace(Transform parent, string name,
-            Vec2 a, Vec2 b, float band, Color colour, int sortingOrder,
-            float dropBands = -1f)
+        // Cliff/riser meshes are cached by exact geometry+colour
+        // (bounded): previously every face created a new Mesh that
+        // Destroy(root) on cell unload never freed, so each cell
+        // rebuild leaked its cliff meshes. Authored faces repeat
+        // identically on every rebuild, so the cache hits; overflow
+        // past the cap creates an owned mesh destroyed with the
+        // cell (job tracking + owner component backstop).
+        private const int MaxCachedMeshes = 512;
+        private static readonly Dictionary<CliffKey, Mesh> CliffMeshes =
+            new Dictionary<CliffKey, Mesh>();
+        public static int CachedCliffMeshCount { get { return CliffMeshes.Count; } }
+        public static int CachedDiamondMeshCount { get { return DiamondMeshes.Count; } }
+
+        private struct CliffKey : IEquatable<CliffKey>
         {
-            float drop = dropBands < 0f ? band : dropBands;
+            private readonly int _ax, _ay, _bx, _by, _band, _drop, _colour;
+            public CliffKey(Vec2 a, Vec2 b, float band, float drop, Color colour)
+            {
+                _ax = Mathf.RoundToInt(a.X * 1000f);
+                _ay = Mathf.RoundToInt(a.Y * 1000f);
+                _bx = Mathf.RoundToInt(b.X * 1000f);
+                _by = Mathf.RoundToInt(b.Y * 1000f);
+                _band = Mathf.RoundToInt(band * 1000f);
+                _drop = Mathf.RoundToInt(drop * 1000f);
+                Color32 c = colour;
+                _colour = (c.r << 24) | (c.g << 16) | (c.b << 8) | c.a;
+            }
+            public bool Equals(CliffKey o)
+            {
+                return _ax == o._ax && _ay == o._ay && _bx == o._bx
+                    && _by == o._by && _band == o._band && _drop == o._drop
+                    && _colour == o._colour;
+            }
+            public override bool Equals(object obj)
+            {
+                return obj is CliffKey && Equals((CliffKey)obj);
+            }
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    int h = _ax;
+                    h = h * 397 ^ _ay; h = h * 397 ^ _bx;
+                    h = h * 397 ^ _by; h = h * 397 ^ _band;
+                    h = h * 397 ^ _drop; h = h * 397 ^ _colour;
+                    return h;
+                }
+            }
+        }
+
+        private static Mesh CliffMesh(Vec2 a, Vec2 b, float band, float drop,
+                                      Color colour, string name,
+                                      CellVisualBuildJob job, out bool cached)
+        {
+            var key = new CliffKey(a, b, band, drop, colour);
+            Mesh mesh;
+            if (CliffMeshes.TryGetValue(key, out mesh))
+            {
+                cached = true;
+                return mesh;
+            }
+            cached = false;
             Vec2 topA = IsoMath.GroundToRender(a, band);
             Vec2 topB = IsoMath.GroundToRender(b, band);
             Vec2 botA = IsoMath.GroundToRender(a, band - drop);
             Vec2 botB = IsoMath.GroundToRender(b, band - drop);
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            var mesh = new Mesh { name = name };
+            mesh = new Mesh { name = name };
             mesh.vertices = new[]
             {
                 new Vector3(botA.X, botA.Y, 0f),
@@ -607,8 +958,31 @@ namespace Eclipsia.Gameplay
             mesh.colors = new[] { colour * 0.8f, colour * 0.8f, colour, colour };
             mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
             mesh.RecalculateBounds();
-            go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = go.AddComponent<MeshRenderer>();
+            if (CliffMeshes.Count < MaxCachedMeshes)
+            {
+                CliffMeshes[key] = mesh;
+                cached = true;
+            }
+            else if (job != null) job.TrackOwnedMesh(mesh);
+            return mesh;
+        }
+
+        /// <summary>Vertical cliff/riser face: quad from ground edge
+        /// a-b at height band down by dropBands (default: to ground).
+        /// Render-space quad, vertex-coloured, sorted with its terrace.
+        /// Mesh is shared from the bounded cliff cache (leak fix).</summary>
+        private static void CliffFace(Transform parent, string name,
+            Vec2 a, Vec2 b, float band, Color colour, int sortingOrder,
+            float dropBands, CellVisualBuildJob job)
+        {
+            float drop = dropBands < 0f ? band : dropBands;
+            MeshFilter filter;
+            MeshRenderer renderer = CreateMeshNode(parent, name, job, out filter);
+            bool cached;
+            Mesh mesh = CliffMesh(a, b, band, drop, colour, name, job, out cached);
+            filter.sharedMesh = mesh;
+            if (Application.isPlaying && !cached)
+                renderer.gameObject.AddComponent<MergedGroundMeshOwner>().Mesh = mesh;
             renderer.sharedMaterial = DiamondMaterial;
             renderer.sortingOrder = sortingOrder;
             renderer.shadowCastingMode =
@@ -646,16 +1020,23 @@ namespace Eclipsia.Gameplay
         /// by rect size (vertices relative to the rect centre).
         /// </summary>
         private static void Diamond(Transform parent, string name, Rect2 groundRect,
-                                    float height, Color colour, int sortingOrder)
+                                    float height, Color colour, int sortingOrder,
+                                    CellVisualBuildJob job)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
+            MeshFilter filter;
+            MeshRenderer renderer = CreateMeshNode(parent, name, job, out filter);
             Vec2 centre = IsoMath.GroundToRender(groundRect.Center, height);
-            go.transform.position = new Vector3(centre.X, centre.Y, 0f);
+            renderer.transform.position = new Vector3(centre.X, centre.Y, 0f);
 
-            var filter = go.AddComponent<MeshFilter>();
-            filter.sharedMesh = DiamondMesh(groundRect.W, groundRect.H, colour);
-            var renderer = go.AddComponent<MeshRenderer>();
+            bool cached;
+            Mesh mesh = DiamondMesh(groundRect.W, groundRect.H, colour, out cached);
+            filter.sharedMesh = mesh;
+            if (!cached)
+            {
+                if (job != null) job.TrackOwnedMesh(mesh);
+                if (Application.isPlaying)
+                    renderer.gameObject.AddComponent<MergedGroundMeshOwner>().Mesh = mesh;
+            }
             renderer.sharedMaterial = DiamondMaterial;
             renderer.sortingOrder = sortingOrder;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -683,29 +1064,70 @@ namespace Eclipsia.Gameplay
                 public readonly List<int> Triangles = new List<int>();
             }
 
+            // Struct group key: the old string key allocated once
+            // per ground tile (~1024 allocations per cell build).
+            private struct GroupKey : IEquatable<GroupKey>
+            {
+                public int TextureId;
+                public int SortingOrder;
+                public int ChunkX, ChunkY;
+                public bool Equals(GroupKey o)
+                {
+                    return TextureId == o.TextureId
+                        && SortingOrder == o.SortingOrder
+                        && ChunkX == o.ChunkX && ChunkY == o.ChunkY;
+                }
+                public override bool Equals(object obj)
+                {
+                    return obj is GroupKey && Equals((GroupKey)obj);
+                }
+                public override int GetHashCode()
+                {
+                    unchecked
+                    {
+                        int h = TextureId;
+                        h = h * 397 ^ SortingOrder;
+                        h = h * 397 ^ ChunkX;
+                        h = h * 397 ^ ChunkY;
+                        return h;
+                    }
+                }
+            }
+
             private readonly Transform _parent;
-            private readonly Dictionary<string, Group> _groups =
-                new Dictionary<string, Group>();
+            private readonly Dictionary<GroupKey, Group> _groups =
+                new Dictionary<GroupKey, Group>();
+            private GroupKey _lastKey;
+            private Group _lastGroup;
 
             public GroundMerger(Transform parent) { _parent = parent; }
 
             private Group GroupFor(Texture texture, int sortingOrder,
                                    float gx, float gy)
             {
-                int cx = Mathf.FloorToInt(gx / ChunkTiles);
-                int cy = Mathf.FloorToInt(gy / ChunkTiles);
-                string key = (texture == null ? 0 : texture.GetInstanceID())
-                    + ":" + sortingOrder + ":" + cx + ":" + cy;
+                var key = new GroupKey
+                {
+                    TextureId = texture == null ? 0 : texture.GetInstanceID(),
+                    SortingOrder = sortingOrder,
+                    ChunkX = Mathf.FloorToInt(gx / ChunkTiles),
+                    ChunkY = Mathf.FloorToInt(gy / ChunkTiles),
+                };
+                // Consecutive tiles usually share a group (same
+                // sheet/sorting/chunk down a column).
+                if (_lastGroup != null && key.Equals(_lastKey))
+                    return _lastGroup;
                 Group g;
                 if (!_groups.TryGetValue(key, out g))
                 {
                     g = new Group
                     {
                         Texture = texture, SortingOrder = sortingOrder,
-                        ChunkX = cx, ChunkY = cy
+                        ChunkX = key.ChunkX, ChunkY = key.ChunkY
                     };
                     _groups[key] = g;
                 }
+                _lastKey = key;
+                _lastGroup = g;
                 return g;
             }
 
@@ -762,7 +1184,7 @@ namespace Eclipsia.Gameplay
 
             public void Flush()
             {
-                foreach (KeyValuePair<string, Group> pair in _groups)
+                foreach (KeyValuePair<GroupKey, Group> pair in _groups)
                 {
                     Group g = pair.Value;
                     if (g.Vertices.Count == 0) continue;
@@ -794,6 +1216,7 @@ namespace Eclipsia.Gameplay
                         go.AddComponent<MergedGroundMeshOwner>().Mesh = mesh;
                 }
                 _groups.Clear();
+                _lastGroup = null;
             }
         }
 
@@ -812,7 +1235,7 @@ namespace Eclipsia.Gameplay
             return m;
         }
 
-        private static Mesh DiamondMesh(float w, float h, Color colour)
+        private static Mesh DiamondMesh(float w, float h, Color colour, out bool cached)
         {
             // Colour is baked into vertices, so it is part of the cache key.
             Color32 c32 = colour;
@@ -821,7 +1244,12 @@ namespace Eclipsia.Gameplay
                      | (long)c32.r << 24 | (long)c32.g << 16
                      | (long)c32.b << 8 | c32.a;
             Mesh mesh;
-            if (DiamondMeshes.TryGetValue(key, out mesh)) return mesh;
+            if (DiamondMeshes.TryGetValue(key, out mesh))
+            {
+                cached = true;
+                return mesh;
+            }
+            cached = false;
 
             // Corners relative to centre, through the one iso transform.
             Vec2 c = IsoMath.GroundToRender(new Vec2(w * 0.5f, h * 0.5f), 0f);
@@ -844,7 +1272,14 @@ namespace Eclipsia.Gameplay
             mesh.colors = colours;
             mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
             mesh.RecalculateBounds();
-            DiamondMeshes[key] = mesh;
+            // Bounded cache (was unbounded, colour in the key):
+            // overflow meshes are owned by the cell job / node and
+            // destroyed on unload instead of accumulating forever.
+            if (DiamondMeshes.Count < MaxCachedMeshes)
+            {
+                DiamondMeshes[key] = mesh;
+                cached = true;
+            }
             return mesh;
         }
     }

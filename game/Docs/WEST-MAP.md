@@ -7,10 +7,14 @@ No dialogue is drafted here. Canon anchors are from the ticket-C brief and
 proposals, never canon.
 
 **Authored-data state (integrator, 2026-12-26):** `Assets/Data/WestMapLevel.cs`
-**has landed** — 128x128 bounds, 13 zones, 17 POIs, 294 props, validated by
-`Tools/validate_west_map.py` (ALL PASS: routes spawn->sanctuary->Briarford,
-crater->Millow, clearing->Aldenmere drop; resonance gate closed = clearing
-unreachable) and wired into GreyboxBootstrap with 16 streaming cells
+**has landed** — 128x128 bounds, 13 zones, 17 POIs, 313 props, validated by
+`Tools/validate_west_map.py` (ALL PASS: Ch.1 spine + sanctuary spokes with
+travel budgets, POI cadence/dead-time coverage, one-way drop + return loop,
+resonance gate closed = clearing unreachable, Aldenmere vista precinct
+sealed pre-boss behind the remnant_broken checkpoint gate and open
+post-boss with the locked city gate never bypassable, streaming-seam
+residency for every prop/terrace/stair) and wired into GreyboxBootstrap
+with 16 streaming cells
 (CellPartition + WestCellLoader, residency-driven activation; Addressables
 memory streaming still later). Preview re-rendered in AUTHORED mode.
 Authored POI IDs are bare (`briarford`, `sanctuary_banner_road`, ...) not
@@ -131,7 +135,7 @@ visible lures and diegetic barriers (level_design), never invisible walls.
 | Sanctuary → village | `sanctuary` → `banner_road` (sanctuary 02) → `briarford` | none; banner line + ford are the lure | ≈11 s |
 | Village loop | `briarford` → `millow` | none; fields/road | ≈8 s |
 | Village → outpost | `briarford` → `veywatch` | palisade gate, open in Ch.1 (proposal) | ≈9 s |
-| Boss → Aldenmere | `clearing` → `aldenmere_approach` (sanctuary 03, Gate-Widow arena) → `west_aldenmere_gate` | gate closed in Ch.1 (diegetic: sealed marble gate, stated reason in-world); opens Ch.2 | boss→gate ≈6 s; Briarford→gate ≈21 s |
+| Boss → Aldenmere | `clearing` → one-way drop → `aldenmere_approach` road → vista precinct checkpoint → locked city gate | approach road explorable pre-boss; vista precinct sealed until `remnant_broken` (checkpoint gate, BFS-proved — Veywatch/corruption roads no longer bypass the boss to the vista); city gate closed in Ch.1, gate line pylon-to-wall so it cannot be walked around; opens Ch.2 | boss→vista ≈8 s BFS; drop landing→sanctuary return loop ≈13 s BFS |
 | Optional west loop | `clearing` → `graves` → `corruption_front` edge; `millow` → `west_wilds` ruin | corruption front is the barrier (lethal-readable, not invisible) | sanctuary→graves ≈13 s; Millow→wilds ruin ≈10 s |
 
 Attractor check (to verify in greybox, not yet done): from each POI arrival,
@@ -198,9 +202,13 @@ inventory must reach zero before any production claim.
 2. **Sanctuary count/placement** — confirm 3 (battlefield + roadside +
    Aldenmere-approach) vs fewer; which chapters unlock 02/03 under the
    ≤2-new-per-chapter (Ch.1: 1) cap; is 03 corrupted/optional?
-3. **Aldenmere gate wiring** — what flag opens `west_aldenmere_gate` in
-   Ch.2, how the sealed gate reads in Ch.1 (diegetic reason, no invisible
-   wall), and whether Gate-Widow arena is before or beyond the gate.
+3. **Aldenmere gate wiring** — vista precinct checkpoint
+   (`gate_aldenmere_checkpoint`) is authored and BFS-proved sealed
+   pre-boss / open on `remnant_broken`; wired 2026-12-26: boss defeat
+   grants `remnant_broken` (never zone entry) and disables the
+   checkpoint movement + sight blockers. Still open: what flag
+   opens the city gate in Ch.2, how it reads in Ch.1, and whether the
+   Gate-Widow arena is before or beyond it.
 4. **Addressables streaming loader (later)** — persistent base scene +
    additive 32 u cell scenes, overlap seams ≥ camera half-view + lookahead,
    predictive load ~2 s at run/dash, unload hysteresis, delta persistence by

@@ -72,21 +72,48 @@ namespace Eclipsia.Core
         private const float HeightEpsilon = 1e-4f;
 
         private readonly List<Occluder> _occluders = new List<Occluder>();
+        private readonly Dictionary<string, Occluder> _byId =
+            new Dictionary<string, Occluder>();
+        // Spatial-hash broadphase: the occluder set stays global
+        // across streaming seams, but a sight/strike query only
+        // narrowphases footprints overlapping the segment AABB
+        // instead of scanning every occluder per enemy per tick.
+        // Exact fairness rules below are unchanged (graze, heights,
+        // endpoint-inside exemption, Enabled); nearest-hit ties
+        // break on insertion index so bucket order can never change
+        // which blocker is reported. Not thread-safe (main thread).
+        private readonly RectBroadphase _broadphase = new RectBroadphase();
+        private readonly List<int> _candidates = new List<int>();
         public IReadOnlyList<Occluder> Occluders { get { return _occluders; } }
+        /// <summary>Diagnostics: candidates narrowphased by the last
+        /// query vs Occluders.Count (pruning evidence).</summary>
+        public int LastQueryCandidateCount
+        {
+            get { return _broadphase.LastQueryCandidateCount; }
+        }
 
         public void Add(Occluder occluder)
         {
             if (occluder == null) throw new ArgumentNullException("occluder");
+            _broadphase.Add(occluder.Footprint); // index == _occluders index
             _occluders.Add(occluder);
+            if (occluder.Id != null && !_byId.ContainsKey(occluder.Id))
+                _byId[occluder.Id] = occluder;
         }
 
-        public void Clear() { _occluders.Clear(); }
+        public void Clear()
+        {
+            _occluders.Clear();
+            _byId.Clear();
+            _broadphase.Clear();
+            _candidates.Clear();
+        }
 
         public Occluder Find(string id)
         {
-            for (int i = 0; i < _occluders.Count; i++)
-                if (_occluders[i].Id == id) return _occluders[i];
-            return null;
+            Occluder occluder;
+            return id != null && _byId.TryGetValue(id, out occluder)
+                ? occluder : null;
         }
 
         /// <summary>Gate opened/closed: keep in sync with the matching
@@ -115,9 +142,18 @@ namespace Eclipsia.Core
             Vec2 delta = target - origin;
             if (delta.LengthSquared < 1e-12f) return result; // same point
 
-            for (int i = 0; i < _occluders.Count; i++)
+            // Broadphase over the segment AABB: any footprint the
+            // segment can enter (or that contains an endpoint, for
+            // the exemption below) overlaps this rect.
+            var segmentBounds = new Rect2(
+                Math.Min(origin.X, target.X), Math.Min(origin.Y, target.Y),
+                Math.Abs(delta.X), Math.Abs(delta.Y));
+            _broadphase.Query(segmentBounds, _candidates);
+            int bestIndex = -1;
+            for (int i = 0; i < _candidates.Count; i++)
             {
-                Occluder occluder = _occluders[i];
+                int index = _candidates[i];
+                Occluder occluder = _occluders[index];
                 if (!occluder.Enabled) continue;
                 // Endpoint-inside exemption (see header): the volume an
                 // actor stands in never blocks its own line either way.
@@ -141,11 +177,13 @@ namespace Eclipsia.Core
                 if (lineMin >= occluder.TopHeight - HeightEpsilon) continue;
                 if (lineMax <= occluder.BaseHeight + HeightEpsilon) continue;
 
-                if (!result.Blocked || tEnter < result.ClipFraction)
+                if (!result.Blocked || tEnter < result.ClipFraction
+                    || (tEnter == result.ClipFraction && index < bestIndex))
                 {
                     result.Blocked = true;
                     result.ClipFraction = tEnter;
                     result.BlockerId = occluder.Id;
+                    bestIndex = index;
                 }
             }
             return result;

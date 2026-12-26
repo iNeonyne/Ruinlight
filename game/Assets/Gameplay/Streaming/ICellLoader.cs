@@ -73,10 +73,11 @@ namespace Eclipsia.Gameplay.Streaming
                     });
                     break;
                 case StreamingCommandKind.CancelLoad:
-                    _pending.RemoveAll(delegate(Pending p)
-                    {
-                        return p.Cell == command.Cell && p.Epoch == command.Epoch;
-                    });
+                    // Manual sweep, no RemoveAll delegate allocation.
+                    for (int i = _pending.Count - 1; i >= 0; i--)
+                        if (_pending[i].Cell == command.Cell
+                            && _pending[i].Epoch == command.Epoch)
+                            _pending.RemoveAt(i);
                     break;
                 case StreamingCommandKind.Activate:
                     _live.Add(command.Cell);

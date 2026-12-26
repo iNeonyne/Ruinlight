@@ -33,6 +33,7 @@ namespace Eclipsia.Gameplay.Combat
             SaveBlockedStates(failures);
             SaveCapturePreserves(failures);
             BossClearedRestore(failures);
+            RemnantFlagOnlyOnBossDefeat(failures);
             return failures;
         }
 
@@ -420,6 +421,74 @@ namespace Eclipsia.Gameplay.Combat
             string detail;
             Check(f, "preserved data still writes valid",
                 session.Autosave(true, out detail) == SaveWriteResult.Written);
+        }
+
+        private static void RemnantFlagOnlyOnBossDefeat(List<string> f)
+        {
+            // Checkpoint gate the flag opens must exist in West data
+            // (blocker + occluder share the id; bootstrap toggles both).
+            LevelDef west = WestMapLevel.Build();
+            Check(f, "aldenmere checkpoint gate occludes",
+                LevelLineOfSight.Build(west)
+                    .Find(WestMapLevel.AldenmereCheckpointGateId) != null);
+
+            var fs = new MemoryFileSystem();
+            var store = new SaveStore("saves", fs, () => 800000000L);
+            GameSaveSession session = GameSaveSession.Load(store);
+            var loop = new CombatLoop(1);
+
+            // Clearing entry / death there: live flags claiming the
+            // flag must not persist it while the boss lives.
+            session.CaptureSafeBoundary("west_region_greybox",
+                new Vec2(16f, 11f), SanctuaryWithRest(), loop,
+                new[] { WestMapLevel.RemnantBrokenFlag,
+                        Gate1ALevel.ResonanceFlag }, false, 10);
+            Check(f, "remnant_broken not granted before boss defeat",
+                !session.HasStoryFlag(WestMapLevel.RemnantBrokenFlag)
+                && !session.IsBossCleared);
+            Check(f, "other live flags still captured",
+                session.HasStoryFlag(Gate1ALevel.ResonanceFlag));
+
+            // Boss defeat: flag + cleared id land together, even if
+            // live flags never carried the flag.
+            session.CaptureSafeBoundary("west_region_greybox",
+                new Vec2(0f, 28f), SanctuaryWithRest(), loop,
+                new string[0], true, 20);
+            Check(f, "remnant_broken granted on boss defeat",
+                session.HasStoryFlag(WestMapLevel.RemnantBrokenFlag)
+                && session.IsBossCleared);
+            string detail;
+            Check(f, "boss-clear autosave writes",
+                session.Autosave(true, out detail) == SaveWriteResult.Written);
+            GameSaveSession reloaded = GameSaveSession.Load(store);
+            Check(f, "remnant_broken survives reload",
+                reloaded.HasStoryFlag(WestMapLevel.RemnantBrokenFlag)
+                && reloaded.IsBossCleared);
+
+            // Legacy entry-granted flag without a clear: stripped on
+            // load, gate stays shut.
+            var fs2 = new MemoryFileSystem();
+            var store2 = new SaveStore("saves", fs2, () => 900000000L);
+            var legacy = SaveData.NewGame();
+            legacy.StoryFlags = new List<string>
+                { WestMapLevel.RemnantBrokenFlag };
+            store2.SaveAutosave(legacy, TimeSpan.Zero);
+            GameSaveSession stripped = GameSaveSession.Load(store2);
+            Check(f, "legacy entry-granted remnant_broken stripped",
+                !stripped.HasStoryFlag(WestMapLevel.RemnantBrokenFlag)
+                && !stripped.IsBossCleared);
+
+            // Legacy clear without the flag: flag reconciled in.
+            var fs3 = new MemoryFileSystem();
+            var store3 = new SaveStore("saves", fs3, () => 950000000L);
+            var clearedOnly = SaveData.NewGame();
+            clearedOnly.ClearedEncounterIds = new List<string>
+                { GameSaveSession.Gate1ABossClearedId };
+            store3.SaveAutosave(clearedOnly, TimeSpan.Zero);
+            GameSaveSession reconciled = GameSaveSession.Load(store3);
+            Check(f, "cleared remnant reconciles remnant_broken in",
+                reconciled.HasStoryFlag(WestMapLevel.RemnantBrokenFlag)
+                && reconciled.IsBossCleared);
         }
 
         private static void BossClearedRestore(List<string> f)

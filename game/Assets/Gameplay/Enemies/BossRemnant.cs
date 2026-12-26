@@ -172,7 +172,13 @@ namespace Eclipsia.Gameplay.Enemies
             }
 
             bool inRange = (playerPosition - Position).Length <= AggroRange;
-            Engaged = playerInArena && inRange && !playerDead;
+            // AggroRange gates the FIRST engage only. Once engaged,
+            // staying inside the authored arena keeps the fight live:
+            // the clearing's far corners sit beyond AggroRange of the
+            // anchored remnant, and kiting there must not silently
+            // full-reset the boss (HP/phase/telegraphs) mid-fight.
+            // Leaving the arena (or death) is the reset, below.
+            Engaged = playerInArena && !playerDead && (inRange || _wasEngaged);
             if (!Engaged)
             {
                 // Left the arena / died: full reset, no chip exploit, no
@@ -287,6 +293,7 @@ namespace Eclipsia.Gameplay.Enemies
             Vitals = NewVitals();
             Phase = 1;
             Engaged = false;
+            _wasEngaged = false; // next engage needs AggroRange again
             _decisionCooldownTicks = 0;
             _attackRotation = 0;
         }

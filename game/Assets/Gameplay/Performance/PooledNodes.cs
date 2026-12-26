@@ -11,10 +11,9 @@
 // combined mesh) in the prop-rendering ticket; these pools cover
 // prop/shadow/telegraph/damage-number nodes (<=160/cell authored).
 //
-// Integrator wiring left for the owning tickets (not done here to
-// avoid parallel-file conflicts): GreyboxLevelBuilder/WestCellLoader
-// obtain nodes from PerformancePoolHost instead of new/Destroy, and
-// return a cell's nodes on unload/cancel instead of Destroy(root).
+// Wired (performance ticket): GreyboxLevelBuilder obtains nodes
+// from PerformancePoolHost in the sliced streaming path (play mode
+// only) and WestCellLoader returns a cell's nodes on unload/cancel.
 using UnityEngine;
 using UnityEngine.Rendering;
 

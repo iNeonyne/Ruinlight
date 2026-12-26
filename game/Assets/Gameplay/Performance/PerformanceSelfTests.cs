@@ -3,7 +3,11 @@
 // contract (fake item; real GameObject pools are covered by
 // PoolStateEqualitySelfTest in EditMode). Empty = pass. No
 // UnityEngine: must stay compilable in run_self_tests.sh phase 2.
+using System;
 using System.Collections.Generic;
+using Eclipsia.Core;
+using Eclipsia.Core.Streaming;
+using Eclipsia.Data;
 
 namespace Eclipsia.Gameplay.Performance
 {
@@ -18,6 +22,9 @@ namespace Eclipsia.Gameplay.Performance
             LadderStepsDownAndRecovers(failures);
             FrameStatsPercentiles(failures);
             SchedulerSlicesAndEpoch(failures);
+            SchedulerGrants(failures);
+            BroadphaseEquivalenceWest(failures);
+            StreamingTickIntoEquivalenceAndAlloc(failures);
             PoolResetContractFake(failures);
             return failures;
         }
@@ -191,6 +198,324 @@ namespace Eclipsia.Gameplay.Performance
             Check(f, "cancel removes queued job",
                 stale.Enqueue(1, 1, stale.Epoch, 500, 0)
                 && stale.Cancel(1, 1) && stale.QueuedJobs == 0);
+        }
+
+
+        private static void SchedulerGrants(List<string> f)
+        {
+            var scheduler = new CellBuildScheduler();
+            scheduler.Enqueue(0, 0, scheduler.Epoch, 200, 0);
+            scheduler.Enqueue(1, 0, scheduler.Epoch, 200, 1);
+            var completed = new List<CellBuildJob>();
+            var grants = new List<CellBuildGrant>();
+            int total = scheduler.RunSlice(128, completed, grants);
+            Check(f, "grant slice total is the budget", total == 128);
+            Check(f, "grant goes to nearest job first",
+                grants.Count == 1 && grants[0].CellX == 0
+                && grants[0].Nodes == 128);
+            total = scheduler.RunSlice(128, completed, grants);
+            int grantSum = 0;
+            for (int i = 0; i < grants.Count; i++) grantSum += grants[i].Nodes;
+            Check(f, "grants sum to slice total across jobs",
+                total == 128 && grantSum == 128 && grants.Count == 2
+                && completed.Count == 1);
+        }
+
+        // Deterministic LCG so equivalence walks are reproducible.
+        private struct Lcg
+        {
+            public uint State;
+            public float Next(float min, float max)
+            {
+                State = State * 1664525u + 1013904223u;
+                float t = (State >> 8) / 16777216f;
+                return min + t * (max - min);
+            }
+        }
+
+        /// <summary>Broadphase pruning must never change a result:
+        /// collision/height/LOS over the real West sets compared
+        /// against brute-force scans of the same lists, plus
+        /// candidate-count evidence that pruning actually prunes.</summary>
+        private static void BroadphaseEquivalenceWest(List<string> f)
+        {
+            LevelDef level = WestMapLevel.Build();
+            var collision = new CollisionWorld();
+            var heights = new HeightField();
+            for (int i = 0; i < level.Terraces.Count; i++)
+                heights.AddTerrace(level.Terraces[i]);
+            for (int i = 0; i < level.Stairs.Count; i++)
+                heights.AddStair(level.Stairs[i]);
+            for (int i = 0; i < level.Props.Count; i++)
+            {
+                PropDef prop = level.Props[i];
+                if (prop.Blocking)
+                    collision.Add(new Blocker(prop.Id, prop.Footprint,
+                        prop.Band, prop.Tall));
+            }
+            LineOfSightWorld los = LevelLineOfSight.Build(level);
+            Check(f, "west blocker set is large enough to prune",
+                collision.Blockers.Count > 200);
+            Check(f, "west occluder set is large enough to prune",
+                los.Occluders.Count > 80);
+
+            var rng = new Lcg { State = 1234567u };
+            Rect2 b = level.GroundBounds;
+            int collisionCandidates = 0, losCandidates = 0, samples = 0;
+            int mismatches = 0;
+            for (int i = 0; i < 400; i++)
+            {
+                var p = new Vec2(rng.Next(b.X, b.MaxX), rng.Next(b.Y, b.MaxY));
+                var q = new Vec2(p.X + rng.Next(-8f, 8f),
+                                 p.Y + rng.Next(-8f, 8f));
+                int band = i % 3;
+
+                // Height: brute first-stair / max-terrace.
+                float bruteHeight = -999f;
+                for (int j = 0; j < level.Stairs.Count; j++)
+                    if (level.Stairs[j].Rect.Contains(p))
+                    { bruteHeight = level.Stairs[j].HeightAt(p); break; }
+                if (bruteHeight < -900f)
+                {
+                    int bb = 0;
+                    for (int j = 0; j < level.Terraces.Count; j++)
+                        if (level.Terraces[j].Rect.Contains(p)
+                            && level.Terraces[j].Band > bb)
+                            bb = level.Terraces[j].Band;
+                    bruteHeight = bb;
+                }
+                if (Math.Abs(heights.HeightAt(p) - bruteHeight) > 1e-6f)
+                    mismatches++;
+                bool bruteStair = false;
+                for (int j = 0; j < level.Stairs.Count; j++)
+                    if (level.Stairs[j].Rect.Contains(p)) bruteStair = true;
+                if (heights.IsOnStair(p) != bruteStair) mismatches++;
+
+                // Collision IsFree + Move vs brute axis sweep.
+                var box = new Rect2(p.X - ElyraMetrics.FootWidth * 0.5f,
+                    p.Y - ElyraMetrics.FootDepth * 0.5f,
+                    ElyraMetrics.FootWidth, ElyraMetrics.FootDepth);
+                bool bruteFree = true;
+                for (int j = 0; j < collision.Blockers.Count; j++)
+                {
+                    Blocker bl = collision.Blockers[j];
+                    if (bl.BlocksBand(band) && box.Overlaps(bl.Footprint))
+                        bruteFree = false;
+                }
+                if (collision.IsFree(p, band) != bruteFree) mismatches++;
+                collisionCandidates += collision.LastQueryCandidateCount;
+
+                Vec2 delta = new Vec2(rng.Next(-0.4f, 0.4f),
+                                      rng.Next(-0.4f, 0.4f));
+                Vec2 moved = collision.Move(p, delta, band);
+                Vec2 bruteMoved = BruteMove(collision, p, delta, band);
+                if (Math.Abs(moved.X - bruteMoved.X) > 1e-6f
+                    || Math.Abs(moved.Y - bruteMoved.Y) > 1e-6f)
+                    mismatches++;
+
+                // LOS vs brute scan (same narrowphase, no pruning).
+                LineOfSightResult fast = los.Query(p, 1.1f, q, 1.1f);
+                losCandidates += los.LastQueryCandidateCount;
+                LineOfSightResult brute = BruteLos(los, p, 1.1f, q, 1.1f);
+                if (fast.Blocked != brute.Blocked
+                    || Math.Abs(fast.ClipFraction - brute.ClipFraction) > 1e-6f
+                    || fast.BlockerId != brute.BlockerId)
+                    mismatches++;
+                samples++;
+            }
+            Check(f, "broadphase results identical to brute force ("
+                + samples + " samples)", mismatches == 0);
+            float avgCollision = collisionCandidates / (float)samples;
+            float avgLos = losCandidates / (float)samples;
+            Check(f, "collision candidates prune hard (avg "
+                + avgCollision.ToString("0.0") + " of "
+                + collision.Blockers.Count + ")",
+                avgCollision < collision.Blockers.Count * 0.25f);
+            Check(f, "LOS candidates prune hard (avg "
+                + avgLos.ToString("0.0") + " of "
+                + los.Occluders.Count + ")",
+                avgLos < los.Occluders.Count * 0.5f);
+
+            // Find is O(1) dictionary now; gate toggle still works.
+            Blocker gate = collision.Find(Gate1ALevel.ResonanceGateId);
+            Check(f, "collision Find by id", gate != null);
+            Check(f, "LOS SetEnabled by id",
+                los.SetEnabled(Gate1ALevel.ResonanceGateId, false)
+                && !los.Find(Gate1ALevel.ResonanceGateId).Enabled);
+            los.SetEnabled(Gate1ALevel.ResonanceGateId, true);
+        }
+
+        private static Vec2 BruteMove(CollisionWorld world, Vec2 from,
+                                      Vec2 delta, int band)
+        {
+            Vec2 pos = from;
+            Vec2 tryX = new Vec2(pos.X + delta.X, pos.Y);
+            if (BruteAxisFree(world, pos, tryX, band)) pos = tryX;
+            Vec2 tryY = new Vec2(pos.X, pos.Y + delta.Y);
+            if (BruteAxisFree(world, pos, tryY, band)) pos = tryY;
+            return pos;
+        }
+
+        private static bool BruteAxisFree(CollisionWorld world, Vec2 from,
+                                          Vec2 to, int band)
+        {
+            var startBox = new Rect2(from.X - ElyraMetrics.FootWidth * 0.5f,
+                from.Y - ElyraMetrics.FootDepth * 0.5f,
+                ElyraMetrics.FootWidth, ElyraMetrics.FootDepth);
+            var endBox = new Rect2(to.X - ElyraMetrics.FootWidth * 0.5f,
+                to.Y - ElyraMetrics.FootDepth * 0.5f,
+                ElyraMetrics.FootWidth, ElyraMetrics.FootDepth);
+            var swept = new Rect2(
+                Math.Min(startBox.X, endBox.X), Math.Min(startBox.Y, endBox.Y),
+                Math.Max(startBox.MaxX, endBox.MaxX) - Math.Min(startBox.X, endBox.X),
+                Math.Max(startBox.MaxY, endBox.MaxY) - Math.Min(startBox.Y, endBox.Y));
+            for (int i = 0; i < world.Blockers.Count; i++)
+            {
+                Blocker bl = world.Blockers[i];
+                if (!bl.BlocksBand(band)) continue;
+                if (startBox.Overlaps(bl.Footprint)) continue;
+                if (swept.Overlaps(bl.Footprint)) return false;
+            }
+            return true;
+        }
+
+        private static LineOfSightResult BruteLos(LineOfSightWorld world,
+            Vec2 origin, float originHeight, Vec2 target, float targetHeight)
+        {
+            // Independent re-derivation via dense sampling is too
+            // coarse for clip fractions; instead verify the fast
+            // result's blocker truly blocks and no earlier occluder
+            // does, by scanning all occluders with the public
+            // geometry contract (segment-rect slab clip).
+            var result = new LineOfSightResult
+            {
+                Blocked = false, ClipFraction = 1f, BlockerId = null
+            };
+            Vec2 delta = target - origin;
+            if (delta.LengthSquared < 1e-12f) return result;
+            int bestIndex = -1;
+            for (int i = 0; i < world.Occluders.Count; i++)
+            {
+                Occluder o = world.Occluders[i];
+                if (!o.Enabled) continue;
+                if (o.Footprint.Contains(origin)
+                    || o.Footprint.Contains(target)) continue;
+                float tEnter = 0f, tExit = 1f;
+                if (!ClipAxis(origin.X, delta.X, o.Footprint.X,
+                        o.Footprint.MaxX, ref tEnter, ref tExit)) continue;
+                if (!ClipAxis(origin.Y, delta.Y, o.Footprint.Y,
+                        o.Footprint.MaxY, ref tEnter, ref tExit)) continue;
+                if (tExit - tEnter <= 1e-4f) continue;
+                float hEnter = originHeight + (targetHeight - originHeight) * tEnter;
+                float hExit = originHeight + (targetHeight - originHeight) * tExit;
+                if (Math.Min(hEnter, hExit) >= o.TopHeight - 1e-4f) continue;
+                if (Math.Max(hEnter, hExit) <= o.BaseHeight + 1e-4f) continue;
+                if (!result.Blocked || tEnter < result.ClipFraction
+                    || (tEnter == result.ClipFraction && i < bestIndex))
+                {
+                    result.Blocked = true;
+                    result.ClipFraction = tEnter;
+                    result.BlockerId = o.Id;
+                    bestIndex = i;
+                }
+            }
+            return result;
+        }
+
+        private static bool ClipAxis(float start, float direction,
+            float min, float max, ref float tEnter, ref float tExit)
+        {
+            if (Math.Abs(direction) < 1e-9f)
+                return start > min && start < max;
+            float t1 = (min - start) / direction;
+            float t2 = (max - start) / direction;
+            if (t1 > t2) { float swap = t1; t1 = t2; t2 = swap; }
+            if (t1 > tEnter) tEnter = t1;
+            if (t2 < tExit) tExit = t2;
+            return tEnter <= tExit;
+        }
+
+        /// <summary>TickInto must emit byte-identical commands to
+        /// Tick over a walk, counters must match a brute state
+        /// scan, and steady-state ticks must allocate ~0 B.</summary>
+        private static void StreamingTickIntoEquivalenceAndAlloc(
+            List<string> f)
+        {
+            var config = new StreamingConfig();
+            var a = new StreamingManager(config, null);
+            var b = new StreamingManager(new StreamingConfig(), null);
+            var buffer = new List<StreamingCommand>();
+            bool identical = true;
+            float now = 0f;
+            // Walk east across several cells, completing loads
+            // instantly in both managers via the same reports.
+            for (int tick = 0; tick < 600; tick++)
+            {
+                now += ElyraMetrics.SimStep;
+                var pos = new Vec2(-40f + tick * 0.09f, (tick % 120) * 0.05f - 3f);
+                var vel = new Vec2(5.2f, 0.5f);
+                List<StreamingCommand> cmdsA = a.Tick(now, pos, vel);
+                b.TickInto(now, pos, vel, buffer);
+                if (cmdsA.Count != buffer.Count) identical = false;
+                else
+                    for (int i = 0; i < cmdsA.Count; i++)
+                        if (cmdsA[i].Kind != buffer[i].Kind
+                            || cmdsA[i].Cell != buffer[i].Cell
+                            || cmdsA[i].Epoch != buffer[i].Epoch)
+                            identical = false;
+                CompleteLoads(a, cmdsA);
+                CompleteLoads(b, buffer);
+                if (a.ResidentCount != b.ResidentCount
+                    || a.ActiveCount != b.ActiveCount)
+                    identical = false;
+            }
+            Check(f, "TickInto commands identical to Tick over 600-tick walk",
+                identical);
+
+            // Counters vs brute scan of a cell grid.
+            int bruteResident = 0, bruteActive = 0;
+            for (int y = -4; y <= 4; y++)
+            for (int x = -4; x <= 4; x++)
+            {
+                CellState state = b.StateOf(new CellCoord(x, y));
+                if (state != CellState.Absent) bruteResident++;
+                if (state == CellState.Active) bruteActive++;
+            }
+            Check(f, "resident/active counters match brute scan ("
+                + b.ResidentCount + "/" + b.ActiveCount + ")",
+                b.ResidentCount == bruteResident
+                && b.ActiveCount == bruteActive);
+
+            // Steady-state allocation: stationary ticks after warmup.
+            var posStill = new Vec2(10f, 10f);
+            for (int i = 0; i < 120; i++)
+            {
+                now += ElyraMetrics.SimStep;
+                b.TickInto(now, posStill, Vec2.Zero, buffer);
+                CompleteLoads(b, buffer);
+            }
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 600; i++)
+            {
+                now += ElyraMetrics.SimStep;
+                b.TickInto(now, posStill, Vec2.Zero, buffer);
+            }
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            Check(f, "steady-state TickInto allocates ~0 B ("
+                + allocated + " B / 600 ticks)", allocated < 1024);
+        }
+
+        private static void CompleteLoads(StreamingManager manager,
+                                          List<StreamingCommand> commands)
+        {
+            // Copy: MarkDataReady does not mutate the list, but the
+            // caller reuses buffer next tick.
+            for (int i = 0; i < commands.Count; i++)
+            {
+                if (commands[i].Kind != StreamingCommandKind.Load) continue;
+                if (manager.MarkDataReady(commands[i].Cell, commands[i].Epoch))
+                    manager.MarkCollisionReady(commands[i].Cell);
+            }
         }
 
         // Fake pooled item proving the reset contract pattern that

@@ -60,6 +60,12 @@ namespace Eclipsia.Gameplay
         }
         /// <summary>Fired once, at the shrine: Dawnbrand resonance granted.</summary>
         public event Action ResonanceGranted;
+        /// <summary>True only after the remnant boss is defeated (or a
+        /// cleared save restored) - never on clearing-zone entry.</summary>
+        public bool HasRemnantBroken
+        {
+            get { return Flags != null && Flags.Contains(WestMapLevel.RemnantBrokenFlag); }
+        }
         /// <summary>Bootstrap drives SimulateTick/Render; Update stands down.</summary>
         public bool DrivenExternally;
         /// <summary>Standalone-mode dash veil; bootstrap reads CombatLoop.Dash.</summary>
@@ -71,7 +77,12 @@ namespace Eclipsia.Gameplay
 
         private LevelDef _level;
         private CollisionWorld _collision;
+        private Blocker _checkpointGate; // Aldenmere vista gate, remnant_broken
         private HeightField _heightField;
+        // Cached at Initialise: UpdateZoneAndFlags runs per tick and
+        // previously scanned every prop (~294) for the shrine until
+        // resonance. Null if the level authors no shrine prop.
+        private PropDef _shrineProp;
         private Vec2 _prevGround;
         private float _accumulator;
         private readonly DashState _dash = new DashState();
@@ -84,6 +95,8 @@ namespace Eclipsia.Gameplay
         {
             _level = level;
             _collision = collision;
+            _checkpointGate = collision != null
+                ? collision.Find(WestMapLevel.AldenmereCheckpointGateId) : null;
             _heightField = heightField;
             Flags = new HashSet<string>();
             GroundPosition = level.Spawn;
@@ -92,7 +105,12 @@ namespace Eclipsia.Gameplay
             Band = _heightField.BandAt(GroundPosition);
             FacingIndex = 4; // S
             FacingGround = new Vec2(0f, -1f);
-            CurrentZoneId = level.StartZone;
+            ZoneDef spawnZone = level.ZoneAt(GroundPosition);
+            CurrentZoneId = spawnZone != null ? spawnZone.Id : level.StartZone;
+            _shrineProp = null;
+            for (int i = 0; i < level.Props.Count; i++)
+                if (level.Props[i].Id == "shrine") { _shrineProp = level.Props[i]; break; }
+            SyncCheckpointGate();
             _renderers.Clear();
             _rendererOrderOffsets.Clear();
             SpriteRenderer[] found = GetComponentsInChildren<SpriteRenderer>();
@@ -172,28 +190,29 @@ namespace Eclipsia.Gameplay
                     FacingIndex = IsoMath.Facing16(velocity);
             }
 
-            Band = _heightField.BandAt(GroundPosition);
             Vec2 from = GroundPosition;
+            float fromHeight = _heightField.HeightAt(from);
+            Band = (int)System.Math.Round(fromHeight);
             Vec2 moved = _collision.Move(
                 from, velocity * ElyraMetrics.SimStep, Band);
             // No-climb: height may only be gained on stairs (per-tick
             // stair rise is far below 0.1 u at dash speed); a terrace
             // edge is a one-way drop. Slide along the edge axis-first.
-            if (_heightField.HeightAt(moved) > _heightField.HeightAt(from) + 0.1f
+            if (_heightField.HeightAt(moved) > fromHeight + 0.1f
                 && !_heightField.IsOnStair(moved))
             {
                 Vec2 slideX = _collision.Move(from,
                     new Vec2(moved.X - from.X, 0f), Band);
                 Vec2 slideY = _collision.Move(from,
                     new Vec2(0f, moved.Y - from.Y), Band);
-                moved = _heightField.HeightAt(slideX) <= _heightField.HeightAt(from) + 0.1f
+                moved = _heightField.HeightAt(slideX) <= fromHeight + 0.1f
                     ? slideX
-                    : (_heightField.HeightAt(slideY) <= _heightField.HeightAt(from) + 0.1f
+                    : (_heightField.HeightAt(slideY) <= fromHeight + 0.1f
                         ? slideY : from);
             }
             GroundPosition = moved;
             HeightUnits = _heightField.HeightAt(GroundPosition);
-            Band = _heightField.BandAt(GroundPosition);
+            Band = (int)System.Math.Round(HeightUnits);
 
             UpdateZoneAndFlags();
         }
@@ -204,20 +223,43 @@ namespace Eclipsia.Gameplay
             ApplyRender(alpha);
         }
 
+        /// <summary>
+        /// Boss defeat (bootstrap) / cleared-save restore only: grant
+        /// remnant_broken and open the Aldenmere checkpoint gate for
+        /// movement. Sight toggling is the bootstrap's, mirroring the
+        /// resonance gate. Entering the clearing grants nothing.
+        /// </summary>
+        public void GrantRemnantBroken()
+        {
+            if (Flags == null) Flags = new HashSet<string>();
+            Flags.Add(WestMapLevel.RemnantBrokenFlag);
+            SyncCheckpointGate();
+        }
+
+        private void SyncCheckpointGate()
+        {
+            if (_checkpointGate != null)
+                _checkpointGate.Enabled = !HasRemnantBroken;
+        }
+
         private void UpdateZoneAndFlags()
         {
             ZoneDef zone = _level.ZoneAt(GroundPosition);
             if (zone != null) CurrentZoneId = zone.Id;
+            // Zone entry never grants remnant_broken; this only keeps
+            // the checkpoint gate honest if the flag arrived by any
+            // path other than GrantRemnantBroken (e.g. save restore).
+            SyncCheckpointGate();
 
             // Dawnbrand resonance: granted at the shrine, not on zone entry,
             // so the causeway gate is seen blocked before it opens.
             if (!Flags.Contains(Gate1ALevel.ResonanceFlag))
             {
-                PropDef shrine = FindProp("shrine");
-                if (shrine != null)
+                if (_shrineProp != null)
                 {
-                    Vec2 toShrine = shrine.Footprint.Center - GroundPosition;
-                    if (toShrine.Length <= ElyraMetrics.InteractRadius * 2.2f)
+                    Vec2 toShrine = _shrineProp.Footprint.Center - GroundPosition;
+                    float radius = ElyraMetrics.InteractRadius * 2.2f;
+                    if (toShrine.LengthSquared <= radius * radius)
                     {
                         Flags.Add(Gate1ALevel.ResonanceFlag);
                         Blocker gate = _collision.Find(Gate1ALevel.ResonanceGateId);
@@ -227,13 +269,6 @@ namespace Eclipsia.Gameplay
                     }
                 }
             }
-        }
-
-        private PropDef FindProp(string id)
-        {
-            for (int i = 0; i < _level.Props.Count; i++)
-                if (_level.Props[i].Id == id) return _level.Props[i];
-            return null;
         }
 
         private void ApplyRender(float alpha)
@@ -262,21 +297,25 @@ namespace Eclipsia.Gameplay
             Vec2 stepDelta = delta * (1f / steps);
             for (int i = 0; i < steps; i++)
             {
-                Band = _heightField.BandAt(GroundPosition);
                 Vec2 from = GroundPosition;
+                float fromHeight = _heightField.HeightAt(from);
+                Band = (int)System.Math.Round(fromHeight);
                 Vec2 moved = _collision.Move(from, stepDelta, Band);
-                if (_heightField.HeightAt(moved) > _heightField.HeightAt(from) + 0.1f
+                if (_heightField.HeightAt(moved) > fromHeight + 0.1f
                     && !_heightField.IsOnStair(moved))
                     break; // terrace edge: displacement stops, never climbs
                 GroundPosition = moved;
                 if ((moved - from).LengthSquared < 1e-8f) break; // wall
             }
             HeightUnits = _heightField.HeightAt(GroundPosition);
-            Band = _heightField.BandAt(GroundPosition);
+            Band = (int)System.Math.Round(HeightUnits);
             UpdateZoneAndFlags();
         }
 
-        /// <summary>Hard-cut respawn/teleport: no interpolation smear, camera snaps.</summary>
+        /// <summary>Hard-cut respawn/teleport: no interpolation smear, camera snaps.
+        /// Zone syncs immediately (no flag grants): sanctuary/boss/HUD
+        /// reads after a respawn or save restore must not see the zone
+        /// Elyra died in until the next movement tick.</summary>
         public void Teleport(Vec2 ground)
         {
             GroundPosition = ground;
@@ -286,6 +325,11 @@ namespace Eclipsia.Gameplay
             _dashBufferLeft = 0f;
             HeightUnits = _heightField.HeightAt(ground);
             Band = _heightField.BandAt(ground);
+            if (_level != null)
+            {
+                ZoneDef zone = _level.ZoneAt(ground);
+                if (zone != null) CurrentZoneId = zone.Id;
+            }
             ApplyRender(1f);
         }
     }

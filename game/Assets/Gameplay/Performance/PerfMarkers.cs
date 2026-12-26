@@ -28,10 +28,11 @@ namespace Eclipsia.Gameplay.Performance
     }
 
     /// <summary>
-    /// Per-frame FrameTimingManager sampler. Integrator: add beside
-    /// the pool host, call CaptureFrame() once per rendered frame in
-    /// QA/diagnostic builds, read p50/p95/worst + missed-refresh +
-    /// hitch census at route end. Not a verdict by itself: pair
+    /// Per-frame FrameTimingManager sampler. Wired in
+    /// GreyboxBootstrap beside the pool host: CaptureFrame() once
+    /// per rendered frame; ladder observes LastCpuMainMs on mobile,
+    /// Summarise() logs on ladder steps. Read p50/p95/worst +
+    /// missed-refresh + hitch census at route end for soak evidence. Not a verdict by itself: pair
     /// with gfxinfo (presenting evenly?) and Perfetto (why?) per
     /// the device-evidence table.
     /// </summary>
@@ -44,6 +45,10 @@ namespace Eclipsia.Gameplay.Performance
         /// <summary>False when the platform returned no timings:
         /// every number from this capture is then unproven.</summary>
         public bool HasTimings { get; private set; }
+        /// <summary>Most recent CPU main-thread frame time (ms),
+        /// -1 when unproven. Quality-ladder input on device: work
+        /// time, not the vsync presentation interval.</summary>
+        public float LastCpuMainMs { get; private set; } = -1f;
 
         public void CaptureFrame()
         {
@@ -52,9 +57,11 @@ namespace Eclipsia.Gameplay.Performance
             if (count == 0)
             {
                 HasTimings = false;
+                LastCpuMainMs = -1f;
                 return;
             }
             HasTimings = true;
+            LastCpuMainMs = (float)_timings[0].cpuMainThreadFrameTime;
             CpuMainMs.Record((float)_timings[0].cpuMainThreadFrameTime);
             CpuRenderMs.Record((float)_timings[0].cpuRenderThreadFrameTime);
             GpuMs.Record((float)_timings[0].gpuFrameTime);
@@ -66,6 +73,7 @@ namespace Eclipsia.Gameplay.Performance
             CpuRenderMs.Clear();
             GpuMs.Clear();
             HasTimings = false;
+            LastCpuMainMs = -1f;
         }
 
         /// <summary>One-line route summary for the soak log. Header

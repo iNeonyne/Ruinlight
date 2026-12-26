@@ -468,6 +468,26 @@ namespace Eclipsia.Gameplay.Combat
                 boss.Tick(player, true, false, null);
             Check(failures, "boss phase 3 at decision boundary", boss.Phase == 3);
 
+            // Arena far corner (beyond AggroRange of the anchored
+            // remnant, still inside the clearing): the fight stays
+            // live, no silent full reset mid-fight.
+            double hpBeforeCorner = boss.Vitals.CurrentHp;
+            boss.Tick(new Vec2(-7.5f, 22.5f), true, false, null);
+            Check(failures, "arena corner keeps boss engaged",
+                boss.Engaged);
+            Near(failures, "arena corner does not reset boss HP",
+                boss.Vitals.CurrentHp, hpBeforeCorner, 0.001);
+            Check(failures, "arena corner keeps boss phase",
+                boss.Phase == 3);
+
+            // First engage still needs AggroRange: entering at the far
+            // corner does not wake the remnant from across the arena.
+            var dormant = new BossRemnant(new Vec2(0f, 30f), arena, 1, 1000.0);
+            dormant.Tick(new Vec2(-7.5f, 22.5f), true, false, null);
+            Check(failures, "far corner does not first-engage boss",
+                !dormant.Engaged
+                && dormant.Vitals.CurrentHp == dormant.MaxHp);
+
             // Leaving the arena resets the encounter (no chip exploit).
             boss.Tick(new Vec2(0f, 0f), false, false, null);
             Near(failures, "arena exit resets boss HP",
