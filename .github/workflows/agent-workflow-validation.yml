@@ -6,7 +6,7 @@ on:
       - "skills/**"
       - ".github/workflows/agent-workflow-validation.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "skills/**"
       - ".github/workflows/agent-workflow-validation.yml"
