@@ -166,3 +166,5 @@ than take the older placeholder-art v0.1.2 APK.
 - 2026-12-26 rework applied to roadmap doc06+mirror, handoff 00-07; AGENTS apps pending permission; no building.
 
 - 2026-12-26: Story asset list made at Neonyne's request (`story-asset-list.md`): cast/variants, bosses/enemies, forms/skills, 5 regions/settlements/props/dungeons, chapter staging, UI/VFX/audio, gate order, open items. Planning list not canon; deleted assets counted as not existing; placeholder-only current state stated. Roadmap doc 06 STATE bullet + mirror updated.
+
+- 2026-12-26 Chapter 1 dialogue v1 (Neonyne: "Write chapter 1 dialog first"): `content/dialogue/chapter1.ink` 103 lines/7 knots, stable IDs, inklecate 1.2.1 compile clean, readable `chapter1-dialogue.md` generated, blind voice attribution 17/20 (85%). Canon staging §25.7/§28 held (resonance unlock, no "El" in Ch.1, hint tier only, no respawn). Not integrated into Unity yet; later chapters await go.

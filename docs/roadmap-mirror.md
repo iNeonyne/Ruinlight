@@ -11,7 +11,7 @@
 > **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
 > Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
 > §24 story fix-all 12; §25 story completion (12-chapter working outline,
-> no dialogue drafts for now); §26 Elyra redesign — Option A porcelain
+> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra redesign — Option A porcelain
 > mourner, white crystals; **§27 crystal forms (Dual Blades/Sword/
 > Scythe, Neonyne 2026-12-26) is the latest canon section** and
 > supersedes the old 3-skill/no-manual-switching loadout (see Crystal
@@ -336,10 +336,11 @@ any content scale-up:
 - Basic enemy encounters with hit-to-reveal analysis; corrupted battlefield
   remnant boss encounter; Chapter 1 completion state.
 - Bounded exploration/combat only — do not build the full capital or region.
-- Dialogue: **none for now** (Framework V2 / gdd §25 — 12-chapter
-  working outline, no dialogue drafts), in either sub-gate. The pre-V2
-  placeholder-dialogue demo exception is superseded and does not apply
-  unless Neonyne re-decides.
+- Dialogue: **Chapter 1 v1 drafted** (Neonyne, 2026-12-26;
+  `content/dialogue/chapter1.ink`, inklecate-compiled, blind test
+  17/20), not yet integrated into Unity and not a Gate 1A-Greybox
+  blocker; later chapters await Neonyne's go. The pre-V2
+  placeholder-dialogue demo exception remains superseded.
 - Touch joystick + buttons (keyboard also supported), safe-area/punch-hole
   correct on the POCO X6 Pro 5G; 120 FPS render + 60 Hz combat simulation
   with interpolation and ~120 ms input buffering; thermal/dynamic-quality

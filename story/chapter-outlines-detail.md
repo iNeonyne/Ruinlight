@@ -272,7 +272,7 @@ state survives.
   [C]. Journal/UI must not know more than Elyra.
 - **Acceptance for writing:** Voice cards for Elyra/Nia/Maren/Alba
   pass the blind attribution test (≥80%) before dialogue is final;
-  naming staging per §25.7; dialogue itself not drafted yet (Neonyne);
+  naming staging per §25.7; dialogue v1 drafted 2026-12-26 on Neonyne's go (`content/dialogue/chapter1.ink`, blind test 17/20);
   exposition only through need/conflict (herb run, escort, meal);
   one idea per text box; placeholder dialogue stays labelled and
   never becomes canon by shipping [C].
