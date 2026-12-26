@@ -1,5 +1,7 @@
 # Model / pixel selective merge (2026-12-26)
 
+> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+
 Own wording, gaps only. **3D behind scenes only; sprites in game.**
 Eclipsia: PPU 48, hero 48x72 in 96x128 cell, foot-centre pivot,
 16-dir Elyra/bosses, no blue/teal Elyra, shards separate rig.
@@ -67,7 +69,7 @@ ruin/landmark/nature/corruption sprite: 3D-like volume in-sprite
 shadow separate, PPU48/foot pivot/native canvas, identity preserved
 (no drift), consistency sheet white/light/dark/battlefield + Elyra
 scale before batch. No real 3D in game. Plan/inventory/sample:
-`~/workspace/ruinlight-design/props-3d-pixel/PLAN.md`. Sample is
+`~/workspace/ruinlight-design/props-3d-pixel/PLAN.md` (deleted with pre-restart assets — historical only). Sample is
 concept only until gate + Neonyne verdict.
 Scope narrowed by Neonyne later same day: not all props yet —
 pilot 3 only (column/wagon/tree) for review before any batch.

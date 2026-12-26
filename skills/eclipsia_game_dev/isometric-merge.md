@@ -1,5 +1,7 @@
 # Isometric selective merge (2026-12-26)
 
+> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+
 Own wording, gaps only. Eclipsia: Unity, dimetric 2:1, PPU 48,
 foot-centre pivot, continuous movement (not tile-stepping),
 open-world cells invisible. Existing rules win: one

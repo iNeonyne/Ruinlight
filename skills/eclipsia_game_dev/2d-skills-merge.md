@@ -1,5 +1,7 @@
 # 2D skills sweep — gaps only (2026-12-26)
 
+> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+
 All useful 2D areas re-checked against existing merges (pixel deep,
 character, isometric, vegetation, VFX deep, UI batch-3, atmosphere,
 batch-1 shaders, model/pixel, level design). Only non-duplicate gaps

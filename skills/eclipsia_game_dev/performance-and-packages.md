@@ -226,7 +226,7 @@ Change one variable at a time; compare before/after.
 ## Build speed (pointer)
 
 Build wall-clock discipline lives in
-`~/workspace/ruinlight-demo/Tools/BUILD_SPEED.md` — read it before any
+`~/workspace/ruinlight-demo/Tools/BUILD_SPEED.md` (missing/deleted — do not block on it; use this file + `unity-6000.3-notes.md`) — formerly read before any
 build/package ticket once Neonyne resumes building. In brief: preserve
 Gradle/IL2CPP caches (`Library/`, Gradle user home, same exported
 project), reuse the Gradle daemon, batch all fixes before one

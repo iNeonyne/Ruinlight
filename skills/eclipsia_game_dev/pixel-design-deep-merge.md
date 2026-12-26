@@ -1,5 +1,7 @@
 # 2D pixel design — deep selective merge (2026-12-26)
 
+> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+
 Own wording, gaps only. Already held elsewhere and not repeated:
 PPU48/foot pivot, 48x72 hero, locked light, plum outline, 3-4 step
 hue-shifted ramps, no pillow/gradient/AA, palette audit, isolated-pixel
@@ -189,7 +191,7 @@ Existing POCO gates stand. Additions:
   glance, detail contrast comes down. Enemies invert this on
   purpose during telegraphs: the attacking limb/weapon cluster
   becomes the accent.
-- Minimum identity cluster: each cast/enemy identity cue (twin-tails,
+- Minimum identity cluster: each cast/enemy identity cue (twin-tails (superseded A3/porcelain design, not v3),
   core, banner cross, horn mass) is at least a 2x2
   cluster at native size in every direction it must read; a cue
   that is 1px in some facing gets redrawn for that facing, not
