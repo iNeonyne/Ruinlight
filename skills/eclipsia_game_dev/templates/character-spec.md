@@ -29,7 +29,7 @@
 - Silhouette, palette hex ramps, 1–3 signature details, do-not-change vs
   allowed variation; mirror policy (asymmetry audit before mirroring):
 - One shared cast style family: same scale/outline/light/pixel density
-  as Elyra + unified supporting set; 48 PPU, foot-centre pivot; present
+  as Elyra + unified supporting set; 256 PPU new-art target, preserve world-space body/cell proportions and foot-centre pivot; present
   on white/light/dark/battlefield. Variants (e.g. corrupted arm) listed
   as separate flagged variants, not silent edits:
 
