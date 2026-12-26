@@ -47,6 +47,22 @@ Sources: official GitHub releases (LibreSprite, mapeditor/tiled, LMMS, audacity,
 
 Skipped again: Krita (~382 MB, LibreSprite covers), OBS, ImageMagick/sox (PIL/ffmpeg cover), FontForge (fontTools covers), pngquant (oxipng lossless preferred for pixel art).
 
+## Added 2026-12-26 (second gap scan — headless/agent gaps only)
+
+Official GitHub releases, portable in `tools/bin/` (no sudo). SHA-256 verified where upstream publishes sums (scrcpy, gitleaks, astcenc, uv). All smoke-tested headless.
+
+| App | Version | Path | Licence | Use |
+|---|---|---|---|---|
+| inklecate | 1.2.1 | `bin/inklecate` (62 MB) | MIT | Ink dialogue compiler gate: `inklecate -o out.json story.ink` (compile-check before Unity import; no dialogue drafting until Neonyne says) |
+| scrcpy | 5.2 | `bin/scrcpy/scrcpy` (+ bundled adb, 45 MB) | Apache-2.0 | POCO mirror/record/control over USB or Wi-Fi adb for playtest capture: `scrcpy --record=file.mp4` (needs device adb access) |
+| gitleaks | 8.30.1 | `bin/gitleaks` (21 MB) | MIT | secret audit before every GitHub push: `gitleaks dir <path> --no-banner` / `gitleaks git .` |
+| spright | 4.0.0 | `bin/spright` (1.4 MB) | GPL-3.0 | sprite atlas packer + JSON metadata (spright.conf: output/description/glob); Unity SpriteAtlas stays in-engine route, this is QA/web/external sheets |
+| astcenc | 5.7.1 | `bin/astcenc` (3.9 MB, AVX2) | Apache-2.0 | ASTC texture encode/QA for Android budgets: `astcenc -cl in.png out.astc 4x4 -fast` (pixel sprites stay uncompressed unless a ticket proves otherwise) |
+| jsfxr | 1.4.1 | `tools/jsfxr/` (npm, node) | Unlicense | deterministic retro SFX synth → WAV from presets/params, no samples: `node -e "const {sfxr}=require('jsfxr');…sfxr.toWave(sfxr.generate('blipSelect'))"`; clean in Audacity/ffmpeg |
+| uv / uvx | 0.14.0 | `bin/uv`, `bin/uvx` (38 MB) | MIT/Apache-2.0 | fast Python venv/package runner for agent scripts (`uvx ruff …` on demand, nothing else preinstalled) |
+
+Skipped this scan: Laigter (sprite normal maps — no Linux release, Qt build not worth it; fake lighting in shader/PIL), TexturePacker (paid; spright + Unity cover), Furnace/OpenMPT trackers (LMMS covers), butler/itch (no publish channel decided), bundletool (needs Java; Unity/Gradle cover), ImageMagick (PIL/ffmpeg cover), pandoc/Vale/lychee (docs Space + agents cover), Krita/OBS (as above).
+
 ## Skipped (don't bloat)
 
 - **Krita** — official AppImage is ~382 MB alone; LibreSprite + PIL cover pixel needs. Get later only if painting needed.
