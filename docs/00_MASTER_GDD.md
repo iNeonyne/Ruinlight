@@ -88,8 +88,8 @@ white crystal core/shards. Reference:
   Ch.9 grave prologue**, keeping it as tribute and as her own choice
   **[Confirmed/gdd §24.3]**.
 - Kept name **Elyra**, original name **Aurelith** **[Working; Elyra decided
-  2026-12-26 replacing Mira]**. Exact naming scene/staging/dialogue
-  **[Unresolved]** — do not invent the exact lines.
+  2026-12-26 replacing Mira]**. Naming staging settled (gdd §25.7);
+  dialogue not drafted — do not invent the exact lines.
 
 ### Appearance **[Confirmed, redesigned 2026-12-26 — Option A porcelain mourner]**
 
@@ -339,11 +339,11 @@ exclusive**, and never original exclusive homelands.
 The ring then warred with itself: mortal wars after the Exodus, distinct
 from the gods' Divine War, over **land** (border farmland, forest, passes),
 **resources** (springs, ore, timber, ports, and relics/divine technology
-looted from ruins), **blame** (each people carrying a myth that another
-fled first, served the Purists, abandoned Aevon, or woke the corruption —
+looted from ruins), **blame** (each region carrying a conflicting blame myth, gdd §7.2.1 —
 myths, not truth: corruption predates the Divine War and the gods
-unknowingly awakened it), and **the gods** (loyalty to, or anger at,
-Protector and Purist gods alike). The church grew from the sanctuary- and
+unknowingly awakened it, and no myth may confirm Aevon's state or
+Elyra's creator), and **the gods** (loyalty to, or anger at, individual
+gods). The church grew from the sanctuary- and
 waystation-keepers of the Exodus roads: pantheon worship preserves the
 shared Threnos memory, its keepers long held roads, bridges, and
 sanctuaries as neutral ground and mediated between capitals — which makes
@@ -363,9 +363,9 @@ people echoes the shared ordinary life Threnos once had.
 
 | Region | Biome & palette | Culture & food | Corruption & god(s) | Gameplay & theme | Visible change & minorities |
 |---|---|---|---|---|---|
-| **West** | Coast, plains, white-marble battlefield and ruined kingdom; warm cracked stone, gold shrine, navy/red banners, reclaiming green, purple corruption pools distinct from Elyra's red/coral | Human villages and scavengers; ordinary hospitality and shared meals, bread and soup, Sister Alba's first meal for Elyra | Corruption pockets in battlefield and sanctuary; Seraphine (Radiance) protects Elyra secretly, leaving clues, never openly; recognised by Elyra alone Ch.9, form/motive open | Awakening, sanctuary, Dawnbrand resonance, Cinder Halo protecting Nia; grief begins inside ordinary life | Cleansing brings grass, safer villages and a tended grave; beastfolk, elf and artificial travellers/scavengers present, never humans-only |
-| **South** | Dry badlands and warm forest with springs; ochre/amber dust, deep-green canopy, clear spring water | Beastfolk communities, hunts, songs and communal fires; grilled food and fruit, food shared and stolen in play | Corruption taints springs, early corruption stabilised never reversed; Sylune (Verdance) is neutral-life and helps only if Elyra protects the living, with Ashkar-remnant pressure | Umbral Lance (Ch.4) and Aegis Bloom (Ch.5); Ashkar remnant/hunt-sign only in Ch.5 (he dies Ch.10, East return); hunting/tracking country; grief as strength, Runa teaching grief is not weakness | Cleansed springs run clear and forest regrows, mourning carried in song; humans of abandoned kingdoms and dwarf/artificial travellers present |
-| **East** | Vast mountains, deep valleys, fortresses and mines; slate and iron, forge orange, pale peaks | Dwarf engineers/smiths and hidden dragons; craft as care, oaths and endurance tests; dense stews and preserved forge meals | Corruption in deep mines and fortress roots; Bramok (Stone) tests Elyra's worth and respects endurance, Ashkar (Ember) hunts her as an abomination, dragons split | Stoneheart Guard (no-parry shield modifier), fortress and dragon negotiation; endurance and earned worth | Stoneheart Guard and Stormstep unlock here Ch.6; Ashkar is killed Ch.10 on the East return, defending people after his open challenge and refused stand-down, after which Ember warmth/protection is lost, hearths and forges run colder and people fear Elyra; human, elf, beastfolk and artificial miners/engineers present, dragons' Eastern concentration the exception |
+| **West** | Coast, plains, white-marble battlefield and ruined kingdom; warm cracked stone, gold shrine, navy/red banners, reclaiming green, purple corruption pools distinct from Elyra's white crystals | Human villages and scavengers; ordinary hospitality and shared meals, bread and soup, Sister Alba's first meal for Elyra | Corruption pockets in battlefield and sanctuary; Seraphine (Radiance) protects Elyra secretly, leaving clues, never openly; recognised by Elyra alone Ch.9, form/motive open | Awakening, sanctuary, Dawnbrand resonance, Cinder Halo protecting Nia; grief begins inside ordinary life | Cleansing brings grass, safer villages and a tended grave; rooted beastfolk, elf and artificial families present alongside travellers/scavengers, never humans-only |
+| **South** | Dry badlands and warm forest with springs; ochre/amber dust, deep-green canopy, clear spring water | Beastfolk communities, hunts, songs and communal fires; grilled food and fruit, food shared and stolen in play | Corruption taints springs, early corruption stabilised never reversed; Sylune (Verdance) is neutral-life and helps only if Elyra protects the living, with Ashkar-remnant pressure | Umbral Lance (Ch.4) and Aegis Bloom (Ch.5); Ashkar remnant/hunt-sign only in Ch.5 (he dies Ch.10, East return); hunting/tracking country; grief as strength, Runa teaching grief is not weakness | Cleansed springs run clear and forest regrows, mourning carried in song; rooted human, dwarf, elf and artificial minorities present, never beastfolk-only |
+| **East** | Vast mountains, deep valleys, fortresses and mines; slate and iron, forge orange, pale peaks | Dwarf engineers/smiths and hidden dragons; craft as care, oaths and endurance tests; dense stews and preserved forge meals | Corruption in deep mines and fortress roots; Bramok (Stone) tests Elyra's worth and respects endurance, Ashkar (Ember) hunts her as an abomination, dragons split | Stoneheart Guard (no-parry shield modifier), fortress and dragon negotiation; endurance and earned worth | Stoneheart Guard and Stormstep unlock here Ch.6; Ashkar is killed Ch.10 on the East return, defending people after his open challenge and refused stand-down, after which Ember warmth/protection is lost, hearths and forges run colder and people fear Elyra; rooted human, elf, beastfolk and artificial minorities present, never dwarves-only; dragons' Eastern concentration the exception |
 | **North** | Ancient forest, snowy valleys and inland-sea shore; dark pine, snow white, ice/tide blue, archive stone | Elf scholars, healers and guides of the dead; memory-keeping; hot broth, tea and preserved berries | Corruption held in frost and stasis, Morvain's (Frost) preservation gone wrong and wanting Elyra frozen/sealed; Lirien (Tide) is a sympathetic grief/memory ally | Frostveil and Tidebound Recall, frozen archive and Tide shrine; memory, keeping versus releasing | Loosened stasis and cleansing bring melt, running rivers and thawing places/memories, not instant spring; rooted human (incl. demoted one-scene local Mother Yara), dwarf, beastfolk and artificial communities present, never elves-only; corrupted Morvain is killed here Ch.7 (mercy, thaw follows, world reaction hardens) |
 | **Center** | Ruined divine capital, craters, dead forest and corrupted wilderness; broken divine white/gold, ash grey, distortion purple/black, garden green | Mixed survivors and artificial-being families such as Jun (sanctuary keeper) and Sol; Warden Asha is a demoted one-scene local; farming in ruins and shared garden meals | Strongest corruption and rifts; the entity acts through Aevon's corpse, Aevon's trapped consciousness anchoring it, creator reveal in the finale only | Distortions, last sanctuaries and final choice; personhood, Elyra and artificial beings are people, not weapons, prey or siblings | Cleansing and the finale let gardens spread through the ruins toward quiet ordinary life echoing the first meal; all species present and mixed is the norm, no exclusive territory |
 
@@ -450,8 +450,10 @@ rivers, roads, settlement positions **[Unresolved]**.
 ### Gods and Divine War **[Confirmed; Aevon confirmed name, other names/domains Working]**
 
 Supreme God Aevon above eight lesser gods with domains/responsibilities
-in one shared order (see scattering below). Divine civilization destroyed
-itself in civil war over humanity and mortal civilization:
+in one shared order (see scattering below). The Divine War was that order
+breaking over humanity and mortal civilization — not a tidy civil war
+between two unified Protector/Purist factions (gdd §10.2/§23.9); the
+beliefs later labelled:
 
 - **Protectors:** mortals deserve survival, independent development,
   self-determination.
@@ -525,7 +527,7 @@ Elyra, created by the Supreme God, is a distinct case).
   dimensional rifts, distorted geography, monstrous transformations,
   reality-breaking phenomena. Visual language: darkened/distorted ground,
   unnatural growth, environmental distortion; stronger effects for bosses;
-  never Elyra's red/coral.
+  never Elyra's white crystals.
 - Elyra's crystals can absorb/destroy corruption at terrible cost; system
   recognises entity as ancient enemy; her body reacts violently; entity
   considers her something that should never have existed.
@@ -588,8 +590,8 @@ invisible walls. Side quests: **2 per region (10)** (gdd §24.10).
    dragon-like monster and dies end of chapter because Elyra's capped
    output cannot sustain Cinder at that scale and Severance cannot purge
    the wound (gdd §24.2); crystals destabilise; entity first notices her
-   (Q24). Alba grieves her too; grave at Briarford. Exact species/name/
-   staging of the monster **[Unresolved]**; story never references
+   (Q24). Alba grieves her too; grave at Briarford. Killer is Ashwing, a corrupted grave-wyvern, not a true dragon, and the
+   entity did not send it (gdd §25.8); story never references
    gameplay respawning.
 4. *Kingdom of Dust* (South) — grief carried south; Umbral Lance; Pip
    refuses to be kept as Nia-debt; Maren leaves to chase the records
@@ -690,8 +692,10 @@ hidden from church. He knows **only partial records**: a divine weapon
 able to kill gods exists and can be controlled/used — he does **not**
 know Aevon created her, the motive, the trapped consciousness, or the
 entity's nature. He fears her and tries to capture/control her; the
-sealed reliquary that corrupts Maren is his trap. Killed by Elyra in the
-Ch.9 multi-phase boss fight, enhancements progressively revealed.
+sealed reliquary that corrupts Maren is his trap. Defeated by Elyra in the
+Ch.9 multi-phase boss fight, enhancements progressively revealed then
+burned out; **he lives** confined to guarded waystation service, and Vey
+refuses his final hunt order and becomes a road-warden (gdd §25.5–25.6).
 
 **Successor: Selene** (name settled by delegation, 2026-12-26), woman in
 her 30s; calm, intelligent, diplomatic, elegant; traditional
@@ -888,7 +892,7 @@ issues documented. See `06_ROADMAP_AND_ACCEPTANCE.md`.
 
 **Story improvements approved (Neonyne, 2026-12-26 — small-detail canon, Muse handles details):** (1) Nia ordinary life before death: meals, jokes, naming, Elyra's first food (Sister Alba first meal) come before end-of-Ch.3 death so attachment/grief land. (2) Elyra chooses name Elyra again herself at the Ch.9 grave prologue, not only receives it. (3) Maren guilt arc: suspects, says nothing, corrupted arm/hand + lost healing magic is price. (4) Ashkar kill cost: Ember region loses warmth/protection, people fear Elyra. (5) Seraphine secret help leaves clues player notices before Elyra; recognised by Elyra alone Ch.9 (gdd §24.6), form/motive still open. (6) Entity learns: mimics Nia voice (Ch.8 ending beat) then shape (Ch.10) wrongly, predator mimicking prey; never true resurrection/return. (7) Regions visibly change after god deaths and corruption cleansing, not static. (8) Ending quiet life echoes first meal with Sister Alba. No creator early reveal, no respawn story reference.
 
-**Capitals and settlements (delegated small-detail canon, Muse, 2026-12-26) — the Exodus ring around Threnos (Exodus core confirmed, Neonyne, 2026-12-26):** **West — Aldenmere**, ruined human capital, no king, scavengers/church villages in outer districts, remnants/corruption inside; settlements **Briarford** (Sister Alba, first meal), **Millow** (farming, Tomas Reed local one-scene trade — demoted, gdd §24.10), **Veywatch Post** (church scouts/Captain Vey). **South — Kharum Gathering**, no permanent capital, seasonal clan gathering around communal pots/story fires/hunt-law; **Thornpaw Camp** (Runa), **Slowriver Hollow** (Old Fen, demoted one-scene local), **Dustmarket** (Pip). **East — Karadun Forge-City**, dwarf terraced forge-city, guilds/lifts/fortress law, dragons negotiated at high gate, forges colder after Ashkar; **Emberstep** (Branka), **Liftgate** (Master Odo, demoted one-scene local; function merged into Branka's guild), **Goldspine Roost** (Kaizhar). **North — Lirathen Archive-City**, elf archive-city on frozen lake, memory-keepers/healers of dead, black ice; **Palewood** (Letha), **Exile's Rest** (Soren, demoted one-scene local; function merged into Letha's archive), **Tidewatch Shore** (Mother Yara, demoted one-scene local; function merged into Lirien shrine). **Center — Threnos**, ruined divine capital, Aevon corpse/entity anchor finale-gated, mixed survivors, ending memorial/garden not empire; **Garden Rows** (Jun/Sol), **Asha's Sanctuary** (name/lore retained; Warden Asha demoted one-scene local, sanctuary keeping merged into Jun), **Crater Market** (mixed scavengers/pilgrims). Exact map positions remain open; route/gating is settled (gdd §22.6/§24.8: East high pass closed to a god-killer after Morvain Ch.7 until Kaizhar's terms reopen it Ch.10; closed pass visible/explained, never an invisible wall); concentrations never exclusive.
+**Capitals and settlements (delegated small-detail canon, Muse, 2026-12-26) — the Exodus ring around Threnos (Exodus core confirmed, Neonyne, 2026-12-26):** **West — Aldenmere**, ruined post-exodus capital (human-concentrated, never exclusive), no king, scavengers/church villages in outer districts, remnants/corruption inside; settlements **Briarford** (Sister Alba, first meal), **Millow** (farming, Tomas Reed local one-scene trade — demoted, gdd §24.10), **Veywatch Post** (church scouts/Captain Vey). **South — Kharum Gathering**, no permanent capital, seasonal clan gathering around communal pots/story fires/hunt-law; **Thornpaw Camp** (Runa), **Slowriver Hollow** (Old Fen, demoted one-scene local), **Dustmarket** (Pip). **East — Karadun Forge-City**, dwarf terraced forge-city, guilds/lifts/fortress law, dragons negotiated at high gate, forges colder after Ashkar; **Emberstep** (Branka), **Liftgate** (Master Odo, demoted one-scene local; function merged into Branka's guild), **Goldspine Roost** (Kaizhar). **North — Lirathen Archive-City**, elf archive-city on frozen lake, memory-keepers/healers of dead, black ice; **Palewood** (Letha), **Exile's Rest** (Soren, demoted one-scene local; function merged into Letha's archive), **Tidewatch Shore** (Mother Yara, demoted one-scene local; function merged into Lirien shrine). **Center — Threnos**, ruined divine capital, Aevon corpse/entity anchor finale-gated, mixed survivors, ending memorial/garden not empire; **Garden Rows** (Jun/Sol), **Asha's Sanctuary** (name/lore retained; Warden Asha demoted one-scene local, sanctuary keeping merged into Jun), **Crater Market** (mixed scavengers/pilgrims). Exact map positions remain open; route/gating is settled (gdd §22.6/§24.8: East high pass closed to a god-killer after Morvain Ch.7 until Kaizhar's terms reopen it Ch.10; closed pass visible/explained, never an invisible wall); concentrations never exclusive.
 
 ## Lore review fix-all (delegated by Neonyne, 2026-12-26 — "You fix these all")
 

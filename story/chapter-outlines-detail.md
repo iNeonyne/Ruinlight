@@ -5,8 +5,9 @@
 > II: 5–8, III: 9–12). Chapter count remains free to change (Neonyne,
 > 2026-12-26); chapter numbers below are working-outline references.
 > **Sources, in order:** Neonyne's explicit decisions; `gdd-canon.md`
-> §22.6, §23, §24 (§24 supersedes §23 where they differ, and both
-> supersede older numbering/placements); `canon-guardrails.md`;
+> §22.6, §23, §24, §25 (story completion), §26 (Elyra redesign)
+> (§25/§24 supersede §23 where they differ, and all supersede older
+> numbering/placements); `canon-guardrails.md`;
 > handoff `docs/02_STORY_BIBLE.md` outline and `docs/06` chapter
 > roadmap; `lore-writing.md` craft rules. Side-quest IDs/windows trace
 > `content/side-quests-and-environment.md` as cut by §24.10.
@@ -46,8 +47,7 @@ state survives.
    Maren privately confirms his own suspicion and says nothing.
    Maren's internal confirmation must never be staged as Elyra's.
 4. **Nia dies at the end of Ch.3 [C]**, shielding Elyra from a strong
-   corrupted dragon-like monster (not necessarily a true dragon;
-   Ashwing, corrupted grave-wyvern, §25.8) because Elyra's output is
+   Ashwing, a corrupted grave-wyvern, not a true dragon (§25.8) because Elyra's output is
    incomplete. **Severance's limit is shown in play before the death
    [D, §24.2]:** it severs slow, anchored corruption in
    places/objects/remnants, channelled at crystal cost; it cannot
@@ -77,7 +77,7 @@ state survives.
    Aevon-mimic Ch.12, each refused. The Ch.3 killer was not sent by
    the entity [D, §23.8].
 8. **Corruption limits [C/D].** Not an element, not Void, never
-   Elyra's red/coral core. Full corruption is irreversible; partial
+   Elyra's white crystal core/shards (§26; dark red is dress lining only). Full corruption is irreversible; partial
    corruption is only slowed/stabilised/severed at cost (Maren's
    permanent corrupted arm/hand and lost healing magic are never
    cured or loophole'd). It cannot create or resurrect a person.
@@ -90,10 +90,10 @@ state survives.
 10. **No travelling-alone ending [C/D, §24.12].** The epilogue is
     staying: memorial garden, shared table, quiet life helping
     people; any later travel is with people or to help, stated
-    plainly. No post-credits; powers never return. (Who physically
-    accompanies Elyra on each road leg before the finale is staging
-    [U] — see Conflicts; do not write solitary wandering as her
-    chosen way of life.)
+    plainly. No post-credits; powers never return. Travel companions
+    per leg are regional hosts/guides — Runa South, Branka/Kaizhar
+    East, Letha North, Maren Ch.10–12 [D §25.10]; Elyra is never
+    staged as a chosen lone wanderer.
 11. **Ordinary want [D, §24.9].** Alba's soup and a table people
     return to. Elyra keeps the recipe from Ch.1, tries it with each
     region's ingredients, and pursues a home by choice. Every
@@ -192,16 +192,19 @@ state survives.
      and says less than he thinks (suspicion only [C]). Nia is
      brave/stubborn, not reverent: she treats Elyra as a person who
      needs help first.
-  3. *Naming* [C beat; staging D §25.7, dialogue not drafted]. At the
-     first sanctuary after Dawnbrand, before the meal, Nia offers the
-     name plainly as a person's name; player verb = acceptance;
-     Alba enters it in the sanctuary register. Nia gives her the
-     name Elyra. Nia's unique address for her ("El") is established
-     here or in Ch.2 and belongs to Nia alone [D voice cards].
-  4. *First sanctuary* [C/D]. Sanctuary light answers her
+  3. *First sanctuary* [C/D]. Sanctuary light answers her
      (deniable Seraphine ambiguity [D]); Dawnbrand resonance unlocks
      as a key turning, not a gift from a god. Teach: sanctuary
      heal/repair/rest in-world; nothing about death-return.
+  4. *Naming* [C beat; staging D §25.7, dialogue not drafted]. At the
+     first sanctuary after Dawnbrand, before the meal: Elyra has no
+     name to give, Nia offers "Elyra" plainly as a person's name (no
+     conscious link to Aurelith); player verb = acceptance; Alba
+     later enters it in the sanctuary register beside ordinary
+     names. Maren hears a divine resonance and says nothing
+     (suspicion only). Nia's unique address "El" is established
+     later (Ch.2), never in the naming scene, and belongs to Nia
+     alone [D §25.7].
   5. *Remnant boss* [C]. Corrupted battlefield remnant at/near the
      sanctuary approach. Win state = sanctuary cleansed/secured,
      permanently [D]; graves and remains stay.
@@ -223,7 +226,7 @@ state survives.
   marble under Exodus timber under present repair; outward-facing
   soldier ring (deniable trace, never explained [D private canon]);
   helmets/shields/swords among remains; tended mile shrine beside a
-  burned one; corruption pools distinct from Elyra's red/coral.
+  burned one; corruption pools distinct from Elyra's white crystals (§26).
   Subtraction test: remove the soldier ring's facing and the scene
   must lose a question the player can ask but not yet answer.
 - **Side-quest window:** None opens in Ch.1 (protect the opening).
@@ -278,11 +281,14 @@ state survives.
   4. *Cinder Halo* [C]. Elyra chooses to protect Nia; the shield
      holds. Teach its limit in play at the same time: duration,
      radius, and output cap are felt, not just stated [D, §24.2].
-  5. *Aftermath at the table* [D]. Nia alive, teasing; Alba feeds
+  5. *Gate-Widow laid down* [D §25.1]. The statue is laid down and
+     left as a grave marker, not looted; scavengers stop selling
+     gate relics. The win is a road made safe, not treasure taken.
+  6. *Aftermath at the table* [D]. Nia alive, teasing; Alba feeds
      everyone; Maren's relief curdles into the question he still
      does not ask. Elyra wants this to continue — the home/table
      want is named by behaviour, not speech [D, §24.9].
-  6. *Scouts on the road* [D]. Word/sign of church scouts asking
+  7. *Scouts on the road* [D]. Word/sign of church scouts asking
      questions in the villages. No confrontation yet; Vey is a name
      and a register, not a villain entrance.
 - **Ordinary-life / soup-table beat:** Second shared meal with a
@@ -347,12 +353,19 @@ state survives.
      anchored corruption in a place. The limit is demonstrated in
      play — what it cannot do to fast corruption in living tissue
      is shown/stated by consequence, before anyone needs it to.
-  4. *The monster* [C]. Strong corrupted dragon-like monster;
-     Elyra's incomplete output cannot sustain Cinder Halo at that
-     scale; crystals crack; she tries anyway. Nia shields Elyra
-     and dies at the end of the chapter [C]. Severance cannot purge
-     the wound; Maren stops Elyra's hand [D, §24.2]. The limit is
-     the world's, not her failure of love — writing must hold that
+  4. *The monster* [C; staging D §25.8]. Dusk at Briarford's edge:
+     severing the sanctuary pool flares her crystals and draws
+     Ashwing, a hungry corrupted grave-wyvern (consequence, not
+     entity direction — the entity did not send it). Elyra's
+     incomplete output cannot sustain Cinder Halo at wyvern scale;
+     it caps and cracks; she tries anyway. Nia shields Elyra and
+     dies at the end of the chapter [C]. Severance cannot purge
+     the wound; Maren stops Elyra's hand [D, §24.2]. Elyra chooses
+     Nia over pursuit; Maren and villagers drive Ashwing off with
+     sanctuary bell and fire. It survives scarred — optional West
+     boss on the Ch.9 return, never gating grave/church beats.
+     Villagers name it Ashwing after the attack. The limit is the
+     world's, not her failure of love — writing must hold that
      line exactly.
   5. *Destabilisation* [C]. Elyra's crystals destabilise; grief she
      cannot yet name; she carries Nia's body; Maren helps her [C
@@ -423,15 +436,22 @@ state survives.
   3. *Pip steals food* [D]. Pip refuses to be kept as Nia-debt: no
      naming parallel, no shield parallel, no death parallel, no
      little-sibling replacement staging [D, §23.8]. Pip stays South.
-  4. *Umbral resonance* [D]. Void key turns in a ruin/remnant
-     context [staging U]; the unlock frightens people who saw
+  4. *The Thornmother* [D §25.2]. Corruption-rooted thorn-beast
+     matriarch strangling the waterhole migration path. Umbral
+     Lance resonates to sever her corruption tethers at range —
+     cutting anchors, not killing the beast. She lives, scarred
+     and freed, and leaves; thorn-blight in her hide remains (full
+     corruption irreversible). Runa's hunt-law is enacted; clans
+     keep the waterhole rules carved beside the road markers.
+  5. *Umbral resonance* [D]. The Void key turns in that severing;
+     the unlock frightens people who saw
      Ch.3's accusation repeated as rumour — reputation travels
      faster than she does.
-  5. *Maren leaves* [C/D]. He leaves to chase the records — seed of
+  6. *Maren leaves* [C/D]. He leaves to chase the records — seed of
      his corruption [D, §24.7]. His stated reason is true and
      incomplete; guilt owns the silence. Elyra lets him go without
      understanding what he is not saying.
-  6. *Soup attempt* [D, §24.9]. Elyra tries Alba's soup with South
+  7. *Soup attempt* [D, §24.9]. Elyra tries Alba's soup with South
      ingredients (spiced roots, smoked meat, forest fruit) and
      fails kindly; someone eats it anyway. First proof the want
      survives translation badly and still matters.
@@ -481,11 +501,12 @@ state survives.
   Ashkar absent — remnant/hunt-sign only [D]. Maren present only
   as absence/word of his road [D staging; exact word U].
 - **Boss / ability / unlock:** Boss = Ashkar remnant [D roadmap] —
-  explicitly **never Ashkar himself**; a remnant of his hunt/
-  protection left in a place, corrupted or not is a spec decision
-  [U], but it must not spend the Ch.10 confrontation early.
+  explicitly **never Ashkar himself**; it must not spend the
+  Ch.10 confrontation early.
   Ability = Aegis Bloom (Sylune resonance) [D]: protection as a
   verb she chooses, answering Cinder's limit without erasing it.
+  Remnant nature settled [D §25.10]: a corrupted hunt-standard
+  remnant (banner, brand, ash-hound shapes), never Ashkar.
 - **Beats, in order:**
   1. *Springs under pressure* [D]. Corruption taints water; early
      corruption can be slowed/stabilised, not reversed [C/D] —
@@ -502,15 +523,16 @@ state survives.
   4. *Remnant boss* [D]. Fight the remnant; winning stabilises the
      place and leaves ash scars. Ash fields may later sprout;
      nothing is restored to untouched.
-  5. *"Made to kill a god"* [D, §24.3]. Revelation capped exactly
-     here: generic, no creator named, no target named, no motive.
-     Source/staging [U] — whoever or whatever carries it must be
-     fallible, partial, or fragmentary enough that Elyra can hold
-     it as a claim about design, not a destiny handed down.
-  6. *Sanctuary light clue* [D]. Seraphine's secret protection
-     leaves a clue the player can notice before Elyra does
-     (sanctuary light behaving as it did in Ch.1). Deniable
-     in-world; form/motive untouched [U].
+  5. *"Made to kill a god"* [D, §24.3; source §25.10]. Revelation
+     capped exactly here: generic, no creator named, no target
+     named, no motive. Source is the remnant's hunt-brand memory
+     fragment — a fallible, partial imprint of a hunt that marked
+     her kind, capped generic. Elyra holds it as a claim about
+     design, not a destiny handed down.
+  6. *Sanctuary light clue* [D §25.10]. A second sanctuary lights
+     before she reaches it (Ch.1's light stayed lit after she
+     left). Player-noticeable before Elyra; deniable in-world;
+     form/motive untouched [U].
 - **Ordinary-life / soup-table beat:** Communal pot after the
   stabilisation; Elyra serves rather than only receiving. Pip eats
   without stealing, once, and denies it meant anything [D staging].
@@ -572,21 +594,29 @@ state survives.
   2. *Branka's forge* [D]. Crystal/tool repair as care; Branka
      notices damage Elyra ignores. Forge-bread and dense stew:
      food as endurance.
-  3. *Stoneheart trial* [D]. Bramok's test enacted through
-     fortress/mine danger [staging U]; unlock by resonance while
-     holding a position for others, not by defeating Bramok.
-  4. *Selene dead-drop* [D]. First contact: protection without a
+  3. *Drowned Counterweight / Stoneheart trial* [D §25.3]. In the
+     flooded fortress mine, Elyra holds the lift platform for
+     trapped lift-keepers against the corrupted counterweight's
+     slam — Bramok's test is endurance for others, not defeating
+     Bramok. Aftermath: Branka's guild reclaims the mine; dead
+     lift-keepers are named on the tally board.
+  4. *Selene dead-drop* [D §25.10]. It travels the sanctuary
+     waystation network as a meal-token exchange. First contact:
+     protection without a
      meeting. Contents are safety facts and practical help; her
      prophecy interpretation/framing is withheld, never safety
      [D, §23.2]. Elyra learns a protector exists inside the church
      and that the church is split — not why Selene believes.
-  5. *Maren's unsent letter* [D, §24.7]. Arrives by a route that
-     itself tells a story [staging U]; traces his road toward
+  5. *Maren's unsent letter* [D, §24.7; route §25.10]. Arrives
+     with a Dustmarket caravan tally, route legible in hindsight;
+     traces his road toward
      sealed records. It must read, in hindsight, as a step toward
      the Corvin reliquary — without naming the trap or confirming
      anything guarded.
-  6. *Stormstep trial* [D]. Thalor's opportunistic help: a trial/
-     opening that aims Elyra at the entity and at speed. She gains
+  6. *Stormstep trial* [D §25.3]. Later in the chapter, crossing
+     the rift-wind gallery above the lift shaft: Thalor's
+     opportunistic help, hook included, aims Elyra at the entity
+     and at speed. She gains
      Stormstep; Thalor notices; the player may feel the hook even
      if Elyra cannot name it.
   7. *Dragon sighting* [D]. Kaizhar/high gate: terms exist, the
@@ -726,7 +756,11 @@ state survives.
   2. *Tidebound Recall* [D]. Resonance unlock tied to memory as a
      verb: recalling without being kept by what is recalled.
      Lirien notices; grants nothing.
-  3. *Memory dive* [D staging; content bounded]. Aurelith name
+  3. *Memory dive and the Echo trial* [D §25.4; content bounded].
+     Inside the memory stands the Echo of Aurelith — a design-echo
+     of her weapon form, not a person, sibling, predecessor, or
+     ghost. It cannot be out-damaged; the trial is endured/refused
+     until Eclipse Requiem unlocks and breaks the echo. Aurelith name
      fragment [D] and a glimpse of original weapon design —
      terrifying, unstable, armour transformed [C ultimate
      description]. Purpose partial [D]: made, aimed, sealed —
@@ -826,13 +860,14 @@ state survives.
      Safety facts were never withheld; interpretation was.
   5. *Seraphine recognised* [D, §24.6]. Elyra alone recognises the
      pattern of secret protection (Ch.1 sanctuary light, Ch.5 clue,
-     here a third instance [staging U]). Recognition confirms
+     here a hunt-order register page missing exactly where her
+     name would be entered [D §25.10]). Recognition confirms
      protection happened — never form, motive, or creator.
   6. *Corvin boss* [C/D]. He tries to capture/control her with
      partial records and a secret divine-power agenda [C/D]; he
      does not know creator/motive/trapped consciousness and must
      not speak as if he does. Fight staging shows enhancement
-     progressively; outcome [U] per above.
+     progressively; outcome per §25.5 above — he lives.
   7. *Selene takes power* [D]. Church fractures; hunt orders lose
      their author but not instantly their believers. **Vey refuses
      Corvin's final hunt order, opens the gate, resigns his
@@ -852,8 +887,10 @@ state survives.
   exposition); pass-closure notices in dragon/guild terms.
 - **Side-quest window:** No new window. West/Church revisits carry
   world-state barks only (grave tended, orders changed, Alba/
-  Maren/Selene states). Nothing optional may gate the confession
-  or the boss.
+  Maren/Selene states). **Ashwing** is an optional West boss on
+  this return [D §25.8] — closing that account is the player's
+  choice, never gating the grave or church beats. Nothing
+  optional may gate the confession or the boss.
 - **Ending hook:** Selene holds the church, Maren is home and
   changed, the pass east is closed to a god-killer — and Kaizhar's
   terms are the only key. Hook = a bargain with dragons, and
@@ -892,9 +929,10 @@ state survives.
   2. *East changed* [D]. After Morvain: fear and gratitude in
      Karadun, guild debate, Branka's forge still warm. Reputation
      arrives before she does; some doors open, some close.
-  3. *Shape mimicry refused* [D, §24.3]. The entity tries Nia's
-     shape, wrongly, before or around the challenge [staging U —
-     it must not upstage or explain Ashkar]. Refusal is by
+  3. *Shape mimicry refused* [D, §24.3; staging §25.10]. At the
+     high gate, before Ashkar's challenge, the entity tries Nia's
+     shape, wrongly — it must not upstage or explain Ashkar.
+     Refusal is by
      knowledge of the person: weight, habit, address, what Nia
      would do first. Never a resurrection; no information from
      beyond death.
@@ -954,8 +992,8 @@ state survives.
   Garden Rows (Jun/Sol), Crater Market, Threnos outer ruins [D].
   Mixed survivors, no majority; reality distortions/rifts [D].
 - **Cast:** Elyra, Jun and Sol (artificial-being family; free
-  people, never siblings [C]), Maren (herbal healer), Selene's
-  support at a distance or in person [staging U]; Vexara
+  people, never siblings [C]), Maren (herbal healer); Selene supports from the church lands
+  (not at the Garden Rows table, §25.9); Vexara
   (Void; use-then-discard [D]); corrupted Thalor (Storm).
   Warden Asha one-scene sanctuary figure only, function merged
   into Jun's sanctuary keeping [D demotion].
@@ -968,9 +1006,10 @@ state survives.
      echoing the first meal. Jun/Sol payoff: artificial people
      with a family, a row to tend, a table — the life Elyra was
      not made for and has been choosing anyway.
-  2. *Ration garden soup* [D, §24.9]. Elyra cooks Alba's recipe
-     with Center ingredients for people who ration everything;
-     the want is now something she gives, not only seeks.
+  2. *Ration table* [D, §24.9]. Elyra eats the Garden Rows ration
+     meal and learns what Center ingredients exist; she does not
+     cook yet — cooking Alba's soup here is saved for the free
+     choice (beat 6), so the verb lands once, as a choice.
   3. *Thalor adapted* [D, §23.8]. Corrupted Thalor at the
      storm-rift gate: the Ch.6 Stormstep opening used against
      her — his opportunistic aim-her-at-the-entity stance
@@ -1032,22 +1071,23 @@ state survives.
   Rows epilogue [D]. No new region; the Center becomes a memorial
   rebuilt by mixed survivors, not a restored empire [D].
 - **Cast:** Elyra; Aevon (real, briefly conscious); the entity
-  through the corpse and the mimic; Maren, Selene, Jun/Sol, Alba
-  and regional faces in epilogue measure [staging U — presence
-  must serve the meal, not a cast parade]. Nia present only as
-  grave/memory/recipe, never as return.
+  through the corpse and the mimic. Epilogue measure [D §25.10]:
+  Maren, Alba, Selene, Jun/Sol at the table; Vey on the road,
+  Corvin at his waystation (a bowl left for him by others, which
+  he must accept), regional faces by letter/visit in barks — no
+  cast parade. Nia present only as grave/memory/recipe, never
+  as return.
 - **Boss / ability / unlock:** Boss = Aevon's corpse,
   entity-controlled [C]. No unlock; powers are lost. Finale verbs
   in fixed order [C/D, §24.11]: refuse mimic → reach corpse →
   Aevon speaks → player performs kill/free → absorb as defended
   channel → lose powers.
 - **Beats, in order:**
-  1. *Aevon-mimic refused in gameplay* [D]. The entity wears
-     Aevon first and offers purpose/obedience — the wrong note is
-     that it wants a weapon, where the real Aevon will want her
-     free [D staging inference; exact wrongness U, no voice card
-     exists for Aevon]. Refusal is a player verb, not a cutscene
-     observation.
+  1. *Aevon-mimic refused in gameplay* [D §25.10]. The entity
+     wears Aevon first: it calls her **Aurelith** and offers
+     purpose/obedience. The real Aevon will call her **Elyra** and
+     offer freedom — the name she chose is the tell. Refusal is a
+     player verb, not a cutscene observation.
   2. *Reach the corpse* [C/D]. Beautiful, horrifying, corrupted
      beyond recognition; entity briefly manifest in changing
      eyes/limbs/shapes [C]. Defeating its control removes
@@ -1058,10 +1098,10 @@ state survives.
      corruption. Dead, consciousness trapped in the corpse the
      entity controls, anchoring it [C]. Apology, guilt, belief
      that humanity should surpass the gods, warning the entity
-     may return, thanks, and freedom to choose [C]. How much
-     concealment timing (§23.4 private canon) is spoken aloud is
-     [U]; none of it may retroactively make earlier hints into
-     confirmations Elyra "should have known".
+     may return, thanks, and freedom to choose [C]. Concealment
+     timing (§23.4 private canon) may be spoken here, by Aevon,
+     for the first time; none of it may retroactively make
+     earlier hints into confirmations Elyra "should have known".
   4. *Kill/free by player verb* [C/D, §24.11]. Sustained input at
      the core, not cutscene only. She hesitates, then kills/frees
      Aevon to protect the world, not out of obedience [C].
@@ -1096,7 +1136,8 @@ state survives.
 - **Environmental evidence:** Rifts closed, sky cleared, dead
   forest seeding; capital as memorial/garden, roads reopening
   for trade/pilgrimage/family visits; graves and scars remain,
-  including a place for Nia in memory if not in soil [staging U];
+  Nia's grave stays at Briarford — in the Center she is present
+  as recipe and memory at the table, not a second grave;
   cleansed sanctuaries lit as anchors people now maintain.
 - **Side-quest window:** None. Center quests close or are
   acknowledged before the finale verbs; epilogue carries
@@ -1119,26 +1160,22 @@ state survives.
 
 ---
 
-## Conflicts found in sources (resolved by precedence, flagged for cleanup)
+## Conflicts found in sources (resolved by precedence)
 
-These were **not** authored from; §24/§23 and the guardrails win.
-They remain in older text and should be cleaned in a separate doc
-pass — this file does not edit them.
+These were **not** authored from; §25/§24/§23 and the guardrails
+win. Story audit 2026-12-26 cleaned the live contradictions below
+in this file and handoff docs 01/02 directly (no dialogue drafted).
 
-1. **Finale numbering.** `SKILL.md` still says the creator reveal is
-   in "Chapters 14 to 15" in one guardrail summary; §23–§24,
-   guardrails fix-all, doc 02 outline, and doc 06 all place the
-   finale at Ch.12 of the 12-chapter working outline. Authored as
-   Ch.12.
-2. **Doc 02 stale placements.** Doc 02 body text still carries
-   pre-fix-all placements in places: full purpose "confirmed in
-   Ch.9", Aurelith "recovered Ch.9", Selene contact Ch.8 / takes
-   power Ch.10, Corvin boss Ch.10, Maren returns/confesses Ch.11,
-   South table listing Stormstep, East table listing "Stoneheart
-   Guard parry". §22.6/§24 place purpose-partial + Aurelith +
-   Eclipse in Ch.8, grave/name + Maren confession + Corvin +
-   Selene power in Ch.9, Stormstep in Ch.6 (East), and no parry
-   adoption. Authored per §22.6/§24.
+1. **Finale numbering.** Finale is Ch.12 of the 12-chapter working
+   outline everywhere authored from; any Ch.13–15 reference is
+   labelled history only.
+2. **Doc 02 placements.** Purpose-partial + Aurelith + Eclipse
+   Ch.8, grave/name + Maren confession + Corvin + Selene power
+   Ch.9, Stormstep Ch.6 (East), no parry adoption (§22.6/§24).
+   Audit also fixed doc 02's old Elyra appearance (§26), "kill the
+   Supreme God" purpose wording (§23.9 finale wording), naming/
+   Ashwing unresolved labels (§25.7–25.8), and Maren-records
+   "true cause" leak (records trace the reliquary trap only).
 3. **§23 vs §24 unstacking.** §23.8 lists Nia voice→shape across
    Ch.9–10 and §23's chapter list puts the grave in Ch.8; §24.3
    supersedes: voice Ch.8 ending beat, grave/name Ch.9 prologue,

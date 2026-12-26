@@ -56,13 +56,15 @@ Neonyne says to resume** — docs/process work only in the meantime.
 When sources disagree, use this order:
 
 1. Neonyne's explicit latest decisions.
-2. `README.md`, `AGENT.md`, and `docs/00_MASTER_GDD.md` in this handoff
+2. `~/workspace/ruinlight-design/gdd-canon.md` (canon source of truth;
+   §§23–25 supersede conflicting earlier wording).
+3. `README.md`, `AGENT.md`, and `docs/00_MASTER_GDD.md` in this handoff
    (current reality).
 3. Confirmed canon in the original consolidated GDD (`docs/source/`).
-4. Authorised working-canon proposals, explicitly marked as such (§22-style
+5. Authorised working-canon proposals, explicitly marked as such (§22-style
    material) — usable, replaceable, never silently promoted to confirmed.
-5. Detail documents (`docs/01`–`docs/07`) and implementation suggestions.
-6. Agent assumptions — avoid; list them for a decision instead.
+6. Detail documents (`docs/01`–`docs/07`) and implementation suggestions.
+7. Agent assumptions — avoid; list them for a decision instead.
 
 Title is **Eclipsia**; protagonist **Elyra**; her original name **Aurelith**.
 Use Ruinlight or Mira only when describing historical revisions.
@@ -87,13 +89,13 @@ itself to [Confirmed] canon.
 ## 4. Never invent canon
 
 - Do not silently fill unanswered story, lore, visual, or gameplay decisions.
-- Canon: the girl Nia names the protagonist Elyra. The exact scene, staging,
-  and dialogue of that naming are unresolved — do not invent the exact lines.
+- Canon: the girl Nia names the protagonist Elyra. Naming staging is settled
+  (gdd §25.7); dialogue is not drafted — do not invent the exact lines.
 - Keep a decisions-needed list for unresolved choices; ask a concise question
   only when a decision truly blocks work or is a major direction change.
 - Do not turn agent proposals into confirmed canon.
 - The main story is authored and fixed; no branching player-choice storyline.
-- **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 15-chapter/3-arc plan is a working outline, not locked canon.**
+- **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon; the superseded 15-chapter outline must not be authored from.**
 
 ## 5. Lore restrictions
 
@@ -113,14 +115,18 @@ itself to [Confirmed] canon.
 - Story canon: Nia dies at the end of Chapter 3 shielding Elyra from a
   strong corrupted monster because Elyra has not regained all her power yet.
   Maren Holt (a man, he/him; name confirmed) only suspects Elyra's identity
-  from forbidden texts — not certain, no lie — joins the church for
-  knowledge, disappears, returns partially corrupted with a permanent
-  corrupted arm/hand and lost healing magic (he learns plant/herbal
-  healing), lies about his corruption then confesses, and lives. Previous
-  church leader is secretly divinely enhanced, tries to capture/control her,
-  and is killed in a multi-phase Ch.6–10 boss fight; successor secretly
-  supports her, never directly tells her to kill the Supreme God, remains in
-  power and her ally through the ending.
+  from forbidden texts — not certain, no lie; Ch.3 Vey/scouts accuse her
+  (a claim she can doubt, not confirmation, gdd §23.1) and Maren privately
+  confirms his suspicion only and says nothing. He leaves Ch.4 to chase the
+  records, is partially corrupted by Corvin's sealed reliquary (gdd §24.7),
+  returns Ch.9 and confesses, and lives with a permanent corrupted arm/hand
+  and lost healing magic (he learns plant/herbal healing). Previous church
+  leader Father Corvin is secretly divinely enhanced, tries to
+  capture/control her, and is defeated in the Ch.9 boss fight but lives
+  confined to waystation service (gdd §25.5); successor Selene secretly
+  supports her within bounded knowledge (gdd §23.2 — prophecy belief only,
+  never creator/motive/trapped consciousness), remains in power and her
+  ally through the ending. Knowledge tiers: docs 01/02.
 - Ending canon: entity controls the Supreme God's corpse; after its control
   is defeated the Supreme God briefly speaks, apologises, frees her to choose,
   warns the entity may return, thanks her. Elyra kills them to protect the

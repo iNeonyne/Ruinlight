@@ -35,25 +35,42 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 Review dialogue, cutscenes, UI text, bestiary, item text, and environmental storytelling against this list:
 
 - **Elyra's creator** — **the Supreme God** (**Confirmed, Neonyne 2026-12-26**), superseding earlier unknown-creator canon and the ban on presenting the Supreme God as creator. Elyra does not know this at the start. **Motive (Neonyne, 2026-12-26): to protect the world from the outside entity** — a contingency weapon able to kill gods, free the trapped Supreme God, and absorb corruption. **Reveal (Neonyne, 2026-12-26): Elyra learns the Supreme God created her only in the finale (Ch.12), told by the Supreme God themselves; earlier hints are allowed, but no confirmation before then (Neonyne, 2026-12-26).** **Concealment is private canon (gdd §23.4):** Aevon built Elyra alone/secretly during the Divine War, before offering their body as trap, told no lesser god, and sealed her dormant/memory-partitioned beneath the Western Awakening Battlefield sanctuary at low output; wake was keyed to corruption breaching the West sanctuary network. Authors know this; it is never stated to Elyra/player before the finale.
-- **Her original purpose** — kill the Supreme God; designed to kill beings that normally cannot die. Working outline caps the revelation at “made to kill a god” (Ch.5), purpose only partial at the Ch.8 Eclipse memory, free choice Ch.11, creator/motive confirmed only Ch.12 (gdd §24.3). Creator = Supreme God, motive = protect the world from the outside entity (2026-12-26); Elyra learns the Supreme God created her only in the finale (Ch.12), told by the Supreme God themselves; earlier hints are allowed, but no confirmation before then (Neonyne, 2026-12-26).
+- **Her purpose (finale wording, gdd §23.9)** — protect the world from the outside entity, free the trapped Aevon, and absorb corruption; designed able to kill beings that normally cannot die. Not created simply to kill the Supreme God. Working outline caps the revelation at “made to kill a god” (Ch.5), purpose only partial at the Ch.8 Eclipse memory, free choice Ch.11, creator/motive confirmed only Ch.12 (gdd §24.3). Creator = Supreme God, motive = protect the world from the outside entity (2026-12-26); Elyra learns the Supreme God created her only in the finale (Ch.12), told by the Supreme God themselves; earlier hints are allowed, but no confirmation before then (Neonyne, 2026-12-26).
 - **The battlefield's true history** — unknown at first, revealed gradually.
 - **The full Divine War history/chronology** — revealed across Arc 2–3, never dumped early.
 - **What the Supreme God knows** — including concealing Elyra from gods and entity, and why: private canon for authors (gdd §23.4), withheld from Elyra/player until Aevon tells her in Ch.12; only deniable traces before (soldier ring Ch.1, sanctuary resonance, Maren text + Vey accusation Ch.3).
-- **The Outside entity's origin and corruption's true cause** — corruption predates the Divine War, came from outside, gods unknowingly awakened it; Maren's records reveal the true cause late (working outline: Ch.6 unsent letter, Ch.7 missing page/fragment, Ch.9 return/confession; gdd §23.8/§24.7). Settled 2026-12-26: it is an intelligent predator, not mindless, wanting to consume/overwrite the world and make it part of itself; why Elyra offends it settled Q25 A+C (god-killing/freeing Aevon + person not prey), hidden from Elyra early; first-notice timing settled Q24 (Neonyne, 2026-12-26): it first notices Elyra when Nia dies at the end of Ch.3 and her crystals destabilise — not to be revealed to Elyra early.
+- **The Outside entity's origin and corruption's true cause** — corruption predates the Divine War, came from outside, gods unknowingly awakened it; Maren's records trace only his road to Corvin's reliquary trap (Ch.6 unsent letter, Ch.7 missing page, Ch.9 return/confession; gdd §23.8/§24.7) — they never reveal creator, motive, trapped consciousness, or entity nature. Settled 2026-12-26: it is an intelligent predator, not mindless, wanting to consume/overwrite the world and make it part of itself; why Elyra offends it settled Q25 A+C (god-killing/freeing Aevon + person not prey), hidden from Elyra early; first-notice timing settled Q24 (Neonyne, 2026-12-26): it first notices Elyra when Nia dies at the end of Ch.3 and her crystals destabilise — not to be revealed to Elyra early.
 
 Corruption guardrails hold in every chapter: not an element, Void distinct from it, full corruption irreversible, early corruption only slowed/stabilized (severed/cleansed at terrible cost per working proposal), Elyra's crystal absorption always at terrible cost.
 
+## Knowledge tiers — who may know what (organised from gdd §23.1–§23.4, §24.3; no new canon)
+
+| Tier | Who | May know / believe | Must not know or confirm early |
+|---|---|---|---|
+| Private canon (authors only) | Authors; Aevon | Creator, motive, concealment/sealing, trapped consciousness, entity nature (gdd §23.4) | Never stated to Elyra/player before the Ch.12 finale, told by Aevon |
+| Elyra / player | Elyra, player | Hints and deniable traces only; purpose capped: "made to kill a god" Ch.5, partial Ch.8, free choice Ch.11 (gdd §24.3). Player may notice Seraphine's clues before Elyra; Elyra alone recognises them Ch.9 | Creator/motive, trapped consciousness, full Divine War truth — confirmed only Ch.12 |
+| Suspicion | Maren | Suspects from forbidden texts she is the ultimate divine weapon; Ch.3 privately confirms his suspicion for himself only and says nothing (gdd §23.1) | Creator, motive, or the accusation's truth; never certain before Ch.3, never a liar about knowing |
+| Prophecy belief | Selene | Believes from fragmentary prophecy/records Elyra is humanity's hope and must confront the Supreme God; withholds interpretation/framing, never safety facts (gdd §23.2) | Aevon created her, motive, trapped consciousness, entity nature |
+| Partial records | Corvin | A god-killing divine weapon exists and can be controlled/used (gdd §23.2) | Creator, motive, trapped consciousness, entity nature; his agenda is secret, not doctrine |
+| Orders / accusation | Captain Vey and scouts | Accuse Elyra as divine weapon/abomination under orders in Ch.3 — a claim she can doubt (gdd §23.1) | Any confirmation of creator/motive; do not grant them private-canon knowledge |
+| Lesser gods | Seraphine, Sylune, Lirien, Bramok, Ashkar, Thalor, Morvain, Vexara | Individual stances toward Elyra (Q29/Q31/Q32); each notices her unlock resonance (gdd §23.8); Seraphine protects secretly, form/motive open | No lesser god was told of her creation/concealment (gdd §23.4); never infer stance from Protector/Purist label |
+| Entity | Outside entity (unnamed) | Intelligent predator; first notices Elyra at Nia's death end of Ch.3 (Q24); learns only what corruption/hosts observe (gdd §23.4) | Did not send Ashwing (gdd §25.8); mimicry is always wrong, never resurrection |
+| Public / regional cast | Alba, regional cast, ordinary people | Local life, blame myths (believed, never true, gdd §7.2.1), church interpretations of Elyra | Creator/motive/trapped consciousness; no character references death-respawn (gameplay only) |
+
+Where a character's knowledge is not specified above, do not grant them
+private-canon knowledge to fill a scene; that would be new canon.
+
 ## Protagonist arc — Elyra
 
-**Confirmed:** Android girl, wakes on the ancient battlefield among thousands of soldiers' remains, no memories, created by the Supreme God (2026-12-26; she does not know it), original purpose to kill the Supreme God, designed to kill beings that normally cannot die. Crystal shards are part of her body (split/recombine/reshape; auto-transform per skill; no manual switching; fixed skill elements); system begins damaged/partly locked; repair via dedicated energy; severe damage visible on her body; critical health makes her more aggressive/desperate. Ultimate reveals her original divine-weapon design — terrifying, unstable, armour transformed — with balanced, never-punishing self-damage (never below 1 HP).
+**Confirmed:** Android girl, wakes on the ancient battlefield among thousands of soldiers' remains, no memories, created by the Supreme God (2026-12-26; she does not know it) to protect the world from the outside entity, free the trapped Aevon, and absorb corruption; designed able to kill beings that normally cannot die. Crystal shards are part of her body (split/recombine/reshape; auto-transform per skill; no manual switching; fixed skill elements); system begins damaged/partly locked; repair via dedicated energy; severe damage visible on her body; critical health makes her more aggressive/desperate. Ultimate reveals her original divine-weapon design — terrifying, unstable, armour transformed — with balanced, never-punishing self-damage (never below 1 HP).
 
 **Confirmed name arc:** Begins nameless. The young girl gives her a temporary soft, human name. She later discovers her original name through memories and chooses to keep the girl's name as a tribute — through the ending and epilogue.
 
 - **Decided 2026-12-26:** girl names her **Elyra** (replacing working name Mira).
 - **Confirmed names (Neonyne, 2026-12-26):** girl **Nia**; healer **Maren Holt**; Supreme God **Aevon**. **Working-canon proposal:** original name **Aurelith**, name fragment recovered at the Ch.8 Eclipse memory; Elyra chooses the name Elyra again herself at the Ch.9 grave prologue (gdd §24.3).
-- **Unresolved:** exact naming dialogue/scene staging — do not invent wording, timing, or staging in implementation or dialogue.
+- **Naming staging settled (gdd §25.7); dialogue not drafted** — do not invent wording in implementation or dialogue.
 
-**Confirmed personality:** Start — cold, reserved, little understanding of emotions, distant, instinctively protective. End — still quiet/reserved, more expressive, more emotionally human, understands relationships and loss, chooses her own purpose over her programming. Locked appearance: short white/silver bob, red eyes/core, black/purple/gold robot gothic armour-cloth, segmented panels, exposed joints, gold halo/crescent ornament, cape/cloth panels where readable, floating shards, no blue/teal; per-character consistency hard rule. **Body / ordinary life (Neonyne, 2026-12-26):** Elyra can eat, drink, and rest, and she learns to enjoy food and rest as part of becoming a person — not merely as optional functions or bodily needs (Neonyne, 2026-12-26).
+**Confirmed personality:** Start — cold, reserved, little understanding of emotions, distant, instinctively protective. End — still quiet/reserved, more expressive, more emotionally human, understands relationships and loss, chooses her own purpose over her programming. Appearance (redesign 2026-12-26, Option A porcelain mourner, gdd §26): silver twin-tails, cracked porcelain face, black torn dress with dark red lining, white crystal core and white floating shards (not red); supersedes the old bob/gold-halo/purple/red-core design; per-character consistency hard rule. **Body / ordinary life (Neonyne, 2026-12-26):** Elyra can eat, drink, and rest, and she learns to enjoy food and rest as part of becoming a person — not merely as optional functions or bodily needs (Neonyne, 2026-12-26).
 
 **Confirmed grief arc (girl's death):** Initially Elyra understands the physical event, not its emotional significance; her crystals destabilize and attack nearby; she carries the girl's body; the healer helps her. Over time she processes grief through memories and relationships, learns emotions, periodically visits the girl's grave, and eventually accepts the death while preserving the memory. The successor knows of the sacrifice and never raises it unless Elyra does.
 
@@ -67,13 +84,13 @@ Corruption guardrails hold in every chapter: not an element, Void distinct from 
 
 ### Nia — the young girl
 
-**Confirmed:** Brave, stubborn Briarford girl — Sister Alba is her aunt/guardian (her mother, Alba's sister, is dead), Maren her late mother's friend escorting her home from a Millow herb run when they find Elyra (gdd §24.4) — who gives Elyra the temporary name, travels with her early, has a place at Alba's table and in the village (one ordinary-life scene Ch.1–2 required; Alba and Briarford grieve her too, grave at Briarford), and **dies early shielding Elyra from a strong corrupted dragon-like monster (not necessarily a true dragon), because Elyra has not regained all her power yet (Neonyne Q23, 2026-12-26)**. **Confirmed name (Neonyne, 2026-12-26): Nia**. **Decided 2026-12-26 (Neonyne delegated — "You decide for me"; Muse decided): sacrifice ends Chapter 3**, superseding the earlier Chapter 2 working outline — Ch.1 naming/ordinary life, Ch.2 Cinder Halo protection succeeds, Ch.3 church scouts/Maren suspicion pressure and more shared life before the loss. Grave established after her death. Mechanism settled (Neonyne, 2026-12-26; limit gdd §24.2): she shields Elyra from a strong corrupted dragon-like monster (Q23; not necessarily a true dragon). Elyra tries and cannot save her — Cinder Halo's Ch.2 success was a brief, local, anticipated shield and her capped output cannot sustain it at that scale (crystals crack; Maren stops her hand), and Corruption Severance, shown Ch.3 on the sanctuary pool, severs only slow/anchored corruption in places/objects/remnants, channelled at crystal cost — it cannot purge fast corruption in a living body/lethal wound without severing living tissue. The limit is the world's, not her failure of love. Exact species/name/staging **Unresolved**; story/characters never reference gameplay respawning (meta constraint only). Exact naming scene **Unresolved** (above).
+**Confirmed:** Brave, stubborn Briarford girl — Sister Alba is her aunt/guardian (her mother, Alba's sister, is dead), Maren her late mother's friend escorting her home from a Millow herb run when they find Elyra (gdd §24.4) — who gives Elyra the temporary name, travels with her early, has a place at Alba's table and in the village (one ordinary-life scene Ch.1–2 required; Alba and Briarford grieve her too, grave at Briarford), and **dies at the end of Ch.3 shielding Elyra from Ashwing, a corrupted grave-wyvern (not a true dragon), because Elyra has not regained all her power yet (Neonyne Q23, 2026-12-26; §25.8)**. **Confirmed name (Neonyne, 2026-12-26): Nia**. **Decided 2026-12-26 (Neonyne delegated — "You decide for me"; Muse decided): sacrifice ends Chapter 3**, superseding the earlier Chapter 2 working outline — Ch.1 naming/ordinary life, Ch.2 Cinder Halo protection succeeds, Ch.3 church scouts/Maren suspicion pressure and more shared life before the loss. Grave established after her death. Mechanism settled (Neonyne, 2026-12-26; limit gdd §24.2; staging §25.8): she shields Elyra from **Ashwing, a corrupted grave-wyvern** (Q23; not a true dragon) at dusk at Briarford's edge, drawn by the sanctuary-pool severing's crystal flare — consequence, not entity direction. Elyra chooses Nia over pursuit; Maren/villagers drive Ashwing off with bell and fire; it survives scarred as an optional Ch.9-return boss, never gating. Elyra tries and cannot save her — Cinder Halo's Ch.2 success was a brief, local, anticipated shield and her capped output cannot sustain it at that scale (crystals crack; Maren stops her hand), and Corruption Severance, shown Ch.3 on the sanctuary pool, severs only slow/anchored corruption in places/objects/remnants, channelled at crystal cost — it cannot purge fast corruption in a living body/lethal wound without severing living tissue. The limit is the world's, not her failure of love. Ashwing was not sent by the entity. Story/characters never reference gameplay respawning (meta constraint only). Naming staging settled §25.7 (above).
 
 ### Maren Holt — travelling healer
 
 **Maren is a man (he/him) (Neonyne correction, 2026-12-26).** Existing Maren sprite/portrait assets may need a visual redo to read male — flagged, not regenerated (building stopped).
 
-**Confirmed:** Recognizes the crystal system's divine connection. **Maren only suspects Elyra's identity (Neonyne, 2026-12-26)** from forbidden religious texts describing an ultimate divine weapon — he is not certain and does not lie about knowing. **Ch.3 is accusation, not confirmation (gdd §23.1):** Captain Vey/scouts accuse Elyra as “divine weapon/abomination” under orders — a claim from people hunting her that she can doubt; Maren privately confirms his suspicion for himself only and says nothing, deepening his guilt. Creator/motive are confirmed only in the finale, told by Aevon. Texts are preserved under ancient temples, by secret religious orders, in scattered forbidden libraries, and through the healer's family for generations. The healer's mission connects to divine ruins; he studies ancient texts to restore the world; he discovers corruption is worse than expected. After Nia's death he leaves (Ch.4) to chase proof in the records — seed of his corruption (gdd §24.7): Ch.6 unsent letter and Ch.7 missing page trace him to a sealed Corvin reliquary holding a corrupted crystal fragment, which he opens with his healing hand; partial corruption takes that arm/hand and his healing magic (Corvin owns the trap, Maren owns the choice, guilt owns the silence). He returns **partially corrupted** in Ch.9 and confesses; records reveal the true cause of corruption (Ch.7 fragment / Ch.9 confession). He is present Ch.1–4, then letters/marginalia/missing page/unsent letter, then herbal healer Ch.10–12 + epilogue; never “returns healthy”. Partial/early corruption being survivable never weakens full-corruption irreversibility. **Maren lives (Neonyne, 2026-12-26):** his partial corruption leaves a permanent visible cost — **a corrupted arm/hand and the loss of his healing magic; he starts learning healing via plants/herbal medicine** — and he is present in the epilogue. The cost stays visible/permanent so partial corruption never reads as a cure or loophole in full-corruption irreversibility. Future post-corruption Maren sprite variant flagged; no art/build now. **Confirmed name (Neonyne, 2026-12-26): Maren Holt. Working outline (gdd §22.6/§23–§24):** suspicion pressure and Vey's accusation Ch.3 (Maren privately confirms, says nothing); leaves to chase the records Ch.4; unsent letter arrives Ch.6; missing page found Ch.7; returns partially corrupted and confesses Ch.9. Pronouns settled: he/him (Neonyne, 2026-12-26); family detail beyond canon: do not invent as confirmed.
+**Confirmed:** Recognizes the crystal system's divine connection. **Maren only suspects Elyra's identity (Neonyne, 2026-12-26)** from forbidden religious texts describing an ultimate divine weapon — he is not certain and does not lie about knowing. **Ch.3 is accusation, not confirmation (gdd §23.1):** Captain Vey/scouts accuse Elyra as “divine weapon/abomination” under orders — a claim from people hunting her that she can doubt; Maren privately confirms his suspicion for himself only and says nothing, deepening his guilt. Creator/motive are confirmed only in the finale, told by Aevon. Texts are preserved under ancient temples, by secret religious orders, in scattered forbidden libraries, and through the healer's family for generations. The healer's mission connects to divine ruins; he studies ancient texts to restore the world; he discovers corruption is worse than expected. After Nia's death he leaves (Ch.4) to chase proof in the records — seed of his corruption (gdd §24.7): Ch.6 unsent letter and Ch.7 missing page trace him to a sealed Corvin reliquary holding a corrupted crystal fragment, which he opens with his healing hand; partial corruption takes that arm/hand and his healing magic (Corvin owns the trap, Maren owns the choice, guilt owns the silence). He returns **partially corrupted** in Ch.9 and confesses; the records reveal only the reliquary trap and his choice (Ch.7 missing page / Ch.9 confession), never creator/motive/entity nature. He is present Ch.1–4, then letters/marginalia/missing page/unsent letter, then herbal healer Ch.10–12 + epilogue; never “returns healthy”. Partial/early corruption being survivable never weakens full-corruption irreversibility. **Maren lives (Neonyne, 2026-12-26):** his partial corruption leaves a permanent visible cost — **a corrupted arm/hand and the loss of his healing magic; he starts learning healing via plants/herbal medicine** — and he is present in the epilogue. The cost stays visible/permanent so partial corruption never reads as a cure or loophole in full-corruption irreversibility. Future post-corruption Maren sprite variant flagged; no art/build now. **Confirmed name (Neonyne, 2026-12-26): Maren Holt. Working outline (gdd §22.6/§23–§24):** suspicion pressure and Vey's accusation Ch.3 (Maren privately confirms, says nothing); leaves to chase the records Ch.4; unsent letter arrives Ch.6; missing page found Ch.7; returns partially corrupted and confesses Ch.9. Pronouns settled: he/him (Neonyne, 2026-12-26); family detail beyond canon: do not invent as confirmed.
 
 ### The religious organization
 
@@ -121,9 +138,9 @@ and blame myths region by region, full chronology late.
 
 | Region | Biome & palette | Culture & food | Corruption & god(s) | Gameplay & theme | Visible change & minorities |
 |---|---|---|---|---|---|
-| **West** | Coast, plains, white-marble battlefield and ruined kingdom; warm cracked stone, gold shrine, navy/red banners, reclaiming green, purple corruption pools distinct from Elyra's red/coral | Human villages and scavengers; ordinary hospitality and shared meals, bread and soup, Sister Alba's first meal for Elyra | Corruption pockets in battlefield and sanctuary; Seraphine (Radiance) protects Elyra secretly, leaving sanctuary-light clues, never openly; Elyra alone recognises it Ch.9, form/motive open | Awakening, sanctuary, Dawnbrand resonance (Ch.1), Cinder Halo protecting Nia (Ch.2, succeeds), Vey accusation + Severance limit + Nia's death (Ch.3), grave return (Ch.9 prologue); grief begins inside ordinary life | Cleansing brings grass, safer villages and a tended grave; beastfolk, elf and artificial travellers/scavengers present, never humans-only |
-| **South** | Dry badlands and warm forest with springs; ochre/amber dust, deep-green canopy, clear spring water | Beastfolk communities, hunts, songs and communal fires; grilled food and fruit, food shared and stolen in play | Corruption taints springs, early corruption stabilised never reversed; Sylune (Verdance) is neutral-life and helps only if Elyra protects the living, with Ashkar remnant/hunt-sign only (Ch.5; Ashkar himself is Ch.10 East) | Umbral Lance (Ch.4) and Aegis Bloom (Ch.5, Sylune), hunting/tracking country; grief as strength, Runa teaching grief is not weakness | Cleansed springs run clear and forest regrows, mourning carried in song; humans of abandoned kingdoms and dwarf/artificial travellers present |
-| **East** | Vast mountains, deep valleys, fortresses and mines; slate and iron, forge orange, pale peaks | Dwarf engineers/smiths and hidden dragons; craft as care, oaths and endurance tests; dense stews and preserved forge meals | Corruption in deep mines and fortress roots; Bramok (Stone) tests Elyra's worth and respects endurance, Ashkar (Ember) hunts her as an abomination, dragons split | Stoneheart Guard (Ch.6) and Stormstep (Ch.6, Thalor's trial — the opening corruption later uses), fortress and dragon negotiation; East high pass closed to a god-killer after Morvain (Ch.7) until Kaizhar's dragon terms reopen it (Ch.10) — visible, explained gating, never an invisible wall; endurance and earned worth | After Ashkar is killed Ch.10 (open challenge at the high gate/Emberstep outskirts, refusing stand-down; people endangered by fight heat/corruption drawn, not a chosen massacre) defending people, Ember warmth/protection is lost, hearths and forges run colder and people fear Elyra; human, elf, beastfolk and artificial miners/engineers present, dragons' Eastern concentration the exception |
+| **West** | Coast, plains, white-marble battlefield and ruined kingdom; warm cracked stone, gold shrine, navy/red banners, reclaiming green, purple corruption pools distinct from Elyra's white crystals | Human villages and scavengers; ordinary hospitality and shared meals, bread and soup, Sister Alba's first meal for Elyra | Corruption pockets in battlefield and sanctuary; Seraphine (Radiance) protects Elyra secretly, leaving sanctuary-light clues, never openly; Elyra alone recognises it Ch.9, form/motive open | Awakening, sanctuary, Dawnbrand resonance (Ch.1), Cinder Halo protecting Nia (Ch.2, succeeds), Vey accusation + Severance limit + Nia's death (Ch.3), grave return (Ch.9 prologue); grief begins inside ordinary life | Cleansing brings grass, safer villages and a tended grave; rooted beastfolk, elf and artificial families present alongside travellers/scavengers, never humans-only |
+| **South** | Dry badlands and warm forest with springs; ochre/amber dust, deep-green canopy, clear spring water | Beastfolk communities, hunts, songs and communal fires; grilled food and fruit, food shared and stolen in play | Corruption taints springs, early corruption stabilised never reversed; Sylune (Verdance) is neutral-life and helps only if Elyra protects the living, with Ashkar remnant/hunt-sign only (Ch.5; Ashkar himself is Ch.10 East) | Umbral Lance (Ch.4) and Aegis Bloom (Ch.5, Sylune), hunting/tracking country; grief as strength, Runa teaching grief is not weakness | Cleansed springs run clear and forest regrows, mourning carried in song; rooted human, dwarf, elf and artificial minorities present, never beastfolk-only |
+| **East** | Vast mountains, deep valleys, fortresses and mines; slate and iron, forge orange, pale peaks | Dwarf engineers/smiths and hidden dragons; craft as care, oaths and endurance tests; dense stews and preserved forge meals | Corruption in deep mines and fortress roots; Bramok (Stone) tests Elyra's worth and respects endurance, Ashkar (Ember) hunts her as an abomination, dragons split | Stoneheart Guard (Ch.6) and Stormstep (Ch.6, Thalor's trial — the opening corruption later uses), fortress and dragon negotiation; East high pass closed to a god-killer after Morvain (Ch.7) until Kaizhar's dragon terms reopen it (Ch.10) — visible, explained gating, never an invisible wall; endurance and earned worth | After Ashkar is killed Ch.10 (open challenge at the high gate/Emberstep outskirts, refusing stand-down; people endangered by fight heat/corruption drawn, not a chosen massacre) defending people, Ember warmth/protection is lost, hearths and forges run colder and people fear Elyra; rooted human, elf, beastfolk and artificial minorities present, never dwarves-only; dragons' Eastern concentration the exception |
 | **North** | Ancient forest, snowy valleys and inland-sea shore; dark pine, snow white, ice/tide blue, archive stone | Elf scholars, healers and guides of the dead; memory-keeping; hot broth, tea and preserved berries | Corruption held in frost and stasis, Morvain's (Frost) preservation gone wrong and wanting Elyra frozen/sealed — corrupted Morvain killed Ch.7 (mercy); Lirien (Tide) is a sympathetic grief/memory ally | Frostveil (Ch.7), Tidebound Recall + Eclipse Requiem climax (Ch.8, Inland Sea shore), frozen archive and Tide shrine; memory, keeping versus releasing | Morvain's death thaws the North and hardens church hunt orders, splits elves gratitude/fear, and makes other gods notice her unlocks (Ch.7 world reaction); loosened stasis and cleansing bring melt, running rivers and thawing places/memories, not instant spring; Mother Yara (demoted one-scene, §24.10) the human tide-guide and dwarf, beastfolk and artificial communities present, never elves-only |
 | **Center** | Ruined divine capital, craters, dead forest and corrupted wilderness; broken divine white/gold, ash grey, distortion purple/black, garden green | Mixed survivors and artificial-being families such as Jun and Sol, Jun keeping sanctuary (Warden Asha demoted one-scene, §24.10); farming in ruins and shared garden meals | Strongest corruption and rifts; corrupted Thalor killed at the storm-rift gate Ch.11, Vexara's use-then-discard refused; the entity acts through Aevon's corpse, Aevon's trapped consciousness anchoring it, creator reveal in the Ch.12 finale only | Distortions, last sanctuaries and final choice; personhood, Elyra and artificial beings are people, not weapons, prey or siblings | Cleansing and the finale let gardens spread through the ruins toward quiet ordinary life echoing the first meal; all species present and mixed is the norm, no exclusive territory |
 
@@ -158,11 +175,12 @@ whose dead were ring peoples fighting over land and relics; Runa's clan memory o
 closed passes and dragon terms; Lirathen's archive, the ring's longest
 record of shared Threnos life; church waystation records and Selene's
 pantheon keeping of the shared memory. Each region tells the Exodus with
-its own **blame myth** — humans blamed as the Purists' flawed people and
-divine-power hoarders, elves for sealed records and Morvain's stasis,
-dwarves for divine weapons and closed passes, beastfolk for abandoning
-Threnos, dragons for Ashkar and corrupted dragon-like monsters,
-artificial beings, later, as weapons walking free. The myths are
+its own **blame myth** (gdd §7.2.1) — in the West, elves sealed the North
+and hoarded knowledge; in the North, humans provoked the gods; Southern
+songs say dwarves closed the mountain gates; eastern guild histories say
+beastfolk burned the shared stores and dragons abandoned the passes;
+artificial beings scapegoated in several regions; church histories blame
+the gods' pride in general. The myths are
 believed and used (Corvin's loyalists exploit them; Captain Vey's orders
 grow from them), but they are **not truth**: corruption predates the
 Divine War, the gods unknowingly awakened it, and no mortal race caused
@@ -203,8 +221,10 @@ in-world as above, never invisible walls.
    Maren her late mother's friend escorting her home) names her; first
    sanctuary; Dawnbrand via resonance; remnant boss. First meal at
    Alba's table; Elyra keeps the soup recipe — her ordinary want begins.
-2. **The Marble Ruin** (West) — Aldenmere/villages; Cinder Halo unlocks
-   protecting Nia and **succeeds** (brief, local, anticipated shield);
+2. **The Marble Ruin** (West) — Aldenmere/villages; boss the
+   Gate-Widow of Aldenmere (§25.1, laid down as grave marker, not
+   looted); Cinder Halo unlocks protecting Nia from falling
+   masonry and **succeeds** (brief, local, anticipated shield);
    ordinary shared life; Nia's place in Briarford shown, not told.
 3. **What the Dead Leave** (West) — Vey's scouts **accuse** Elyra as
    divine weapon/abomination (claim she can doubt; Maren privately
@@ -216,40 +236,61 @@ in-world as above, never invisible walls.
    cannot sustain Cinder at that scale and Severance cannot purge the
    wound; crystals destabilise; entity first notices her (Q24). Alba
    grieves her too; grave at Briarford.
-4. **Kingdom of Dust** (South) — grief carried south; Umbral Lance;
-   Pip refuses to be kept as Nia-debt; Maren leaves to chase the records
-   (seed of his corruption, §24.7); Elyra tries Alba's soup with South
+4. **Kingdom of Dust** (South) — grief carried south; boss the
+   Thornmother (§25.2: Umbral Lance severs her corruption tethers,
+   she lives scarred and freed); Pip refuses to be kept as
+   Nia-debt; Maren leaves to chase the records (seed of his
+   corruption, §24.7); Elyra tries Alba's soup with South
    ingredients and fails kindly.
-5. **The Ember Remnant** (South) — Ashkar remnant/hunt-sign only;
-   Aegis Bloom (Sylune); revelation capped at "made to kill a god";
-   Seraphine clue (sanctuary light) the player can notice.
-6. **Fortresses of Stone** (East) — Stoneheart Guard; Stormstep
-   (Thalor's trial — the opening corruption later uses); Selene
-   dead-drop contact; Maren's unsent letter arrives.
+5. **The Ember Remnant** (South) — corrupted Ashkar hunt-standard
+   remnant only (§25.10), never Ashkar; Aegis Bloom (Sylune);
+   revelation capped at "made to kill a god" from the remnant's
+   hunt-brand fragment; Seraphine clue: a second sanctuary lights
+   before she reaches it.
+6. **Fortresses of Stone** (East) — boss the Drowned
+   Counterweight (§25.3): Stoneheart Guard holding the lift
+   platform, then Stormstep crossing the rift-wind gallery
+   (Thalor's help, hook included — the opening corruption later
+   uses); Selene dead-drop via meal-token exchange; Maren's
+   unsent letter arrives with a Dustmarket caravan tally.
 7. **The Frozen Archive** (North) — kill **corrupted Morvain** (mercy;
    thaw follows); Frostveil; **world reaction**: church hunt orders
    harden, elves split gratitude/fear, gods notice her unlocks;
    Maren's missing page found.
 8. **The Inland Sea / Eclipse Memory** (North shore) — Tidebound
-   Recall; **Eclipse Requiem alone as climax**; Aurelith name fragment;
-   purpose partial, creator withheld. Ending beat: entity tries Nia's
-   **voice**, wrongly, and is refused.
+   Recall; **no boss by design** (§25.4): Echo of Aurelith trial
+   endured/refused until **Eclipse Requiem alone as climax**
+   breaks it; Aurelith name fragment; purpose partial, creator
+   withheld. Ending beat: entity tries Nia's **voice**, wrongly,
+   and is refused.
 9. **The Hollow Choir** (West grave → church lands) — quiet grave
-   prologue: Elyra chooses the name Elyra again herself. Maren returns
-   partially corrupted and confesses (cause §24.7); Corvin boss; Selene
-   takes power; Seraphine's secret protection recognised by Elyra alone.
+   prologue: Elyra chooses the name Elyra again herself (Ashwing
+   optional return boss, never gating). Maren returns partially
+   corrupted and confesses (cause §24.7); Corvin boss — **he
+   lives**, confined to waystation service (§25.5); Vey refuses
+   the final hunt order, becomes road-warden (§25.6); Selene
+   takes power; Seraphine's secret protection recognised by Elyra
+   alone (missing register page, §25.10).
 10. **The Dragon's Terms** (East return) — Kaizhar's terms reopen the
-    pass; **Ashkar challenges Elyra openly**, refuses stand-down, people
-    endangered by fight heat/corruption drawn; she kills the one normal
-    god defending them; forges colder, fear. Nia **shape** mimicry refused.
+    pass; Nia **shape** mimicry at the high gate refused before
+    the challenge (§25.10); **Ashkar challenges Elyra openly**,
+    refuses stand-down, people endangered by fight heat/corruption
+    drawn; she kills the one normal god defending them; forges
+    colder, fear.
 11. **Capital of Ruin** (Center) — kill **corrupted Thalor** at the
-    storm-rift gate; Vexara's use-then-discard refused; Elyra's free
-    choice, earned by the home/table want she has pursued since Ch.2.
+    storm-rift gate; Vexara's use-then-discard refused; Elyra's
+    free choice as player verbs **serve, then open** (§25.9: cook
+    and serve Alba's soup at the Garden Rows table, eat, then open
+    the Threnos heart gate herself, shards lowered), earned by
+    the home/table want she has pursued since Ch.1.
 12. **Corpse of God / Eclipsia** (Center → epilogue) — Aevon-mimic
-    refused in gameplay; real Aevon reveals creator/motive; player-verb
-    kill/free → absorb (cost §24.11) → lose powers; quiet meal/garden
-    epilogue echoing Alba's first meal. No travelling-alone ending, no
-    post-credits.
+    refused in gameplay (it calls her Aurelith, offers obedience;
+    real Aevon calls her Elyra, offers freedom, §25.10); real
+    Aevon reveals creator/motive; player-verb kill/free → absorb
+    (cost §24.11) → lose powers; epilogue table Maren/Alba/
+    Selene/Jun/Sol, Vey on the road, Corvin at his waystation
+    (§25.10), meal echoing Alba's first. No travelling-alone
+    ending, no post-credits.
 
 ## Final boss and ending
 
@@ -275,7 +316,7 @@ in-world as above, never invisible walls.
 ## Unresolved story items — do not invent
 
 - Creator/concealment are **not** unresolved for authors — private canon gdd §23.4 (built alone/secretly during the Divine War before the trap, sealed dormant beneath the Western sanctuary, no lesser god told; never stated before the Ch.12 finale). (Settled 2026-12-26: the Supreme God created Elyra to protect the world from the outside entity — a contingency weapon able to kill gods, free the trapped Supreme God, and absorb corruption; Elyra learns the Supreme God created her only in the finale (Ch.12), told by the Supreme God themselves; earlier hints are allowed, but no confirmation before then (Neonyne, 2026-12-26)); concealment/creation timing relative to Aevon's death settled §23.4/Q28 (Q28: Aevon offered body as trap/anchor, entity killed body taking bait, consciousness remained trapped anchoring it); outside entity origin/identity (why Elyra offends it settled Q25 A+C: god-killing/freeing Aevon + person not prey; settled 2026-12-26: intelligent predator, not mindless, wanting to consume/overwrite the world and make it part of itself; Q24 first-notice timing: end of Ch.3, when Nia dies and Elyra's crystals destabilise); whether entity returns after ending.
-- Exact naming dialogue/scene; Father Corvin/Selene names settled by delegation; successor's exact history beyond bounded knowledge (gdd §23.2). Selene/Corvin/Maren knowledge bounds are settled §23.2 — do not give any of them creator/motive/trapped-consciousness knowledge.
+- Naming staging settled §25.7, dialogue not drafted; Father Corvin/Selene names settled by delegation; successor's exact history beyond bounded knowledge (gdd §23.2). Selene/Corvin/Maren knowledge bounds are settled §23.2 — do not give any of them creator/motive/trapped-consciousness knowledge.
 - Continent name, proper region names, and kingdom/settlement/city names beyond the settled Exodus-ring capitals/settlements; specific political arrangements and named post-Exodus wars/chronology (general causes — land, resources, blame, gods — settled); sanctuary/dungeon/boss locations and counts; main settlements visited beyond working route.
 - Exact duties under Aevon, gods' departure order/timing, any succession attempt, relationships beyond §22.3 proposal; Divine War chronology, battles, species war roles. (Settled: one Threnos order under Aevon, then separate ways; Protector/Purist are post-Aevon philosophies, not blocs.)
 - Species appearance/lifespans/languages/religion/politics/populations; smaller species; artificial-being civilization (origin/relationship settled Story Q27 2026-12-26: built by ancient humans, now free people/families Elyra meets, not siblings/predecessors, distinct from Elyra's Aevon creation); dragon government.
@@ -399,9 +440,9 @@ from localization hand-off until they become approved final text.
   Supreme God (dead-drop contact Ch.6, takes power Ch.9); Corvin knows
   only partial control records. Neither knows creator, motive, trapped
   consciousness, or entity nature.
-- **Nia dies at the end of Chapter 3**, shielding Elyra from a strong
-  corrupted dragon-like monster (not necessarily a true dragon; exact
-  species/name/staging open — Neonyne Q23, 2026-12-26). Elyra tries and
+- **Nia dies at the end of Chapter 3**, shielding Elyra from Ashwing,
+  a corrupted grave-wyvern, not a true dragon (Q23; staging
+  §25.8; Ashwing survives as optional Ch.9-return boss). Elyra tries and
   cannot save her: capped output cannot sustain Cinder at that scale and
   Severance cannot purge a fast lethal wound in a living body (§24.2).
 - Church: successor **Selene**, previous leader **Father Corvin**; the
@@ -435,9 +476,9 @@ from localization hand-off until they become approved final text.
 **God stances toward Elyra (Story Q31 Neonyne + delegated Q32 Muse decision, 2026-12-26):** Seraphine secretly protects her (not openly; form/motive open, recognised by Elyra alone Ch.9 §24.6); Sylune is neutral-life — helps only if Elyra protects the living; Lirien is sympathetic, a grief/memory ally; Bramok tests her worth and respects endurance; Ashkar hunts her as an abomination; Thalor is opportunistic, wanting her as a weapon against the entity; Morvain wants cold containment — freeze/seal her; Vexara wants to use Elyra against the entity, then discard her. Individual stances, never Protector/Purist blocs.
 **Story Q33 (Neonyne, 2026-12-26): Elyra kills corrupted gods and one normal (uncorrupted) god in the story, plus Aevon's corpse in the finale (freeing Aevon/removing entity anchor). Delegated Q34 (Muse decision, 2026-12-26): the normal god is Ashkar (Ember) — he hunts her as an abomination, refuses to stop, and she kills him in defence of people; the world reacts with fear. Corrupted gods (plural) are separate from Ashkar. Placement settled gdd §23.3: corrupted Morvain Ch.7 North, normal Ashkar Ch.10 East return, corrupted Thalor Ch.11 Center — exactly three lesser gods die + Aevon's corpse Ch.12; Seraphine, Sylune, Lirien, Bramok, Vexara survive.**
 
-**Story improvements approved (Neonyne, 2026-12-26 — small-detail canon, Muse handles details):** (1) Nia ordinary life before death: meals, jokes, naming, Elyra's first food (Sister Alba first meal) come before end-of-Ch.3 death so attachment/grief land. (2) Elyra chooses name Elyra again herself after Nia dies, not only receives it. (3) Maren guilt arc: suspects, says nothing, corrupted arm/hand + lost healing magic is price. (4) Ashkar kill cost: Ember region loses warmth/protection, people fear Elyra. (5) Seraphine secret help leaves sanctuary-light clues player notices before Elyra; Elyra alone recognises it Ch.9 (§24.6); form/motive still open. (6) Entity learns: mimics Nia voice/shape wrongly, predator mimicking prey; never true resurrection/return. (7) Regions visibly change after god deaths and corruption cleansing, not static. (8) Ending quiet life echoes first meal with Sister Alba. No creator early reveal, no respawn story reference.
+**Story improvements approved (Neonyne, 2026-12-26 — small-detail canon, Muse handles details):** (1) Nia ordinary life before death: meals, jokes, naming, Elyra's first food (Sister Alba first meal) come before end-of-Ch.3 death so attachment/grief land. (2) Elyra chooses name Elyra again herself at the Ch.9 grave prologue, not only receives it. (3) Maren guilt arc: suspects, says nothing, corrupted arm/hand + lost healing magic is price. (4) Ashkar kill cost: Ember region loses warmth/protection, people fear Elyra. (5) Seraphine secret help leaves sanctuary-light clues player notices before Elyra; Elyra alone recognises it Ch.9 (§24.6); form/motive still open. (6) Entity learns: mimics Nia voice/shape wrongly, predator mimicking prey; never true resurrection/return. (7) Regions visibly change after god deaths and corruption cleansing, not static. (8) Ending quiet life echoes first meal with Sister Alba. No creator early reveal, no respawn story reference.
 
-**Capitals and settlements (delegated small-detail canon, Muse, 2026-12-26) — the Exodus ring around Threnos (Exodus core confirmed, Neonyne, 2026-12-26; see The Exodus in the story):** **West — Aldenmere**, ruined human capital, no king, scavengers/church villages in outer districts, remnants/corruption inside; settlements **Briarford** (Sister Alba, first meal), **Millow** (farming, Tomas Reed local trade — demoted one-scene, §24.10), **Veywatch Post** (church scouts/Captain Vey). **South — Kharum Gathering**, no permanent capital, seasonal clan gathering around communal pots/story fires/hunt-law; **Thornpaw Camp** (Runa), **Slowriver Hollow** (Old Fen — demoted one-scene, §24.10), **Dustmarket** (Pip). **East — Karadun Forge-City**, dwarf terraced forge-city, guilds/lifts/fortress law, dragons negotiated at high gate, forges colder after Ashkar; **Emberstep** (Branka), **Liftgate** (Master Odo — demoted one-scene, §24.10), **Goldspine Roost** (Kaizhar). **North — Lirathen Archive-City**, elf archive-city on frozen lake, memory-keepers/healers of dead, black ice; **Palewood** (Letha), **Exile's Rest** (Soren — demoted), **Tidewatch Shore** (Mother Yara — demoted). **Center — Threnos**, ruined divine capital, Aevon corpse/entity anchor finale-gated, mixed survivors, ending memorial/garden not empire; **Garden Rows** (Jun/Sol), **Asha's Sanctuary** (Jun keeping sanctuary; Warden Asha demoted one-scene, §24.10), **Crater Market** (mixed scavengers/pilgrims). Exact map positions/routes remain open; concentrations never exclusive.
+**Capitals and settlements (delegated small-detail canon, Muse, 2026-12-26) — the Exodus ring around Threnos (Exodus core confirmed, Neonyne, 2026-12-26; see The Exodus in the story):** **West — Aldenmere**, ruined post-exodus capital (human-concentrated, never exclusive), no king, scavengers/church villages in outer districts, remnants/corruption inside; settlements **Briarford** (Sister Alba, first meal), **Millow** (farming, Tomas Reed local trade — demoted one-scene, §24.10), **Veywatch Post** (church scouts/Captain Vey). **South — Kharum Gathering**, no permanent capital, seasonal clan gathering around communal pots/story fires/hunt-law; **Thornpaw Camp** (Runa), **Slowriver Hollow** (Old Fen — demoted one-scene, §24.10), **Dustmarket** (Pip). **East — Karadun Forge-City**, dwarf terraced forge-city, guilds/lifts/fortress law, dragons negotiated at high gate, forges colder after Ashkar; **Emberstep** (Branka), **Liftgate** (Master Odo — demoted one-scene, §24.10), **Goldspine Roost** (Kaizhar). **North — Lirathen Archive-City**, elf archive-city on frozen lake, memory-keepers/healers of dead, black ice; **Palewood** (Letha), **Exile's Rest** (Soren — demoted), **Tidewatch Shore** (Mother Yara — demoted). **Center — Threnos**, ruined divine capital, Aevon corpse/entity anchor finale-gated, mixed survivors, ending memorial/garden not empire; **Garden Rows** (Jun/Sol), **Asha's Sanctuary** (Jun keeping sanctuary; Warden Asha demoted one-scene, §24.10), **Crater Market** (mixed scavengers/pilgrims). Exact map positions/routes remain open; concentrations never exclusive.
 
 ## Lore review fix-all (delegated by Neonyne, 2026-12-26 — "You fix these all")
 
@@ -482,7 +523,7 @@ No building authorised by this section.
    custodian/instructions. Three deniable traces: outward-facing soldier
    ring Ch.1; sanctuary resonance lighting for her (Seraphine ambiguity);
    Maren text + Vey accusation Ch.3. **Corruption hard limits:** not
-   element/Void/red-coral; full corruption irreversible, partial only
+   element/Void/Elyra's white crystals (§26); full corruption irreversible, partial only
    slowed/stabilised/severed at cost (Maren permanent); cannot create/
    resurrect a person, mimicry always wrong; gods corrupted only via
    domain-misuse opening over time; attention finite/anchored, learns
@@ -557,6 +598,18 @@ from old numbering.
 ## Story review fix-all 12 (delegated 2026-12-26)
 
 Full text gdd-canon §24 (wins on conflict): 12-chapter sync done; Severance limit; Ch.8/9 unstacked; Nia's Briarford life/Alba aunt/Maren escort; Ashkar open challenge not massacre; Morvain world reaction + Seraphine Ch.9 recognition; Maren corruption = Corvin reliquary opened with healing hand; route/gating Ch.7→10; Elyra soup/table want; cast demotions + 10 side quests + compact voice cards; finale player verbs + absorption body cost; travelling-alone epilogue deleted.
+
+## Story completion (gdd §25) — audit note
+
+§25 bosses/fates/staging are synced into the chapter outline
+above (Gate-Widow, Thornmother, Drowned Counterweight, Ch.8 Echo
+trial/no boss, Corvin lives, Vey road-warden, naming, Ashwing,
+serve-then-open, clue/route forms, epilogue measure, travel
+companions Runa/Branka-Kaizhar/Letha/Maren). Remaining open items
+are deliberate mysteries only: entity origin/return, Seraphine
+form/motive. Dialogue remains **not drafted** (Neonyne); voice
+blind test 26/34 without cast functions (§25.11), retest with
+functions before dialogue. Elyra appearance per §26.
 
 ## Rework applied (Neonyne approved 2026-12-26)
 

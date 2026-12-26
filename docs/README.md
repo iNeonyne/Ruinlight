@@ -29,7 +29,7 @@ and process assumptions. Do not follow those parts.
   presentation interpolation between sim states and timestamped input
   buffering (~120 ms). This is a target to prove on the POCO, not a proven
   result yet.
-- **Full-game scope:** five regions, all planned systems. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 15-chapter/3-arc plan is a working outline, not locked canon.**
+- **Full-game scope:** five regions, all planned systems. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon; the superseded 15-chapter outline must not be authored from.**
   **Current gate:** Phase 1A — a playable Chapter 1 slice in the
   Western Awakening Battlefield (awakening, Nia and Maren, one sanctuary,
   bounded exploration/combat, Dawnbrand Arc, corrupted battlefield remnant
@@ -60,13 +60,14 @@ Neonyne decisions, **[Working]** authorised proposals Neonyne may revise,
   **[Confirmed, 2026-12-26]**; **Aurelith** original name. She learns who
   created her only in the finale, told by Aevon — earlier hints allowed, no
   confirmation before then. Girl **Nia** **[Confirmed]** names her Elyra;
-  exact scene/dialogue **[Unresolved]**; Nia dies at the end of Chapter 3
-  shielding Elyra from a strong corrupted monster. Healer **Maren Holt**
+  staging settled (gdd §25.7), dialogue not drafted; Nia dies at the end of Chapter 3
+  shielding Elyra from Ashwing, a corrupted grave-wyvern (not a true dragon, gdd §25.8). Healer **Maren Holt**
   **[Confirmed]** is a man (he/him) who only suspects Elyra's identity from
   forbidden texts; he lives with a corrupted arm/hand, loses his healing
   magic, and learns plant/herbal healing.
-- Designed to kill beings that normally cannot die; original purpose kill the
-  Supreme God; ends choosing her own purpose, killing the Supreme God to
+- Designed able to kill beings that normally cannot die in order to protect
+  the world, free the trapped Aevon, and absorb corruption (not created simply
+  to kill the Supreme God); ends choosing her own purpose, killing/freeing Aevon to
   protect the world, losing all crystal powers, keeping Elyra's name, no
   post-credits **[Confirmed]**.
 - Fixed authored story, no branching; five regions, six
@@ -87,7 +88,7 @@ Neonyne decisions, **[Working]** authorised proposals Neonyne may revise,
   still act as one. Ending return to Threnos is a memorial/garden, not an
   empire. God names are **[Confirmed]** (delegated Q26); god domains,
   element/skill/chapter-beat names are **[Working]**.
-- **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 15-chapter/3-arc plan is a working outline, not locked canon.**
+- **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon; the superseded 15-chapter outline must not be authored from.**
 - Crystal shards in her body, auto-transform per skill, no manual switching;
   exactly 3 normal skills + 1 ultimate, fixed elements, individual cooldowns,
   separate crystal-repair energy and ultimate gauge; ultimate self-damage

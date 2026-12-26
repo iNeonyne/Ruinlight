@@ -44,7 +44,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 **Remaining speaking cast (delegated; demotions per gdd §24.10):** **South:** Runa, wolf beastfolk huntress, blunt, teaches Elyra grief is not weakness; Pip, fox beastfolk kid who stays South and refuses to be kept as Nia-debt (no naming/shield/death parallel). **East:** Branka, dwarf smith who repairs Elyra's crystals/tools (craft care, not gear); Kaizhar, young dragon whose terms reopen the high pass Ch.10. **North:** Letha, elf scholar and healer/guide of the dead. **Center:** Jun, artificial-being farmer/family head and sanctuary keeper; Sol, artificial child (free people, not Elyra's siblings). **Church:** Selene (successor, takes power Ch.9), Father Corvin (previous leader, boss Ch.9). The outside entity has **no name**. Species concentrations remain real but never exclusive. Demoted one-scene locals (Old Fen, Master Odo, Soren, Mother Yara, Warden Asha) retain names/lore only. No art/build yet (building stopped).
 
 
-- **Unresolved:** exact naming dialogue/scene staging. Do not invent its wording; author it deliberately.
+- **Naming staging settled (gdd §25.7); dialogue not drafted** (Neonyne: no dialogue drafts for now). Do not invent its wording.
 
 **Confirmed personality progression:** Beginning — cold, reserved, little understanding of emotions, distant, instinctively protective despite not understanding why. Ending — still quiet and reserved, but more expressive and emotionally human; understands relationships and loss; chooses her own purpose rather than following her original programming. The story must preserve her eventual freedom to choose her own purpose.
 
@@ -166,22 +166,25 @@ from the gods' Divine War, and their causes are settled: **land** —
 border farmland, forest, and passes claimed by refugee peoples;
 **resources** — southern springs, eastern ore, northern timber, western
 ports and farmland, and relics and divine technology looted from ruins;
-**blame** — each people carrying a story that another fled first, served
-the Purists, abandoned Aevon, or woke the corruption; and **the gods** —
-loyalty to Protector gods, anger at Purist gods, and quarrels over which
-gods deserved worship, offerings, or blame after the war. Bridge tolls,
+**blame** — each people carrying a conflicting blame myth (gdd §7.2.1);
+and **the gods** —
+loyalty to, or anger at, individual gods, and quarrels over which gods
+deserved worship, offerings, or blame after the war. Bridge tolls,
 road-keeping, and relic-looting turned those causes into border wars,
 abandoned kingdoms, and the deep historical conflicts that still vary by
 region. **Blame myths are myths, not truth** — corruption existed before
 the Divine War, the gods unknowingly awakened it, and no mortal race
-caused it — but they are believed, taught, and used: humans blamed as the
-flawed people the Purists condemned and as church-builders hoarding
-divine power; elves blamed for sealing records and for Morvain's stasis;
-dwarves blamed for forging divine weapons and closing the passes;
-beastfolk blamed for abandoning Threnos and for raiding; dragons blamed
-for Ashkar and for every corrupted dragon-like monster; artificial beings
-blamed, later, as divine weapons walking free. No myth is a species
-trait, and no character must believe their own people's myth.
+caused it — but they are believed, taught, and used: in the West, elves
+sealed the North and hoarded knowledge that could have saved Threnos;
+in the North, humans provoked
+the gods and then blamed everyone else (North telling); dwarves closed
+the mountain gates on fleeing families (Southern songs); beastfolk
+burned the shared stores and dragons abandoned the passes (eastern guild
+histories); artificial beings scapegoated in several regions; church
+histories blame the gods' pride in general (gdd §7.2.1). None is the
+truth, none explains corruption, and none may confirm what Aevon did,
+what remains in Threnos, or who Elyra is. No myth is a species trait,
+and no character must believe their own people's myth.
 
 **The church's role.** The church grew from the sanctuary- and
 waystation-keepers who held the Exodus roads: pantheon worship of all
@@ -234,7 +237,7 @@ cleansing and god deaths; they are not static.
   pots. Corruption: drought-cracks and thorn beasts. Sylune is
   neutral-life, helping only if Elyra protects the living; Runa teaches
   Elyra grief is not weakness. Gameplay: tracking, hunts, heat/shade
-  routes. After cleansing, springs return. Minorities: humans of the abandoned southern kingdoms, dwarf and artificial-being travellers — never beastfolk-only.
+  routes. After cleansing, springs return. Minorities: rooted human, dwarf, elf and artificial-being minorities — never beastfolk-only.
 - **East — endurance and pride.** Vast mountains, deep valleys, ancient
   fortresses; slate, ember orange, dragon gold. Dwarves and dragons (the
   confirmed concentration exception); forge bread and mushroom stew.
@@ -312,7 +315,7 @@ cleansing and god deaths; they are not static.
 
 **Confirmed structure:** Supreme God Aevon at the top; eight lesser gods with domains/responsibilities **in one shared order centred on Threnos/Center**, later scattered (below).
 
-**Confirmed Divine War:** The divine civilization destroyed itself in a civil war over humanity and mortal civilization.
+**Confirmed Divine War:** the one divine order under Aevon broke over humanity and mortal civilization — not a tidy civil war between two unified Protector/Purist factions (gdd §10.2/§23.9). The beliefs later labelled:
 
 - **Protectors:** humanity deserves survival; mortal species should develop independently and have self-determination.
 - **Purists:** humanity is flawed and dangerous; mortal civilization is unworthy of continuation; they believe their actions are justified.
@@ -361,14 +364,14 @@ consciousness or Elyra's creator.
 
 | God | Element / domain | Post-Aevon philosophy | Created/shaped under Aevon, or associated people |
 |---|---|---|---|
-| **Seraphine** | Radiance — dawn, mercy, beginnings | Protector | Humans |
-| **Sylune** | Verdance — growth, wild life, instinct | Protector | Beastfolk |
-| **Lirien** | Tide — memory, passage, the dead | Protector | None single; healers, guides of the dead |
-| **Bramok** | Stone — craft, endurance, making | Protector (reluctant) | Dwarves |
-| **Ashkar** | Ember — judgement, purification by fire | Purist | Dragons (allegiance later split) |
-| **Thalor** | Storm — freedom, wrath, open sky | Purist | None single; joined for freedom, not cruelty |
-| **Morvain** | Frost — stasis, preservation, perfect memory | Purist | Elves |
-| **Vexara** | Void — absence, endings, silence | Purist | None; artificial beings built by ancient humans (Story Q27), not created by any god; Elyra separately created by Aevon |
+| **Seraphine** | Radiance — dawn, mercy, beginnings | Protector-leaning | Humans |
+| **Sylune** | Verdance — growth, wild life, instinct | Protector-leaning | Beastfolk |
+| **Lirien** | Tide — memory, passage, the dead | Protector-leaning | None single; healers, guides of the dead |
+| **Bramok** | Stone — craft, endurance, making | Protector-leaning (reluctant) | Dwarves |
+| **Ashkar** | Ember — judgement, purification by fire | Purist-leaning | Dragons (allegiance later split) |
+| **Thalor** | Storm — freedom, wrath, open sky | Purist-leaning | None single; later labelled Purist-leaning for valuing freedom from mortal claims, not cruelty |
+| **Morvain** | Frost — stasis, preservation, perfect memory | Purist-leaning | Elves |
+| **Vexara** | Void — absence, endings, silence | Purist-leaning | None; artificial beings built by ancient humans (Story Q27), not created by any god; Elyra separately created by Aevon |
 
 Species association is association only — no exclusive territory, allegiance, capital ownership, or uniform species-wide belief; scattered association (Seraphine West, Sylune South, Bramok/Ashkar East, Lirien North/shore, Morvain North, Thalor unseated, Vexara ruins/endings) never makes a god a region's ruler.
 
@@ -420,6 +423,23 @@ Review dialogue, UI text, bestiary entries, item/material descriptions, environm
 
 Memories reveal past, purpose, divine connection, and original form progressively. Preserve Elyra's eventual freedom to choose her own purpose in every reveal.
 
+## Knowledge tiers — who may know what (organised from gdd §23.1–§23.4, §24.3; no new canon)
+
+| Tier | Who | May know / believe | Must not know or confirm early |
+|---|---|---|---|
+| Private canon (authors only) | Authors; Aevon | Creator, motive, concealment/sealing, trapped consciousness, entity nature (gdd §23.4) | Never stated to Elyra/player before the Ch.12 finale, told by Aevon |
+| Elyra / player | Elyra, player | Hints and deniable traces only; purpose capped: "made to kill a god" Ch.5, partial Ch.8, free choice Ch.11 (gdd §24.3). Player may notice Seraphine's clues before Elyra; Elyra alone recognises them Ch.9 | Creator/motive, trapped consciousness, full Divine War truth — confirmed only Ch.12 |
+| Suspicion | Maren | Suspects from forbidden texts she is the ultimate divine weapon; Ch.3 privately confirms his suspicion for himself only and says nothing (gdd §23.1) | Creator, motive, or the accusation's truth; never certain before Ch.3, never a liar about knowing |
+| Prophecy belief | Selene | Believes from fragmentary prophecy/records Elyra is humanity's hope and must confront the Supreme God; withholds interpretation/framing, never safety facts (gdd §23.2) | Aevon created her, motive, trapped consciousness, entity nature |
+| Partial records | Corvin | A god-killing divine weapon exists and can be controlled/used (gdd §23.2) | Creator, motive, trapped consciousness, entity nature; his agenda is secret, not doctrine |
+| Orders / accusation | Captain Vey and scouts | Accuse Elyra as divine weapon/abomination under orders in Ch.3 — a claim she can doubt (gdd §23.1) | Any confirmation of creator/motive; do not grant them private-canon knowledge |
+| Lesser gods | Seraphine, Sylune, Lirien, Bramok, Ashkar, Thalor, Morvain, Vexara | Individual stances toward Elyra (Q29/Q31/Q32); each notices her unlock resonance (gdd §23.8); Seraphine protects secretly, form/motive open | No lesser god was told of her creation/concealment (gdd §23.4); never infer stance from Protector/Purist label |
+| Entity | Outside entity (unnamed) | Intelligent predator; first notices Elyra at Nia's death end of Ch.3 (Q24); learns only what corruption/hosts observe (gdd §23.4) | Did not send Ashwing (gdd §25.8); mimicry is always wrong, never resurrection |
+| Public / regional cast | Alba, regional cast, ordinary people | Local life, blame myths (believed, never true, gdd §7.2.1), church interpretations of Elyra | Creator/motive/trapped consciousness; no character references death-respawn (gameplay only) |
+
+Where a character's knowledge is not specified above, do not grant them
+private-canon knowledge to fill a scene; that would be new canon.
+
 ## Guardrails — never break silently
 
 - Do not contradict that the Supreme God created Elyra (2026-12-26) or that they are dead with consciousness trapped in the entity-controlled corpse (2026-12-26), confirm the creator before the finale (Ch.12, told by the Supreme God; hints allowed, no earlier confirmation) or reveal the death state early, or change her locked appearance/identity without approval.
@@ -441,7 +461,7 @@ Memories reveal past, purpose, divine connection, and original form progressivel
 
 **Story improvements approved (Neonyne, 2026-12-26 — small-detail canon, Muse handles details):** (1) Nia ordinary life before death: meals, jokes, naming, Elyra's first food (Sister Alba first meal) come before end-of-Ch.3 death so attachment/grief land. (2) Elyra chooses name Elyra again herself at the Ch.9 grave prologue, not only receives it. (3) Maren guilt arc: suspects, says nothing, corrupted arm/hand + lost healing magic is price. (4) Ashkar kill cost: Ember region loses warmth/protection, people fear Elyra. (5) Seraphine secret help leaves clues player notices before Elyra; recognised by Elyra alone Ch.9 (gdd §24.6), form/motive still open. (6) Entity learns: mimics Nia voice (Ch.8 ending beat) then shape (Ch.10) wrongly, predator mimicking prey; never true resurrection/return. (7) Regions visibly change after god deaths and corruption cleansing, not static. (8) Ending quiet life echoes first meal with Sister Alba. No creator early reveal, no respawn story reference.
 
-**Capitals and settlements (delegated small-detail canon, Muse, 2026-12-26) — the Exodus ring around Threnos (Exodus core confirmed, Neonyne, 2026-12-26; see The Exodus from Threnos for shared Center life, routes, founding reasons, wars, blame myths, church role, and ending return):** **West — Aldenmere**, ruined human capital, no king, scavengers/church villages in outer districts, remnants/corruption inside; settlements **Briarford** (Sister Alba, first meal), **Millow** (farming, Tomas Reed local one-scene trade — demoted, gdd §24.10), **Veywatch Post** (church scouts/Captain Vey). **South — Kharum Gathering**, no permanent capital, seasonal clan gathering around communal pots/story fires/hunt-law; **Thornpaw Camp** (Runa), **Slowriver Hollow** (Old Fen, demoted one-scene local), **Dustmarket** (Pip). **East — Karadun Forge-City**, dwarf terraced forge-city, guilds/lifts/fortress law, dragons negotiated at high gate, forges colder after Ashkar; **Emberstep** (Branka), **Liftgate** (Master Odo, demoted one-scene local; function merged into Branka's guild), **Goldspine Roost** (Kaizhar). **North — Lirathen Archive-City**, elf archive-city on frozen lake, memory-keepers/healers of dead, black ice; **Palewood** (Letha), **Exile's Rest** (Soren, demoted one-scene local; function merged into Letha's archive), **Tidewatch Shore** (Mother Yara, demoted one-scene local; function merged into Lirien shrine). **Center — Threnos**, ruined divine capital, Aevon corpse/entity anchor finale-gated, mixed survivors, ending memorial/garden not empire; **Garden Rows** (Jun/Sol), **Asha's Sanctuary** (name/lore retained; Warden Asha demoted one-scene local, sanctuary keeping merged into Jun), **Crater Market** (mixed scavengers/pilgrims). Exact map positions remain open; route/gating is settled (gdd §22.6/§24.8: East high pass closed to a god-killer after Morvain Ch.7 until Kaizhar's terms reopen it Ch.10; closed pass visible/explained, never an invisible wall); concentrations never exclusive.
+**Capitals and settlements (delegated small-detail canon, Muse, 2026-12-26) — the Exodus ring around Threnos (Exodus core confirmed, Neonyne, 2026-12-26; see The Exodus from Threnos for shared Center life, routes, founding reasons, wars, blame myths, church role, and ending return):** **West — Aldenmere**, ruined post-exodus capital (human-concentrated, never exclusive), no king, scavengers/church villages in outer districts, remnants/corruption inside; settlements **Briarford** (Sister Alba, first meal), **Millow** (farming, Tomas Reed local one-scene trade — demoted, gdd §24.10), **Veywatch Post** (church scouts/Captain Vey). **South — Kharum Gathering**, no permanent capital, seasonal clan gathering around communal pots/story fires/hunt-law; **Thornpaw Camp** (Runa), **Slowriver Hollow** (Old Fen, demoted one-scene local), **Dustmarket** (Pip). **East — Karadun Forge-City**, dwarf terraced forge-city, guilds/lifts/fortress law, dragons negotiated at high gate, forges colder after Ashkar; **Emberstep** (Branka), **Liftgate** (Master Odo, demoted one-scene local; function merged into Branka's guild), **Goldspine Roost** (Kaizhar). **North — Lirathen Archive-City**, elf archive-city on frozen lake, memory-keepers/healers of dead, black ice; **Palewood** (Letha), **Exile's Rest** (Soren, demoted one-scene local; function merged into Letha's archive), **Tidewatch Shore** (Mother Yara, demoted one-scene local; function merged into Lirien shrine). **Center — Threnos**, ruined divine capital, Aevon corpse/entity anchor finale-gated, mixed survivors, ending memorial/garden not empire; **Garden Rows** (Jun/Sol), **Asha's Sanctuary** (name/lore retained; Warden Asha demoted one-scene local, sanctuary keeping merged into Jun), **Crater Market** (mixed scavengers/pilgrims). Exact map positions remain open; route/gating is settled (gdd §22.6/§24.8: East high pass closed to a god-killer after Morvain Ch.7 until Kaizhar's terms reopen it Ch.10; closed pass visible/explained, never an invisible wall); concentrations never exclusive.
 
 ## Lore review fix-all (delegated by Neonyne, 2026-12-26 — "You fix these all")
 
@@ -486,7 +506,7 @@ No building authorised by this section.
    custodian/instructions. Three deniable traces: outward-facing soldier
    ring Ch.1; sanctuary resonance lighting for her (Seraphine ambiguity);
    Maren text + Vey accusation Ch.3. **Corruption hard limits:** not
-   element/Void/red-coral; full corruption irreversible, partial only
+   element/Void/Elyra's white crystals (§26); full corruption irreversible, partial only
    slowed/stabilised/severed at cost (Maren permanent); cannot create/
    resurrect a person, mimicry always wrong; gods corrupted only via
    domain-misuse opening over time; attention finite/anchored, learns
@@ -496,7 +516,7 @@ No building authorised by this section.
 5. **Voice cards core five** in `content/voice-cards-core.md` (Nia first,
    Elyra, Maren, Selene, Corvin): observable markers, fixed address
    (Nia "El" unique), accepted+rejected lines, stress crack, knowledge
-   boundaries, blind test 20 lines. Text only, no voice acting.
+   boundaries. Blind test run (gdd §25.11): 26/34 (76.5%) name-stripped without cast functions, gods 16/16, watch Pip/Sol/Jun; retest with speaker functions before any rewrite. Text only, no voice acting; dialogue not drafted.
 6. **Side quests** in `content/side-quests-and-environment.md`:
    **[Superseded by gdd §24.10]** the earlier 3-per-region (15) plan is
    cut to **2 per region (10)**, 5 retired IDs listed there; theme
@@ -558,6 +578,29 @@ when editing those sections, do not author from old numbering.
 ## Story review fix-all 12 (delegated 2026-12-26)
 
 Full text gdd-canon §24 (wins on conflict). This document's body and appendix were synced to gdd §22.6/§23/§24 on 2026-12-26 (no claim is made here about other documents): Severance limit; Ch.8/9 unstacked; Nia's Briarford life/Alba aunt/Maren escort; Ashkar open challenge not massacre; Morvain world reaction + Seraphine Ch.9 recognition; Maren corruption = Corvin reliquary opened with healing hand; route/gating Ch.7→10; Elyra soup/table want; cast demotions + 10 side quests + compact voice cards; finale player verbs + absorption body cost; travelling-alone epilogue deleted.
+
+## Story completion (gdd §25, delegated 2026-12-26) + redesign (§26)
+
+12-chapter story complete as authored outline; only deliberate
+mysteries remain (entity origin/return, Seraphine form/motive).
+Bosses/trials: Ch.1 remnant, Ch.2 Gate-Widow of Aldenmere (laid
+down as grave marker), Ch.3 Ashwing corrupted grave-wyvern (not a
+true dragon; survives, optional Ch.9 return), Ch.4 Thornmother
+(tethers severed, she lives scarred), Ch.5 Ashkar hunt-standard
+remnant, Ch.6 Drowned Counterweight (Stoneheart hold, then
+Stormstep rift-wind gallery), Ch.7 corrupted Morvain, Ch.8 no boss
+— Echo of Aurelith trial, Ch.9 Corvin (lives, waystation
+confinement; Vey refuses final hunt order, becomes road-warden),
+Ch.10 Ashkar, Ch.11 corrupted Thalor (Vexara refused; free-choice
+verbs serve-then-open), Ch.12 Aevon corpse (mimic calls her
+Aurelith/offers obedience; real Aevon calls her Elyra/offers
+freedom). Naming staging §25.7; Ch.5 "made to kill a god" source =
+remnant hunt-brand fragment; dead-drop = meal-token exchange,
+Maren letter via Dustmarket caravan tally; Seraphine clues Ch.1
+light stays lit / Ch.5 sanctuary lights early / Ch.9 missing
+register page; epilogue table Maren/Alba/Selene/Jun/Sol, Vey on
+road, Corvin at waystation. Elyra appearance per §26 porcelain
+mourner, white crystals — old bob/halo/red-core is history only.
 
 ## Rework applied (Neonyne approved 2026-12-26)
 
