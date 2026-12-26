@@ -20,7 +20,7 @@ compression, no mipmaps, binary alpha — both tiers.
 
 | Tier | PPU | Authored size | World size |
 |---|---|---|---|
-| Characters/tiles/UI/VFX | 48 | **96×48 px** | 2×1 u |
+| All new production sprites | 256 | **512×256 px** | 2×1 u ground diamond |
 | HD detailed-pixel | 128 | **256×128 px** | 2×1 u |
 
 Code authority: `Assets/Core/Terrain/IsoTileSpec.cs` (geometry,
