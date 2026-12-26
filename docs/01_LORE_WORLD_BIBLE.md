@@ -44,11 +44,11 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 **Remaining speaking cast (delegated; demotions per gdd §24.10):** **South:** Runa, wolf beastfolk huntress, blunt, teaches Elyra grief is not weakness; Pip, fox beastfolk kid who stays South and refuses to be kept as Nia-debt (no naming/shield/death parallel). **East:** Branka, dwarf smith who repairs Elyra's crystals/tools (craft care, not gear); Kaizhar, young dragon whose terms reopen the high pass Ch.10. **North:** Letha, elf scholar and healer/guide of the dead. **Center:** Jun, artificial-being farmer/family head and sanctuary keeper; Sol, artificial child (free people, not Elyra's siblings). **Church:** Selene (successor, takes power Ch.9), Father Corvin (previous leader, boss Ch.9). The outside entity has **no name**. Species concentrations remain real but never exclusive. Demoted one-scene locals (Old Fen, Master Odo, Soren, Mother Yara, Warden Asha) retain names/lore only. No art/build yet (building stopped).
 
 
-- **Naming staging settled (gdd §25.7); dialogue not drafted** (Neonyne: no dialogue drafts for now). Do not invent its wording.
+- **Naming staging settled (gdd §25.7); Chapter 1 dialogue v1 is drafted in Ink on Neonyne's go.** Use the approved draft/IDs only; later-chapter dialogue is not authorised. Do not invent its wording.
 
 **Confirmed personality progression:** Beginning — cold, reserved, little understanding of emotions, distant, instinctively protective despite not understanding why. Ending — still quiet and reserved, but more expressive and emotionally human; understands relationships and loss; chooses her own purpose rather than following her original programming. The story must preserve her eventual freedom to choose her own purpose.
 
-**Confirmed appearance (production v2, Neonyne approved 2026-12-26):** short white bob, gold halo circlet/red forehead gem, round gold ear units, black/gold armour dress, purple lining, red chest gem, white floating crystal shards. Supersedes A3/porcelain mourner. Per-character consistency is a hard rule.
+**Confirmed appearance (production v3 colder/less-gold, Neonyne approved 2026-12-26):** short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, white floating crystal shards on a separate layer. A3/porcelain-mourner twin-tail design and v2 are superseded history. Per-character consistency is a hard rule.
 
 ### Crystal system (lore-facing summary; mechanics in Gameplay Spec)
 
