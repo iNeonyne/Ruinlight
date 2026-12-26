@@ -5,8 +5,8 @@ dark-fantasy pixel action RPG in **Unity + C#** for the POCO X6 Pro 5G.
 Use this skill for every Eclipsia ticket: design, art, code, content,
 balance, build and release. Companion skills: `game_making_workflow`
 for tickets, roles and gates, and `unity_android_game_builds` for
-Android packaging, updater and build presentation. Folder paths keep the old Ruinlight name; skill renamed to `eclipsia_game_dev` 2026-12-26. Production project:
-`~/workspace/ruinlight-demo`. Repo: public `iNeonyne/Eclipsia` (old
+Android packaging, updater and build presentation. Folder paths keep the old Ruinlight name; skill renamed to `eclipsia_game_dev` 2026-12-26. Production project (Framework V2, restarted from zero 2026-12-26):
+`~/workspace/Eclipsia`. Repo: public `iNeonyne/Eclipsia` (old
 Ruinlight URL redirects). Godot research and `~/workspace/ruinlight-godot`
 are stopped, reference and reusable-assets only; never build production
 in Godot. Publishing, releasing or sending an APK needs Neonyne's
@@ -34,14 +34,14 @@ mirrors it, so update doc 06 first. Read the relevant doc section
 before acting and keep the docs updated as decisions and work finish.
 Do not reconstruct canon from memory or from this skill.
 
-**Current gate: Phase 1A first-area slice.** A playable Unity Western
-Awakening Battlefield opening of Chapter 1, Ashes of the West, before
-content scale, using production assets from
-`~/workspace/ruinlight-godot/assets_final/{elyra,environment,supporting_unified,ui,audio}`.
-The older `supporting` set is superseded after its cast style mismatch;
-never integrate or present it as final. Placeholder art is testing-only
-and must not define Gate 1A. Placeholder dialogue is the agreed demo
-exception.
+**Current gate: Gate 1A, split 2026-12-26.** 1A-Greybox: playable
+Western Awakening Battlefield opening of Chapter 1, Ashes of the West,
+placeholder art allowed with a placeholder inventory, no production/POCO
+claims. 1A-Production: production art/audio, placeholder inventory zero,
+POCO thermal/touch/playtest verdict — Gate 1A/C1 passes only there. All
+pre-restart asset collections were deleted by Neonyne (recoverable trash);
+never restore, reuse or present them, or the old Final Assets catalog, as
+current. No dialogue drafting until Neonyne says so.
 
 ## Scope budget (fix audit item 2, 2026-12-26)
 
@@ -110,7 +110,7 @@ character or content work. The lines that must never break silently:
   all gods as a pantheon; church split three ways over Elyra — protect (Selene), hunt (scouts/Captain Vey under orders), use her (Corvin loyalists, secret divine-power agenda), Corvin's agenda secret/not doctrine (delegated Story Q30, Muse decision, 2026-12-26). **Bounded knowledge (§23.2): Selene believes from fragmentary prophecy/records Elyra is humanity's hope and must confront the Supreme God — she does not know Aevon created her, the motive, the trapped consciousness, or the entity's nature; her vow withholds interpretation/framing, never safety facts. Corvin knows only partial records (a god-killing divine weapon exists and can be controlled/used), not creator/motive/trapped consciousness.** Gods split individually regarding Elyra (Story Q29, Neonyne, 2026-12-26); Protector/Purist are philosophies only, each god has their own stance; Seraphine protects Elyra secretly, not openly (Story Q31, Neonyne, 2026-12-26; recognised by Elyra alone in Ch.9, §24.6; form/motive open, never confirms creator/motive). Artificial beings were built by ancient humans (Story Q27, 2026-12-26), now free people/families Elyra meets, not her siblings or predecessors, distinct from her Aevon creation.
 - Exactly 3 normal skills plus 1 ultimate, each with a permanently
   fixed element. Corruption is not an element and stays visually
-  distinct from Elyra's red and coral core. No manual weapon switching
+  distinct from Elyra's white crystals (gdd-canon §26; dark red is dress lining only). No manual weapon switching
   and no conventional gear. Individual skill cooldowns, crystal-repair
   energy and the ultimate gauge are three separate resources, and the
   ultimate never drops Elyra below 1 HP.
@@ -230,7 +230,7 @@ Detail lives in `design-specs.md`; open it before those tickets. In
 brief: handcrafted rooms composed by enemy role, at most 6 normal live
 enemies and 3 simultaneous telegraphs, every damaging attack telegraphed
 in pose, shape, colour and sound, melee crystal shards with soft
-auto-aim and a dash, 120 ms input buffering into a 60 Hz combat
+auto-aim and a dash, 200 ms input buffering into a 60 Hz combat
 simulation, and Offensive, Defensive and Mobility trees with crystal
 upgrades instead of gear. No node may change an element, add a fourth
 skill button, or gate story progress on rare or optional drops.
@@ -300,13 +300,13 @@ package owns canon, combat timing, save format or gates.
       and ≠ Elyra's white crystals; loadout/resources/gear/story/scaling/death/bestiary.
 - [ ] Camera/scale check: isometric only for now (side parked later;
       no side scenes or art in demo or first-area tickets); hero 48×72 in 96×128 cell,
-      one PPU (48), foot-centre pivot; Phase 1A first-area slice is the gate.
+      one PPU (48), foot-centre pivot; Gate 1A (greybox, then production) is the gate.
 - [ ] Identity check: sheet anchors, palette, pivot, direction/mirror policy.
 - [ ] Feel check: buffer/dash/aim/hitstop/telegraph numbers from `design-specs.md` or justified.
 - [ ] Level/VFX check: metrics, exit lanes, telegraph budget, colour language.
 - [ ] Tree/upgrade check: node jobs, caps, schema, validation, respec rule.
 - [ ] Perf check: 120 FPS render (8.33 ms) + 60 Hz sim, interpolation/input-buffer latency, draw calls, pools, atlases, overdraw,
-      dynamic-resolution ladder, POCO thermal soak plan; Unity + C# project path (`~/workspace/ruinlight-demo`) and no Godot production dependency.
+      dynamic-resolution ladder, POCO thermal soak plan; Unity + C# project path (`~/workspace/Eclipsia`) and no Godot production dependency.
 - [ ] Evidence: compile, QA and autotest, Android packaging proof, phone-size screenshot or video, FPS numbers where feel or performance is claimed.
 - [ ] Roadmap/docs updated; published vs local labelled; no publish without go.
 
@@ -332,11 +332,11 @@ package owns canon, combat timing, save format or gates.
 
 ## Spec templates (2026-12-26 selective kit merge)
 
-For substantial content only, use `templates/` beside this skill: character, encounter, skill, quest, asset and feature specs plus `level-beat-map.md` (corrected Western beats, draft labels). Process/review discipline lives in `game_making_workflow` (review freeze, UNVERIFIABLE, lifecycle, decision/tool templates). Building remains stopped until Neonyne resumes.
+For substantial content only, use `templates/` beside this skill: character, encounter, skill, quest, asset and feature specs plus `level-beat-map.md` (corrected Western beats, draft labels). Process/review discipline lives in `game_making_workflow` (review freeze, UNVERIFIABLE, lifecycle, decision/tool templates). Framework V2 building is authorised (Neonyne, 2026-12-26) until Neonyne stops it; publishing/sending an APK still needs explicit go each time.
 
 ## 3D reference only (2026-12-26 merge graft E)
 
-- `3d-reference-only.md` in this folder: REFERENCE ONLY notes on Unity 3D physics/PhysX, NavMesh, Animator blend trees/Avatar Masks/root motion/humanoid IK, glTF/GLB budgets, lighting/GI/lightmaps/URP, dissolve/outline/fresnel shaders, 3D orbit camera, CSG/blockout, and transferable three.js/Godot-3D concepts. NOT Eclipsia direction — no 3D models, 2D isometric pixel sprites at 48 PPU remain; no NavMesh/behaviour-tree adoption or unapproved tools without a tool-evaluation decision; building held. Open it only when Neonyne raises a future-3D question.
+- `3d-reference-only.md` in this folder: REFERENCE ONLY notes on Unity 3D physics/PhysX, NavMesh, Animator blend trees/Avatar Masks/root motion/humanoid IK, glTF/GLB budgets, lighting/GI/lightmaps/URP, dissolve/outline/fresnel shaders, 3D orbit camera, CSG/blockout, and transferable three.js/Godot-3D concepts. NOT Eclipsia direction — no 3D models, 2D isometric pixel sprites at 48 PPU remain; no NavMesh/behaviour-tree adoption or unapproved tools without a tool-evaluation decision. Open it only when Neonyne raises a future-3D question.
 
 ## Story and world reference (moved detail)
 
@@ -524,7 +524,7 @@ Read `gap-skills-merge.md` for boss selector/cast-log/dodge gates, combat genero
 Read `coding-skills-merge.md` before code/review/refactor/debug tickets: layer test (pure rules / presentation / data), pattern restraint, 4-phase debugging with regression test, Unity refactor hazards (string-wired callers, Inspector snapshot, characterization first). Coding merge 2: task-size architecture tiers with complexity ceiling (spike/slice/system/platform), grep-able Unity anti-pattern checklist after every edit, Update-tax budget (delete empty/polling Updates, manager tick only with POCO profile evidence). No DI container/router/DOTS/URP migration without tool-evaluation ticket.
 
 ## Model/pixel merge
-Read `model-pixel-merge.md` before sprite/model tickets: anatomy/mannequin pilot, 3D-render-to-pixel palette snap/flicker vote, engine-exact sheets+metadata, fixed-camera contract. 3D behind scenes only, never mirror Elyra, PPU48. **Props 3D-pixel style (Neonyne, 2026-12-26): 3D-like volume inside isometric pixel sprites, no real 3D in game, Sculta first always; pilot 3 (column/wagon/tree) for review before batching all props; plan/sample in `~/workspace/ruinlight-design/props-3d-pixel/`.** Pixel merge 2: route asset to cheapest exact method, whitebox previs + scale lock before detail, palette-swap variants first, deterministic recipe+seed+palette as source with pixel-diff/palette/seam checks, layer-stack volume proof for chunky props (check views only, one final view). Reject paid NB3/Celgrid generation. Pixel Forge gaps: feature-scale lock (large assets only), isolated-pixel/notch counts, touching-tone delta, light-bias measurement, brief+falsification sweep, loop-pop metric, UI-as-UI audit, one-pass repair ceiling. Animate gaps: procedural parameterised cycle generator, key poses before inbetweens timed to combat ticks, animated preview before sheet packing. Rigging/IK rejected for cast (authored frames/part swaps only); articulated-prop exception needs own ticket + Neonyne go. Pixel-design deep gaps in `pixel-design-deep-merge.md`: cluster craft (jaggies/banding/doublies), selective AA/selout limits, shared-ramp palette architecture + saturation budget, material shading recipes, dither taxonomy (no error-diffusion in production), tileset repetition/value-noise audit, mobile read-order, pixel UI states/bars/font, animation principles pixel-adapted (arcs, smear, value-shift sub-pixel). 2D sweep gaps in `2d-skills-merge.md`: iso parallax, Built-in fake lighting/normal maps/long shadows, Sprite Masks, Animator variants/culling/Write Defaults, sheet audit/trim, joints/effectors/trigger occupancy, Inkscape/pixel-font/TMP, UI-kit proof, Tiled/RuleTile/dual-grid Wang, mockup extraction/seam scoring, elevation sort/picking — open before any 2D ticket. Vegetation gaps in `vegetation-merge.md`: species-as-numbers/scale-first, tree/bush/grass construction, cluster-volume lighting, rooted shared-wind sway, season/region state swaps, corruption wrong-growth variants, habitat placement/footprint sorting, overdraw tiers + QA sheet — open before vegetation tickets. yuki001 gaps in `yuki001-game-dev-merge.md`: paradigm-per-system choice, generated-image rubric loop + chroma-key rules, video-frame reference extraction, design-review smallest experiment.
+Read `model-pixel-merge.md` before sprite/model tickets: anatomy/mannequin pilot, 3D-render-to-pixel palette snap/flicker vote, engine-exact sheets+metadata, fixed-camera contract. 3D behind scenes only, never mirror Elyra, PPU48. **Props 3D-pixel style (Neonyne, 2026-12-26): 3D-like volume inside isometric pixel sprites, no real 3D in game, Sculta first always; pilot 3 (column/wagon/tree) for review before batching all props; deleted pre-restart samples are not to be restored or reused.** Pixel merge 2: route asset to cheapest exact method, whitebox previs + scale lock before detail, palette-swap variants first, deterministic recipe+seed+palette as source with pixel-diff/palette/seam checks, layer-stack volume proof for chunky props (check views only, one final view). Reject paid NB3/Celgrid generation. Pixel Forge gaps: feature-scale lock (large assets only), isolated-pixel/notch counts, touching-tone delta, light-bias measurement, brief+falsification sweep, loop-pop metric, UI-as-UI audit, one-pass repair ceiling. Animate gaps: procedural parameterised cycle generator, key poses before inbetweens timed to combat ticks, animated preview before sheet packing. Rigging/IK rejected for cast (authored frames/part swaps only); articulated-prop exception needs own ticket + Neonyne go. Pixel-design deep gaps in `pixel-design-deep-merge.md`: cluster craft (jaggies/banding/doublies), selective AA/selout limits, shared-ramp palette architecture + saturation budget, material shading recipes, dither taxonomy (no error-diffusion in production), tileset repetition/value-noise audit, mobile read-order, pixel UI states/bars/font, animation principles pixel-adapted (arcs, smear, value-shift sub-pixel). 2D sweep gaps in `2d-skills-merge.md`: iso parallax, Built-in fake lighting/normal maps/long shadows, Sprite Masks, Animator variants/culling/Write Defaults, sheet audit/trim, joints/effectors/trigger occupancy, Inkscape/pixel-font/TMP, UI-kit proof, Tiled/RuleTile/dual-grid Wang, mockup extraction/seam scoring, elevation sort/picking — open before any 2D ticket. Vegetation gaps in `vegetation-merge.md`: species-as-numbers/scale-first, tree/bush/grass construction, cluster-volume lighting, rooted shared-wind sway, season/region state swaps, corruption wrong-growth variants, habitat placement/footprint sorting, overdraw tiers + QA sheet — open before vegetation tickets. yuki001 gaps in `yuki001-game-dev-merge.md`: paradigm-per-system choice, generated-image rubric loop + chroma-key rules, video-frame reference extraction, design-review smallest experiment.
 
 ## Character-design merge
 Read `character-design-merge.md` before character/concept/cast tickets: brief + constraint list, black-fill silhouette, shape language, cast lineup gate (accent+silhouette ownership), identity/expression/turnaround sheets, anatomy pass, sprite visual contract, golden frames. Elyra locked, no gacha/rarity/imitation.
@@ -543,3 +543,6 @@ Moved verbatim to `story-world-reference.md` (final section) to keep SKILL.md un
 
 ## Final gap audit pointers (2026-12-26)
 `final-gap-gameplay.md`: status/control/resistance, hit intake/grace, alert/leash/reset, projectiles/areas, defence/escort/channel objectives. `final-gap-art-audio.md`: SFX deep, audio accessibility, UI motion mechanics. `final-gap-tech.md`: Vulkan/GLES3, target API 36, low-memory, Addressables updates, editor tooling, manifest/IPC, save durability. Open relevant file before those tickets.
+
+## Device evidence / property testing / new apps (2026-12-26)
+`device-evidence-and-property-testing-merge.md`: Android evidence ladder beyond Unity Profiler (gfxinfo census, Perfetto trace, Simpleperf, meminfo pairs, LMK/ANR/OOM separation, capture-perturbs-thermals), property/fuzz testing for save round-trip/migration, parsers and state machines (mostly-valid generators, shrink + seeded regression corpus, no new test package without tool-evaluation), and routing for inklecate/gitleaks/scrcpy/spright/astcenc/jsfxr/uv. Open before POCO performance/ANR/memory or save/parser/state-machine test tickets.
