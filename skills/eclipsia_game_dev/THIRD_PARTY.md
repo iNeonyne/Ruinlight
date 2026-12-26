@@ -394,3 +394,8 @@ Own wording, gaps only, into `device-evidence-and-property-testing-merge.md`. No
 - nWave-ai/nWave `nw-pbt-dotnet` (MIT, verified via GitHub API 2026-12-26, HEAD 1b94bacdc998051679bfb1b26d44f5298be0b7cf): .NET property-testing framework landscape (FsCheck/CsCheck as candidates only), generator/shrinking/stateful-testing concepts. Rejected: adopting any package without a tool-evaluation ticket (Unity NUnit + IL2CPP proof), F#/parallel-linearizability scope, TDD phase machinery, install machinery.
 - Reviewed and rejected, nothing taken: openai/plugins `android-performance` (no licence detected via GitHub API 2026-12-26 — not copied), jacob-balslev/skill-graph `property-based-testing` (repo licence NOASSERTION despite MIT frontmatter — not copied), trailofbits/skills `property-based-testing` (CC-BY-SA-4.0 share-alike — not copied; smart-contract scope out).
 - New-app routing section is from local `~/workspace/tools/APPS.md` (inklecate MIT, scrcpy Apache-2.0, gitleaks MIT, spright GPL-3.0 tool-only, astcenc Apache-2.0, jsfxr Unlicense, uv MIT/Apache-2.0); no third-party skill text.
+
+## Unity plugin gaps selective merge 2026-12-26
+Own wording, gaps only, into `unity-plugin-gaps-merge.md`. No install/plugin/scripts/code/text copied.
+- tjboudreaux/cc-plugin-unity-gamedev via SkillMD https://skillmd.com/plugins/tjboudreaux-cc-plugin-unity-gamedev/cc-plugin-unity-gamedev (21 skills, MIT per repo/catalogue listings checked 2026-12-26): object pooling, profiling markers/frame timing, uGUI optimisation ideas only.
+- Rejected: duplicate topics already merged; unapproved/paid packages (Wwise, Sentry, UniTask, Animancer, FlowCanvas, MemoryPack, PrimeTween, VContainer, Behavior Designer, GAS) — tool-evaluation + Neonyne go required, free-only rule.
