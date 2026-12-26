@@ -6,7 +6,7 @@
 - Parallel subagents, disjoint files, one integrator, reviewer + playtester; coordinator decides
   count/roles/tickets (Neonyne does not control agents); one status digest, no per-agent spam;
   art batches run the seven-role art team (Neonyne, 2026-12-26): Descriptor → Concept
-  (Neonyne verdict before batching) → Makers → Consistency → QC → Integrator → Playtest,
+  (Consistency/QC sign-off before batching; Neonyne only for new canon/identity) → Makers → Consistency → QC → Integrator → Playtest,
   makers never checking their own batch (`game_making_workflow` SKILL.md §7);
   review code up front, no whack-a-mole fix cycles. Small approved tickets: goal in player
   terms, acceptance checks, files in/out of scope, canon/performance constraints,
