@@ -108,7 +108,7 @@ point here and to §26, they do not restate variants.**
 - Any future refinement still requires concept + identity-sheet
   review (§5) before a production batch; the identity itself is locked.
 
-**Integrated base (candidate, not complete):** 48 frames
+**Integrated legacy base (candidate, not complete):** 48 frames
 (8 directions × idle 2 + walk 4), 96×128 cell, 48×72 body, PPU 48,
 foot pivot (0.5, 0.125), point filtering, in
 `~/workspace/Eclipsia/Assets/Presentation/Production/Elyra/`
@@ -136,7 +136,7 @@ orbit Elyra, reassemble); shards stay a separate rig/VFX element.
   segments on a segmented shard shaft, Void indigo-black edge with
   white rim — never corruption purple.
 
-## 4. Palette semantics (hard rules, both PPU tiers)
+## 4. Palette semantics (hard rules across all art)
 
 Colour meaning is gameplay information. No new colour for one pose,
 skill, or enemy without palette approval. Quantified HD-prop limits
@@ -197,7 +197,7 @@ don't layer them.
 
 ## 6. Two-tier PPU and sprite/import specs (locked)
 
-Both tiers are **2D raster artwork**. The HD tier is not a 3D exception and does not imply a rendered source. For the global 2D craft/composition contract see **docs/PIXEL_ART_PRODUCTION_BIBLE.md**.
+All new world-space art uses the 256 PPU authoring standard in `docs/PIXEL_ART_PRODUCTION_BIBLE.md`. Existing 48/128 PPU artwork is legacy migration input; it remains in use only while explicitly tracked and must not be used as the specification for new production work. UI layout and scaling use independent screen-space rules. All tiers and legacy assets are **2D raster artwork**; no 3D production exception exists.
 
 **Two locked PPU tiers (Neonyne HD detailed-pixel approval,
 2026-12-26). Never claim one PPU game-wide; every asset declares its
