@@ -516,7 +516,7 @@ No building authorised by this section.
 5. **Voice cards core five** in `content/voice-cards-core.md` (Nia first,
    Elyra, Maren, Selene, Corvin): observable markers, fixed address
    (Nia "El" unique), accepted+rejected lines, stress crack, knowledge
-   boundaries. Blind test run (gdd §25.11): 26/34 (76.5%) name-stripped without cast functions, gods 16/16, watch Pip/Sol/Jun; retest with speaker functions before any rewrite. Text only, no voice acting; dialogue not drafted.
+   boundaries. Blind test run (gdd §25.11): 26/34 (76.5%) name-stripped without cast functions, gods 16/16, watch Pip/Sol/Jun; retest with speaker functions before any rewrite. Text only, no voice acting; Chapter 1 dialogue v1 exists in Ink, later chapters are not authorised.
 6. **Side quests** in `content/side-quests-and-environment.md`:
    **[Superseded by gdd §24.10]** the earlier 3-per-region (15) plan is
    cut to **2 per region (10)**, 5 retired IDs listed there; theme
