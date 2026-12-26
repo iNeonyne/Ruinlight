@@ -34,6 +34,10 @@ rm -rf .tmp .home   # extraction cache, ~1.3 GB if left
 
 Sources: official GitHub releases (LibreSprite, mapeditor/tiled, LMMS, audacity, deepnight/ldtk), inkscape.org AppImage. Tiled SHA-256 matched GitHub digest.
 
+## Art-pipeline constraint
+
+Eclipsia production visuals are directly authored 2D pixel art. Blender is retained only as an optional spatial-reference aid; its renders are not production inputs. Sculta is not part of the active art pipeline. See `docs/PIXEL_ART_PRODUCTION_BIBLE.md`.
+
 ## Added 2026-12-26 (gap scan)
 
 | App | Version | Path | Use |
@@ -42,8 +46,7 @@ Sources: official GitHub releases (LibreSprite, mapeditor/tiled, LMMS, audacity,
 | oxipng | 10.2.1 | `tools/bin/oxipng` (1.1 MB) | lossless PNG shrink for sprites/atlases |
 | fontTools | 4.46.0 | python3 (already present) | font inspect/subset; no FontForge needed |
 | PIL | 10.2.0 | python3 | validator/packer |
-| Blender | 4.2.9 | `tools/blender/blender` | fallback only, Sculta first |
-| Sculta | — | `tools/sculta-test/` | 3D-pixel props first |
+| Blender | 4.2.9 | `tools/blender/blender` | optional spatial/composition reference only; never render production sprites |
 
 Skipped again: Krita (~382 MB, LibreSprite covers), OBS, ImageMagick/sox (PIL/ffmpeg cover), FontForge (fontTools covers), pngquant (oxipng lossless preferred for pixel art).
 
