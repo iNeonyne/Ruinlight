@@ -22,7 +22,7 @@ playable changes in the background.** Never one giant prompt-to-game build.
 
 ## Fast route
 
-Index: `skills/INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
+Index: `../INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
 
 - [0. Skill check before action (process first, user highest)](#0-skill-check-before-action-process-first-user-highest)
 - [1. Onboard once per game (designer + user)](#1-onboard-once-per-game-designer-user)

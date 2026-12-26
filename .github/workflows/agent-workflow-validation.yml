@@ -30,5 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Validate workflow documents and routing
         run: python skills/validate_workflow_assets.py
+      - name: Validate skill structure, links and routing
+        run: python skills/validate_skills.py
       - name: Check validator syntax
         run: python -m py_compile skills/validate_workflow_assets.py skills/validate_skills.py
