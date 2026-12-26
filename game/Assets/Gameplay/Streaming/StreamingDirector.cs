@@ -12,18 +12,30 @@ namespace Eclipsia.Gameplay.Streaming
     /// rules itself — every decision lives in Core and is headless-tested.
     ///
     /// Not wired into any scene yet (ticket C is the logic proof). To use
-    /// in a greybox scene: add to the persistent base scene, assign the
-    /// player transform, optionally swap FakeCellLoader for the future
-    /// Addressables loader. Fast travel / death: call PrepareTeleport
-    /// (epoch bump + destination pin), keep the transition up until
+    /// in a greybox scene: add to the persistent base scene, set
+    /// GroundPositionProvider to Elyra's ground-plane Vec2 (her transform
+    /// is render space, NOT ground space — reading it as X/Z would stream
+    /// the wrong cells), and Configure() a real loader (WestCellLoader
+    /// for greybox, Addressables later). Fast travel / death: call
+    /// PrepareTeleport (epoch bump + destination pin), keep the transition up until
     /// ViewReady at the destination, then CommitTeleport and hard-cut
     /// the camera — never drop the player into a non-active cell or a
     /// view with missing ground at its edge.
     /// </summary>
     public sealed class StreamingDirector : MonoBehaviour
     {
-        [Tooltip("Player foot-pivot transform; ground plane is X/Z in world space.")]
+        [Tooltip("Legacy fallback only: read as ground X/Z when GroundPositionProvider is unset. Elyra's transform is render space, so prefer the provider.")]
         public Transform Player;
+
+        /// <summary>
+        /// Elyra's ground-plane position in Vec2 ground coords (x = east,
+        /// y = north), e.g. () => elyra.GroundPosition. This is the
+        /// correct source for residency: the isometric transform is
+        /// render space, so deriving ground position from it streams
+        /// wrong cells. When set, Player may be left unassigned. When
+        /// unset, TickOnce falls back to the old transform X/Z read.
+        /// </summary>
+        public System.Func<Vec2> GroundPositionProvider;
 
         private StreamingManager _manager;
         private WorldDeltaStore _deltas;
@@ -56,7 +68,9 @@ namespace Eclipsia.Gameplay.Streaming
         {
             _deltas = new WorldDeltaStore();
             _manager = new StreamingManager(new StreamingConfig(), _deltas);
-            _loader = new FakeCellLoader();
+            // Keep a loader Configure()d before Awake (inactive object);
+            // only default to the fake when nobody configured one.
+            if (_loader == null) _loader = new FakeCellLoader();
 
             List<string> errors = _manager.Config.Validate();
             foreach (string error in errors)
@@ -70,8 +84,18 @@ namespace Eclipsia.Gameplay.Streaming
         {
             if (loader == null) return;
             _loader = loader;
+            if (_manager == null) return; // pre-Awake: Awake keeps this loader
             foreach (StreamingCommand cmd in _manager.BumpEpoch())
                 _loader.Execute(cmd, _manager);
+        }
+
+        /// <summary>Configure the loader before the first tick (the
+        /// integrator's setup call; same swap + epoch bump as SetLoader).
+        /// Safe before Awake too: the loader is stored and Awake will not
+        /// replace it with the fake.</summary>
+        public void Configure(ICellLoader loader)
+        {
+            SetLoader(loader);
         }
 
         /// <summary>Begin fast travel / sanctuary respawn: cancel stale
@@ -98,7 +122,8 @@ namespace Eclipsia.Gameplay.Streaming
 
         private void Update()
         {
-            if (Player == null || _manager == null) return;
+            if (_manager == null) return;
+            if (GroundPositionProvider == null && Player == null) return;
 
             // Fixed 60 Hz residency decisions, matching the combat sim;
             // render rate never changes streaming behaviour.
@@ -113,8 +138,13 @@ namespace Eclipsia.Gameplay.Streaming
 
         private void TickOnce()
         {
-            // Ground plane: world X = east, world Z = north.
-            var pos = new Vec2(Player.position.x, Player.position.z);
+            // Ground coords from the provider (Elyra's Vec2 ground
+            // position). Fallback only: world X = east, world Z = north
+            // off the transform — wrong for the iso render transform,
+            // kept so pre-provider greybox wiring keeps its behaviour.
+            Vec2 pos = GroundPositionProvider != null
+                ? GroundPositionProvider()
+                : new Vec2(Player.position.x, Player.position.z);
             Vec2 velocity = _hasLastPos
                 ? (pos - _lastPos) * (1f / ElyraMetrics.SimStep)
                 : Vec2.Zero;

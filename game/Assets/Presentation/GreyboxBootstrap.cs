@@ -3,12 +3,16 @@ using System.Collections.Generic;
 using System.IO;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
 using Eclipsia.Data;
 using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Combat;
+using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Enemies;
+using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Sanctuary;
+using Eclipsia.Gameplay.Streaming;
 using Eclipsia.Presentation.Hud;
 using UnityEngine;
 
@@ -41,6 +45,19 @@ namespace Eclipsia.Presentation
     /// to the blocking wall). Boss pools are exempt - the hazard is
     /// placed at Elyra's snapshot position; leaving it is the answer.
     ///
+    /// Chapter 1 + difficulty wiring (integrator, Ticket B hooks): the
+    /// Chapter1Slice chain drives the HUD objective / boss name /
+    /// placeholder dialogue label (zone entry, shrine resonance, boss
+    /// death; death never regresses it), and DifficultySelection prices
+    /// strikes at resolve (band-capped, same-tick melt guard), windups
+    /// at telegraph begin (floor-held), enemy/boss HP at spawn/reset,
+    /// attack tokens (Ch.1 always 1) and Elyra's damage/soft-aim.
+    /// Pending difficulty changes apply only at encounter boundaries
+    /// (sanctuary rest, resonance, respawn, encounter cleared, boss
+    /// clear). CurrentStepId + difficulty persist via GameSaveSession.
+    /// No settings UI yet: selection restores from save, default
+    /// Standard; presets are still pending Neonyne's decision.
+    ///
     /// Honest greybox limits: no enemy-vs-prop collision (brains can
     /// be shoved into props; LOS endpoint-inside exemption covers
     /// their strikes), Elyra's own attacks are not wall-clipped yet
@@ -60,11 +77,18 @@ namespace Eclipsia.Presentation
         private EnemyEncounter _encounter;
         private BossRemnant _boss;
         private SanctuaryService _sanctuary;
+        private StreamingDirector _streaming;
         private LevelDef _level;
         private HeightField _heightField;
         private CollisionWorld _collision;
         private LineOfSightWorld _los;
         private GameSaveSession _save;
+        private Chapter1Slice _chapter1;
+        private DifficultySelection _difficulty;
+        private string _placeholderLabel = "";
+        private string _lastZoneId = "";
+        private bool _encounterWasCleared;
+        private double _sameTickStrikePercent; // melt guard accumulator
         private Func<EnemyBrain, EnemyPerception> _perceptionFor;
         private float _playtimeSeconds;
         private bool _bossClearAutosaved;
@@ -94,31 +118,63 @@ namespace Eclipsia.Presentation
         {
             Application.targetFrameRate = 120;
 
-            _level = Gate1ALevel.Build();
+            // Bigger West map greybox (Neonyne 2026-12-26): Gate 1A
+            // opening embedded in a 128x128 region, 16 streaming cells.
+            // Placeholder only; Gate 1A scope/verdict unchanged.
+            _level = WestMapLevel.Build();
             List<string> errors = LevelGraphValidator.Validate(_level);
             for (int i = 0; i < errors.Count; i++)
                 Debug.LogError("[Gate1A] Level validation: " + errors[i]);
             if (errors.Count == 0)
-                Debug.Log("[Gate1A] Level graph OK: crater -> sanctuary -> clearing, resonance gate ordered.");
+                Debug.Log("[WestMap] Level graph OK: crater -> sanctuary -> clearing + villages/roads, resonance gate ordered.");
 
             var worldRoot = new GameObject("GreyboxWorld");
+            // Rules global/persistent; visuals stream per 32u cell
+            // (residency-driven activation, greybox proof — content
+            // still in memory, Addressables loader is a later ticket).
             GreyboxLevelBuilder.BuiltLevel built =
-                GreyboxLevelBuilder.Build(_level, worldRoot.transform);
+                GreyboxLevelBuilder.BuildGlobalRules(_level);
+            var cells = CellPartition.Partition(_level, 32f);
+            List<string> cellErrors = CellPartition.Validate(_level, cells);
+            for (int i = 0; i < cellErrors.Count; i++)
+                Debug.LogError("[WestMap] Cell partition: " + cellErrors[i]);
+            Debug.Log("[WestMap] " + cells.Count + " streaming cells, "
+                      + _level.Zones.Count + " zones, " + _level.Pois.Count
+                      + " POIs (placeholder greybox).");
+            _streaming = gameObject.AddComponent<StreamingDirector>();
+            _streaming.Configure(new WestCellLoader(cells, worldRoot.transform));
             _heightField = built.HeightField;
             _collision = built.Collision;
             _los = LevelLineOfSight.Build(_level);
 
             // Save first: level/unlocks/sanctuary/restore all read it.
             _save = LoadSaveSession();
+            _difficulty = _save.RestoreDifficulty();
+            _chapter1 = new Chapter1Slice();
+            string restoredStep = _save.RestoreChapter1(_chapter1);
+            List<string> chapterErrors = Chapter1Content.Validate(_level);
+            for (int i = 0; i < chapterErrors.Count; i++)
+                Debug.LogError("[Gate1A] Chapter1 content: " + chapterErrors[i]);
+            Debug.Log("[Gate1A] Chapter1 step: " + restoredStep
+                + " | difficulty: " + _difficulty.ActiveLabel
+                + " (" + DifficultyPresets.Describe(_difficulty.ActiveLabel) + ")");
             int elyraLevel = _save.HasLoadedSave
                 ? ElyraStats.ClampLevel(_save.Data.PlayerLevel)
                 : ElyraLevel;
-            _loop = new CombatLoop(elyraLevel);
+            _loop = new CombatLoop(elyraLevel, _difficulty);
             _save.ApplyUnlocks(_loop);
             _sanctuary = new SanctuaryService();
             _sanctuary.Register(new SanctuaryDef(
                 SanctuaryService.Gate1ASanctuaryId, "western_battlefield",
                 new Vec2(16f, 11f)) { Radius = 3f });
+            for (int i = 0; i < _level.Pois.Count; i++)
+            {
+                PoiDef poi = _level.Pois[i];
+                if (poi.Kind != "sanctuary" || poi.Id == "sanctuary_awakening")
+                    continue;
+                _sanctuary.Register(new SanctuaryDef(
+                    poi.Id, WestMapLevel.RegionId, poi.Position) { Radius = 3f });
+            }
             if (_save.HasLoadedSave) _sanctuary.LoadFromSave(_save.Data);
 
             _elyra = BuildElyraPlaceholder();
@@ -126,6 +182,8 @@ namespace Eclipsia.Presentation
             _elyra.DrivenExternally = true;
             _elyra.ResonanceGranted += OnResonanceGranted;
             ApplyLoadedSave();
+            if (_streaming != null)
+                _streaming.GroundPositionProvider = () => _elyra.GroundPosition;
             _perceptionFor = PerceptionFor;
 
             _hud = new GameObject("TouchHud").AddComponent<TouchHud>();
@@ -133,6 +191,8 @@ namespace Eclipsia.Presentation
 
             BuildEnemyPack();
             BuildBoss();
+            _encounterWasCleared = _encounter.Cleared;
+            ConsumePlaceholderDialogue();
             if (_save.IsBossCleared)
             {
                 _boss.MarkClearedFromSave();
@@ -159,6 +219,9 @@ namespace Eclipsia.Presentation
         private void OnResonanceGranted()
         {
             _loop.Unlock(SkillId.Dawnbrand);
+            if (_chapter1.NotifyDawnbrandResonated())
+                OnChapterStepAdvanced("shrine resonance");
+            ApplyDifficultyBoundary("shrine resonance");
             // Gate opens for movement and sight together, always.
             _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
             Debug.Log("[Gate1A] Dawnbrand Arc unlocked by shrine resonance.");
@@ -236,6 +299,7 @@ namespace Eclipsia.Presentation
         private void AutosaveAtSafeBoundary(Vec2 safePosition, bool force, string why)
         {
             if (_save == null || _elyra == null || _loop == null) return;
+            _save.CaptureProgress(_chapter1, _difficulty);
             _save.CaptureSafeBoundary(_level.Id, safePosition, _sanctuary,
                 _loop, _elyra.Flags,
                 _boss != null ? _boss.IsDead : _save.IsBossCleared,
@@ -303,7 +367,8 @@ namespace Eclipsia.Presentation
         /// </summary>
         private void BuildEnemyPack()
         {
-            _encounter = new EnemyEncounter(1);
+            _encounter = new EnemyEncounter(
+                Chapter1Content.ChapterNumber, _difficulty);
             var roles = new List<EnemyRole>
             {
                 EnemyRole.FrontLine, EnemyRole.Rusher,
@@ -368,7 +433,8 @@ namespace Eclipsia.Presentation
             Debug.Log("[Gate1A] Enemies wired: " + _encounter.LiveCount
                       + " live, threat " + EncounterComposer.ThreatTotal(roles, null)
                       + " (standard 8-12), attack tokens " + _encounter.Tokens.TokenCap
-                      + " (Ch.1), HP priced from TTK bands.");
+                      + " (Ch.1, difficulty " + _difficulty.ActiveLabel
+                      + "), HP priced from TTK bands x difficulty.");
         }
 
         private void BuildBoss()
@@ -382,7 +448,8 @@ namespace Eclipsia.Presentation
                 if (_level.Zones[i].Id == "clearing")
                     arena = _level.Zones[i].Rect;
 
-            _boss = new BossRemnant(bossPos, arena, _loop.Level, _loop.Health.MaxHp);
+            _boss = new BossRemnant(bossPos, arena, _loop.Level,
+                _loop.Health.MaxHp, _difficulty);
             var root = new GameObject("BossTelegraphs");
             for (int i = 0; i < TelegraphRules.MaxConcurrentTelegraphs; i++)
             {
@@ -443,6 +510,7 @@ namespace Eclipsia.Presentation
         private void TickSim(ElyraInput input)
         {
             _playtimeSeconds += ElyraMetrics.SimStep;
+            _sameTickStrikePercent = 0.0; // melt guard is per sim tick
             if (_deathTicksLeft > 0)
             {
                 _deathTicksLeft--;
@@ -467,9 +535,13 @@ namespace Eclipsia.Presentation
                           + ", ult " + (int)_loop.Ultimate.Current + ").");
 
             _elyra.SimulateTick(input, _loop.MoveSpeedScale, _loop.Dash.IsDashing);
+            FeedChapterZone();
             UpdateSanctuary();
 
             _encounter.Tick(_perceptionFor, OnEnemyStrike, OnEnemyDeath);
+            if (_encounter.Cleared && !_encounterWasCleared)
+                ApplyDifficultyBoundary("encounter cleared");
+            _encounterWasCleared = _encounter.Cleared;
 
             bool bossBurnKilled = _boss.Tick(
                 _elyra.GroundPosition,
@@ -482,6 +554,9 @@ namespace Eclipsia.Presentation
                 // However the remnant died (basic/cast/burn), the clear
                 // is a safe boundary and must persist exactly once.
                 _bossClearAutosaved = true;
+                if (_chapter1.NotifyRemnantDefeated())
+                    OnChapterStepAdvanced("remnant defeated");
+                ApplyDifficultyBoundary("boss clear");
                 ClaimBossReward();
                 AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "boss clear");
             }
@@ -501,21 +576,35 @@ namespace Eclipsia.Presentation
             if (!_boss.IsDead) _targets.Add(_boss);
         }
 
+        private string CurrentSanctuaryId()
+        {
+            if (_elyra.CurrentZoneId == "sanctuary")
+                return SanctuaryService.Gate1ASanctuaryId;
+            for (int i = 0; i < _level.Pois.Count; i++)
+            {
+                PoiDef poi = _level.Pois[i];
+                if (poi.Kind == "sanctuary" && poi.Id != "sanctuary_awakening"
+                    && (poi.Position - _elyra.GroundPosition).Length <= 3f)
+                    return poi.Id;
+            }
+            return "";
+        }
+
         private void UpdateSanctuary()
         {
-            bool inSanctuary = _elyra.CurrentZoneId == "sanctuary";
+            string sanctuaryId = CurrentSanctuaryId();
+            bool inSanctuary = sanctuaryId.Length > 0;
             if (inSanctuary && !_inSanctuary && !_loop.IsDead)
             {
-                RestResult rest = _sanctuary.Rest(
-                    SanctuaryService.Gate1ASanctuaryId, _loop.Health);
+                RestResult rest = _sanctuary.Rest(sanctuaryId, _loop.Health);
                 _loop.ResetForSanctuary();
+                ApplyDifficultyBoundary("sanctuary rest");
                 if (rest != null)
                 {
                     Debug.Log("[Gate1A] Sanctuary rest: healed "
                               + (int)rest.HealedAmount + ", respawn set.");
                     SanctuaryDef def;
-                    Vec2 safe = _sanctuary.TryGet(
-                        SanctuaryService.Gate1ASanctuaryId, out def)
+                    Vec2 safe = _sanctuary.TryGet(sanctuaryId, out def)
                         ? def.RespawnPoint : _elyra.GroundPosition;
                     AutosaveAtSafeBoundary(safe, true, "sanctuary rest");
                 }
@@ -525,11 +614,14 @@ namespace Eclipsia.Presentation
 
         private void Respawn()
         {
+            _chapter1.OnDeath(); // chain never regresses (gameplay-only return)
+            ApplyDifficultyBoundary("death respawn");
             RespawnPlan plan = _sanctuary.OnDeath(_loop.Health, _level.Spawn);
             _loop.ResetForSanctuary();
             _elyra.Teleport(plan.Position);
             if (_camera != null) _camera.Snap();
             _encounter.ResetAll();
+            _encounterWasCleared = _encounter.Cleared;
             _boss.ResetEncounter();
             _inSanctuary = _elyra.CurrentZoneId == "sanctuary";
             Debug.Log("[Gate1A] Respawn at "
@@ -553,7 +645,8 @@ namespace Eclipsia.Presentation
                 : StrikeOutcome.AlreadyConsumed;
             if (outcome == StrikeOutcome.CleanHit)
             {
-                double damage = brain.ActiveTelegraph.Spec.DamageAt(_loop.Health.MaxHp);
+                double damage = PricedStrikeDamage(
+                    brain.ActiveTelegraph.Spec);
                 _loop.TakeDamage(damage);
                 Debug.Log("[Gate1A] Enemy strike " + brain.Role + " #" + brain.Id
                           + " clean hit " + (int)damage + " (Elyra HP "
@@ -583,7 +676,7 @@ namespace Eclipsia.Presentation
                 line.Clear);
             if (outcome == StrikeOutcome.CleanHit)
             {
-                double damage = telegraph.Telegraph.Spec.DamageAt(_loop.Health.MaxHp);
+                double damage = PricedStrikeDamage(telegraph.Telegraph.Spec);
                 _loop.TakeDamage(damage);
                 Debug.Log("[Gate1A] Boss " + telegraph.Kind + " clean hit "
                           + (int)damage + " (Elyra HP "
@@ -621,19 +714,80 @@ namespace Eclipsia.Presentation
             }
         }
 
+        /// <summary>HUD objective is the Chapter 1 chain's current step.</summary>
         private string Objective()
         {
-            if (_boss.IsDead) return "The remnant is broken. (greybox end)";
-            if (_elyra.CurrentZoneId == "clearing" || _boss.Engaged)
-                return "Break the corrupted battlefield remnant";
-            if (_elyra.HasResonance) return "Cross the causeway to the clearing";
-            if (_elyra.CurrentZoneId == "sanctuary")
-                return "Resonate with the golden shrine";
-            if (_elyra.CurrentZoneId == "approach")
-                return "Reach the sanctuary terrace";
-            if (_elyra.CurrentZoneId == "causeway")
-                return "Cross the causeway to the clearing";
-            return "Fight east through the crater";
+            return _chapter1 != null ? _chapter1.ObjectiveText : "";
+        }
+
+        /// <summary>
+        /// Zone-entry feed for the objective chain. Called every tick
+        /// (chain ignores out-of-order/duplicate reports), so teleports
+        /// and respawns cannot miss a transition.
+        /// </summary>
+        private void FeedChapterZone()
+        {
+            string zone = _elyra.CurrentZoneId;
+            if (zone == _lastZoneId) return;
+            _lastZoneId = zone;
+            if (_chapter1.OnZoneEntered(zone))
+                OnChapterStepAdvanced("zone " + zone);
+        }
+
+        private void OnChapterStepAdvanced(string why)
+        {
+            Debug.Log("[Gate1A] Chapter1 step -> " + _chapter1.CurrentStepId
+                + " (" + why + "): " + _chapter1.ObjectiveText);
+            ConsumePlaceholderDialogue();
+        }
+
+        /// <summary>Placeholder dialogue label, once per step entry.
+        /// Label only - no drafted lines (dialogue ticket owns text).</summary>
+        private void ConsumePlaceholderDialogue()
+        {
+            string label;
+            if (_chapter1 != null
+                && _chapter1.TryConsumePlaceholderDialogue(out label))
+            {
+                _placeholderLabel = label;
+                Debug.Log("[Gate1A] Dialogue label: " + label
+                    + " (placeholder, not authored text)");
+            }
+        }
+
+        /// <summary>
+        /// Encounter boundary: pending difficulty applies here, never
+        /// mid-telegraph. Token cap re-derives inside the encounter.
+        /// </summary>
+        private void ApplyDifficultyBoundary(string why)
+        {
+            if (_encounter != null
+                && _encounter.ApplyDifficultyAtEncounterBoundary())
+                Debug.Log("[Gate1A] Difficulty applied at " + why + ": "
+                    + _difficulty.ActiveLabel + ", attack tokens "
+                    + _encounter.Tokens.TokenCap + ".");
+            else if (_difficulty != null
+                     && _difficulty.ApplyAtEncounterBoundary())
+                Debug.Log("[Gate1A] Difficulty applied at " + why + ": "
+                    + _difficulty.ActiveLabel + ".");
+        }
+
+        /// <summary>
+        /// Enemy/boss strike damage after difficulty: authored percent
+        /// re-priced by DifficultyRules (band ceiling caps Hard, Story
+        /// may go below the band floor), then the same-tick melt guard
+        /// caps combined strikes landing in one sim tick.
+        /// </summary>
+        private double PricedStrikeDamage(TelegraphSpec spec)
+        {
+            double maxHp = _loop.Health.MaxHp;
+            double percent = DifficultyRules.StrikeDamagePercent(
+                spec.Tier, spec.DamagePercentOfMaxHp, _difficulty.Active);
+            double allowed = DifficultyRules.CapSameTickDamagePercent(
+                _sameTickStrikePercent + percent) - _sameTickStrikePercent;
+            if (allowed < 0.0) allowed = 0.0;
+            _sameTickStrikePercent += allowed;
+            return maxHp * allowed;
         }
 
         private void PushHudState()
@@ -646,7 +800,9 @@ namespace Eclipsia.Presentation
                 (float)_loop.Dash.CooldownRemainingSeconds,
                 (float)DashRules.CooldownSeconds,
                 Objective(),
-                bossBar ? "Corrupted Battlefield Remnant" : "",
+                bossBar ? (_chapter1.BossName != ""
+                    ? _chapter1.BossName
+                    : Chapter1Content.BossDisplayName) : "",
                 bossBar ? (float)_boss.Vitals.CurrentHp : 0f,
                 bossBar ? (float)_boss.MaxHp : 0f,
                 _boss.Phase));
@@ -811,6 +967,10 @@ namespace Eclipsia.Presentation
                 + " | boss: " + (_boss.IsDead ? "dead"
                     : (int)_boss.Vitals.CurrentHp + "hp p" + _boss.Phase)
                 + " | flags: " + flags
+                + " | step: " + (_chapter1 != null ? _chapter1.CurrentStepId : "-")
+                + " | dialogue: " + _placeholderLabel
+                + " | difficulty: " + (_difficulty != null
+                    ? _difficulty.ActiveLabel.ToString() : "-")
                 + " | save: " + (_save != null ? _save.State.ToString() : "-")
                 + " | WASD move, Shift run, Space dash, J attack, 1/2/3 skills, Q ult, R repair");
         }

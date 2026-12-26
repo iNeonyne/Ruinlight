@@ -13,7 +13,7 @@ namespace Eclipsia.Data
         public bool Blocking;
         public bool Tall;
         public float HeightUnits;   // visual height of the grey primitive
-        public string Kind;         // wall|column|shrine|banner|pool|rubble|crystal|marker|boss|gate
+        public string Kind;         // wall|column|shrine|banner|pool|rubble|crystal|marker|boss|gate|house|tree|grave|signpost
 
         public PropDef(string id, Rect2 footprint, int band, bool blocking, bool tall,
                        float heightUnits, string kind)
@@ -49,6 +49,23 @@ namespace Eclipsia.Data
         }
     }
 
+    /// <summary>Authored point of interest: stable ID, display name, kind,
+    /// ground position and owning zone. Greybox/map data only; discovery,
+    /// fast-travel and story state key off Id elsewhere, never off Name.</summary>
+    public sealed class PoiDef
+    {
+        public string Id;
+        public string Name;
+        public string Kind;         // sanctuary|village|boss|landmark|secret|road|ruin
+        public Vec2 Position;
+        public string ZoneId;
+
+        public PoiDef(string id, string name, string kind, Vec2 position, string zoneId)
+        {
+            Id = id; Name = name; Kind = kind; Position = position; ZoneId = zoneId;
+        }
+    }
+
     public sealed class LevelDef
     {
         public string Id;
@@ -59,6 +76,7 @@ namespace Eclipsia.Data
         public readonly List<Stair> Stairs = new List<Stair>();
         public readonly List<ZoneDef> Zones = new List<ZoneDef>();
         public readonly List<EdgeDef> Edges = new List<EdgeDef>();
+        public readonly List<PoiDef> Pois = new List<PoiDef>();
         public string StartZone;
         public string GoalZone;
 
@@ -124,6 +142,23 @@ namespace Eclipsia.Data
                 Stair s = level.Stairs[i];
                 if (s.FromBand == s.ToBand)
                     errors.Add("Stair changes no band: " + s.Id);
+            }
+            // POI checks only when a level authors POIs, so Gate 1A (none
+            // yet) keeps validating exactly as before.
+            if (level.Pois.Count > 0)
+            {
+                var zoneIds = new HashSet<string>();
+                for (int i = 0; i < level.Zones.Count; i++)
+                    zoneIds.Add(level.Zones[i].Id);
+                var poiIds = new HashSet<string>();
+                for (int i = 0; i < level.Pois.Count; i++)
+                {
+                    PoiDef poi = level.Pois[i];
+                    if (!poiIds.Add(poi.Id))
+                        errors.Add("Duplicate POI id: " + poi.Id);
+                    if (!zoneIds.Contains(poi.ZoneId))
+                        errors.Add("POI zone does not exist: " + poi.Id + " -> " + poi.ZoneId);
+                }
             }
             return errors;
         }

@@ -172,8 +172,25 @@ namespace Eclipsia.Gameplay
             }
 
             Band = _heightField.BandAt(GroundPosition);
-            GroundPosition = _collision.Move(
-                GroundPosition, velocity * ElyraMetrics.SimStep, Band);
+            Vec2 from = GroundPosition;
+            Vec2 moved = _collision.Move(
+                from, velocity * ElyraMetrics.SimStep, Band);
+            // No-climb: height may only be gained on stairs (per-tick
+            // stair rise is far below 0.1 u at dash speed); a terrace
+            // edge is a one-way drop. Slide along the edge axis-first.
+            if (_heightField.HeightAt(moved) > _heightField.HeightAt(from) + 0.1f
+                && !_heightField.IsOnStair(moved))
+            {
+                Vec2 slideX = _collision.Move(from,
+                    new Vec2(moved.X - from.X, 0f), Band);
+                Vec2 slideY = _collision.Move(from,
+                    new Vec2(0f, moved.Y - from.Y), Band);
+                moved = _heightField.HeightAt(slideX) <= _heightField.HeightAt(from) + 0.1f
+                    ? slideX
+                    : (_heightField.HeightAt(slideY) <= _heightField.HeightAt(from) + 0.1f
+                        ? slideY : from);
+            }
+            GroundPosition = moved;
             HeightUnits = _heightField.HeightAt(GroundPosition);
             Band = _heightField.BandAt(GroundPosition);
 

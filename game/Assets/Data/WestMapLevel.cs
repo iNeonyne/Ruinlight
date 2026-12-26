@@ -1,0 +1,486 @@
+using Eclipsia.Core;
+
+namespace Eclipsia.Data
+{
+    /// <summary>
+    /// Bigger West region greybox (placeholder only: no production art, no
+    /// dialogue, no publish/APK). Starts from Gate1ALevel.Build() so the
+    /// crater -> sanctuary -> clearing Ch.1 opening, spawn, Dawnbrand
+    /// resonance gate and remnant boss keep working exactly, then expands
+    /// the ground to 128x128 and authors the West around it: banner road
+    /// east to Briarford (SE) and Veywatch Post (E/NE), Millow (W/SW),
+    /// Aldenmere approach (N/NE, locked gate vista only — the Gate-Widow
+    /// is Ch.2, no boss here), battlefield graves (S, optional secret),
+    /// corruption front (NW, optional danger/secret) and connective wilds.
+    /// Authored layout, no random scatter: roads are banner pairs + rubble
+    /// edges with >= 4u corridors, one tall landmark silhouette per
+    /// sub-area, POI roughly every 30s of travel at run 5.2u/s (legs here
+    /// are far shorter). Flat band 0 outside the opening (correctness over
+    /// height; Briarford terrace deferred).
+    ///
+    /// Scope ledger (eclipsia_game_dev caps): sanctuaries 2 used of West
+    /// cap 3/region (first sanctuary + banner road shrine); settlements
+    /// 3 used of &lt;=4/region (Briarford, Millow, Veywatch Post); bosses
+    /// 1 existing remnant, 0 new; enemy families 0 new; production assets
+    /// 0 (greybox placeholder props only, kinds house|tree|grave|signpost
+    /// fall back to grey quads in the builder until integrator art pass).
+    ///
+    /// Exits opened without breaking Ch.1:
+    ///  1. Sanctuary east wall -> banner road: wall split around a 4u gap
+    ///     with authored stairs down band 1 -> 0 (stairs_sanctuary_east).
+    ///  2. Clearing north wall -> Aldenmere road: 4u gap in the band-2
+    ///     retaining wall. Physically this is a one-way terrace DROP
+    ///     (band 2 -> 0): ascending a band without stairs is impassable
+    ///     under the HeightField band rule, so the clearing stays enterable
+    ///     only via the causeway stairs behind the resonance gate.
+    ///     Graph edge clearing -> aldenmere_approach requires flag
+    ///     "remnant_broken" (granted by the clearing zone in WestMap only;
+    ///     Gate1A clearing still grants ""). TODO wiring (integrator):
+    ///     grant remnant_broken on boss defeat rather than zone entry,
+    ///     enforce no-climb/drop-only band changes in the controller
+    ///     (HeightField.BandAt alone does not stop movement today), and/or
+    ///     wire a blocking gate prop "gate_aldenmere_road" in the gap
+    ///     until the boss is cleared. Until then the graph documents the
+    ///     intent and Tools/validate_west_map.py proves the band rule.
+    ///  3. Crater SW rim -> Millow road: rim segments replaced leaving a
+    ///     corner breach flanked by rubble/banners.
+    /// The Dawnbrand resonance gate remains the only way crater -> boss.
+    ///
+    /// Authoring format is one line per item, fixed argument order, so
+    /// Tools/validate_west_map.py can parse this file + Gate1ALevel.cs and
+    /// BFS-prove walkability headlessly (same convention as Gate 1A):
+    ///   Prop(level, "id", x, y, w, h, band, blocking, tall, height, "kind")
+    ///   Stair(level, "id", x, y, w, h, fromBand, toBand, "x"|"y")
+    ///   Zone(level, "id", x, y, w, h, intensity, "beat", "grantsFlag")
+    ///   Edge(level, "from", "to", "requiresFlag")
+    ///   Poi(level, "id", "Name", "kind", x, y, "zoneId")
+    ///   RemoveProp(level, "id") / SetGrantsFlag(level, "zone", "flag")
+    /// </summary>
+    public static class WestMapLevel
+    {
+        public const string RegionId = "west";
+        public const string RemnantBrokenFlag = "remnant_broken";
+
+        public static LevelDef Build()
+        {
+            LevelDef level = Gate1ALevel.Build();
+            level.Id = "west_region_greybox";
+            level.GroundBounds = new Rect2(-64f, -64f, 128f, 128f);
+            // Spawn, StartZone (crater) and GoalZone (clearing) unchanged.
+
+            // ---- Open the enclosed opening (see header) ----
+            RemoveProp(level, "sanct_wall_e");
+            RemoveProp(level, "clear_wall_n");
+            RemoveProp(level, "crater_rim_s");
+            RemoveProp(level, "crater_rim_w");
+            SetGrantsFlag(level, "clearing", "remnant_broken");
+
+            // Reverse graph edges for the opening (physically two-way;
+            // causeway return still passes the resonance gate).
+            Edge(level, "approach", "crater", "");
+            Edge(level, "sanctuary", "approach", "");
+            Edge(level, "causeway", "sanctuary", "dawnbrand_resonance");
+            Edge(level, "clearing", "causeway", "");
+
+            // ---- Zones + intensity sawtooth (rest villages between roads,
+            // optional corruption peak NW; west_wilds added last so its
+            // full-bounds rect is the ZoneAt fallback for connective wilds)
+            Zone(level, "banner_road", 22f, -20f, 30f, 44f, 0.30f, "combat", "");
+            Zone(level, "briarford", 32f, -44f, 22f, 22f, 0.10f, "rest", "");
+            Zone(level, "millow", -54f, -42f, 24f, 24f, 0.15f, "rest", "");
+            Zone(level, "veywatch", 34f, 20f, 22f, 22f, 0.20f, "rest", "");
+            Zone(level, "aldenmere_approach", -16f, 38f, 50f, 24f, 0.55f, "combat", "");
+            Zone(level, "graves", -8f, -48f, 28f, 20f, 0.45f, "combat", "");
+            Zone(level, "corruption_front", -58f, 26f, 32f, 32f, 0.75f, "combat", "");
+            Zone(level, "west_wilds", -64f, -64f, 128f, 128f, 0.40f, "combat", "");
+
+            // ---- Edges: both ways unless gated / one-way drop ----
+            Edge(level, "sanctuary", "banner_road", "");
+            Edge(level, "banner_road", "sanctuary", "");
+            Edge(level, "banner_road", "briarford", "");
+            Edge(level, "briarford", "banner_road", "");
+            Edge(level, "banner_road", "veywatch", "");
+            Edge(level, "veywatch", "banner_road", "");
+            Edge(level, "veywatch", "aldenmere_approach", "");
+            Edge(level, "aldenmere_approach", "veywatch", "");
+            Edge(level, "clearing", "aldenmere_approach", "remnant_broken");
+            Edge(level, "crater", "west_wilds", "");
+            Edge(level, "west_wilds", "crater", "");
+            Edge(level, "approach", "west_wilds", "");
+            Edge(level, "west_wilds", "approach", "");
+            Edge(level, "west_wilds", "banner_road", "");
+            Edge(level, "banner_road", "west_wilds", "");
+            Edge(level, "west_wilds", "millow", "");
+            Edge(level, "millow", "west_wilds", "");
+            Edge(level, "west_wilds", "briarford", "");
+            Edge(level, "briarford", "west_wilds", "");
+            Edge(level, "west_wilds", "veywatch", "");
+            Edge(level, "veywatch", "west_wilds", "");
+            Edge(level, "west_wilds", "aldenmere_approach", "");
+            Edge(level, "aldenmere_approach", "west_wilds", "");
+            Edge(level, "west_wilds", "graves", "");
+            Edge(level, "graves", "west_wilds", "");
+            Edge(level, "west_wilds", "corruption_front", "");
+            Edge(level, "corruption_front", "west_wilds", "");
+            Edge(level, "millow", "graves", "");
+            Edge(level, "graves", "millow", "");
+            Edge(level, "graves", "briarford", "");
+            Edge(level, "briarford", "graves", "");
+            Edge(level, "millow", "corruption_front", "");
+            Edge(level, "corruption_front", "millow", "");
+            Edge(level, "corruption_front", "aldenmere_approach", "");
+            Edge(level, "aldenmere_approach", "corruption_front", "");
+
+            // ---- POIs (17): opening, settlements, shrine, secrets, roads
+            Poi(level, "awakening_crater", "Awakening Crater", "landmark", 2f, -3f, "crater");
+            Poi(level, "sanctuary_awakening", "First Sanctuary", "sanctuary", 16f, 12f, "sanctuary");
+            Poi(level, "remnant_clearing", "Remnant Clearing", "boss", 0f, 27f, "clearing");
+            Poi(level, "banner_road_east", "Banner Road East", "road", 34f, 13f, "banner_road");
+            Poi(level, "sanctuary_banner_road", "Banner Road Shrine", "sanctuary", 40f, -6f, "banner_road");
+            Poi(level, "banner_road_south", "Banner Road South", "road", 42f, -16f, "banner_road");
+            Poi(level, "briarford", "Briarford", "village", 42f, -30f, "briarford");
+            Poi(level, "veywatch_road", "Veywatch Road", "road", 42f, 22f, "banner_road");
+            Poi(level, "veywatch_post", "Veywatch Post", "village", 44f, 30f, "veywatch");
+            Poi(level, "millow_road", "Millow Road", "road", -24f, -18f, "west_wilds");
+            Poi(level, "millow", "Millow", "village", -42f, -30f, "millow");
+            Poi(level, "south_graves_road", "South Graves Road", "road", -18f, -38f, "west_wilds");
+            Poi(level, "graves_secret", "Battlefield Graves", "secret", 6f, -38f, "graves");
+            Poi(level, "west_wilds_spire", "West Wilds Ruin Spire", "ruin", -30f, 8f, "west_wilds");
+            Poi(level, "corruption_front_secret", "Corruption Front", "secret", -44f, 42f, "corruption_front");
+            Poi(level, "aldenmere_road", "Aldenmere Road", "road", 0f, 44f, "aldenmere_approach");
+            Poi(level, "aldenmere_gate_vista", "Aldenmere Gate Vista", "landmark", 16f, 50f, "aldenmere_approach");
+
+            // ---- Region edge: 4 long boundary walls/cliffs, no gaps ----
+            Prop(level, "west_edge_n", -64f, 63f, 128f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_s", -64f, -64f, 128f, 1f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_w", -64f, -63f, 1f, 126f, 0, true, true, 3.5f, "wall");
+            Prop(level, "west_edge_e", 63f, -63f, 1f, 126f, 0, true, true, 3.5f, "wall");
+
+            // ---- Exit 1: sanctuary east gap + stairs down to banner road
+            Stair(level, "stairs_sanctuary_east", 22.6f, 11f, 4f, 4f, 1, 0, "x");
+            Prop(level, "sanct_wall_e_south", 22f, 8f, 0.6f, 3f, 0, true, true, 1.6f, "wall");
+            Prop(level, "sanct_wall_e_north", 22f, 15f, 0.6f, 3f, 0, true, true, 1.6f, "wall");
+            Prop(level, "stairs_sanct_e_side_s", 22.6f, 10.4f, 4f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "stairs_sanct_e_side_n", 22.6f, 15f, 4f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "banner_sanct_east_a", 27.2f, 10.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_sanct_east_b", 27.2f, 15.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+
+            // ---- Exit 2: clearing north gap (one-way band-2 drop) ----
+            Prop(level, "clear_wall_n_west", -8f, 34f, 6f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "clear_wall_n_east", 2f, 34f, 6f, 0.6f, 0, true, true, 1.6f, "wall");
+            Prop(level, "banner_clear_north_a", -3.2f, 35.6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_clear_north_b", 2.9f, 35.6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_clear_north", 4f, 36.2f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+
+            // ---- Exit 3: crater SW rim breach -> Millow road ----
+            Prop(level, "crater_rim_s_east", -3f, -8f, 11f, 1f, 0, true, false, 2.2f, "wall");
+            Prop(level, "crater_rim_w_north", -8f, -3f, 1f, 9f, 0, true, false, 2.2f, "wall");
+            Prop(level, "rubble_crater_sw_a", -3.6f, -9.6f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_crater_sw_b", -9.6f, -3.6f, 1f, 1.8f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "banner_crater_sw_a", -6.2f, -11f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_crater_sw_b", -11f, -6.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_crater_sw", -12.5f, -9.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+
+            // ---- Banner road: east-west leg (y=13) to the north-south
+            // spine (x=42, Briarford <-> Veywatch), banner pairs + rubble
+            Prop(level, "banner_road_e_a", 31f, 10.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_road_e_b", 31f, 15.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_road_e_c", 37f, 10.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_road_e_d", 37f, 15.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "rubble_road_e_a", 34f, 16.6f, 2f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_road_e_b", 34f, 9.4f, 2f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "signpost_banner_fork", 39.2f, 16.4f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "tree_road_e_a", 29f, 18.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_road_e_b", 36f, 7.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "banner_spine_n_a", 39f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_n_b", 45f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_mid_a", 39f, 6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_mid_b", 45f, 6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_s_a", 39f, -14f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_spine_s_b", 45f, -14f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "rubble_spine_a", 45.6f, -2f, 1f, 2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_spine_b", 38.4f, -20f, 1f, 2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_spine_a", 47f, 10f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_spine_b", 37f, 0f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+
+            // ---- Banner road shrine (2nd sanctuary, greybox only) ----
+            Prop(level, "shrine_banner_road", 35.5f, -7f, 2.4f, 1.6f, 0, true, true, 4f, "shrine");
+            Prop(level, "column_shrine_road_a", 35.5f, -3.8f, 0.7f, 0.7f, 0, true, true, 3f, "column");
+            Prop(level, "column_shrine_road_b", 35.5f, -9.2f, 0.7f, 0.7f, 0, true, true, 3f, "column");
+            Prop(level, "banner_shrine_road_a", 38.6f, -9.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_shrine_road_b", 38.6f, -3.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_shrine_road", 44.6f, -8.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+
+            // ---- Briarford (SE village, rest; Sister Alba first-meal
+            // place — marker only, no dialogue). Landmark: banner tower.
+            Prop(level, "briar_fence_n_w", 33f, -22.5f, 7f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "briar_fence_n_e", 44f, -22.5f, 9f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "briar_fence_w_n", 32.5f, -36f, 0.5f, 13.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "briar_fence_w_s", 32.5f, -44f, 0.5f, 4f, 0, true, false, 1.1f, "wall");
+            Prop(level, "briar_fence_e", 53f, -44f, 0.5f, 21.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "briar_fence_s", 33f, -44.5f, 20f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "house_briar_a", 34f, -35f, 4.5f, 3f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_briar_b", 34f, -29f, 4f, 3f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_briar_c", 47f, -36f, 5f, 3.5f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_briar_d", 47f, -29f, 4.5f, 3f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_briar_e", 36f, -43f, 5f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_briar_f", 45f, -43f, 5f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "column_briar_tower", 37f, -25f, 1f, 1f, 0, true, true, 6f, "column");
+            Prop(level, "marker_alba", 44.5f, -27.5f, 0.5f, 0.5f, 0, false, false, 1.3f, "marker");
+            Prop(level, "signpost_briarford", 39.2f, -24f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "rubble_briar_stall_a", 45.5f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_briar_stall_b", 39f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_briar_a", 50f, -25f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_briar_b", 35f, -41.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "banner_briar_gate_a", 39.4f, -21f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_briar_gate_b", 44.4f, -21f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+
+            // ---- Veywatch Post (E/NE church post; Captain Vey marker
+            // only). Landmark: watch tower column + shrine.
+            Prop(level, "vey_fence_s_w", 36f, 24f, 4f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "vey_fence_s_e", 44f, 24f, 8f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "vey_fence_w_s", 35.5f, 24f, 0.5f, 8f, 0, true, false, 1.1f, "wall");
+            Prop(level, "vey_fence_w_n", 35.5f, 36f, 0.5f, 5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "vey_fence_n", 36f, 41f, 16f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "vey_fence_e", 52f, 24f, 0.5f, 17f, 0, true, false, 1.1f, "wall");
+            Prop(level, "house_vey_a", 48f, 25.5f, 3.5f, 4f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_vey_b", 38f, 37f, 5f, 3f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_vey_c", 45f, 37.5f, 5f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "shrine_veywatch", 46.5f, 32.5f, 2f, 1.4f, 0, true, true, 3.5f, "shrine");
+            Prop(level, "column_veywatch_tower", 49.5f, 35.5f, 1.2f, 1.2f, 0, true, true, 6.5f, "column");
+            Prop(level, "marker_vey", 44.8f, 28.5f, 0.5f, 0.5f, 0, false, false, 1.5f, "marker");
+            Prop(level, "banner_vey_gate_a", 39.4f, 22.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vey_gate_b", 44.4f, 22.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_veywatch", 39f, 27f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "tree_vey_a", 37f, 26f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_vey_b", 50f, 30.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "rubble_vey_a", 41f, 33f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            // Veywatch -> Aldenmere approach road (west-northwest)
+            Prop(level, "banner_vey_road_a", 31f, 33f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vey_road_b", 29f, 38.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vey_road_c", 23f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vey_road_d", 21f, 45.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_vey_road", 27f, 35.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "rubble_vey_road", 25f, 37f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_vey_road", 33f, 42f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+
+            // ---- Millow road (crater SW -> Millow east gate) ----
+            Prop(level, "banner_millow_road_a", -15f, -9.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_millow_road_b", -17.5f, -15.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_millow_road_c", -22f, -14.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_millow_road_d", -25f, -19.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_millow_road_e", -29f, -20.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_millow_road_f", -29f, -27.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_millow_road", -21f, -20.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "rubble_millow_road_a", -18f, -11f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_millow_road_b", -27f, -16f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_millow_road_a", -13f, -18f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_millow_road_b", -26f, -11f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+
+            // ---- Millow (W/SW village; Tomas Reed local, marker only).
+            // Landmark: mill tower column. Gates: east (crater + graves
+            // roads), north (corruption road).
+            Prop(level, "millow_fence_n_w", -53f, -19.5f, 9f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "millow_fence_n_e", -40f, -19.5f, 9f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "millow_fence_s", -53f, -41.5f, 22f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "millow_fence_w", -53.5f, -41f, 0.5f, 22f, 0, true, false, 1.1f, "wall");
+            Prop(level, "millow_fence_e_s", -30.5f, -41f, 0.5f, 1f, 0, true, false, 1.1f, "wall");
+            Prop(level, "millow_fence_e_mid", -30.5f, -36f, 0.5f, 10f, 0, true, false, 1.1f, "wall");
+            Prop(level, "millow_fence_e_n", -30.5f, -22f, 0.5f, 3f, 0, true, false, 1.1f, "wall");
+            Prop(level, "house_millow_a", -51f, -36f, 4.5f, 3.5f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_millow_b", -51f, -29f, 4f, 3.5f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_millow_c", -51f, -24f, 4.5f, 3f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_millow_d", -37f, -23f, 4f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "column_millow_tower", -47f, -22.5f, 1.2f, 1.2f, 0, true, true, 6.5f, "column");
+            Prop(level, "marker_tomas", -39.5f, -28.5f, 0.5f, 0.5f, 0, false, false, 1.4f, "marker");
+            Prop(level, "signpost_millow", -33f, -27.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "rubble_millow_stall_a", -44f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_millow_stall_b", -38f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_millow_a", -34f, -39f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_millow_b", -49f, -20.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "banner_millow_gate_a", -44.6f, -17.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_millow_gate_b", -39.8f, -17.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+
+            // ---- South road (Millow -> graves -> Briarford, y=-38) ----
+            Prop(level, "banner_south_road_a", -24f, -35f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_south_road_b", -24f, -41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_south_road_c", -12f, -35f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_south_road_d", -12f, -41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_south_road_e", 24f, -35f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_south_road_f", 24f, -41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_south_road", -17f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "tree_south_road_a", -28f, -33f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_south_road_b", 28f, -42.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+
+            // ---- Battlefield graves (S, optional secret). Landmark:
+            // graves shrine; secret glint crystal east of the road.
+            Prop(level, "graves_fence_n", -6f, -28.5f, 24f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "graves_fence_s", -6f, -47.5f, 24f, 0.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "graves_fence_w_n", -6.5f, -36f, 0.5f, 7.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "graves_fence_w_s", -6.5f, -47f, 0.5f, 7f, 0, true, false, 1.1f, "wall");
+            Prop(level, "graves_fence_e_n", 18f, -36f, 0.5f, 7.5f, 0, true, false, 1.1f, "wall");
+            Prop(level, "graves_fence_e_s", 18f, -47f, 0.5f, 7f, 0, true, false, 1.1f, "wall");
+            Prop(level, "grave_a", 0f, -33f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_b", 3f, -33f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_c", 9f, -33f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_d", 12f, -33f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_e", 1.5f, -30.5f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_f", 10.5f, -30.5f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_g", 0f, -44f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_h", 4f, -44f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_i", 8f, -44f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_j", 12f, -44f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "grave_k", 2f, -41.5f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+            Prop(level, "shrine_graves", 5.2f, -33f, 1.6f, 1.2f, 0, true, true, 3f, "shrine");
+            Prop(level, "crystal_graves_secret", 13.5f, -36.8f, 0.7f, 0.7f, 0, true, true, 1.8f, "crystal");
+            Prop(level, "marker_graves_secret", 6f, -35.8f, 0.5f, 0.5f, 0, false, false, 1f, "marker");
+            Prop(level, "tree_graves_a", -4f, -31f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_graves_b", 16f, -44.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "signpost_graves_w", -8f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_graves_e", 20f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+
+            // ---- North road (Millow -> corruption front, x=-42) ----
+            Prop(level, "banner_north_road_a", -45.5f, -8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_b", -38.8f, -8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_c", -45.5f, 4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_d", -38.8f, 4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_e", -45.5f, 16f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_f", -38.8f, 16f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_g", -45.5f, 28f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_north_road_h", -38.8f, 28f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_north_road", -38.5f, -13f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "rubble_north_road_a", -46f, 10f, 1f, 2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_north_road_b", -37.5f, 22f, 1f, 2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_north_road_a", -48f, -2f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_north_road_b", -35f, 10f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_north_road_c", -49f, 20f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+
+            // ---- Corruption front (NW, optional danger/secret; pools
+            // are hazard visual only). Landmark: corrupted spire column.
+            Prop(level, "pool_corruption_a", -50f, 39f, 4f, 3f, 0, false, false, 0.05f, "pool");
+            Prop(level, "pool_corruption_b", -41f, 44.5f, 4f, 3f, 0, false, false, 0.05f, "pool");
+            Prop(level, "pool_corruption_c", -39f, 36f, 3f, 2f, 0, false, false, 0.05f, "pool");
+            Prop(level, "pool_corruption_d", -52f, 46f, 3f, 2.5f, 0, false, false, 0.05f, "pool");
+            Prop(level, "crystal_corruption_a", -47f, 45f, 0.8f, 0.8f, 0, true, true, 2.6f, "crystal");
+            Prop(level, "crystal_corruption_b", -40f, 40f, 0.8f, 0.8f, 0, true, true, 2.6f, "crystal");
+            Prop(level, "crystal_corruption_c", -51f, 35f, 0.8f, 0.8f, 0, true, true, 2.6f, "crystal");
+            Prop(level, "column_corruption_spire", -44.7f, 48f, 1.4f, 1.4f, 0, true, true, 7f, "column");
+            Prop(level, "rubble_corruption_a", -48f, 33f, 2.5f, 1.2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_corruption_b", -36f, 42f, 1.2f, 2.5f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_corruption_a", -53f, 41f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_corruption_b", -35f, 50f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "signpost_corruption", -38f, 33.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+
+            // ---- Aldenmere approach (N/NE): north road from corruption
+            // front + clearing drop, locked gate vista (approach only,
+            // Gate-Widow is Ch.2 — no boss). Landmark: gate pylons/spires.
+            Prop(level, "banner_alden_road_a", -30f, 41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_alden_road_b", -30f, 47f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_alden_road_c", -20f, 41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_alden_road_d", -20f, 47f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_alden_road_e", -10f, 41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_alden_road_f", -10f, 47f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_alden_road_w", -17f, 48.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "rubble_alden_road_a", -25f, 48f, 2f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_alden_road_b", -14f, 39.5f, 2f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "tree_alden_road_a", -24f, 52f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_alden_road_b", -6f, 50f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "banner_clear_road_a", -3f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_clear_road_b", 2.7f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vista_road_a", 7f, 45.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vista_road_b", 10f, 50.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "signpost_alden_vista", 12f, 47.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "column_alden_ruin_a", 5f, 52f, 0.9f, 0.9f, 0, true, true, 4.5f, "column");
+            Prop(level, "column_alden_ruin_b", 26f, 48f, 0.9f, 0.9f, 0, true, true, 5f, "column");
+            Prop(level, "gate_aldenmere_vista", 12f, 54f, 8f, 0.8f, 0, true, true, 3f, "gate");
+            Prop(level, "column_vista_pylon_w", 10.8f, 53.5f, 1f, 1f, 0, true, true, 6f, "column");
+            Prop(level, "column_vista_pylon_e", 20.2f, 53.5f, 1f, 1f, 0, true, true, 6f, "column");
+            Prop(level, "column_vista_spire_a", 14f, 58f, 1.2f, 1.2f, 0, true, true, 7f, "column");
+            Prop(level, "column_vista_spire_b", 18f, 59f, 1.2f, 1.2f, 0, true, true, 8f, "column");
+            Prop(level, "column_vista_spire_c", 11f, 60f, 0.9f, 0.9f, 0, true, true, 5.5f, "column");
+            Prop(level, "rubble_vista_a", 13f, 52f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_vista_b", 19f, 51.5f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "banner_vista_a", 13.2f, 49f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+            Prop(level, "banner_vista_b", 18.6f, 49f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+
+            // ---- West wilds: ruin spire landmark + authored clusters
+            // (trees/ruins/pools off-road; no random scatter) ----
+            Prop(level, "column_wilds_spire", -32.7f, 9.3f, 1.4f, 1.4f, 0, true, true, 7f, "column");
+            Prop(level, "column_wilds_ruin_a", -28f, 13f, 0.9f, 0.9f, 0, true, true, 4f, "column");
+            Prop(level, "column_wilds_ruin_b", -35.5f, 5f, 0.9f, 0.9f, 0, true, true, 3.2f, "column");
+            Prop(level, "column_wilds_ruin_c", -30f, 16f, 0.8f, 0.8f, 0, true, true, 2.4f, "column");
+            Prop(level, "rubble_wilds_ruin_a", -34f, 13f, 2f, 1.2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_wilds_ruin_b", -27f, 6f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "signpost_wilds_spire", -28.5f, 10.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "tree_wilds_a", -20f, 28f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_b", -23f, 24f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_c", -17f, 22f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_d", -28f, -34f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_e", -20f, -28f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_f", 16f, -18f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_g", 24f, -8f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_h", 28f, 28f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_i", 54f, -14f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_j", 56f, 8f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_k", 0f, -56f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_l", 28f, -54f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_m", -24f, -54f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_n", 54f, 46f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_o", -56f, -20f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_wilds_p", -56f, 14f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "rubble_wilds_a", 18f, -26f, 2.2f, 1.2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_wilds_b", 52f, 18f, 2f, 1.2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_wilds_c", -14f, -52f, 2.4f, 1.2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "rubble_wilds_d", 34f, 54f, 2f, 1.2f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "pool_wilds_a", -18f, 34f, 2.6f, 1.8f, 0, false, false, 0.05f, "pool");
+            Prop(level, "pool_wilds_b", 54f, -34f, 2.4f, 1.6f, 0, false, false, 0.05f, "pool");
+            Prop(level, "pool_wilds_c", -34f, -52f, 3f, 2f, 0, false, false, 0.05f, "pool");
+            Prop(level, "column_wilds_east_ruin", 55f, 44f, 1f, 1f, 0, true, true, 5f, "column");
+            Prop(level, "column_wilds_south_ruin", 12f, -55f, 0.9f, 0.9f, 0, true, true, 4f, "column");
+            Prop(level, "crystal_wilds_a", -55f, -44f, 0.8f, 0.8f, 0, true, true, 2.2f, "crystal");
+            Prop(level, "signpost_wilds_east", 50f, -2f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+
+            return level;
+        }
+
+        private static void Prop(LevelDef level, string id, float x, float y, float w, float h,
+                                 int band, bool blocking, bool tall, float heightUnits, string kind)
+        {
+            level.Props.Add(new PropDef(id, new Rect2(x, y, w, h), band, blocking, tall, heightUnits, kind));
+        }
+
+        private static void Stair(LevelDef level, string id, float x, float y, float w, float h,
+                                  int fromBand, int toBand, string axis)
+        {
+            level.Stairs.Add(new Stair(id, new Rect2(x, y, w, h), fromBand, toBand, axis == "x"));
+        }
+
+        private static void Zone(LevelDef level, string id, float x, float y, float w, float h,
+                                 float intensity, string beat, string grantsFlag)
+        {
+            level.Zones.Add(new ZoneDef(id, new Rect2(x, y, w, h), intensity, beat, grantsFlag));
+        }
+
+        private static void Edge(LevelDef level, string from, string to, string requiresFlag)
+        {
+            level.Edges.Add(new EdgeDef(from, to, requiresFlag));
+        }
+
+        private static void Poi(LevelDef level, string id, string name, string kind,
+                                float x, float y, string zoneId)
+        {
+            level.Pois.Add(new PoiDef(id, name, kind, new Vec2(x, y), zoneId));
+        }
+
+        private static void RemoveProp(LevelDef level, string id)
+        {
+            level.Props.RemoveAll(p => p.Id == id);
+        }
+
+        private static void SetGrantsFlag(LevelDef level, string zoneId, string flag)
+        {
+            for (int i = 0; i < level.Zones.Count; i++)
+                if (level.Zones[i].Id == zoneId) level.Zones[i].GrantsFlag = flag;
+        }
+    }
+}

@@ -89,26 +89,75 @@ namespace Eclipsia.Gameplay
                 Collision = new CollisionWorld(),
                 HeightField = new HeightField()
             };
+            BuildVisuals(level, parent);
+            AddGlobalRules(level, built);
+            return built;
+        }
+
+        /// <summary>Global collision + heightfield + render bounds for the
+        /// whole level, NO visuals. Streaming integration: rules stay
+        /// persistent across every cell seam while cell visuals stream
+        /// in/out via BuildCellVisuals (WestCellLoader).</summary>
+        public static BuiltLevel BuildGlobalRules(LevelDef level)
+        {
+            var built = new BuiltLevel
+            {
+                Collision = new CollisionWorld(),
+                HeightField = new HeightField()
+            };
+            AddGlobalRules(level, built);
+            return built;
+        }
+
+        private static void AddGlobalRules(LevelDef level, BuiltLevel built)
+        {
             for (int i = 0; i < level.Terraces.Count; i++)
                 built.HeightField.AddTerrace(level.Terraces[i]);
             for (int i = 0; i < level.Stairs.Count; i++)
                 built.HeightField.AddStair(level.Stairs[i]);
+            for (int i = 0; i < level.Props.Count; i++)
+            {
+                PropDef prop = level.Props[i];
+                if (prop.Blocking)
+                    built.Collision.Add(new Blocker(prop.Id, prop.Footprint, prop.Band, prop.Tall));
+            }
 
+            built.RenderBounds = RenderBoundsOf(level.GroundBounds);
+        }
+
+        /// <summary>
+        /// Visuals only for one streaming cell sub-LevelDef (see
+        /// CellPartition): ground tiles for the cell's clipped
+        /// GroundBounds, plus its owned terraces, stairs and props.
+        /// Deliberately builds NO collision and NO heightfield: those
+        /// stay global/persistent, built once from the whole level via
+        /// Build(), so activating/deactivating/unloading a cell visual
+        /// can never open a collision hole at a seam. The caller owns
+        /// the parent root's active state (WestCellLoader builds cells
+        /// inactive and activates on the manager's command).
+        ///
+        /// Placeholder caveats inherited from Build(): TileFor still
+        /// hard-codes Gate 1A rects (sanctuary/battlefield/grass bands),
+        /// so a bigger West map gets Gate-1A-flavoured tile choice until
+        /// tile selection becomes authored data; and ground tiles step
+        /// 1 u from GroundBounds min, so cell bounds are assumed
+        /// integer-aligned (true for Gate 1A and the 128x128 West map)
+        /// or neighbouring cells' tile grids would misalign at seams.
+        /// </summary>
+        public static void BuildCellVisuals(LevelDef cellLevel, Transform parent)
+        {
+            BuildVisuals(cellLevel, parent);
+        }
+
+        private static void BuildVisuals(LevelDef level, Transform parent)
+        {
             BuildGround(level, parent);
             for (int i = 0; i < level.Terraces.Count; i++)
                 BuildTerrace(level.Terraces[i], parent);
             for (int i = 0; i < level.Stairs.Count; i++)
                 BuildStair(level.Stairs[i], parent);
             for (int i = 0; i < level.Props.Count; i++)
-            {
-                PropDef prop = level.Props[i];
-                BuildProp(prop, parent);
-                if (prop.Blocking)
-                    built.Collision.Add(new Blocker(prop.Id, prop.Footprint, prop.Band, prop.Tall));
-            }
-
-            built.RenderBounds = RenderBoundsOf(level.GroundBounds);
-            return built;
+                BuildProp(level.Props[i], parent);
         }
 
         public static Rect2 RenderBoundsOf(Rect2 ground)

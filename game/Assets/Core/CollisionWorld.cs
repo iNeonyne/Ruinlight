@@ -167,5 +167,16 @@ namespace Eclipsia.Core
         {
             return (int)Math.Round(HeightAt(p));
         }
+
+        /// <summary>True inside any authored stair rect: the only legal
+        /// way to gain height. Drops off a terrace edge are legal;
+        /// climbing one is not (West map clearing north gap is a
+        /// one-way drop, validator-proved).</summary>
+        public bool IsOnStair(Vec2 p)
+        {
+            for (int i = 0; i < _stairs.Count; i++)
+                if (_stairs[i].Rect.Contains(p)) return true;
+            return false;
+        }
     }
 }
