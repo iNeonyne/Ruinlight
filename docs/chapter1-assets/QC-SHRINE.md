@@ -18,10 +18,11 @@
   Loader scales uniformly to the authored prop `HeightUnits`.
 - Collision footprint remains 2.4×1.6 units; interaction radius is
   2.5 units in front. Visual scaling must not change collision.
-- Runtime states `idle`, `resonance`, and `secured` are still tracked
-  for gameplay. The HD art is currently static: there are no HD state
-  variants or candle-flicker frames. The view must not run a fake frame
-  loop or claim that state visuals are wired.
+- Runtime states `idle`, `resonance`, and `secured` load HD state
+  variants `sanctuary_shrine_hd_{idle,resonance,secured}.png`
+  (354×512 @ 128 PPU, same pivot; final-candidates delivered
+  2026-12-26, strictly-final = 0). Candle flicker is a scale/alpha
+  pulse in `ShrineStateView`, not per-frame files.
 - Do not reintroduce v3 frames as overlays on the HD shrine; they are a
   different scale/art set and are retained only as history.
 

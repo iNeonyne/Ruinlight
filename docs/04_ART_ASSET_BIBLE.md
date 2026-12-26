@@ -178,7 +178,7 @@ does not replace it. Required fields:
 | Technical | dimensions/cell, frame/direction count, anchor (foot-centre pivot), declared PPU tier (48 / HD 128 + declared world height), alpha mode (binary for sprites), filtering/compression/mipmap policy, palette/style-reference version, sorting role, collision footprint if any |
 | Visual locks | identity-sheet reference, silhouette/proportions, palette hex ramps, light direction, outline treatment, mirror policy, do-not-change list |
 | Source/provenance | kind (authored / generated / licensed / CC0-reworked), creator or tool+version, source URL/order where applicable, date, licence name/version + terms location, attribution text/placement, restrictions (commercial use, modification, redistribution of raw source), edits/derivatives and by whom, prompt/reference record for generated work |
-| Verification | technical checks passed (exact size/frames, alpha present and not fully opaque, colour count within palette, no fake checkerboard/fringe), native-scale review, in-engine review, white/light/dark/battlefield presentation, contact-sheet review, approved by + date |
+| Verification | technical checks passed (exact size/frames, alpha present and not fully opaque, colour count within palette (HD props: informational only, QC-RUBRIC §2.1 painterly exception), no fake checkerboard/fringe), native-scale review, in-engine review, white/light/dark/battlefield presentation, contact-sheet review, approved by + date |
 
 Rules that follow from the fields:
 
