@@ -100,7 +100,7 @@ itself to [Confirmed] canon.
 - Elyra was created by the Supreme God **Aevon** to protect the world from the outside entity (Neonyne, 2026-12-26). In-story, she learns this only in the finale, told by Aevon themselves; earlier hints are allowed, but never confirm it to Elyra/the player before then.
 - Corruption originated outside the world before the Divine War.
 - Corruption is not an element. Void is distinct from corruption. Corruption
-  effects stay visually distinct from Elyra's red/coral core.
+  effects stay visually distinct from Elyra's white crystal core/shards.
 - Full corruption is irreversible. Early-stage corruption may be
   slowed/stabilised, not reversed.
 - The divine philosophies are morally complex; neither is purely good or evil.
@@ -188,11 +188,10 @@ itself to [Confirmed] canon.
 - Directional pixel sprite parts on a rig, 16 directions for Elyra/major
   bosses; mirror only after an asymmetry audit. Shards/halo/shadow/VFX are
   separate rig/presentation layers, never baked into body frames.
-- Elyra anchors: short white/silver bob, no elf ears, gold halo/crescent
-  ornament, black-dominant segmented armour-cloth, purple lining/crystals,
-  gold trim, red/coral core and eyes, mechanical joints, floating crystal
-  shards, no blue/teal on Elyra. Simplify tiny gold filigree for sprite
-  readability. Do not redesign without approval.
+- Elyra anchors (redesign 2026-12-26, Option A porcelain mourner): silver
+  twin-tails, cracked porcelain face, black torn dress with dark red lining,
+  white crystal core and white floating crystal shards (not red). Supersedes
+  old bob/gold halo/purple/red-core design. Do not redesign without approval.
 - **White/light presentation QA:** check every character, UI screen, and VFX
   set on white and light backgrounds as well as in-game scenes, at actual
   phone size and in bright light. Pale hair, white marble, gold trim, and
