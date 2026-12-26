@@ -18,18 +18,13 @@ decisions as recorded in `~/workspace/custom-skills/eclipsia_game_dev/SKILL.md`;
 `content/dialogue/chapter1-dialogue.md` + `GAME-FORMAT.md` (9 knots, 103 box
 lines, speakers Elyra/Nia/Maren/Alba/stage); `~/workspace/Eclipsia/Docs/WEST-MAP.md`
 (128×128 u, 13 zones, 17 POIs, 313 props, 16 streaming cells);
-`crystal-forms/DESIGN.md`; current production Elyra v2
-(`Assets/Presentation/Production/Elyra/`, user-approved "Yes like this") and
+`crystal-forms/DESIGN.md`; current production Elyra v3 colder/less-gold
+(`Assets/Presentation/Production/Elyra/`, Neonyne-approved) and
 sanctuary shrine v2 (`Assets/Presentation/Production/SanctuaryShrine/`).
 
 **Supersessions this spec applies (older files disagree — these win):**
 
-1. Elyra is **production v2**: short white bob, red eyes, gold halo circlet +
-   red forehead gem, round gold ear units, black segmented armour dress,
-   gold trim, **purple lining only**, red chest gem, mechanical
-   gloves/legs, **WHITE crystals only**. The porcelain-mourner / A3 Cloak
-   Wanderer identity in `story-asset-list.md` §1 and canon §26's earlier
-   paragraphs is replaced history. Do not build it.
+1. Elyra's current identity is **production v3 colder/less-gold**: short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, **purple lining only**, red eyes/gems only, mechanical gloves/legs, **WHITE crystals only** on a separate layer. The A3 porcelain-mourner/twin-tail and Cloak Wanderer designs are superseded history. Do not build them.
 2. Chapter 1 dialogue **is** authorised and written; dialogue UI/portrait
    assets are in scope. No voice acting, ever.
 3. Crystal forms: Gate 1A / Chapter 1 = **Dual Blades + Dawnbrand Arc
@@ -182,7 +177,7 @@ them production, and the Chapter 1 placeholder inventory therefore does
 
 | Deferred item | What stays for now | Identity lock retained for the later pass |
 |---|---|---|
-| Elyra completion (16-dir, run/dash/combat/hit/death/interact/sit/sleep/wake, damaged overlay) | Production v2 8-dir idle×2 + walk×4 (user-approved) + placeholder combat presentation | §26 v2: short white bob, red eyes, gold halo circlet + red forehead gem, round gold ear units, black segmented armour dress, gold trim, purple lining only, red chest gem, mechanical gloves/legs, **WHITE crystals only**, shards separate layer never baked/covering face/core, 48×72 body in 96×128 cell, PPU 48, pivot 0.5/0.125, 16 authored never mirrored |
+| Elyra completion (16-dir, run/dash/combat/hit/death/interact/sit/sleep/wake, damaged overlay) | Production v3 8-dir idle×2 + walk×4 (48 frames, integrated base set) + placeholder combat presentation | §26 v3: short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, **WHITE crystals only** on separate layer, 48×72 body in 96×128 cell, PPU 48, pivot 0.5/0.125. Full 109-frame plan (16-dir idle/turnaround, run, dash, combat, hit, low-health, death, interaction and other actions) remains deferred. |
 | Nia (sprite, follower, basket, sit/eat) | Placeholder 8-dir idle/walk | Young Briarford girl, herb-run gear, clearly smaller/younger than Elyra/Maren; concept-first later |
 | Maren Holt (sprite, follower, healer kit) | Placeholder 8-dir idle/walk | Man, travelling healer, pre-corruption only in Ch.1; concept-first later |
 | Sister Alba (sprite, serve/register) | No sprite; dialogue marker only | Briarford priestess, first meal/register; concept-first later |
