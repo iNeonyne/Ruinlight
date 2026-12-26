@@ -92,7 +92,7 @@ white crystal core/shards. Reference:
   **[Confirmed/gdd §24.3]**.
 - Kept name **Elyra**, original name **Aurelith** **[Working; Elyra decided
   2026-12-26 replacing Mira]**. Naming staging settled (gdd §25.7);
-  dialogue not drafted — do not invent the exact lines.
+  Chapter 1 dialogue v1 is drafted in Ink and is the only authorised dialogue source so far — do not invent or extend later-chapter lines.
 
 ### Appearance **[Confirmed, production v3 colder/less-gold — Neonyne approved 2026-12-26]**
 
