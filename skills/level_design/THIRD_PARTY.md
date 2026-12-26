@@ -60,3 +60,29 @@ text copied; ideas distilled and rewritten for Eclipsia/2.5D.
   and play-persona machinery, coerced-progression as a
   default, forced-choice path blocking, Excel/wiki tool
   adoption (table/directory kept as plain project data).
+- Open-world POI batch 2026-12-26 (Neonyne: "Look for
+  skills to help with this", POI/world building):
+  kevinpbuckley/VibeUE `map-blockout` (MIT per GitHub repo
+  licence): staged gated plan validation, stop at first
+  failing gate, heatmap/combined-map outputs at fixed
+  colour key, plan-before-materialise. Unreal/FPS/railway/
+  MCP/API-key material rejected, nothing installed.
+  Scouten2/LevelDesignSkill (MIT, HEAD e69ccb5):
+  verify-don't-assert checkers, decision census, visibility
+  audit, simulated-playthrough personas. Puzzle/platformer/
+  genre guides, scripts and plugin manifests rejected.
+  Standard spatial methods (Poisson-disc sampling, Delaunay
+  neighbours, spanning-tree backbone, A* terrain cost) are
+  public algorithms, applied here in own wording for
+  isometric 2.5D; no code/text copied from any source.
+  Rejected on licence: jewdah-afk/aaa-kit `procedural-world`
+  (code MIT but skill/docs text CC BY-ND 4.0 — no edited
+  versions, so no merge); jwynia/agent-skills
+  `settlement-design` (MIT claimed in frontmatter, no root
+  LICENSE — ambiguous, not merged); mulosbron/
+  procedural-world-engineering-toolkit (no licence found —
+  not merged); thedivergentai godot-genre-open-world
+  already merged as concepts in the open-world batch above.
+  Distilled into `poi-placement-merge.md` + SKILL.md POI
+  section/checklist. Also fixed stale signal-colour line
+  (Elyra white crystals, not red/coral core).

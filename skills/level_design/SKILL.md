@@ -19,6 +19,7 @@ no wholesale install; this skill is the selective merge.
 - [Depth, camera, collision, sorting (2.5D/isometric)](#depth-camera-collision-sorting-25disometric)
 - [Visual iteration method (screenshot discipline)](#visual-iteration-method-screenshot-discipline)
 - [Open world: seamless chunks, invisible streaming](#open-world-seamless-chunks-invisible-streaming)
+- [POI placement: quantitative method](#poi-placement-quantitative-method-2026-12-26)
 - [Unity world-building gaps (2026-12-26 selective merge)](#unity-world-building-gaps-2026-12-26-selective-merge)
 - [World/level/open-world gaps (2026-12-26 selective merge)](#worldlevelopen-world-gaps-2026-12-26-selective-merge)
 - [Secrets and rewards](#secrets-and-rewards)
@@ -294,7 +295,7 @@ accent into a written table, one meaning per hue, audited
 per region: e.g. interact/go, sanctuary/safe, danger/
 corruption, secret anomaly — each with its Eclipsia palette
 value, never used decoratively, never two meanings sharing
-a hue. Corruption purple and Elyra's red/coral core stay
+a hue. Corruption purple and Elyra's white crystals stay
 distinct from every signal. Test at phone size, in
 greyscale (value/silhouette must still carry it) and for
 colour-vision deficiency (shape/motion backup cue).
@@ -336,6 +337,28 @@ doors, or blocking a path only as the player approaches
 it. Test: uncoached players describe the route as their
 own choice; "on rails" comments or repeated testing of
 the barrier = redesign the lure/barrier, not more markers.
+
+## POI placement: quantitative method (2026-12-26)
+
+Detail: `poi-placement-merge.md` in this folder — open it
+before placing POIs/settlements/routes in any region.
+Gaps only, own wording (THIRD_PARTY.md): POI tiers
+(anchor/major/minor/micro, anchors authored story-first,
+scatter last and never over authored sites); suitability
+scoring with hard rejects + per-type weights and a recorded
+reason per winner; spacing in path travel time, not
+Euclidean; Poisson-disc masked candidates with variable
+radius from declared density, deterministic by stable ID;
+dead-time coverage heatmap (p50/p90/max, cold zones fixed
+or explicitly justified); route network = Delaunay
+candidates → spanning backbone + loop edges → A* terrain
+cost with reuse discount for shared trunks, road hierarchy
+spoke/ring → local → desire line; visibility graph gate
+(no orphan arrivals, no payoff-less lures, decision
+census); encounter pockets as habitat POIs; staged
+validation gates (graph → spacing/coverage → visibility →
+plausibility → streaming → greybox playtest), stop at first
+failure, heatmaps at fixed scale/legend as evidence.
 
 ## Secrets and rewards
 
@@ -386,6 +409,12 @@ metrics; invisible collision; dressing before playtest.
       undeclared dead zones or checklist clusters
 - [ ] Linear spine hidden by choice/lures/diegetic barriers;
       no invisible/flimsy barriers, no "on rails" in playtest
+- [ ] POI tiers budgeted; anchors authored with founding
+      reason, scatter seeded/masked, never over authored sites
+- [ ] Suitability + travel-time spacing + dead-time coverage
+      heatmap pass; cold zones fixed or justified in writing
+- [ ] Route graph: backbone + loops, shared trunks, junction
+      pulls visible; visibility graph has no orphan arrivals
 
 ## Top-shortlist additions
 Cell-centre mapping, Confiner2D per area, marker validation, visual QA capture matrix, accessibility findings (see eclipsia_game_dev/top-shortlist-merge.md).
