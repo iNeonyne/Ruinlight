@@ -90,7 +90,7 @@ itself to [Confirmed] canon.
 
 - Do not silently fill unanswered story, lore, visual, or gameplay decisions.
 - Canon: the girl Nia names the protagonist Elyra. Naming staging is settled
-  (gdd §25.7); dialogue is not drafted — do not invent the exact lines.
+  (gdd §25.7); Chapter 1 dialogue v1 is drafted in Ink and is the only authorised dialogue source; do not invent later-chapter lines.
 - Keep a decisions-needed list for unresolved choices; ask a concise question
   only when a decision truly blocks work or is a major direction change.
 - Do not turn agent proposals into confirmed canon.
@@ -201,10 +201,14 @@ itself to [Confirmed] canon.
 - Directional pixel sprite parts on a rig, 16 directions for Elyra/major
   bosses; mirror only after an asymmetry audit. Shards/halo/shadow/VFX are
   separate rig/presentation layers, never baked into body frames.
-- Elyra anchors (production v2, Neonyne approved 2026-12-26): short white
-  bob, gold halo circlet/red forehead gem, round gold ear units, black/gold
-  armour dress, purple lining, red chest gem, white floating crystal shards.
-  Supersedes A3 Cloak Wanderer / porcelain mourner. Do not redesign without approval.
+- Elyra anchors (production v3 colder/less-gold, Neonyne approved
+  2026-12-26): short white bob, half-lidded red eyes, flat mouth, pale
+  porcelain skin, muted antique-gold halo/ear/belt accents only, black
+  segmented armour dress with gunmetal/silver trim, purple lining only,
+  red eyes/gems only, mechanical gloves/legs, white floating crystal
+  shards on a separate layer. A3 Cloak Wanderer / porcelain-mourner
+  twin-tail design and v2 are superseded history. Do not redesign without
+  approval.
 - **White/light presentation QA:** check every character, UI screen, and VFX
   set on white and light backgrounds as well as in-game scenes, at actual
   phone size and in bright light. Pale hair, white marble, gold trim, and

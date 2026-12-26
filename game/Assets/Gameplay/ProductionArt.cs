@@ -15,8 +15,12 @@ namespace Eclipsia.Gameplay
     /// Source of truth: Assets/Presentation/Production/
     /// SanctuaryShrine/sanctuary_shrine_hd.png; the Resources copy
     /// must stay byte-identical. Returns null if missing.
-    /// No state/flicker frames yet for HD: every state returns the
-    /// canonical HD sprite (never the replaced v3 frames).
+    /// State variants: Resources/Production/
+    /// sanctuary_shrine_hd_{idle,resonance,secured}.png (same
+    /// canvas/pivot/PPU as canonical, final-candidates); absent
+    /// variant = canonical HD sprite. Never the replaced v3
+    /// frames. Candle flicker is a scale/alpha pulse in
+    /// ShrineStateView, not per-frame files.
     /// Footprint/collision unchanged (2.4x1.6u, SPEC E-04).
     /// </summary>
     public static class ProductionArt
@@ -44,14 +48,36 @@ namespace Eclipsia.Gameplay
             return _shrine;
         }
 
-        /// <summary>State/frame variant: state in
-        /// {idle,resonance,secured}, frame 1..3. HD shrine has no
-        /// state/flicker frames yet, so every state returns the
-        /// canonical HD sprite; the replaced v3 frames are never
-        /// swapped back in during play.</summary>
+        private static readonly Dictionary<string, Sprite> _shrineStates =
+            new Dictionary<string, Sprite>();
+
+        /// <summary>State variant: state in {idle,resonance,secured}
+        /// (unknown = idle), frame 1..3 is the flicker phase only
+        /// (ShrineStateView pulses scale/alpha; no per-frame files).
+        /// Loads Production/sanctuary_shrine_hd_{state} if present,
+        /// else the canonical HD sprite; the replaced v3 frames are
+        /// never swapped back in during play. Variants must share the
+        /// canonical canvas, foot pivot (0.5, 0.02) and PPU 128.</summary>
         public static Sprite SanctuaryShrine(string state, int frame)
         {
-            return SanctuaryShrine();
+            if (state != "idle" && state != "resonance"
+                && state != "secured") state = "idle";
+            Sprite cached;
+            if (_shrineStates.TryGetValue(state, out cached))
+                return cached;
+            Sprite sprite = null;
+            var tex = Resources.Load<Texture2D>(
+                "Production/sanctuary_shrine_hd_" + state);
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                sprite = Sprite.Create(tex,
+                    new Rect(0, 0, tex.width, tex.height),
+                    new Vector2(0.5f, 0.02f), 128f);
+            }
+            else sprite = SanctuaryShrine(); // canonical fallback
+            _shrineStates[state] = sprite;
+            return sprite;
         }
 
         /// <summary>Uniform scale so the shrine's authored height

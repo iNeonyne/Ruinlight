@@ -92,19 +92,22 @@ white crystal core/shards. Reference:
   **[Confirmed/gdd §24.3]**.
 - Kept name **Elyra**, original name **Aurelith** **[Working; Elyra decided
   2026-12-26 replacing Mira]**. Naming staging settled (gdd §25.7);
-  dialogue not drafted — do not invent the exact lines.
+  Chapter 1 dialogue v1 is drafted in Ink and is the only authorised dialogue source so far — do not invent or extend later-chapter lines.
 
-### Appearance **[Confirmed, production v2 — Neonyne approved 2026-12-26]**
+### Appearance **[Confirmed, production v3 colder/less-gold — Neonyne approved 2026-12-26]**
 
-Improved uploaded design, Neonyne: "Yes like this": short white bob,
-red eyes, gold halo circlet/red forehead gem, round gold ear units,
-black/gold segmented armour dress, purple lining, red chest gem,
-mechanical gloves/legs, white floating crystal shards (white crystals;
-purple = lining only, red = eyes/gems only). Supersedes A3 Cloak
-Wanderer / porcelain mourner (gdd-canon §26, history only). Production
-sprite v2 integrated in Unity. Do not redesign without approval;
-concept picture first, Neonyne approves, identity sheet/turnaround
-before batch.
+Latest approved production v3, colder/less-gold: short white bob,
+half-lidded red eyes, flat mouth, pale porcelain skin, thin muted
+antique-gold halo circlet + red forehead gem, round antique-gold ear
+units, black segmented armour dress with gunmetal/silver trim (gold
+only on halo/ears/belt clasp), purple lining only, red chest gem,
+mechanical gloves/legs, white floating crystal shards on a separate
+layer. Purple = lining only; red = eyes/gems only. The A3 Cloak
+Wanderer / porcelain-mourner twin-tail design and v2 are superseded
+history (gdd-canon §26). The integrated 48-frame sheet is a base
+8-direction idle/walk set, not the complete 109-frame character
+deliverable. Do not redesign without approval; identity sheet and
+turnaround remain the gate for future production batches.
 
 Per-character consistency is a hard rule for Elyra and every major character:
 same face, hair, outfit, colours, proportions across directions, expressions,

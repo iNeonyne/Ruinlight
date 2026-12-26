@@ -62,7 +62,7 @@
 > is a hard rule (§2.2). This integration closes only name/camera/scale;
 > every other open decision stays open (§19), including exact battlefield
 > layout/dimensions, sanctuary appearance, boss design/attack set,
-> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra as porcelain mourner — silver twin-tails, cracked porcelain face, black torn dress/dark-red lining, white floating shards (§26 supersedes the old reference design). per-character consistency still governs.
+> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra as current production v3 — short white bob, half-lidded red eyes, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red gems/eyes only, and separate white floating shards (§26). The porcelain-mourner/twin-tail design is superseded history. Per-character consistency still governs.
 
 > **Camera now / side parked (updated 2026-12-26, Neonyne: "keep
 > isometric for now"):** **Isometric dimetric is the only current camera**
@@ -153,7 +153,7 @@ until then use it as the title in docs and builds. See §22.1.
 
 ## 2.2 Appearance
 
-> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — Option A porcelain mourner, white crystals. The text below is retained as history only; do not use it for new art.
+> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — production v3 colder/less-gold, white crystals; the Option A porcelain-mourner/twin-tail concept is superseded history. The text below is retained as history only; do not use it for new art.
 
 Use the locked reference image
 `~/workspace/ruinlight-design/main-character-locked.png` as the canonical
@@ -2724,28 +2724,17 @@ eyes/gems only, white crystals unchanged. Production sprite v3
 (48 frames, 8 dirs idle/walk, 96x128, 48 PPU) integrated in Unity,
 runtime copy hash-identical; v2 sheet retained as replaced set.
 
-Current Elyra visual anchors:
+Current Elyra visual anchors (latest approved production design v3):
 
-- **Hooded tattered black cloak, dark-red lining (A3).**
-- **Silver twin-tails / long front strands.**
-- **Cracked porcelain face** — porcelain-pale face with visible cracks
-  as a signature detail, kept readable and consistent per character.
-- **Black torn dress with dark red lining** — the dark red is dress
-  lining/cloth only, never the crystal/core colour.
-- **White crystal core and white floating crystal shards** — her
-  crystals/core are white, **not red** (and not the old purple/red
-  shard mix). Shards remain a separate rig/VFX element, never baked
-  into body frames, and must not cover face or core.
-- Corruption (purple/black-violet, not an element) must stay visually
-  distinct from Elyra's white crystal core/shards and crystal effects;
-  every earlier "distinct from Elyra's red/coral core" line now reads
-  as distinct from her white crystals.
-- Per-character and cast-wide consistency, 48×72 px body in 96×128 px
-  cell, one PPU (48), foot-centre pivot, 16 directions, and white/light
-  presentation QA are unchanged. Concept picture first, Neonyne
-  approves, then production batch; a fresh identity sheet/turnaround
-  lock is required before any new Elyra batch. Existing Elyra assets in
-  the old design are superseded/replaced sets, not final assets.
+- **Short white bob, half-lidded sharp red eyes, flat closed mouth, and pale porcelain skin.** Preserve the same face and hair silhouette in every direction.
+- **Thin muted antique-gold halo circlet with red forehead gem; round antique-gold ear units; gold limited to halo, ear units, and belt clasp.** All other trim is matte gunmetal/silver-grey.
+- **Black segmented armour dress** with **purple lining only**; red is reserved for eyes and gems, never the crystal/core colour.
+- **Mechanical gloves and legs**, with consistent proportions and readable joints at the 96×128 cell scale.
+- **White crystal core and white floating crystal shards.** Shards remain a separate rig/VFX element, never baked into body frames and never covering the face or core.
+- Corruption is an outside influence, not an element; its black-violet/purple effects must remain visually distinct from Elyra's white crystal core/shards. Purple on Elyra is dress lining only.
+- **Current integrated base sheet:** 48 frames (8 directions × [idle 2 + walk 4]), 96×128 cell, 48×72 body, 48 PPU, foot pivot (0.5, 0.125), point filtering. This is a base movement set, not the complete character animation deliverable.
+- **Deferred completion target:** 16-direction authored idle/turnaround and the remaining run, dash, combat, hit, low-health/damage, death, interaction and other action frames. The 109-frame Art Bible target is a planned completion scope, not a delivered/integrated asset count.
+- Concept/identity is locked to production v3. A3 Cloak Wanderer / porcelain mourner and v2 are replaced history; do not use their twin-tails, cracked-face, torn-cloak, purple-crystal, or red-core designs for new art. Existing assets that do not match v3 remain replaced sets, not final assets.
 
 ---
 

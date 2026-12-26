@@ -1,4 +1,60 @@
+# Sanctuary shrine — current runtime QC status
 
+> **Current asset authority (2026-12-26):** runtime now loads
+> `sanctuary_shrine_hd.png` (354×512 @ 128 PPU) from
+> `Assets/Resources/Production/sanctuary_shrine_hd.png`. The 192×256
+> v3 state/flicker set below is historical/replaced and is not used by
+> runtime. Do not treat its old PASS as evidence for the HD asset.
+
+## Current HD contract
+
+- Source: `game/Assets/Presentation/Production/SanctuaryShrine/sanctuary_shrine_hd.png`.
+- Runtime copy: `game/Assets/Resources/Production/sanctuary_shrine_hd.png`;
+  both copies must remain byte-identical.
+- Import: Sprite (Single), 128 PPU, point filter, no mipmaps,
+  no compression, pivot (0.5, 0.02), alpha transparency enabled.
+- Authored dimensions: 354×512; visible content above pivot is
+  approximately 497 px (3.8828 world units at 128 PPU).
+  Loader scales uniformly to the authored prop `HeightUnits`.
+- Collision footprint remains 2.4×1.6 units; interaction radius is
+  2.5 units in front. Visual scaling must not change collision.
+- Runtime states `idle`, `resonance`, and `secured` are still tracked
+  for gameplay. The HD art is currently static: there are no HD state
+  variants or candle-flicker frames. The view must not run a fake frame
+  loop or claim that state visuals are wired.
+- Do not reintroduce v3 frames as overlays on the HD shrine; they are a
+  different scale/art set and are retained only as history.
+
+## Current validation
+
+Run from `game/`:
+
+```bash
+python3 Tools/validate_shrine.py
+```
+
+The validator checks source/runtime byte identity, image dimensions,
+both Unity importer metadata files, manifest values, runtime resource
+path, static-state behavior, and the E-04 specification. A passing
+asset validator is not an in-game sorting/occlusion verdict and does
+not pass Gate 1A.
+
+## Remaining acceptance
+
+- Independent visual re-QC of the HD image on white, light marble, dark,
+  and battlefield backgrounds at actual and enlarged size.
+- In-game sorting/occlusion walk-test at the 2.5-unit interaction point.
+- POCO readability/performance check.
+- If state-specific visuals are required, author a complete HD state
+  set (idle/resonance/secured plus a consistent flicker policy), then
+  update the loader, manifest, validator, and previews together.
+- Cast-wide comparison and Neonyne's verdict remain separate gates.
+
+**Current status:** HD art is integrated in the runtime path, but this
+document does not claim independent re-QC, state-specific animation,
+POCO proof, Final Assets approval, or Gate 1A passage.
+
+## Historical v3 review (superseded)
 ## Sanctuary shrine v3 — QC 2026-12-26
 
 **Verdict: FAIL (production / complete SPEC E-04).** The idle sprite is a

@@ -16,10 +16,7 @@ accessibility/art consistency/FPS.
 **Current state (honest):** all pre-restart production asset collections were
 deleted by Neonyne 2026-12-26 (recoverable trash) and must **not** be restored,
 reused, or counted as existing — including the old Final Assets Space catalog.
-What exists now is **placeholder only**: Elyra/Nia/Maren 8-dir idle+walk sheets,
-4 enemy roles + Remnant boss, ~49 West environment sprites, crystal-form
-placeholder sheet, greybox IMGUI HUD. No production UI/audio/VFX/icon/map/
-bestiary/skill-tree assets exist yet. Gate 1A-Greybox needs only Dual Blades +
+Current state is mixed, not placeholder-only: Elyra's production v3 48-frame base sheet (8-dir idle/walk) is integrated, but her full action set and cast-wide approval remain outstanding. Nia/Maren, enemy/boss characters and several gameplay art sets remain placeholders; environment, shrine, UI/audio and VFX have their own production/QC status in `docs/PROGRESS.md` and `docs/chapter1-assets/`. Do not infer that a subsystem is final from this planning list. Gate 1A-Greybox needs only Dual Blades +
 Dawnbrand; 1A-Production needs placeholder inventory zero for Chapter 1 scope.
 No dialogue assets until Neonyne authorises dialogue; no voices ever.
 
@@ -28,7 +25,7 @@ No dialogue assets until Neonyne authorises dialogue; no voices ever.
 ## 1. Cast — character sets
 
 ### Core speaking (5) — full sets: identity sheet, 16-dir Elyra / 8-dir others, portrait, expressions (face-module swaps)
-- [ ] **Elyra** porcelain mourner: silver twin-tails, cracked porcelain face, black torn dress, dark-red lining, **white** crystal core + floating white shards (separate rig layer, never baked, never covering face/core). Animations: idle/walk/run/dash/hit/death/interact + per-form basics/skills/ults (§3).
+- [ ] **Elyra** current production v3: short white bob, half-lidded red eyes, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, separate white crystal shards. Integrated base: 48 frames (8-dir idle×2 + walk×4); remaining run/dash/combat/hit/low-health/death/interact/16-dir turnaround and per-form actions remain to build (§26–27). The A3 porcelain-mourner/twin-tail concept is superseded history.
 - [ ] **Nia** — Briarford girl, herb-run gear; dies end Ch.3. Post-death: grave, herb basket left in place, memory only. **No return/resurrection asset.**
 - [ ] **Maren Holt** — man, travelling healer (must read male). Two states: pre-corruption healer; **corrupted arm/hand + lost healing magic** (Ch.9→epilogue, permanent, herbal kit).
 - [ ] **Selene** — church successor, protect faction; Ch.9 in person, epilogue table.

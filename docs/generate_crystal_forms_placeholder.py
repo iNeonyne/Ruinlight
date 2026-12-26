@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""PLACEHOLDER concept sheet for Eclipsia crystal forms. NOT production art.
-Design source: ~/workspace/ruinlight-design/crystal-forms/DESIGN.md
+"""DEPRECATED legacy concept generator — DO NOT RUN for current Eclipsia art.
+This generator draws the superseded A3 porcelain-mourner/twin-tail character.
+It is retained for history only; the current approved character is Elyra production v3.
+Crystal form placeholder design source: ~/workspace/ruinlight-design/crystal-forms/DESIGN.md
 Weapons = separated floating white crystal shards; element colour is edge glow only.
 """
+raise SystemExit('Deprecated: this generator embeds the superseded Elyra design. Use the approved production v3 sprite and a separately authored crystal-form placeholder instead.')
+
 import math, os
 from PIL import Image, ImageDraw, ImageFont
 

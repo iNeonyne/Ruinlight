@@ -1,18 +1,32 @@
 {
-  "name": "sanctuary_shrine",
+  "name": "sanctuary_shrine_hd",
+  "asset_file": "sanctuary_shrine_hd.png",
   "cell": [
-    192,
-    256
+    354,
+    512
   ],
-  "ppu": 48,
+  "ppu": 128,
   "pivot": [
     0.5,
-    0.078
+    0.02
   ],
+  "height_above_pivot_units": 3.8828125,
   "footprint_units": [
-    3,
-    2
+    2.4,
+    1.6
   ],
-  "production": true,
-  "notes": "white crystal, purple lining only, navy banners red cross"
+  "interact_radius_units": 2.5,
+  "production_art": "HD sprite with state variants (final-candidates)",
+  "state_visuals": "hd_state_variants_candidate",
+  "gameplay_states": [
+    "idle",
+    "resonance",
+    "secured"
+  ],
+  "notes": "Current runtime asset set. The former 192x256 v3 animated set is historical/replaced and is not loaded. Idle/resonance/secured HD variants (354x512, PPU 128, pivot 0.5/0.02) delivered 2026-12-26 as final-candidates pending Neonyne verdict/device gates; candle flicker is a scale/alpha pulse in ShrineStateView. Strictly-final count remains 0.",
+  "state_files": [
+    "sanctuary_shrine_hd_idle.png",
+    "sanctuary_shrine_hd_resonance.png",
+    "sanctuary_shrine_hd_secured.png"
+  ]
 }

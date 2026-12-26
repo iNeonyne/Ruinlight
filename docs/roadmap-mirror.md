@@ -1,5 +1,6 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
 - 2026-12-26 Ch1 HD PASS props integrated + HD scale standard locked: **HD props PPU128, point/no compression, foot pivot (0.5, 0.02), declared world heights vs Elyra 1.5u — wagon 3.2u, white crystal 2.4u, dead tree/grave 3.6u, signpost 2.2u, stall 3.2u, bush 1.6u, well 2.8u, Briarford house 4.0u (shrine 4.0u/tree 3.0u authored unchanged); footprint/collision/sorting unchanged for existing props, new wagon/well/bush props authored.** PASS props only per independent QC; FAIL tiles/VFX/props not integrated. Proof compile 8/8, self-tests 20/20, validators 65/65 + west_map ALL PASS, Unity screenshots your_files/ch1-hd-props-briarford-screenshot.png + ch1-hd-props-graves-screenshot.png. Gate 1A not passed; no publish/APK.
+- 2026-12-26 repair audit (PR #1, adapted): Elyra production v3 is the current approved identity; its integrated 48-frame 8-direction idle/walk sheet is a base set, not the 109-frame full-character target. Shrine runtime is the 354×512 HD sprite at 128 PPU with idle/resonance/secured state variants delivered as final-candidates (scale/alpha flicker pulse); shrine v3 animated sheets are historical/replaced. Shrine validator and E-04 docs target the HD asset + state variants. Gate 1A remains not passed; no device verdict or APK/publish.
 
 - 2026-12-26 Ch1 art honesty correction: **strictly-final assets = 0.** HD detailed-pixel props @ **PPU 128** integrated as final-candidates pending verdict (shrine single-sprite/no state frames, tree, Briarford house, wagon, white crystal, dead tree, signpost, stall, bush, well); Elyra **production v3 colder/less-gold** @ PPU 48 integrated (candidate, cast gate pending). PPU-48 env set Neonyne rejected ("way too bad") still renders where HD doesn't cover — candidate/rejected, NOT final. HD tiles FAIL 12/12, VFX FAIL all sets, gate/banner/column/pool/rubble/fence FAIL not integrated. UI/audio candidates conditional. Characters placeholder. Gate 1A not passed; no publish/APK/Final Assets.
 > **Canonical roadmap (Neonyne, 2026-12-26):** this handoff roadmap replaces
@@ -13,8 +14,8 @@
 > **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
 > Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
 > §24 story fix-all 12; §25 story completion (12-chapter working outline,
-> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra redesign — Option A porcelain
-> mourner, white crystals; **§27 crystal forms (Dual Blades/Sword/
+> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra redesign — current production v3 colder/less-gold, white crystals
+> (A3 porcelain-mourner/twin-tail concept superseded); **§27 crystal forms (Dual Blades/Sword/
 > Scythe, Neonyne 2026-12-26) is the latest canon section** and
 > supersedes the old 3-skill/no-manual-switching loadout (see Crystal
 > forms tickets below; Gate 1A-Greybox scope unchanged). Mechanics decisions applied 2026-12-26 to
@@ -170,9 +171,12 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   recoverable trash `20261226-053205` (2026-12-26) and production/final
   assets were deleted earlier that day (recoverable trash). Neither is
   the production tree; fresh art only via the Framework V2 pipeline
-  (greybox → style lock → pilot → batch). Elyra is the porcelain-mourner
-  redesign (silver twin-tails, white crystal core/shards; dark red is
-  dress lining only) — concept/identity approval before production art.
+  (greybox → style lock → pilot → batch). Elyra's current approved
+  identity is production v3 colder/less-gold (short white bob, half-lidded
+  red eyes, black segmented armour dress, gunmetal/silver trim, purple
+  lining only, white separate crystals; gdd §26). The A3 porcelain-mourner
+  twin-tail concept is superseded history. The integrated 48-frame
+  idle/walk sheet is a base set, not the full character animation set.
 - **GitHub:** docs, skills and Framework V2 game code uploaded to
   `iNeonyne/Eclipsia` (2026-12-26); coordinator handles uploads
   (hourly/after milestones, secret-audit first — Neonyne, 2026-12-26).
@@ -183,8 +187,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   pre-Framework-V2 history):** Framework V2 building is authorised and
   in progress under coordinator-dispatched tickets in
   `~/workspace/Eclipsia` (greybox, combat, attack/save/sanctuary/
-  streaming, HUD, enemies, Elyra Option A porcelain-mourner white-crystal
-  placeholder). Still needing Neonyne's explicit go each time:
+  streaming, HUD, enemies, Elyra production v3 48-frame base sheet integrated
+  (8-dir idle/walk; remaining actions and cast-wide art deferred). Still needing Neonyne's explicit go each time:
   publish/APK release or sending a build, spending, and deletions
   beyond the already-approved old-asset cleanup. A new "stop" from
   Neonyne stops building at once, as before.
@@ -314,14 +318,11 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 
 **Current reality:** see STATE digest at top — fresh Framework V2
 project `~/workspace/Eclipsia`, greybox + mechanics built and
-integrator-proven headless (954/954 self-tests), Elyra Option A
-porcelain-mourner white-crystal placeholder, old project/assets
-deleted/archived, neither 1A-Greybox nor 1A-Production passed, no
-POCO/APK/publish. (The
-pre-V2 "current reality" paragraph that stood here — old
-`ruinlight-demo` project, production assets done — was deleted in the
-2026-12-26 next-gate docs cleanup as stale; it survives only in the
-labelled history snapshot above.)
+integrator-proven headless (954/954 self-tests); Elyra production v3
+48-frame base sheet integrated (8-dir idle/walk), with full character
+actions and cast-wide approval still outstanding; old project/assets
+deleted/archived; neither 1A-Greybox nor 1A-Production passed, no
+POCO/APK/publish. This paragraph supersedes the older pre-V2 snapshot.
 
 **Working model:** agents-only development — agents handle code, scenes,
 art/assets, builds, tests, screenshots, docs, and release preparation;

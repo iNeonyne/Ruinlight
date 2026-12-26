@@ -32,5 +32,5 @@
 
 ## Conventions
 - Consistent art per character + one cast style family; strong contrast; white+dark+battlefield checks.
-- Never mirror Elyra. Corruption purple, distinct from Elyra's white crystal core/shards (§26 porcelain mourner; dark red is dress lining only).
+- Never mirror Elyra. Current Elyra identity is production v3 (§26): short white bob, half-lidded red eyes, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, white crystal shards. Corruption purple must remain visually distinct from her white crystals; do not use the superseded porcelain-mourner/twin-tail design as current.
 - Stable IDs never reused; removed items tombstoned.
