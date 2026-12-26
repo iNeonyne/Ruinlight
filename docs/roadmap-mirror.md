@@ -185,8 +185,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   pre-Framework-V2 history):** Framework V2 building is authorised and
   in progress under coordinator-dispatched tickets in
   `~/workspace/Eclipsia` (greybox, combat, attack/save/sanctuary/
-  streaming, HUD, enemies, Elyra Option A porcelain-mourner white-crystal
-  placeholder). Still needing Neonyne's explicit go each time:
+  streaming, HUD, enemies, Elyra production v3 48-frame base sheet integrated
+  (8-dir idle/walk; remaining actions and cast-wide art deferred). Still needing Neonyne's explicit go each time:
   publish/APK release or sending a build, spending, and deletions
   beyond the already-approved old-asset cleanup. A new "stop" from
   Neonyne stops building at once, as before.
