@@ -13,7 +13,9 @@
 
 > **Exodus + scattered gods rework (Neonyne, 2026-12-26) — read this first on world history:** the races originally lived together in **Threnos, in the Center**; they did not begin in exclusive species homelands or separate regional capitals. The **eight lesser gods once worked under Supreme God Aevon** in one divine order centred on Threnos/Center, each with a domain/responsibility. After Aevon's sacrifice and death, mortals fled outward and built the post-exodus capitals **Aldenmere (West), Kharum (South), Karadun (East), and Lirathen (North)**, then fought wars over land, resources, blame, and the gods. With no successor holding them together, the eight gods likewise **went their separate ways as individuals**. Protector/Purist are therefore post-Aevon philosophies/labels, never unified blocs, chains of command, or ownership of a species/region. Species concentrations are the exodus's result and are never exclusive; minorities and mixed communities remain everywhere. This rework preserves Story Q1–Q34, the cast, and the ending; Elyra's creator is still confirmed only in the finale, and death-to-sanctuary respawn is still gameplay only. Where older wording below says factions, ancestral homelands, creator-god ownership, or pre-existing regional capitals, this paragraph and the reconciled sections govern.
 >
-> **Confirmed names (Neonyne, 2026-12-26):** the girl is **Nia**, the travelling healer is **Maren Holt**, and the Supreme God is **Aevon**. These supersede their former §22 working-name/proposal status.
+> **Visual production scale decision (Neonyne, 2026-12-26):** all newly authored world-space 2D pixel art uses 256 PPU; the 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU files are legacy until controlled re-authoring and verification. This supersedes older 48 PPU game-wide statements below; those statements remain only as historical descriptions of the integrated legacy Elyra/tile assets. See `docs/PIXEL_ART_PRODUCTION_BIBLE.md`.
+
+**Confirmed names (Neonyne, 2026-12-26):** the girl is **Nia**, the travelling healer is **Maren Holt**, and the Supreme God is **Aevon**. These supersede their former §22 working-name/proposal status.
 >
 > **Game name decision (Neonyne, 2026-12-26):** the game is now
 > **Eclipsia** (formerly Ruinlight). This supersedes the §22.1 working-title
@@ -53,9 +55,7 @@
 > and faces a **corrupted battlefield remnant** boss.
 > **Phase 1A's first-area slice is the current gate** — the priority playable
 > slice before content scale. Camera for now: **isometric dimetric only** (below). Side camera is
-> parked as a later authored option, outside demo/first-area scope. Pixel scale is decided from research: hero body **48×72 px in a
-> 96×128 px cell**, **one PPU game-wide (48 PPU)**, **foot-centre pivot**
-> stored in metadata. Performance target: **120 FPS render + 60 Hz combat
+> parked as a later authored option, outside demo/first-area scope. Pixel scale is superseded by the production decision dated 2026-12-26: **256 PPU for all new world-space pixel art**, with the standard 2×1 world-unit ground diamond authored at **512×256 px**. UI layout uses independent screen-space scaling. Existing 48/128 PPU assets and the integrated Elyra sheet are legacy migration inputs, not the new authoring standard. Preserve their approved world dimensions, foot pivots, silhouette and animation identity during re-authoring; never blindly upscale. See `docs/PIXEL_ART_PRODUCTION_BIBLE.md`. Performance target: **120 FPS render + 60 Hz combat
 > simulation** with interpolation/input buffering. Corruption is **not an
 > element**; it is an outside influence and must stay visually distinct from
 > Elyra's white crystal core/shards and crystal effects (§26). Per-character art consistency
