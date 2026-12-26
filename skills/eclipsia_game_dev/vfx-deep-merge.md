@@ -1,6 +1,6 @@
 # VFX deep merge (2026-12-26) — pixel/elemental/corruption/boss/weather
 
-> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+> **Current art density (2026-12-26):** new world-space VFX sprites use 256 PPU; UI overlays use independent screen-space scaling. Existing 48/128 PPU effects are legacy migration inputs only. See `pixel-rig-spec.md` and `docs/PIXEL_ART_PRODUCTION_BIBLE.md`.
 
 Own wording, gaps only beyond `design-specs.md` VFX section and
 `batch1-tech-merge.md` (timing/layers/shader contract). Sources/licences
