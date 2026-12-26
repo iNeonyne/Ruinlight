@@ -9,10 +9,12 @@ using Eclipsia.Data;
 using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
+using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Streaming;
+using Eclipsia.Presentation.Dialogue;
 using Eclipsia.Presentation.Hud;
 using UnityEngine;
 
@@ -84,6 +86,8 @@ namespace Eclipsia.Presentation
         private LineOfSightWorld _los;
         private GameSaveSession _save;
         private Chapter1Slice _chapter1;
+        private DialogueSession _dialogue;
+        private DialogueBox _dialogueBox;
         private DifficultySelection _difficulty;
         private string _placeholderLabel = "";
         private string _lastZoneId = "";
@@ -188,11 +192,20 @@ namespace Eclipsia.Presentation
 
             _hud = new GameObject("TouchHud").AddComponent<TouchHud>();
             _input = new CompositeInputSource(_hud, new InputSystemAdapter());
+            BuildDialogue();
 
             BuildEnemyPack();
             BuildBoss();
             _encounterWasCleared = _encounter.Cleared;
             ConsumePlaceholderDialogue();
+            // Chapter 1 opening scenes, fresh chain only: a restored
+            // save past awakening never replays wake/first fight even
+            // if its seen-flags predate dialogue wiring.
+            if (_chapter1.CurrentStepId == "ch1_awakening")
+            {
+                QueueDialogue("game_start");
+                QueueDialogue("first_combat");
+            }
             if (_save.IsBossCleared)
             {
                 _boss.MarkClearedFromSave();
@@ -230,6 +243,8 @@ namespace Eclipsia.Presentation
             _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
             Debug.Log("[Gate1A] Dawnbrand Arc unlocked by shrine resonance.");
             AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "shrine resonance");
+            QueueDialogue("sanctuary_resonance");
+            QueueDialogue("name_accept");
         }
 
         private GameSaveSession LoadSaveSession()
@@ -485,6 +500,20 @@ namespace Eclipsia.Presentation
         private void Update()
         {
             if (_elyra == null || _loop == null) return;
+            // Dialogue pauses the sim and hides combat HUD: taps are
+            // advance/choose/skip only, never attack/dash/stick.
+            if (_dialogue != null && _dialogue.IsOpen)
+            {
+                _hud.Visible = false;
+                return;
+            }
+            QueueZoneDialogue();
+            if (_dialogue != null && _dialogue.IsOpen)
+            {
+                _hud.Visible = false;
+                return;
+            }
+            _hud.Visible = true;
             ElyraInput input = _input.Read();
             QueuePresses(input);
 
@@ -563,6 +592,7 @@ namespace Eclipsia.Presentation
                 ApplyDifficultyBoundary("boss clear");
                 ClaimBossReward();
                 AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "boss clear");
+                QueueDialogue("remnant_boss_outro");
             }
 
             if (_loop.IsDead && _deathTicksLeft == 0)
@@ -743,6 +773,70 @@ namespace Eclipsia.Presentation
             Debug.Log("[Gate1A] Chapter1 step -> " + _chapter1.CurrentStepId
                 + " (" + why + "): " + _chapter1.ObjectiveText);
             ConsumePlaceholderDialogue();
+        }
+
+        /// <summary>
+        /// Ink runtime + placeholder box. Compiled chapter1.json ships
+        /// in Resources/Dialogue (inklecate gate: validate_dialogue.py);
+        /// seen scenes restore from story flags and never replay.
+        /// Missing/corrupt JSON logs and disables dialogue, never
+        /// blocks gameplay.
+        /// </summary>
+        private void BuildDialogue()
+        {
+            TextAsset asset = Resources.Load<TextAsset>(
+                Chapter1Dialogue.ResourcePath);
+            if (asset == null)
+            {
+                Debug.LogError("[Gate1A] Dialogue JSON missing at Resources/"
+                    + Chapter1Dialogue.ResourcePath);
+                return;
+            }
+            try
+            {
+                _dialogue = new DialogueSession(
+                    asset.text, _save.Data.StoryFlags);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[Gate1A] Dialogue load failed: " + e.Message);
+                return;
+            }
+            _dialogue.SceneFinished += OnDialogueSceneFinished;
+            _dialogueBox = new GameObject("DialogueBox")
+                .AddComponent<DialogueBox>();
+            _dialogueBox.Bind(_dialogue);
+            Debug.Log("[Gate1A] Dialogue ready: Ink runtime, "
+                + Chapter1Dialogue.Triggers.Length + " Ch.1 triggers.");
+        }
+
+        private void QueueDialogue(string triggerId)
+        {
+            if (_dialogue == null) return;
+            if (_dialogue.QueueTrigger(triggerId))
+            {
+                _hud.Visible = false;
+                Debug.Log("[Gate1A] Dialogue scene: " + triggerId);
+            }
+        }
+
+        /// <summary>Zone-entry story triggers (exactly-once in session).</summary>
+        private void QueueZoneDialogue()
+        {
+            string zone = _elyra.CurrentZoneId;
+            if (zone == "sanctuary") QueueDialogue("meet_nia_maren");
+            else if (zone == "clearing")
+                QueueDialogue("remnant_boss_intro");
+        }
+
+        private void OnDialogueSceneFinished(string triggerId)
+        {
+            // Persist seen-state with the next safe-boundary autosave
+            // (story flags union); autosave now when already safe.
+            _elyra.Flags.Add(Chapter1Dialogue.SeenFlag(triggerId));
+            Debug.Log("[Gate1A] Dialogue finished: " + triggerId);
+            if (_dialogue != null && !_dialogue.IsOpen)
+                AutosaveIfSafe("dialogue " + triggerId);
         }
 
         /// <summary>Placeholder dialogue label, once per step entry.
@@ -972,7 +1066,8 @@ namespace Eclipsia.Presentation
                     : (int)_boss.Vitals.CurrentHp + "hp p" + _boss.Phase)
                 + " | flags: " + flags
                 + " | step: " + (_chapter1 != null ? _chapter1.CurrentStepId : "-")
-                + " | dialogue: " + _placeholderLabel
+                + " | dialogue: " + (_dialogue != null && _dialogue.IsOpen
+                    ? _dialogue.ActiveTrigger : _placeholderLabel)
                 + " | difficulty: " + (_difficulty != null
                     ? _difficulty.ActiveLabel.ToString() : "-")
                 + " | save: " + (_save != null ? _save.State.ToString() : "-")

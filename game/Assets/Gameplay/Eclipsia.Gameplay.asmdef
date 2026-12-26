@@ -9,6 +9,7 @@
   "name": "Eclipsia.Gameplay",
   "references": [
     "Eclipsia.Core",
-    "Eclipsia.Data"
+    "Eclipsia.Data",
+    "Eclipsia.InkRuntime"
   ]
 }

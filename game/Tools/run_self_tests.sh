@@ -44,14 +44,16 @@ if [ -n "$EDITOR_DIR" ] && [ -f "$EDITOR_DIR/Data/DotNetSdkRoslyn/csc.dll" ]; th
     build Eclipsia.Core -- $(find Assets/Core -name '*.cs' | sort)
     # shellcheck disable=SC2046
     build Eclipsia.Data "/r:$TMP/Eclipsia.Core.dll" -- $(find Assets/Data -name '*.cs' | sort)
+    # Vendored Ink runtime (MIT, runtime-only, no UnityEngine).
+    build Eclipsia.InkRuntime -- $(find Assets/ThirdParty/InkRuntime -name '*.cs' | sort)
     # shellcheck disable=SC2046
     build Eclipsia.Gameplay "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
-        "${UE[@]}" -- $(find Assets/Gameplay -name '*.cs' | sort)
+        "/r:$TMP/Eclipsia.InkRuntime.dll" "${UE[@]}" -- $(find Assets/Gameplay -name '*.cs' | sort)
     INPUT_DLL="$ROOT/Library/ScriptAssemblies/Unity.InputSystem.dll"
     if [ -f "$INPUT_DLL" ]; then
         # shellcheck disable=SC2046
         build Eclipsia.Presentation "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
-            "/r:$TMP/Eclipsia.Gameplay.dll" "/r:$INPUT_DLL" "${UE[@]}" \
+            "/r:$TMP/Eclipsia.Gameplay.dll" "/r:$TMP/Eclipsia.InkRuntime.dll" "/r:$INPUT_DLL" "${UE[@]}" \
             -- $(find Assets/Presentation -name '*.cs' | sort)
     else
         echo "== compile Eclipsia.Presentation SKIPPED (no Library/ScriptAssemblies/Unity.InputSystem.dll; open the project in Unity once)"
@@ -94,6 +96,7 @@ using Eclipsia.Core.Save;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
+using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Data;
 using Eclipsia.Gameplay.Sanctuary;
@@ -117,6 +120,7 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("IntegratorSelfTests", IntegratorSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DifficultySelfTests", DifficultySelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("Chapter1SelfTests", Chapter1SelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("DialogueSelfTests", DialogueSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DifficultyChapterWiringSelfTests", DifficultyChapterWiringSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("WestMapSelfTests", WestMapSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("CellPartitionSelfTests", CellPartitionSelfTests.RunAll),
@@ -155,7 +159,7 @@ CS
 # with new MonoBehaviour files.
 PURE=()
 while IFS= read -r f; do PURE+=("$f"); done <<EOF
-$(find Assets/Core Assets/Data -name '*.cs' | sort)
+$(find Assets/Core Assets/Data Assets/ThirdParty/InkRuntime -name '*.cs' | sort)
 $(find Assets/Gameplay -name '*.cs' \
     ! -name ElyraController.cs ! -name GreyboxLevelBuilder.cs \
     ! -name SanctuaryZone.cs ! -name StreamingDirector.cs ! -name WestCellLoader.cs \

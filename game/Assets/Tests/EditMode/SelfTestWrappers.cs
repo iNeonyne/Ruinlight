@@ -5,6 +5,7 @@ using Eclipsia.Core.Save;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
+using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Presentation.Hud;
@@ -30,6 +31,7 @@ namespace Eclipsia.Tests
         [Test] public void IntegratorWiring() { AssertPass(IntegratorSelfTests.RunAll()); }
         [Test] public void DifficultyPresets() { AssertPass(DifficultySelfTests.RunAll()); }
         [Test] public void Chapter1Slice() { AssertPass(Chapter1SelfTests.RunAll()); }
+        [Test] public void Dialogue() { AssertPass(DialogueSelfTests.RunAll()); }
         [Test] public void DifficultyChapterWiring() { AssertPass(DifficultyChapterWiringSelfTests.RunAll()); }
 
         private static void AssertPass(List<string> failures)

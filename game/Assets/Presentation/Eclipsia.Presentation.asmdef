@@ -11,6 +11,7 @@
     "Eclipsia.Core",
     "Eclipsia.Data",
     "Eclipsia.Gameplay",
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "Eclipsia.InkRuntime"
   ]
 }
