@@ -13,7 +13,7 @@
   POCO X6 Pro 5G, contact shadow separate, binary alpha:
 
 ## Technical requirements (locked values)
-- Dimensions/cell: · **48 PPU** · foot-centre pivot from metadata ·
+- Dimensions/cell: · **256 PPU for new world-space art** (UI: screen-space rules) · legacy PPU + migration status if applicable · foot-centre pivot from metadata ·
   point filtering, no compression, integer scaling, atlas padding ≥4 px:
 - Sorting band/role + occlusion cases: · Collision footprint if any:
 - Animation states/timings/directions (16-dir hero/boss target; mirror
