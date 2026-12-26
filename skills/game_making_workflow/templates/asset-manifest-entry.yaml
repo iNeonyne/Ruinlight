@@ -1,0 +1,31 @@
+# Copy this file for each production asset; replace placeholders with verified values.
+# Use "unknown" or "N/A" with a reason rather than guessing.
+id: ASSET-CATEGORY-0001 # Stable ID; never reuse, even after retirement.
+name: "<human-readable name>"
+type: "<character|environment|prop|tile|vfx|ui|audio|animation|other>"
+source_path: "<canonical editable source path>"
+runtime_paths: []
+status: BRIEF # See ../asset-lifecycle.md for allowed states and promotion evidence.
+owner: "<accountable maker or team>"
+revision: 1
+source_authority: "<approved brief/spec and revision>"
+license_provenance: "<original|generated|third-party; include licence and attribution>"
+dimensions: "<pixel dimensions, duration/channels, or N/A with reason>"
+world_size: "<world-space footprint or N/A with reason>"
+density: "<PPU or other project density, or N/A with reason>"
+pivot: "<pivot convention/coordinates or N/A with reason>"
+animation: "<frame size/count/timing/loop/events or N/A with reason>"
+palette_material: "<palette/material family or N/A with reason>"
+collision_sorting: "<collision footprint and sorting anchor/layer, or N/A with reason>"
+integration_target: "<scene/prefab/addressable group/UI screen/audio bus or pending>"
+evidence:
+  brief: "<path or link>"
+  concept: "<path or link, or N/A>"
+  technical_validation: "<path or link, or pending>"
+  integration: "<path or link, or pending>"
+  consistency_review: "<path or link, or pending>"
+  independent_qc: "<path or link, or pending>"
+  playtest: "<path or link, or N/A with reason>"
+known_limits:
+  - "<unverified assumption, known defect, or none>"
+supersedes: null # Prior asset ID/revision, if this asset replaces one.
