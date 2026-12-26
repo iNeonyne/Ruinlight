@@ -56,6 +56,8 @@ namespace Eclipsia.Presentation.Hud
         public Rect2 HpBar;
         public Rect2 RepairBar;
         public Rect2 UltBar;
+        public Rect2 ObjectiveLine; // under the bar stack, top-left
+        public Rect2 BossBar;       // top-centre, segmented by phase
 
         public HudCircle StickBase; // home position; floating origin clamps near it
         public float StickKnobRadius;
@@ -129,6 +131,12 @@ namespace Eclipsia.Presentation.Hud
             layout.HpBar = new Rect2(barX, barY, 440f * s, 36f * s);
             layout.RepairBar = new Rect2(barX, barY + 46f * s, 360f * s, 24f * s);
             layout.UltBar = new Rect2(barX, barY + 80f * s, 360f * s, 24f * s);
+            layout.ObjectiveLine = new Rect2(barX, barY + 112f * s, 640f * s, 34f * s);
+            // Boss bar: top-centre, clear of the left bar stack and the
+            // top-right repair button at every supported aspect.
+            float bossW = Math.Min(760f * s, inner.W * 0.44f);
+            layout.BossBar = new Rect2(
+                inner.X + (inner.W - bossW) * 0.5f, inner.Y, bossW, 30f * s);
 
             // Stick: bottom-left home, generous claim zone on the left side only.
             Vec2 stickCenter = new Vec2(inner.X + 170f * s, inner.MaxY - 170f * s);
@@ -168,6 +176,8 @@ namespace Eclipsia.Presentation.Hud
             m.HpBar = Mirror(HpBar);
             m.RepairBar = Mirror(RepairBar);
             m.UltBar = Mirror(UltBar);
+            m.ObjectiveLine = Mirror(ObjectiveLine);
+            m.BossBar = Mirror(BossBar);
             m.StickBase = Mirror(StickBase);
             m.StickZone = Mirror(StickZone);
             m.Attack = Mirror(Attack);

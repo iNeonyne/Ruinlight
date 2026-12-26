@@ -77,6 +77,15 @@ namespace Eclipsia.Presentation.Hud
         public HudSkillSlot Skill1;
         public HudSkillSlot Skill2;
         public HudSkillSlot Skill3;
+        /// <summary>Eclipse Requiem story gate (locked through Ch.1).</summary>
+        public bool UltimateUnlocked;
+        /// <summary>One-line current objective; "" hides the line.</summary>
+        public string Objective;
+        /// <summary>Boss bar: shown only while BossMaxHp > 0 and engaged.</summary>
+        public string BossName;
+        public float BossHp;
+        public float BossMaxHp;
+        public int BossPhase; // 1..3, phase ticks drawn at 66%/33%
 
         public bool Dead { get { return Hp <= 0f; } }
         public float HpFraction { get { return Fraction(Hp, MaxHp); } }
@@ -87,6 +96,8 @@ namespace Eclipsia.Presentation.Hud
         public bool UltimateFull { get { return UltimateMax > 0f && UltimateGauge >= UltimateMax; } }
         public bool RepairAffordable { get { return RepairEnergy >= RepairCost && RepairCost > 0f; } }
         public bool LowHp { get { return !Dead && HpFraction <= 0.30f; } }
+        public bool BossVisible { get { return BossMaxHp > 0f && BossHp > 0f; } }
+        public float BossFraction { get { return Fraction(BossHp, BossMaxHp); } }
 
         private static float Fraction(float v, float max)
         {
@@ -120,6 +131,9 @@ namespace Eclipsia.Presentation.Hud
             s.Skill1 = LockedSlot(SkillId.Dawnbrand);
             s.Skill2 = LockedSlot(SkillId.CinderHalo);
             s.Skill3 = LockedSlot(SkillId.UmbralLance);
+            s.UltimateUnlocked = false;
+            s.Objective = "";
+            s.BossName = "";
             return s;
         }
 
@@ -178,6 +192,32 @@ namespace Eclipsia.Presentation.Hud
             return s;
         }
 
+        /// <summary>
+        /// Integrator snapshot: unlocks straight from SkillUnlocks (the
+        /// verb's story state, Eclipse included), plus objective + boss.
+        /// </summary>
+        public static HudState FromCombat(
+            HealthState health, RepairEnergyPool repair, UltimateGauge ultimate,
+            SkillCooldowns cooldowns, EclipseState eclipse, SkillUnlocks unlocks,
+            float dashCooldownRemaining, float dashCooldownTotal,
+            string objective, string bossName, float bossHp, float bossMaxHp,
+            int bossPhase)
+        {
+            HudState s = FromCombat(health, repair, ultimate, cooldowns, eclipse,
+                unlocks != null && unlocks.IsUnlocked(SkillId.Dawnbrand),
+                unlocks != null && unlocks.IsUnlocked(SkillId.CinderHalo),
+                unlocks != null && unlocks.IsUnlocked(SkillId.UmbralLance),
+                dashCooldownRemaining, dashCooldownTotal);
+            s.UltimateUnlocked = unlocks != null
+                && unlocks.IsUnlocked(SkillId.EclipseRequiem);
+            s.Objective = objective ?? "";
+            s.BossName = bossName ?? "";
+            s.BossHp = bossHp;
+            s.BossMaxHp = bossMaxHp;
+            s.BossPhase = bossPhase;
+            return s;
+        }
+
         private static HudSkillSlot Slot(SkillCooldowns cooldowns, SkillId id, bool unlocked)
         {
             return new HudSkillSlot
@@ -211,6 +251,7 @@ namespace Eclipsia.Presentation.Hud
                     if (slot.CooldownRemaining > 0f) return HudDenied.OnCooldown;
                     return HudDenied.None;
                 case HudAction.Ultimate:
+                    if (!state.UltimateUnlocked) return HudDenied.Locked;
                     if (state.UltimateActive) return HudDenied.UltimateActive;
                     if (!state.UltimateFull) return HudDenied.UltimateNotFull;
                     return HudDenied.None;
@@ -241,14 +282,15 @@ namespace Eclipsia.Presentation.Hud
     }
 
     /// <summary>
-    /// 120 ms press buffer (design specs): a press slightly before the
+    /// 200 ms press buffer (one tune with DashRules/CombatLoop): a press
+    /// slightly before the
     /// action is usable still counts. Time is injected (unscaled seconds)
     /// so this stays pure and testable; combat consumes on its 60 Hz tick.
     /// One slot per action; a newer press replaces the older.
     /// </summary>
     public sealed class HudInputBuffer
     {
-        public const float DefaultWindowSeconds = 0.120f;
+        public const float DefaultWindowSeconds = 0.200f;
 
         private readonly float[] _pressedAt = new float[7];
         private readonly bool[] _pending = new bool[7];

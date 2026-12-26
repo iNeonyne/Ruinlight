@@ -32,6 +32,13 @@ namespace Eclipsia.Presentation.Hud
                 }
                 result.RunHeld |= input.RunHeld;
                 result.DashPressed |= input.DashPressed;
+                result.AttackPressed |= input.AttackPressed;
+                result.AttackHeld |= input.AttackHeld;
+                result.Skill1Pressed |= input.Skill1Pressed;
+                result.Skill2Pressed |= input.Skill2Pressed;
+                result.Skill3Pressed |= input.Skill3Pressed;
+                result.UltimatePressed |= input.UltimatePressed;
+                result.RepairPressed |= input.RepairPressed;
             }
             return result;
         }

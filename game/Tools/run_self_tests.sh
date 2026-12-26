@@ -109,6 +109,7 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("EnemySelfTests", EnemySelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("SanctuarySelfTests", SanctuarySelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("HudSelfTests", HudSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("IntegratorSelfTests", IntegratorSelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)
@@ -147,7 +148,8 @@ while IFS= read -r f; do PURE+=("$f"); done <<EOF
 $(find Assets/Core Assets/Data -name '*.cs' | sort)
 $(find Assets/Gameplay -name '*.cs' \
     ! -name ElyraController.cs ! -name GreyboxLevelBuilder.cs \
-    ! -name SanctuaryZone.cs ! -name StreamingDirector.cs | sort)
+    ! -name SanctuaryZone.cs ! -name StreamingDirector.cs \
+    ! -name PlaceholderArt.cs | sort)
 Assets/Presentation/HUD/HudLayout.cs
 Assets/Presentation/HUD/HudState.cs
 Assets/Presentation/HUD/HudSelfTests.cs

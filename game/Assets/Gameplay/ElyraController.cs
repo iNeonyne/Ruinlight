@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
+using Eclipsia.Core.Combat;
 using Eclipsia.Data;
 using UnityEngine;
 
@@ -13,6 +14,15 @@ namespace Eclipsia.Gameplay
         public Vec2 Move;       // ground-plane direction, magnitude 0..1
         public bool RunHeld;
         public bool DashPressed;
+        // Combat verbs (touch buttons / keyboard / gamepad, same struct):
+        // presses are edge events; the combat loop buffers them 200 ms.
+        public bool AttackPressed;
+        public bool AttackHeld;
+        public bool Skill1Pressed;   // Dawnbrand
+        public bool Skill2Pressed;   // Cinder Halo
+        public bool Skill3Pressed;   // Umbral Lance
+        public bool UltimatePressed; // Eclipse Requiem
+        public bool RepairPressed;
     }
 
     public interface IElyraInputSource
@@ -23,8 +33,12 @@ namespace Eclipsia.Gameplay
     /// <summary>
     /// Elyra greybox controller: fixed 60 Hz simulation with render
     /// interpolation, foot-box collision against authored blockers, height
-    /// from stairs/terraces, 16-direction facing, dash on its own cooldown.
-    /// The visual is a child placeholder; this transform is the foot pivot.
+    /// from stairs/terraces, 16-direction facing. Dash is the ONE tune
+    /// (3.6 u / 0.32 s, i-frames 0-0.26 s, 200 ms buffer, DashRules):
+    /// in the bootstrap the CombatLoop owns DashState and drives this
+    /// controller per tick (DrivenExternally); standalone it self-ticks
+    /// with the same rules. The visual is a child placeholder; this
+    /// transform is the foot pivot.
     /// </summary>
     public sealed class ElyraController : MonoBehaviour
     {
@@ -37,8 +51,21 @@ namespace Eclipsia.Gameplay
         public int Band { get; private set; }
         public int FacingIndex { get; private set; }
         public string CurrentZoneId { get; private set; }
-        /// <summary>For HUD dash veil; total is ElyraMetrics.DashCooldown.</summary>
-        public float DashCooldownRemaining { get { return _dashCooldownLeft > 0f ? _dashCooldownLeft : 0f; } }
+        /// <summary>Continuous ground facing (soft-aim writes this).</summary>
+        public Vec2 FacingGround { get; private set; }
+        public bool HasResonance
+        {
+            get { return Flags != null && Flags.Contains(Gate1ALevel.ResonanceFlag); }
+        }
+        /// <summary>Fired once, at the shrine: Dawnbrand resonance granted.</summary>
+        public event Action ResonanceGranted;
+        /// <summary>Bootstrap drives SimulateTick/Render; Update stands down.</summary>
+        public bool DrivenExternally;
+        /// <summary>Standalone-mode dash veil; bootstrap reads CombatLoop.Dash.</summary>
+        public float DashCooldownRemaining
+        {
+            get { return (float)_dash.CooldownRemainingSeconds; }
+        }
         public HashSet<string> Flags { get; private set; }
 
         private LevelDef _level;
@@ -46,8 +73,7 @@ namespace Eclipsia.Gameplay
         private HeightField _heightField;
         private Vec2 _prevGround;
         private float _accumulator;
-        private float _dashTimeLeft;
-        private float _dashCooldownLeft;
+        private readonly DashState _dash = new DashState();
         private Vec2 _dashDirection;
         private float _dashBufferLeft;
         private readonly List<SpriteRenderer> _renderers = new List<SpriteRenderer>();
@@ -64,6 +90,7 @@ namespace Eclipsia.Gameplay
             HeightUnits = _heightField.HeightAt(GroundPosition);
             Band = _heightField.BandAt(GroundPosition);
             FacingIndex = 4; // S
+            FacingGround = new Vec2(0f, -1f);
             CurrentZoneId = level.StartZone;
             _renderers.Clear();
             _rendererOrderOffsets.Clear();
@@ -78,60 +105,85 @@ namespace Eclipsia.Gameplay
 
         private void Update()
         {
-            if (_level == null || InputSource == null) return;
+            if (DrivenExternally || _level == null || InputSource == null) return;
             ElyraInput input = InputSource.Read();
             if (input.DashPressed) _dashBufferLeft = ElyraMetrics.InputBufferSeconds;
 
             _accumulator += Mathf.Min(Time.deltaTime, 0.25f);
             while (_accumulator >= ElyraMetrics.SimStep)
             {
-                _prevGround = GroundPosition;
-                Simulate(input, ElyraMetrics.SimStep);
                 _accumulator -= ElyraMetrics.SimStep;
+                if (_dashBufferLeft > 0f) _dashBufferLeft -= ElyraMetrics.SimStep;
+                bool dashing = _dash.IsDashing;
+                if (_dashBufferLeft > 0f && _dash.TryStart())
+                {
+                    BeginDash(input.Move.LengthSquared > 0.01f
+                        ? input.Move.Normalized : FacingGround);
+                    _dashBufferLeft = 0f;
+                    dashing = true;
+                }
+                SimulateTick(input, 1f, dashing);
+                _dash.Tick();
             }
-            float alpha = _accumulator / ElyraMetrics.SimStep;
-            ApplyRender(alpha);
+            ApplyRender(_accumulator / ElyraMetrics.SimStep);
         }
 
-        private void Simulate(ElyraInput input, float dt)
+        /// <summary>Dash started (CombatLoop decided): lock its direction.</summary>
+        public void BeginDash(Vec2 direction)
         {
-            if (_dashCooldownLeft > 0f) _dashCooldownLeft -= dt;
-            if (_dashBufferLeft > 0f) _dashBufferLeft -= dt;
+            _dashDirection = direction.LengthSquared > 1e-6f
+                ? direction.Normalized : FacingGround;
+            SetFacingGround(_dashDirection);
+        }
 
+        /// <summary>Soft auto-aim / dash facing. Art facing derives from this.</summary>
+        public void SetFacingGround(Vec2 direction)
+        {
+            if (direction.LengthSquared < 1e-6f) return;
+            FacingGround = direction.Normalized;
+            FacingIndex = IsoMath.Facing16(FacingGround);
+        }
+
+        /// <summary>
+        /// One 60 Hz movement tick. speedScale is cast/swing commitment
+        /// (CombatLoop.MoveSpeedScale); dashing replaces move velocity
+        /// with the dash tune's 11.25 u/s along the locked direction.
+        /// </summary>
+        public void SimulateTick(ElyraInput input, float speedScale, bool dashing)
+        {
+            _prevGround = GroundPosition;
             Vec2 move = input.Move;
             if (move.Length > 1f) move = move.Normalized;
             MoveDirectionGround = move;
 
-            if (_dashBufferLeft > 0f && _dashCooldownLeft <= 0f && _dashTimeLeft <= 0f
-                && move.LengthSquared > 0.01f)
-            {
-                _dashDirection = move.Normalized;
-                _dashTimeLeft = ElyraMetrics.DashDuration;
-                _dashCooldownLeft = ElyraMetrics.DashCooldown;
-                _dashBufferLeft = 0f;
-            }
-
             Vec2 velocity;
-            if (_dashTimeLeft > 0f)
+            if (dashing)
             {
-                _dashTimeLeft -= dt;
-                velocity = _dashDirection * (ElyraMetrics.DashDistance / ElyraMetrics.DashDuration);
+                velocity = _dashDirection * (float)DashRules.SpeedUnitsPerSecond;
             }
             else
             {
                 float speed = input.RunHeld ? ElyraMetrics.RunSpeed : ElyraMetrics.WalkSpeed;
-                velocity = move * speed;
+                velocity = move * (speed * speedScale);
+                if (move.LengthSquared > 0.01f && speedScale > 0.99f)
+                    SetFacingGround(move);
+                else if (velocity.LengthSquared > 0.0001f && speedScale > 0.99f)
+                    FacingIndex = IsoMath.Facing16(velocity);
             }
 
-            if (velocity.LengthSquared > 0.0001f)
-                FacingIndex = IsoMath.Facing16(velocity);
-
             Band = _heightField.BandAt(GroundPosition);
-            GroundPosition = _collision.Move(GroundPosition, velocity * dt, Band);
+            GroundPosition = _collision.Move(
+                GroundPosition, velocity * ElyraMetrics.SimStep, Band);
             HeightUnits = _heightField.HeightAt(GroundPosition);
             Band = _heightField.BandAt(GroundPosition);
 
             UpdateZoneAndFlags();
+        }
+
+        /// <summary>Render interpolation; alpha from the driver's accumulator.</summary>
+        public void Render(float alpha)
+        {
+            ApplyRender(alpha);
         }
 
         private void UpdateZoneAndFlags()
@@ -153,6 +205,7 @@ namespace Eclipsia.Gameplay
                         Blocker gate = _collision.Find(Gate1ALevel.ResonanceGateId);
                         if (gate != null) gate.Enabled = false;
                         Debug.Log("[Gate1A] Dawnbrand resonance granted; causeway gate open.");
+                        if (ResonanceGranted != null) ResonanceGranted();
                     }
                 }
             }
@@ -182,6 +235,8 @@ namespace Eclipsia.Gameplay
             GroundPosition = ground;
             _prevGround = ground;
             _accumulator = 0f;
+            _dash.Reset();
+            _dashBufferLeft = 0f;
             HeightUnits = _heightField.HeightAt(ground);
             Band = _heightField.BandAt(ground);
             ApplyRender(1f);

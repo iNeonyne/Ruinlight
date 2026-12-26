@@ -176,13 +176,15 @@ namespace Eclipsia.Presentation.Hud
         {
             var buffer = new HudInputBuffer();
             buffer.Press(HudAction.Skill1, 10f);
-            Check(failures, "buffered press consumes inside 120ms",
-                buffer.Consume(HudAction.Skill1, 10.10f));
+            Check(failures, "buffer window is the one 200ms tune",
+                Math.Abs(HudInputBuffer.DefaultWindowSeconds - 0.200f) < 0.001f);
+            Check(failures, "buffered press consumes inside 200ms",
+                buffer.Consume(HudAction.Skill1, 10.19f));
             Check(failures, "consumed press does not refire",
                 !buffer.Consume(HudAction.Skill1, 10.11f));
             buffer.Press(HudAction.Skill2, 10f);
-            Check(failures, "stale press expires",
-                !buffer.Consume(HudAction.Skill2, 10.20f));
+            Check(failures, "stale press expires after 200ms",
+                !buffer.Consume(HudAction.Skill2, 10.21f));
             buffer.Press(HudAction.Dash, 10f);
             buffer.Clear();
             Check(failures, "clear drops pending presses",
@@ -207,7 +209,11 @@ namespace Eclipsia.Presentation.Hud
                 HudRules.DeniedReason(HudAction.Attack, s) == HudDenied.None);
             Check(failures, "dash never swallowed by HUD",
                 HudRules.DeniedReason(HudAction.Dash, s) == HudDenied.None);
-            Check(failures, "ult denied until full",
+            Check(failures, "ult locked by default (Ch.1 story gate)",
+                !s.UltimateUnlocked
+                && HudRules.DeniedReason(HudAction.Ultimate, s) == HudDenied.Locked);
+            s.UltimateUnlocked = true;
+            Check(failures, "unlocked ult denied until full",
                 HudRules.DeniedReason(HudAction.Ultimate, s) == HudDenied.UltimateNotFull);
             Check(failures, "repair denied below 25 energy",
                 HudRules.DeniedReason(HudAction.Repair, s) == HudDenied.RepairNotEnough);
@@ -273,6 +279,38 @@ namespace Eclipsia.Presentation.Hud
             Near(failures, "dawnbrand cooldown total 5s", s.Skill1.CooldownTotal, 5f);
             Near(failures, "cinder cooldown total 8s", s.Skill2.CooldownTotal, 8f);
             Near(failures, "umbral cooldown total 12s", s.Skill3.CooldownTotal, 12f);
+
+            // Integrator snapshot: unlocks + objective + boss bar state.
+            var unlocks = new SkillUnlocks();
+            unlocks.Unlock(SkillId.Dawnbrand);
+            HudState b = HudState.FromCombat(health, repair, ultimate, cooldowns,
+                eclipse, unlocks, 0f, 0.55f, "Reach the sanctuary shrine",
+                "Corrupted Battlefield Remnant", 6000f, 12000f, 2);
+            Check(failures, "dawnbrand unlocked, cinder/umbral/eclipse locked",
+                b.Skill1.Unlocked && !b.Skill2.Unlocked && !b.Skill3.Unlocked
+                && !b.UltimateUnlocked);
+            Check(failures, "objective carried", b.Objective.Length > 0);
+            Check(failures, "boss bar visible at half hp phase 2",
+                b.BossVisible && Math.Abs(b.BossFraction - 0.5f) < 0.01f
+                && b.BossPhase == 2);
+            b.BossHp = 0f;
+            Check(failures, "boss bar hides at death", !b.BossVisible);
+
+            // Boss/objective rects stay in safe area and off the buttons.
+            HudLayout layout = HudLayout.Compute(2712f, 1220f,
+                new Rect2(0f, 0f, 2712f, 1220f), false);
+            Check(failures, "boss bar inside safe area",
+                Inside(layout.BossBar, layout.Safe));
+            Check(failures, "objective inside safe area",
+                Inside(layout.ObjectiveLine, layout.Safe));
+            Check(failures, "boss bar clear of repair button",
+                !layout.BossBar.Overlaps(layout.Repair.Bounds));
+            Check(failures, "objective clear of ult bar",
+                !layout.ObjectiveLine.Overlaps(layout.UltBar));
+            HudLayout mirrored = HudLayout.Compute(2712f, 1220f,
+                new Rect2(0f, 0f, 2712f, 1220f), true);
+            Check(failures, "mirrored boss bar inside safe area",
+                Inside(mirrored.BossBar, mirrored.Safe));
         }
 
         // ------------------------------------------------------------ helpers

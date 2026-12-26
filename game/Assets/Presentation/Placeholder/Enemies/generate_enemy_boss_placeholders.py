@@ -352,8 +352,8 @@ def draw_boss(pose):
             L(d, [(cx + 22, 22), (ex, ey)], PURP_L, 2)
     elif pose == "attack0":      # windup: sword hauled back over right shoulder
         rh, lh = (cx + 58, sh_y - 26), (cx + 30, sh_y + 30)
-        blade(d, rh[0], rh[1], 0.55, -1, 66, 8)
-        crystal(d, cx + 78, sh_y - 74, 5, 1)
+        blade(d, rh[0], rh[1], 0.72, -0.82, 52, 8)
+        crystal(d, cx + 82, sh_y - 62, 5, 1)
     elif pose == "attack1":      # strike: overhead chop down-forward + arc
         rh, lh = (cx + 34, sh_y + 52), (cx - 6, sh_y + 44)
         slash_arc(d, cx + 26, sh_y + 62, 0, 1)

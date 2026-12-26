@@ -132,25 +132,68 @@ namespace Eclipsia.Gameplay
 
         private static void BuildGround(LevelDef level, Transform parent)
         {
-            // Diamond ground tiles in a checker of two dark greys so movement
-            // and camera motion are readable in greybox.
+            // PLACEHOLDER environment tiles (not production): 1x1 ground
+            // diamond = 96x48 tile at 48 PPU, centre pivot, unscaled.
+            // Falls back to grey diamonds if the sheet is missing.
             Rect2 b = level.GroundBounds;
-            for (float gx = b.X; gx < b.MaxX; gx += 2f)
-            for (float gy = b.Y; gy < b.MaxY; gy += 2f)
+            for (float gx = b.X; gx < b.MaxX; gx += 1f)
+            for (float gy = b.Y; gy < b.MaxY; gy += 1f)
             {
-                bool alt = ((int)((gx - b.X) / 2f) + (int)((gy - b.Y) / 2f)) % 2 == 0;
-                Color c = alt ? new Color(0.16f, 0.15f, 0.18f) : new Color(0.19f, 0.18f, 0.21f);
-                Diamond(parent, "ground", new Rect2(gx, gy, 2f, 2f), 0f, c, -1000);
+                int tile = TileFor(gx, gy);
+                Sprite sprite = PlaceholderArt.EnvironmentTile(tile);
+                if (sprite == null)
+                {
+                    bool alt = ((int)(gx - b.X) + (int)(gy - b.Y)) % 2 == 0;
+                    Color c = alt ? new Color(0.16f, 0.15f, 0.18f)
+                                  : new Color(0.19f, 0.18f, 0.21f);
+                    Diamond(parent, "ground", new Rect2(gx, gy, 1f, 1f), 0f, c, -1000);
+                    continue;
+                }
+                var go = new GameObject("ground_tile_placeholder");
+                go.transform.SetParent(parent, false);
+                Vec2 centre = IsoMath.GroundToRender(
+                    new Vec2(gx + 0.5f, gy + 0.5f), 0f);
+                go.transform.position = new Vector3(centre.X, centre.Y, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.sortingOrder = -1000;
             }
+        }
+
+        private static int TileFor(float gx, float gy)
+        {
+            bool alt = ((int)Mathf.Floor(gx) + (int)Mathf.Floor(gy)) % 2 == 0;
+            if (gx >= 10f && gx < 22f && gy >= 8f && gy < 18f)
+                return alt ? PlaceholderArt.TileSanctuary : PlaceholderArt.TileStone;
+            if (gx >= -8f && gx < 8f && gy >= -8f && gy < 6f)
+                return ((int)gx * 7 + (int)gy * 13) % 11 == 0
+                    ? PlaceholderArt.TileCrater
+                    : (alt ? PlaceholderArt.TileDirt : PlaceholderArt.TileStone);
+            if (gy >= 22f)
+                return alt ? PlaceholderArt.TileGrass : PlaceholderArt.TileStone;
+            return alt ? PlaceholderArt.TileGrass : PlaceholderArt.TileDirt;
         }
 
         private static void BuildTerrace(Terrace t, Transform parent)
         {
-            // Terrace top: lighter than ground, darker than props; front edge
-            // band shows the height step. Sorted below actors on the terrace.
-            int order = -900 + t.Band * 10; // below every actor/prop, above ground
+            int order = -900 + t.Band * 10;
             Diamond(parent, "terrace_" + t.Id, t.Rect, t.Band,
                     new Color(0.30f, 0.29f, 0.33f), order);
+            // PLACEHOLDER tiles on the terrace top at band height.
+            for (float gx = t.Rect.X; gx < t.Rect.MaxX; gx += 1f)
+            for (float gy = t.Rect.Y; gy < t.Rect.MaxY; gy += 1f)
+            {
+                Sprite sprite = PlaceholderArt.EnvironmentTile(TileFor(gx, gy));
+                if (sprite == null) return;
+                var go = new GameObject("terrace_tile_placeholder");
+                go.transform.SetParent(parent, false);
+                Vec2 centre = IsoMath.GroundToRender(
+                    new Vec2(gx + 0.5f, gy + 0.5f), t.Band);
+                go.transform.position = new Vector3(centre.X, centre.Y, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.sortingOrder = order + 1;
+            }
         }
 
         private static void BuildStair(Stair s, Transform parent)
@@ -179,9 +222,22 @@ namespace Eclipsia.Gameplay
 
             if (prop.Kind == "pool")
             {
-                // Corruption purple, flat, non-blocking, never Elyra's red/coral.
+                // PLACEHOLDER corruption pool sprite over purple diamond.
                 Diamond(parent, prop.Id, prop.Footprint, prop.Band,
                         new Color(0.35f, 0.10f, 0.55f, 0.85f), order - 300);
+                Sprite pool = PlaceholderArt.Environment(PlaceholderArt.PropPool);
+                if (pool != null)
+                {
+                    var poolGo = new GameObject(prop.Id + "_placeholder");
+                    poolGo.transform.SetParent(parent, false);
+                    Vec2 pc = IsoMath.GroundToRender(centre, prop.Band);
+                    poolGo.transform.position = new Vector3(pc.X, pc.Y - 0.25f, 0f);
+                    poolGo.transform.localScale = new Vector3(
+                        Mathf.Max(0.8f, prop.Footprint.W * 0.8f), 0.55f, 1f);
+                    var poolSr = poolGo.AddComponent<SpriteRenderer>();
+                    poolSr.sprite = pool;
+                    poolSr.sortingOrder = order - 299;
+                }
                 return;
             }
 
@@ -191,17 +247,49 @@ namespace Eclipsia.Gameplay
 
             // Body: width from footprint diamond, height authored. Grey value
             // by kind; shrine/gate/boss get the reserved signal accents.
-            float bodyWidth = Mathf.Max(0.35f, (prop.Footprint.W + prop.Footprint.H) * 0.62f);
-            Color c = ColourFor(prop.Kind);
             var go = new GameObject(prop.Id);
             go.transform.SetParent(parent, false);
             Vec2 footRender = IsoMath.GroundToRender(centre, prop.Band);
             go.transform.position = new Vector3(footRender.X, footRender.Y, 0f);
-            go.transform.localScale = new Vector3(bodyWidth, prop.HeightUnits, 1f);
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = UnitSprite;
-            sr.color = c;
             sr.sortingOrder = order;
+
+            // PLACEHOLDER sprite by kind/id; grey quad fallback (walls/gate).
+            Sprite placeholder = PlaceholderFor(prop);
+            if (placeholder != null)
+            {
+                sr.sprite = placeholder;
+                float scale = Mathf.Clamp(prop.HeightUnits / 2.667f, 0.55f, 1.5f);
+                if (prop.Kind == "boss") scale = 1.25f;
+                if (prop.Kind == "marker") scale = 1f;
+                go.transform.localScale = new Vector3(scale, scale, 1f);
+            }
+            else
+            {
+                float bodyWidth = Mathf.Max(0.35f,
+                    (prop.Footprint.W + prop.Footprint.H) * 0.62f);
+                go.transform.localScale =
+                    new Vector3(bodyWidth, prop.HeightUnits, 1f);
+                sr.sprite = UnitSprite;
+                sr.color = ColourFor(prop.Kind);
+            }
+        }
+
+
+        private static Sprite PlaceholderFor(PropDef prop)
+        {
+            if (prop.Id == "marker_nia") return PlaceholderArt.Cast("nia", 0, 0);
+            if (prop.Id == "marker_maren") return PlaceholderArt.Cast("maren", 0, 0);
+            switch (prop.Kind)
+            {
+                case "column": return PlaceholderArt.Environment(PlaceholderArt.PropColumn);
+                case "banner": return PlaceholderArt.Environment(PlaceholderArt.PropBanner);
+                case "rubble": return PlaceholderArt.Environment(PlaceholderArt.PropRubble);
+                case "shrine": return PlaceholderArt.Environment(PlaceholderArt.PropShrine);
+                case "crystal": return PlaceholderArt.Environment(PlaceholderArt.PropWhiteCrystal);
+                case "boss": return PlaceholderArt.Boss(0);
+                default: return null; // wall/gate stay greybox
+            }
         }
 
         private static Color ColourFor(string kind)

@@ -109,7 +109,7 @@ namespace Eclipsia.Presentation.Hud
             PopIfBecameReady(HudAction.Skill1, _state.Skill1, state.Skill1, now);
             PopIfBecameReady(HudAction.Skill2, _state.Skill2, state.Skill2, now);
             PopIfBecameReady(HudAction.Skill3, _state.Skill3, state.Skill3, now);
-            if (!_state.UltimateFull && state.UltimateFull)
+            if (state.UltimateUnlocked && !_state.UltimateFull && state.UltimateFull)
                 _readyPopUntil[(int)HudAction.Ultimate] = now + 0.45f;
             if (!_state.RepairAffordable && state.RepairAffordable)
                 _readyPopUntil[(int)HudAction.Repair] = now + 0.45f;
@@ -122,16 +122,17 @@ namespace Eclipsia.Presentation.Hud
                 _readyPopUntil[(int)action] = now + 0.45f;
         }
 
-        /// <summary>Buffered press check for combat's 60 Hz tick (120 ms window).</summary>
+        /// <summary>Buffered press check for combat's 60 Hz tick (200 ms window).</summary>
         public bool ConsumePress(HudAction action)
         {
             return _buffer.Consume(action, Time.unscaledTime);
         }
 
         /// <summary>
-        /// Semantic movement for ElyraController. Note: this consumes the
-        /// buffered Dash press; combat should not also ConsumePress(Dash)
-        /// when the HUD is the movement source.
+        /// Semantic input for the integrator: movement + every buffered
+        /// button press, consumed exactly once here. CombatLoop re-buffers
+        /// presses for its 200 ms priority window; do not also poll
+        /// ConsumePress when the HUD feeds Read().
         /// </summary>
         public ElyraInput Read()
         {
@@ -140,6 +141,13 @@ namespace Eclipsia.Presentation.Hud
                 Move = HudStick.ScreenToGround(MoveScreen),
                 RunHeld = HudStick.IsRun(MoveScreen),
                 DashPressed = ConsumePress(HudAction.Dash),
+                AttackPressed = ConsumePress(HudAction.Attack),
+                AttackHeld = AttackHeld,
+                Skill1Pressed = ConsumePress(HudAction.Skill1),
+                Skill2Pressed = ConsumePress(HudAction.Skill2),
+                Skill3Pressed = ConsumePress(HudAction.Skill3),
+                UltimatePressed = ConsumePress(HudAction.Ultimate),
+                RepairPressed = ConsumePress(HudAction.Repair),
             };
         }
 
@@ -381,6 +389,8 @@ namespace Eclipsia.Presentation.Hud
             GUI.depth = -10;
 
             DrawBars();
+            DrawObjective();
+            DrawBossBar();
             DrawStick();
             DrawButton(HudAction.Attack, "ATK", "shards", Coral);
             DrawButton(HudAction.Dash, "DASH", "", Pale);
@@ -461,6 +471,52 @@ namespace Eclipsia.Presentation.Hud
             DrawBarText(ult, _ultText);
         }
 
+        private void DrawObjective()
+        {
+            if (string.IsNullOrEmpty(_state.Objective)) return;
+            Rect2 rect = _layout.ObjectiveLine;
+            float s = _layout.Scale;
+            DrawRect(new Rect(rect.X - 6f * s, rect.Y - 2f * s,
+                rect.W + 12f * s, rect.H + 4f * s), WithAlpha(Ink, 0.55f));
+            DrawRect(new Rect(rect.X - 6f * s, rect.Y - 2f * s, 4f * s, rect.H + 4f * s),
+                WithAlpha(Gold, 0.95f));
+            var textRect = new Rect(rect.X + 8f * s, rect.Y, rect.W, rect.H);
+            GUI.color = WithAlpha(Ink, 0.9f);
+            GUI.Label(new Rect(textRect.x + 1f, textRect.y + 1f,
+                textRect.width, textRect.height), _state.Objective, _barStyle);
+            GUI.color = WithAlpha(Pale, 1f);
+            GUI.Label(textRect, _state.Objective, _barStyle);
+        }
+
+        private void DrawBossBar()
+        {
+            if (!_state.BossVisible) return;
+            Rect2 bar = _layout.BossBar;
+            float s = _layout.Scale;
+            DrawBarFrame(bar);
+            // Corruption purple fill + phase ticks at 66%/33%: shape and
+            // label carry the phase, colour never alone.
+            FillBar(bar, _state.BossFraction, VoidViolet);
+            float[] ticks = { 0.66f, 0.33f };
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                float x = bar.X + bar.W * ticks[i];
+                DrawRect(new Rect(x - 1.5f * s, bar.Y - 3f * s, 3f * s, bar.H + 6f * s),
+                    WithAlpha(Gold, 0.95f));
+            }
+            string text = _state.BossName + "  -  phase " + _state.BossPhase;
+            var textRect = new Rect(bar.X, bar.Y, bar.W, bar.H);
+            GUIStyle centred = _barStyle;
+            TextAnchor old = centred.alignment;
+            centred.alignment = TextAnchor.MiddleCenter;
+            GUI.color = WithAlpha(Ink, 0.9f);
+            GUI.Label(new Rect(textRect.x + 1f, textRect.y + 1f,
+                textRect.width, textRect.height), text, centred);
+            GUI.color = WithAlpha(Pale, 1f);
+            GUI.Label(textRect, text, centred);
+            centred.alignment = old;
+        }
+
         private void DrawStick()
         {
             Vec2 origin = StickActive ? _stickOrigin : _layout.StickBase.Center;
@@ -519,8 +575,11 @@ namespace Eclipsia.Presentation.Hud
             }
             else if (action == HudAction.Ultimate)
             {
+                locked = !_state.UltimateUnlocked;
                 cooldownFraction = _state.UltimateActive ? 1f : _state.UltimateFraction;
-                if (_state.UltimateActive)
+                if (locked) status = "LOCKED";
+                if (locked) { /* status stays LOCKED */ }
+                else if (_state.UltimateActive)
                     status = CooldownText(action, _state.UltimateActiveRemaining) + "s";
                 else if (_state.UltimateFull)
                 {

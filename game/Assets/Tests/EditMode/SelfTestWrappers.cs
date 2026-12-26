@@ -24,6 +24,7 @@ namespace Eclipsia.Tests
         [Test] public void Enemies() { AssertPass(EnemySelfTests.RunAll()); }
         [Test] public void Sanctuary() { AssertPass(SanctuarySelfTests.RunAll()); }
         [Test] public void Hud() { AssertPass(HudSelfTests.RunAll()); }
+        [Test] public void IntegratorWiring() { AssertPass(IntegratorSelfTests.RunAll()); }
 
         private static void AssertPass(List<string> failures)
         {
