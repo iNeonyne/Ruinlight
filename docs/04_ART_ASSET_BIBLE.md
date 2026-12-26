@@ -57,15 +57,10 @@ Never blur these, in docs, filenames, screenshots, or chat:
 
 ## 2. Art direction
 
-2D isometric dimetric pixel art (2:1 ground-diamond logic). No 3D
-models or 3D environment assets in game; 3D is behind-the-scenes
-reference/render source only (Sculta first for props, Blender fallback
-only if Sculta is blocked; pilot before batching).
+2D isometric dimetric pixel art (2:1 ground-diamond logic). All final visual assets are authored directly as 2D pixel artwork. No 3D runtime assets, 3D renders, 3D bakes, or 3D-to-sprite production workflow. Blender is optional spatial-reference/planning only; any render is reference-only and must never become a production sprite. Sculta is not part of the art pipeline.
 
-- **3D-pixel volume (Neonyne, 2026-12-26):** every prop/ruin/landmark/
-  nature/corruption sprite has 3D-like volume inside the isometric
-  sprite — top/side faces, thickness, folds, bevels, stepped shading,
-  contact shadow — so nothing feels flat.
+- **Painted volume (2D-only direction, 2026-12-26):** props/ruins/landmarks/nature/corruption should feel dimensional through authored top/front/side planes, thickness, folds, bevels, stepped pixel shading, overlap, and separate contact shadows. This is a 2D pixel-cluster treatment, not 3D geometry or a 3D-render source.
+- Follow **docs/PIXEL_ART_PRODUCTION_BIBLE.md** for composition, materials, pixel craft, VFX, and visual acceptance; follow **game/Docs/PIXEL-ART-UNITY-PIPELINE.md** for Unity import/rendering.
 - Silhouettes read at actual gameplay scale on the POCO X6 Pro 5G with
   HUD and touch controls present. Strong contrast; elements must not
   blend together. Backgrounds sit in a narrower value/saturation range
@@ -202,6 +197,8 @@ don't layer them.
 
 ## 6. Two-tier PPU and sprite/import specs (locked)
 
+Both tiers are **2D raster artwork**. The HD tier is not a 3D exception and does not imply a rendered source. For the global 2D craft/composition contract see **docs/PIXEL_ART_PRODUCTION_BIBLE.md**.
+
 **Two locked PPU tiers (Neonyne HD detailed-pixel approval,
 2026-12-26). Never claim one PPU game-wide; every asset declares its
 tier in metadata (§8).**
@@ -307,9 +304,11 @@ not replace it. (Adapted in original wording from
   Store restricted files stay out of the repo (local/gitignored,
   provenance recorded). No package owns art direction, identity, or
   canon. App pipeline (one job each; paths/versions/licences in
-  `~/workspace/tools/APPS.md`): LibreSprite sprites, Sculta-first props
-  (Blender fallback), Tiled maps, Inkscape icons, LMMS music, Audacity
-  clean, ffmpeg capture, PIL validator/packer only.
+  `tools/APPS.md`): LibreSprite for directly authored 2D sprites,
+  Tiled for 2D maps, Inkscape icons, LMMS music, Audacity clean,
+  ffmpeg capture, PIL validator/packer only. Blender is optional
+  spatial reference only and must not render production assets; Sculta
+  is not part of the art pipeline.
 - **Preserve `.meta` files and GUIDs** (move/rename together, never
   hand-edit GUIDs). Review scene/prefab diffs for unrelated churn.
   Generated folders (`Library/`, `Temp/`, `Obj/`, `Logs/`, build
@@ -432,8 +431,9 @@ future batches stay concept-first with Consistency/QC approval (Neonyne for new 
 
 ## 12. What is not open
 
-Engine (Unity + C#), isometric dimetric camera for now, Elyra v3
-identity (§3), two-tier PPU with declared tier per asset (§6),
+Engine (Unity + C#), pure 2D isometric dimetric pixel-art production,
+no 3D-rendered or hybrid assets, camera for now, Elyra v3 identity (§3),
+two-tier PPU with declared tier per asset (§6),
 point filtering with no compression, palette semantics (§4),
 per-character + cast-wide consistency gates (§5), no new placeholders
 and candidate-vs-final honesty (§1), and the Exodus-ring /
