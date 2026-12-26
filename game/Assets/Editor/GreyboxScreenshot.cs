@@ -1,6 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using Eclipsia.Core;
+using Eclipsia.Data;
+using Eclipsia.Gameplay.Streaming;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -54,6 +58,7 @@ namespace Eclipsia.Editor
                 if (awake == null)
                     throw new InvalidOperationException("GreyboxBootstrap.Awake missing");
                 awake.Invoke(bootstrap, null);
+                SettleStreamingForCapture();
 
                 Camera cam = Camera.main;
                 if (cam == null)
@@ -82,6 +87,65 @@ namespace Eclipsia.Editor
                 Debug.LogError("[Gate1A] Screenshot FAILED: " + e);
                 EditorApplication.Exit(1);
             }
+        }
+
+        /// <summary>
+        /// Edit-mode capture never runs Update, so streaming cells
+        /// would stay unloaded and the shot would be an empty frame.
+        /// Swap in the synchronous fallback cell loader (same cell
+        /// visuals the Addressables loader falls back to; async
+        /// catalog/scene loads cannot complete without a player
+        /// loop) and tick residency at 60 Hz sim time until the
+        /// current cell is ready, so the PNG shows the real world
+        /// as built by the bootstrap. Capture-only: no save, no
+        /// gameplay state is touched.
+        /// </summary>
+        private static void SettleStreamingForCapture()
+        {
+            StreamingDirector director =
+                UnityEngine.Object.FindFirstObjectByType<StreamingDirector>();
+            if (director == null)
+            {
+                Debug.LogWarning("[Gate1A] Screenshot: no StreamingDirector; "
+                                 + "capturing whatever is resident.");
+                return;
+            }
+            if (director.Manager == null)
+            {
+                MethodInfo directorAwake = typeof(StreamingDirector).GetMethod(
+                    "Awake", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (directorAwake != null) directorAwake.Invoke(director, null);
+            }
+
+            GameObject worldRoot = GameObject.Find("GreyboxWorld");
+            LevelDef level = WestMapLevel.Build();
+            var cells = CellPartition.Partition(level, 32f);
+            director.SetLoader(new WestCellLoader(
+                cells,
+                worldRoot != null ? worldRoot.transform : null,
+                level.Zones));
+
+            MethodInfo tickOnce = typeof(StreamingDirector).GetMethod(
+                "TickOnce", BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo simTime = typeof(StreamingDirector).GetField(
+                "_simTime", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (tickOnce == null || simTime == null)
+                throw new InvalidOperationException(
+                    "StreamingDirector tick internals missing");
+
+            // 20 s of sim time is far past data+collision latency
+            // (0.40 + 0.25 s) and the activation budget for the
+            // resident ring; stop early once the current cell and
+            // its view are ready and a few ticks have settled.
+            for (int i = 0; i < 1200; i++)
+            {
+                simTime.SetValue(director,
+                    (float)simTime.GetValue(director) + ElyraMetrics.SimStep);
+                tickOnce.Invoke(director, null);
+                if (i > 180 && director.CurrentCellReady) break;
+            }
+            Debug.Log("[Gate1A] Screenshot streaming settled: currentCellReady="
+                      + director.CurrentCellReady);
         }
 
         private static string ArgValue(string flag)

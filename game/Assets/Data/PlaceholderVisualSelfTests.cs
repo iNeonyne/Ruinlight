@@ -1,0 +1,157 @@
+using System.Collections.Generic;
+using Eclipsia.Core;
+
+namespace Eclipsia.Data
+{
+    /// <summary>
+    /// Pure headless checks for the PLACEHOLDER West visual mapping: every
+    /// authored prop (Gate 1A + West) resolves to a placeholder sprite key
+    /// (no grey-quad fallbacks), houses/trees/crystals get their zone
+    /// variants, tile choice follows zones (not Gate 1A rects), and the
+    /// smallest containing zone wins over the west_wilds fallback.
+    /// Returns failure strings; empty list = pass.
+    /// </summary>
+    public static class PlaceholderVisualSelfTests
+    {
+        public static List<string> RunAll()
+        {
+            var failures = new List<string>();
+            LevelDef west = WestMapLevel.Build();
+            LevelDef gate = Gate1ALevel.Build();
+
+            // Coverage: no authored prop falls back to a grey quad.
+            CheckCoverage(failures, west, "west");
+            CheckCoverage(failures, gate, "gate1a");
+
+            // Zone resolution: settlement beats full-bounds west_wilds.
+            Expect(failures, "briarford centre zone",
+                PlaceholderVisualMap.ZoneIdAt(west.Zones, new Vec2(42f, -30f)),
+                "briarford");
+            Expect(failures, "millow centre zone",
+                PlaceholderVisualMap.ZoneIdAt(west.Zones, new Vec2(-42f, -30f)),
+                "millow");
+            Expect(failures, "corruption zone",
+                PlaceholderVisualMap.ZoneIdAt(west.Zones, new Vec2(-44f, 42f)),
+                "corruption_front");
+            Expect(failures, "wilds fallback zone",
+                PlaceholderVisualMap.ZoneIdAt(west.Zones, new Vec2(-60f, -60f)),
+                "west_wilds");
+            Expect(failures, "sanctuary zone",
+                PlaceholderVisualMap.ZoneIdAt(west.Zones, new Vec2(16f, 12f)),
+                "sanctuary");
+
+            // House variants per settlement.
+            ExpectProp(failures, west, "house_briar_a", "prop_house_briarford");
+            ExpectProp(failures, west, "house_millow_a", "prop_house_millow");
+            ExpectProp(failures, west, "house_vey_a", "prop_house_veywatch");
+
+            // Dead trees in graves/corruption, living trees on roads.
+            ExpectProp(failures, west, "tree_graves_a", "prop_tree_dead");
+            ExpectProp(failures, west, "tree_corruption_a", "prop_tree_dead");
+            ExpectProp(failures, west, "tree_briar_a", "prop_tree");
+
+            // Corruption crystals purple; Elyra/shrine-side crystals white.
+            ExpectProp(failures, west, "crystal_corruption_a",
+                "prop_crystal_corruption");
+            ExpectProp(failures, west, "crater_heart",
+                "prop_white_crystal_cluster");
+            ExpectProp(failures, west, "crystal_graves_secret",
+                "prop_white_crystal_cluster");
+
+            // New West kinds + id-refined variants.
+            ExpectProp(failures, west, "grave_a", "prop_grave");
+            ExpectProp(failures, west, "signpost_briarford", "prop_signpost");
+            ExpectProp(failures, west, "gate_aldenmere_vista", "prop_gate_marble");
+            ExpectProp(failures, gate, Gate1ALevel.ResonanceGateId,
+                "prop_gate_marble");
+            ExpectProp(failures, west, "briar_fence_n_w", "prop_fence_wood");
+            ExpectProp(failures, west, "west_edge_n", "prop_wall_marble");
+            ExpectProp(failures, west, "rubble_briar_stall_a",
+                "prop_stall_market");
+            ExpectProp(failures, west, "marker_alba", "prop_marker_villager");
+            ExpectProp(failures, west, "marker_vey", "prop_marker_villager");
+            ExpectProp(failures, west, "marker_tomas", "prop_marker_villager");
+            ExpectProp(failures, west, "marker_nia", "cast_nia");
+            ExpectProp(failures, west, "marker_maren", "cast_maren");
+            ExpectProp(failures, west, "pool_corruption_a",
+                "prop_corruption_pool");
+            ExpectProp(failures, west, "shrine_banner_road",
+                "prop_sanctuary_shrine");
+
+            // Tile choice by zone: sample each zone, require its signature
+            // tile to appear and Gate-1A-only leakage to stay out.
+            ExpectTileSeen(failures, "briarford", "tile_village_plaza");
+            ExpectTileSeen(failures, "millow", "tile_field");
+            ExpectTileSeen(failures, "banner_road", "tile_road");
+            ExpectTileSeen(failures, "graves", "tile_graves_ground");
+            ExpectTileSeen(failures, "corruption_front",
+                "tile_corruption_ground");
+            ExpectTileSeen(failures, "sanctuary", "tile_sanctuary_floor");
+            ExpectTileSeen(failures, "crater", "tile_crater");
+            // Same coordinates, different zone -> different tile family:
+            // proves choice is zone-driven, not the old fixed rects.
+            string inBriarford = PlaceholderVisualMap.TileKeyFor(
+                "briarford", 42f, -30f);
+            string inWilds = PlaceholderVisualMap.TileKeyFor(
+                "west_wilds", 42f, -30f);
+            if (inBriarford == inWilds)
+                failures.Add("tile choice not zone-driven at 42,-30: " +
+                             inBriarford);
+            // Determinism (streaming seams must agree).
+            if (PlaceholderVisualMap.TileKeyFor("millow", -42f, -30f) !=
+                PlaceholderVisualMap.TileKeyFor("millow", -42f, -30f))
+                failures.Add("tile choice not deterministic");
+
+            return failures;
+        }
+
+        private static void CheckCoverage(List<string> failures,
+            LevelDef level, string label)
+        {
+            for (int i = 0; i < level.Props.Count; i++)
+            {
+                PropDef prop = level.Props[i];
+                string zoneId = PlaceholderVisualMap.ZoneIdAt(
+                    level.Zones, prop.Footprint.Center);
+                string key = PlaceholderVisualMap.PropKeyFor(prop, zoneId);
+                if (key == null)
+                    failures.Add(label + " prop has no placeholder sprite: " +
+                                 prop.Id + " kind=" + prop.Kind);
+            }
+        }
+
+        private static void ExpectProp(List<string> failures, LevelDef level,
+            string propId, string expectedKey)
+        {
+            for (int i = 0; i < level.Props.Count; i++)
+            {
+                PropDef prop = level.Props[i];
+                if (prop.Id != propId) continue;
+                string zoneId = PlaceholderVisualMap.ZoneIdAt(
+                    level.Zones, prop.Footprint.Center);
+                Expect(failures, "prop " + propId,
+                    PlaceholderVisualMap.PropKeyFor(prop, zoneId), expectedKey);
+                return;
+            }
+            failures.Add("prop not found: " + propId);
+        }
+
+        private static void ExpectTileSeen(List<string> failures,
+            string zoneId, string expectedKey)
+        {
+            for (int gx = -60; gx < 60; gx += 3)
+            for (int gy = -60; gy < 60; gy += 3)
+                if (PlaceholderVisualMap.TileKeyFor(zoneId, gx, gy) == expectedKey)
+                    return;
+            failures.Add("zone " + zoneId + " never uses tile " + expectedKey);
+        }
+
+        private static void Expect(List<string> failures, string what,
+            string actual, string expected)
+        {
+            if (actual != expected)
+                failures.Add(what + ": expected " + expected +
+                             ", got " + (actual ?? "null"));
+        }
+    }
+}

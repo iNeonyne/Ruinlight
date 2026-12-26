@@ -9,10 +9,12 @@ using Eclipsia.Data;
 using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
+using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Streaming;
+using Eclipsia.Presentation.Dialogue;
 using Eclipsia.Presentation.Hud;
 using UnityEngine;
 
@@ -22,9 +24,10 @@ namespace Eclipsia.Presentation
     /// Scene entry point + integrator: builds the Gate 1A greybox from
     /// authored data and drives the whole combat loop at 60 Hz -
     /// buffered input (touch + keyboard/gamepad, 200 ms, priority
-    /// dash > ultimate > skill > basic) -> CombatLoop (basic chain,
-    /// Dawnbrand cast startup->HitReady->ResolveCast, locked
-    /// Cinder/Umbral/Eclipse, dash i-frames, hitstop freeze) ->
+    /// dash > ultimate > form > skill > basic) -> CombatLoop (crystal
+    /// forms CF-2: Dual Blades basic chain + Dawnbrand in Gate 1A,
+    /// Sword/Scythe/ultimates locked with reasons, morph switching,
+    /// dash i-frames, hitstop freeze) ->
     /// movement -> enemy pack (tokens, burn/mark ticking, death/
     /// rewards, leash reset) -> remnant boss (phases, <=3 telegraphs,
     /// clearing arena band 2) -> HUD (HP/repair/ult, cooldowns + locked
@@ -84,6 +87,8 @@ namespace Eclipsia.Presentation
         private LineOfSightWorld _los;
         private GameSaveSession _save;
         private Chapter1Slice _chapter1;
+        private DialogueSession _dialogue;
+        private DialogueBox _dialogueBox;
         private DifficultySelection _difficulty;
         private string _placeholderLabel = "";
         private string _lastZoneId = "";
@@ -94,6 +99,12 @@ namespace Eclipsia.Presentation
         private bool _bossClearAutosaved;
         private bool _saveBlockedLogged;
         private IElyraInputSource _input;
+        // CF-2 PLACEHOLDER crystal-form visual (white shards, element
+        // edge glow only; production form art is a later gate).
+        private Transform _formVisualRoot;
+        private SpriteRenderer _formEdge;
+        private SpriteRenderer _formCrystal;
+        private SpriteRenderer _formCrystal2;
         private readonly List<EnemyView> _enemyViews = new List<EnemyView>();
         private readonly List<IAttackTarget> _targets = new List<IAttackTarget>();
         private readonly List<SpriteRenderer> _bossTelegraphViews =
@@ -129,9 +140,13 @@ namespace Eclipsia.Presentation
                 Debug.Log("[WestMap] Level graph OK: crater -> sanctuary -> clearing + villages/roads, resonance gate ordered.");
 
             var worldRoot = new GameObject("GreyboxWorld");
-            // Rules global/persistent; visuals stream per 32u cell
-            // (residency-driven activation, greybox proof — content
-            // still in memory, Addressables loader is a later ticket).
+            // This scene (GreyboxGate1A) is the persistent base scene:
+            // Elyra, camera, HUD, managers and global collision live
+            // here and are never unloaded. Cell visuals stream per 32u
+            // cell additively on top of it (Addressables proof loader;
+            // cells without a built Addressable scene, or a missing
+            // catalog, fall back to WestCellLoader activation — see
+            // Docs/ADDRESSABLES-PROOF.md).
             GreyboxLevelBuilder.BuiltLevel built =
                 GreyboxLevelBuilder.BuildGlobalRules(_level);
             var cells = CellPartition.Partition(_level, 32f);
@@ -142,7 +157,11 @@ namespace Eclipsia.Presentation
                       + _level.Zones.Count + " zones, " + _level.Pois.Count
                       + " POIs (placeholder greybox).");
             _streaming = gameObject.AddComponent<StreamingDirector>();
-            _streaming.Configure(new WestCellLoader(cells, worldRoot.transform));
+            _streaming.Configure(new AddressableCellLoaderCore(
+                new AddressablesCellSceneBackend(),
+                new WestCellLoader(cells, worldRoot.transform, _level.Zones),
+                new HashSet<CellCoord>(cells.Keys),
+                delegate(string message) { Debug.LogWarning(message); }));
             _heightField = built.HeightField;
             _collision = built.Collision;
             _los = LevelLineOfSight.Build(_level);
@@ -178,6 +197,7 @@ namespace Eclipsia.Presentation
             if (_save.HasLoadedSave) _sanctuary.LoadFromSave(_save.Data);
 
             _elyra = BuildElyraPlaceholder();
+            BuildFormPlaceholder(_elyra.transform);
             _elyra.Initialise(_level, built.Collision, built.HeightField);
             _elyra.DrivenExternally = true;
             _elyra.ResonanceGranted += OnResonanceGranted;
@@ -188,11 +208,20 @@ namespace Eclipsia.Presentation
 
             _hud = new GameObject("TouchHud").AddComponent<TouchHud>();
             _input = new CompositeInputSource(_hud, new InputSystemAdapter());
+            BuildDialogue();
 
             BuildEnemyPack();
             BuildBoss();
             _encounterWasCleared = _encounter.Cleared;
             ConsumePlaceholderDialogue();
+            // Chapter 1 opening scenes, fresh chain only: a restored
+            // save past awakening never replays wake/first fight even
+            // if its seen-flags predate dialogue wiring.
+            if (_chapter1.CurrentStepId == "ch1_awakening")
+            {
+                QueueDialogue("game_start");
+                QueueDialogue("first_combat");
+            }
             if (_save.IsBossCleared)
             {
                 _boss.MarkClearedFromSave();
@@ -200,9 +229,10 @@ namespace Eclipsia.Presentation
                 Debug.Log("[Gate1A] Save restore: remnant already broken.");
             }
             PushHudState();
-            Debug.Log("[Gate1A] Combat wired: basic chain + dash i-frames live, "
+            Debug.Log("[Gate1A] Combat wired: Dual Blades chain + dash i-frames live, "
                       + "Dawnbrand locked until shrine resonance, "
-                      + "Cinder/Umbral/Eclipse locked (later chapters).");
+                      + "Sword/Scythe/ultimates locked (later chapters), "
+                      + "Form button hidden until a second form unlocks.");
 
             Camera cam = Camera.main;
             if (cam == null)
@@ -214,6 +244,10 @@ namespace Eclipsia.Presentation
             _camera = cam.GetComponent<GreyboxCamera>();
             if (_camera == null) _camera = cam.gameObject.AddComponent<GreyboxCamera>();
             _camera.Initialise(_elyra, built.RenderBounds);
+            // Depth layers (background ruins/mist + foreground edge
+            // occluders, parallax) so the greybox never reads flat.
+            if (GetComponent<DepthLayers>() == null)
+                gameObject.AddComponent<DepthLayers>();
         }
 
         private void OnResonanceGranted()
@@ -226,6 +260,8 @@ namespace Eclipsia.Presentation
             _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
             Debug.Log("[Gate1A] Dawnbrand Arc unlocked by shrine resonance.");
             AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "shrine resonance");
+            QueueDialogue("sanctuary_resonance");
+            QueueDialogue("name_accept");
         }
 
         private GameSaveSession LoadSaveSession()
@@ -481,6 +517,20 @@ namespace Eclipsia.Presentation
         private void Update()
         {
             if (_elyra == null || _loop == null) return;
+            // Dialogue pauses the sim and hides combat HUD: taps are
+            // advance/choose/skip only, never attack/dash/stick.
+            if (_dialogue != null && _dialogue.IsOpen)
+            {
+                _hud.Visible = false;
+                return;
+            }
+            QueueZoneDialogue();
+            if (_dialogue != null && _dialogue.IsOpen)
+            {
+                _hud.Visible = false;
+                return;
+            }
+            _hud.Visible = true;
             ElyraInput input = _input.Read();
             QueuePresses(input);
 
@@ -491,6 +541,7 @@ namespace Eclipsia.Presentation
                 TickSim(input);
             }
             _elyra.Render(_simAccumulator / ElyraMetrics.SimStep);
+            SyncFormPlaceholder();
             SyncEnemyViews();
             SyncBossViews();
             PushHudState();
@@ -505,6 +556,7 @@ namespace Eclipsia.Presentation
             if (input.Skill3Pressed) _loop.QueueAction(CombatAction.Skill3);
             if (input.UltimatePressed) _loop.QueueAction(CombatAction.Ultimate);
             if (input.RepairPressed) _loop.QueueAction(CombatAction.Repair);
+            if (input.FormPressed) _loop.QueueAction(CombatAction.Form);
         }
 
         private void TickSim(ElyraInput input)
@@ -520,7 +572,8 @@ namespace Eclipsia.Presentation
 
             RebuildTargets();
             CombatTickResult result = _loop.Tick(
-                _elyra.GroundPosition, _elyra.FacingGround, _targets, input.AttackHeld);
+                _elyra.GroundPosition, _elyra.FacingGround, _targets,
+                input.AttackHeld, input.RunHeld);
             if (result.Frozen) return; // hitstop: world holds, cooldowns kept time
             if (result.Refusal != null)
                 Debug.Log("[Gate1A] Refused: " + result.Refusal);
@@ -529,12 +582,19 @@ namespace Eclipsia.Presentation
             if (result.DashStarted)
                 _elyra.BeginDash(input.Move.LengthSquared > 0.01f
                     ? input.Move : _elyra.FacingGround);
+            if (result.HasDisplacement)
+                _elyra.Displace(result.Displacement); // step-in/Twinfall, no i-frames
+            if (result.FormSwitchStarted)
+                Debug.Log("[Gate1A] Crystal form morph -> "
+                    + _loop.Verb.Forms.PendingForm + " (placeholder shards).");
+            if (result.FormSwitchCompleted)
+                Debug.Log("[Gate1A] Crystal form: " + _loop.CurrentForm + ".");
             if (result.Kills > 0)
                 Debug.Log("[Gate1A] Kill x" + result.Kills
                           + " (repair " + (int)_loop.Repair.Current
                           + ", ult " + (int)_loop.Ultimate.Current + ").");
 
-            _elyra.SimulateTick(input, _loop.MoveSpeedScale, _loop.Dash.IsDashing);
+            _elyra.SimulateTick(input, _loop.MoveSpeedScaleFor(input.RunHeld), _loop.Dash.IsDashing);
             FeedChapterZone();
             UpdateSanctuary();
 
@@ -559,6 +619,7 @@ namespace Eclipsia.Presentation
                 ApplyDifficultyBoundary("boss clear");
                 ClaimBossReward();
                 AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "boss clear");
+                QueueDialogue("remnant_boss_outro");
             }
 
             if (_loop.IsDead && _deathTicksLeft == 0)
@@ -741,6 +802,70 @@ namespace Eclipsia.Presentation
             ConsumePlaceholderDialogue();
         }
 
+        /// <summary>
+        /// Ink runtime + placeholder box. Compiled chapter1.json ships
+        /// in Resources/Dialogue (inklecate gate: validate_dialogue.py);
+        /// seen scenes restore from story flags and never replay.
+        /// Missing/corrupt JSON logs and disables dialogue, never
+        /// blocks gameplay.
+        /// </summary>
+        private void BuildDialogue()
+        {
+            TextAsset asset = Resources.Load<TextAsset>(
+                Chapter1Dialogue.ResourcePath);
+            if (asset == null)
+            {
+                Debug.LogError("[Gate1A] Dialogue JSON missing at Resources/"
+                    + Chapter1Dialogue.ResourcePath);
+                return;
+            }
+            try
+            {
+                _dialogue = new DialogueSession(
+                    asset.text, _save.Data.StoryFlags);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[Gate1A] Dialogue load failed: " + e.Message);
+                return;
+            }
+            _dialogue.SceneFinished += OnDialogueSceneFinished;
+            _dialogueBox = new GameObject("DialogueBox")
+                .AddComponent<DialogueBox>();
+            _dialogueBox.Bind(_dialogue);
+            Debug.Log("[Gate1A] Dialogue ready: Ink runtime, "
+                + Chapter1Dialogue.Triggers.Length + " Ch.1 triggers.");
+        }
+
+        private void QueueDialogue(string triggerId)
+        {
+            if (_dialogue == null) return;
+            if (_dialogue.QueueTrigger(triggerId))
+            {
+                _hud.Visible = false;
+                Debug.Log("[Gate1A] Dialogue scene: " + triggerId);
+            }
+        }
+
+        /// <summary>Zone-entry story triggers (exactly-once in session).</summary>
+        private void QueueZoneDialogue()
+        {
+            string zone = _elyra.CurrentZoneId;
+            if (zone == "sanctuary") QueueDialogue("meet_nia_maren");
+            else if (zone == "clearing")
+                QueueDialogue("remnant_boss_intro");
+        }
+
+        private void OnDialogueSceneFinished(string triggerId)
+        {
+            // Persist seen-state with the next safe-boundary autosave
+            // (story flags union); autosave now when already safe.
+            _elyra.Flags.Add(Chapter1Dialogue.SeenFlag(triggerId));
+            Debug.Log("[Gate1A] Dialogue finished: " + triggerId);
+            if (_dialogue != null && !_dialogue.IsOpen)
+                AutosaveIfSafe("dialogue " + triggerId);
+        }
+
         /// <summary>Placeholder dialogue label, once per step entry.
         /// Label only - no drafted lines (dialogue ticket owns text).</summary>
         private void ConsumePlaceholderDialogue()
@@ -796,9 +921,10 @@ namespace Eclipsia.Presentation
             bool bossBar = _boss.Engaged && !_boss.IsDead;
             _hud.SetState(HudState.FromCombat(
                 _loop.Health, _loop.Repair, _loop.Ultimate,
-                _loop.Verb.Cooldowns, _loop.Verb.Eclipse, _loop.Verb.Unlocks,
+                _loop.Verb.Cooldowns, _loop.Verb.Eclipse,
+                _loop.Verb.Forms, _loop.Verb.Unlocks,
                 (float)_loop.Dash.CooldownRemainingSeconds,
-                (float)DashRules.CooldownSeconds,
+                (float)_loop.DashCooldownTotalSeconds,
                 Objective(),
                 bossBar ? (_chapter1.BossName != ""
                     ? _chapter1.BossName
@@ -927,6 +1053,88 @@ namespace Eclipsia.Presentation
             centre = origin + dir * ((clippedReach - reach) * 0.5f);
         }
 
+        /// <summary>
+        /// PLACEHOLDER crystal weapon: white shard quad(s) with a
+        /// slightly larger element-coloured edge quad behind. Dual =
+        /// two short blades, Sword = one long blade, Scythe = one wide
+        /// crescent-approx blade. Morph = shards shrink/orbit pulse.
+        /// Not production art, never Final Assets.
+        /// </summary>
+        private void BuildFormPlaceholder(Transform parent)
+        {
+            var root = new GameObject("CrystalFormPlaceholder");
+            root.transform.SetParent(parent, false);
+            _formVisualRoot = root.transform;
+            _formEdge = MakeFormQuad(root.transform, "EdgeGlow", 3);
+            _formCrystal = MakeFormQuad(root.transform, "WhiteCrystal", 4);
+            _formCrystal2 = MakeFormQuad(root.transform, "WhiteCrystal2", 4);
+            SyncFormPlaceholder();
+        }
+
+        private static SpriteRenderer MakeFormQuad(
+            Transform parent, string name, int sortingOrder)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = GreyboxLevelBuilder.DiamondSprite;
+            sr.sortingOrder = sortingOrder;
+            return sr;
+        }
+
+        private void SyncFormPlaceholder()
+        {
+            if (_formVisualRoot == null || _loop == null || _elyra == null)
+                return;
+            FormId form = _loop.Verb.IsMorphing
+                ? _loop.Verb.Forms.PendingForm : _loop.CurrentForm;
+            Color edge;
+            switch (CrystalFormCatalog.GetForm(form).Element)
+            {
+                case Element.Radiance: edge = new Color(1f, 0.85f, 0.45f); break;
+                case Element.Ember: edge = new Color(1f, 0.45f, 0.15f); break;
+                case Element.Void: edge = new Color(0.42f, 0.16f, 0.72f); break;
+                default: edge = Color.white; break;
+            }
+            float morphPulse = _loop.Verb.IsMorphing
+                ? 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 28f) : 1f;
+            Vec2 facing = _elyra.FacingGround;
+            float angle = Mathf.Atan2(facing.Y, facing.X) * Mathf.Rad2Deg;
+            _formVisualRoot.localPosition = new Vector3(
+                facing.X * 0.55f, 0.75f + facing.Y * 0.28f, 0f);
+            _formVisualRoot.localRotation = Quaternion.Euler(0f, 0f, angle);
+            Vector3 scale;
+            Vector3 offset2 = Vector3.zero;
+            bool second = false;
+            switch (form)
+            {
+                case FormId.Sword:
+                    scale = new Vector3(1.35f, 0.28f, 1f);
+                    break;
+                case FormId.Scythe:
+                    scale = new Vector3(0.55f, 1.25f, 1f);
+                    break;
+                default: // Dual Blades: two short blades
+                    scale = new Vector3(0.75f, 0.24f, 1f);
+                    second = true;
+                    offset2 = new Vector3(0f, -0.42f, 0f);
+                    break;
+            }
+            scale *= morphPulse;
+            _formCrystal.transform.localScale = scale;
+            _formCrystal.transform.localPosition = second
+                ? new Vector3(0f, 0.42f, 0f) : Vector3.zero;
+            _formCrystal.color = new Color(0.97f, 0.96f, 1f, 0.95f); // white crystal
+            _formCrystal2.enabled = second;
+            _formCrystal2.transform.localScale = scale;
+            _formCrystal2.transform.localPosition = offset2;
+            _formCrystal2.color = _formCrystal.color;
+            _formEdge.transform.localScale = scale * 1.18f;
+            _formEdge.transform.localPosition = _formCrystal.transform.localPosition;
+            edge.a = 0.85f;
+            _formEdge.color = edge; // element = edge glow only
+        }
+
         private static ElyraController BuildElyraPlaceholder()
         {
             var root = new GameObject("Elyra");
@@ -966,13 +1174,17 @@ namespace Eclipsia.Presentation
                 + " | enemies: " + _encounter.LiveCount
                 + " | boss: " + (_boss.IsDead ? "dead"
                     : (int)_boss.Vitals.CurrentHp + "hp p" + _boss.Phase)
+                + " | form: " + _loop.CurrentForm
+                + (_loop.Verb.IsMorphing
+                    ? "->" + _loop.Verb.Forms.PendingForm : "")
                 + " | flags: " + flags
                 + " | step: " + (_chapter1 != null ? _chapter1.CurrentStepId : "-")
-                + " | dialogue: " + _placeholderLabel
+                + " | dialogue: " + (_dialogue != null && _dialogue.IsOpen
+                    ? _dialogue.ActiveTrigger : _placeholderLabel)
                 + " | difficulty: " + (_difficulty != null
                     ? _difficulty.ActiveLabel.ToString() : "-")
                 + " | save: " + (_save != null ? _save.State.ToString() : "-")
-                + " | WASD move, Shift run, Space dash, J attack, 1/2/3 skills, Q ult, R repair");
+                + " | WASD move, Shift run, Space dash, J attack, 1/2/3 form skills, Q ult, R repair, Tab form");
         }
     }
 }

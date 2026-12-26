@@ -286,7 +286,7 @@ namespace Eclipsia.Core.Combat
         }
     }
 
-    /// <summary>Cinder Halo shield lifetime; pair with HealthState shield HP.</summary>
+    /// <summary>Shield lifetime (Cinder/Forgeheart); pair with HealthState shield HP.</summary>
     public sealed class ShieldTimer
     {
         private int _remainingTicks;
@@ -299,7 +299,13 @@ namespace Eclipsia.Core.Combat
 
         public void Activate()
         {
-            _remainingTicks = CombatClock.SecondsToTicksCeil(SkillCatalog.CinderShieldDurationSeconds);
+            Activate(SkillCatalog.CinderShieldDurationSeconds);
+        }
+
+        /// <summary>Shield lifetime by source (Cinder 6 s, Forgeheart 5 s).</summary>
+        public void Activate(double durationSeconds)
+        {
+            _remainingTicks = CombatClock.SecondsToTicksCeil(durationSeconds);
         }
 
         /// <summary>Returns true on the tick the shield expires (caller clears shield HP).</summary>

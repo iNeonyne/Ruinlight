@@ -22,8 +22,10 @@ namespace Eclipsia.Data
     /// cap 3/region (first sanctuary + banner road shrine); settlements
     /// 3 used of &lt;=4/region (Briarford, Millow, Veywatch Post); bosses
     /// 1 existing remnant, 0 new; enemy families 0 new; production assets
-    /// 0 (greybox placeholder props only, kinds house|tree|grave|signpost
-    /// fall back to grey quads in the builder until integrator art pass).
+    /// 0 (greybox placeholder props only; every kind now renders a
+    /// placeholder sprite by zone/kind via PlaceholderVisualMap -
+    /// houses per settlement, dead trees, purple corruption crystals,
+    /// wall/fence segments, zone tiles - still placeholder, not art).
     ///
     /// Exits opened without breaking Ch.1:
     ///  1. Sanctuary east wall -> banner road: wall split around a 4u gap

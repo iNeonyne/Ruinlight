@@ -20,6 +20,23 @@ authored: 2/3 (first + Banner Road Shrine, both rest-wired); settlements
 3 authored + Aldenmere approach = cap. Final map size still open (128u
 crossing ~25s at run — dense; decide before production art).
 
+**Placeholder props/tiles pass (2026-12-26):** every authored prop kind now
+renders a PLACEHOLDER sprite by zone/kind (`Assets/Data/PlaceholderVisualMap.cs`,
+pure + `PlaceholderVisualSelfTests`; builder `GreyboxLevelBuilder` +
+`PlaceholderArt` west sheet). Houses differ Briarford/Millow/Veywatch,
+trees are dead in graves/corruption, corruption crystals are purple
+(white stays Elyra's), walls/fences repeat segment sprites along their
+footprints, stalls/signposts/gates/markers have sprites, and ground tiles
+are chosen by authored zone (field/plaza/road/graves/corruption/marble…)
+instead of the old hard-coded Gate 1A rects. Depth rules unchanged: cliff
+faces, cast + contact shadows, foot-Y sorting, foot-box collision.
+New placeholder set: `Assets/Presentation/Placeholder/Environment/`
+(`generate_west_placeholder.py`, `west_placeholder.json`, sheet
+`Resources/Placeholder/west_placeholder_sheet.png`); proof
+`Tools/validate_west_placeholder.py`. Contact sheet (PIL replica, NOT a
+Unity screenshot): `~/workspace/your_files/west-placeholder/`.
+Still placeholder only — no production art, no POCO verdict.
+
 ## Conventions
 
 - World units (u); hero run speed **5.2 u/s** (`ElyraMetrics.RunSpeed`),

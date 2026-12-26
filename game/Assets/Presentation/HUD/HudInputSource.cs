@@ -39,6 +39,7 @@ namespace Eclipsia.Presentation.Hud
                 result.Skill3Pressed |= input.Skill3Pressed;
                 result.UltimatePressed |= input.UltimatePressed;
                 result.RepairPressed |= input.RepairPressed;
+                result.FormPressed |= input.FormPressed;
             }
             return result;
         }

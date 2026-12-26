@@ -56,6 +56,9 @@ namespace Eclipsia.Core.Combat
     public readonly struct DamageQuote
     {
         public readonly SkillId Skill;
+        /// <summary>Form skill that priced this hit, -1 = basic/legacy.
+        /// Skill stays the legacy id (or BasicChain) for old readers.</summary>
+        public readonly int FormSkillIndex;
         public readonly Element Element;
         public readonly Affinity Affinity;
         public readonly double ApRatio;
@@ -69,9 +72,11 @@ namespace Eclipsia.Core.Combat
         public bool IsImmune { get { return Affinity == Affinity.Immune; } }
 
         public DamageQuote(SkillId skill, Element element, Affinity affinity,
-            double apRatio, double rawDamage, double finalDamage)
+            double apRatio, double rawDamage, double finalDamage,
+            int formSkillIndex = -1)
         {
             Skill = skill;
+            FormSkillIndex = formSkillIndex;
             Element = element;
             Affinity = affinity;
             ApRatio = apRatio;
@@ -87,9 +92,36 @@ namespace Eclipsia.Core.Combat
         public static DamageQuote PriceBasicHit(
             double attackPower, int hitIndex, bool eclipseActive, double otherMultiplier = 1.0)
         {
-            double ratio = AttackChainRules.SpecFor(hitIndex).ApRatio;
+            return PriceBasicHit(attackPower, FormId.Sword, hitIndex,
+                eclipseActive, otherMultiplier);
+        }
+
+        /// <summary>Price one hit of a form's basic chain (element-neutral).</summary>
+        public static DamageQuote PriceBasicHit(
+            double attackPower, FormId form, int hitIndex,
+            bool eclipseActive, double otherMultiplier = 1.0)
+        {
+            double ratio = AttackChainRules.SpecFor(form, hitIndex).ApRatio;
             return Price(attackPower, SkillId.BasicChain, Element.None, ratio,
                 AffinityProfile.Neutral, eclipseActive, otherMultiplier);
+        }
+
+        /// <summary>Price one hit of a form skill/ultimate variant at its
+        /// fixed element (ultimates Element.None, as catalogued).</summary>
+        public static DamageQuote PriceFormSkillHit(
+            double attackPower, FormSkillId skill, AffinityProfile target,
+            bool eclipseActive, double otherMultiplier = 1.0)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            SkillId legacy = def.HasLegacySkillId
+                ? def.LegacySkillId : SkillId.BasicChain;
+            Affinity affinity = target.For(def.Element);
+            double raw = attackPower > 0.0 && def.ApRatioPerHit > 0.0
+                ? attackPower * def.ApRatioPerHit : 0.0;
+            double final = ElyraStats.Damage(attackPower, def.ApRatioPerHit,
+                affinity, eclipseActive, otherMultiplier);
+            return new DamageQuote(legacy, def.Element, affinity,
+                def.ApRatioPerHit, raw, final, (int)skill);
         }
 
         /// <summary>
@@ -321,6 +353,12 @@ namespace Eclipsia.Core.Combat
             if (IsDead) return;
             _markTicksLeft = CombatClock.SecondsToTicksCeil(
                 SkillCatalog.UmbralMarkDurationSeconds);
+        }
+
+        /// <summary>Reaper's Toll consumes the mark on its payoff hit.</summary>
+        public void ClearMark()
+        {
+            _markTicksLeft = 0;
         }
 
         /// <summary>

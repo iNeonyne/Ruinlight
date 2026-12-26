@@ -65,11 +65,14 @@ namespace Eclipsia.Presentation.Hud
 
         public HudCircle Attack;
         public HudCircle Dash;
-        public HudCircle Skill1;    // Dawnbrand (Radiance)
-        public HudCircle Skill2;    // Cinder Halo (Ember)
-        public HudCircle Skill3;    // Umbral Lance (Void)
-        public HudCircle Ultimate;  // Eclipse Requiem
+        public HudCircle Skill1;    // current form Skill 1
+        public HudCircle Skill2;    // current form Skill 2
+        public HudCircle Skill3;    // current form Skill 3
+        public HudCircle Ultimate;  // current form Eclipse variant
         public HudCircle Repair;    // crystal repair (spends repair energy)
+        public HudCircle Form;      // cycle crystal form (CF-2; hidden
+                                    // until a 2nd form unlocks, geometry
+                                    // always reserved so nothing shifts)
 
         public const float ReferenceWidth = 1920f;
         public const float ReferenceHeight = 1080f;
@@ -155,6 +158,11 @@ namespace Eclipsia.Presentation.Hud
             layout.Skill2 = Circle(atk, -355f, -120f, 72f, s);
             layout.Skill3 = Circle(atk, -415f, 55f, 72f, s);
             layout.Ultimate = Circle(atk, -30f, -320f, 76f, s);
+            // Form sits atop the skill arc, clear of Skill1/Ultimate and
+            // outside the centre third at every supported aspect
+            // (asserted in HudSelfTests). ASSUMPTION placement - thumb
+            // reach is a POCO verdict, not a headless claim.
+            layout.Form = Circle(atk, -205f, -380f, 72f, s);
             // Repair sits top-right: reachable without leaving the action
             // side, clear of the arc and of the centre dead zone. (A future
             // minimap/pause ticket must not also claim this corner.)
@@ -187,6 +195,7 @@ namespace Eclipsia.Presentation.Hud
             m.Skill3 = Mirror(Skill3);
             m.Ultimate = Mirror(Ultimate);
             m.Repair = Mirror(Repair);
+            m.Form = Mirror(Form);
             return m;
         }
 
@@ -212,6 +221,7 @@ namespace Eclipsia.Presentation.Hud
                 case HudAction.Skill3: return Skill3;
                 case HudAction.Ultimate: return Ultimate;
                 case HudAction.Repair: return Repair;
+                case HudAction.Form: return Form;
                 default: return Attack;
             }
         }

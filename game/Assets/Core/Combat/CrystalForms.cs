@@ -1,7 +1,8 @@
 // Crystal forms: Elyra's floating white crystal shards assemble into a
 // weapon form (Neonyne decision, 2026-12-26). Decided design and exact
 // numbers: ruinlight-design/crystal-forms/DESIGN.md. Pure rules, no
-// UnityEngine; CombatLoop/HUD wiring is a later ticket - nothing here
+// UnityEngine; wired into ElyraAttackVerb/CombatLoop/HUD by ticket CF-2
+// (form switching, morph, per-form kits, unlock gating). Nothing here
 // reads input, moves Elyra, or draws anything.
 //
 // This supersedes the old fixed loadout ("exactly 3 skills + ultimate",
@@ -74,6 +75,10 @@ namespace Eclipsia.Core.Combat
         Morphing = 5,        // a morph is already in progress
         SwitchCooldown = 6,  // 1.0 s switch cooldown still running
         NoOtherForm = 7,     // cycle requested with only one form unlocked
+        Casting = 8,         // a skill/ultimate cast is in progress (never cancels it)
+        BasicCommitment = 9, // basic startup/active (only basic recovery cancels)
+        OrbitActive = 10,    // Grave Orbit blade is detached
+        Dashing = 11,        // dash in progress (morph is not a dodge add-on)
     }
 
     /// <summary>
@@ -521,6 +526,48 @@ namespace Eclipsia.Core.Combat
             return false;
         }
 
+        /// <summary>Legacy SkillId -> form skill (Skill 1s only; the
+        /// ultimate variant depends on the current form).</summary>
+        public static bool TryMapLegacySkill(SkillId skill, out FormSkillId formSkill)
+        {
+            switch (skill)
+            {
+                case SkillId.Dawnbrand: formSkill = FormSkillId.DawnbrandArc; return true;
+                case SkillId.CinderHalo: formSkill = FormSkillId.CinderHalo; return true;
+                case SkillId.UmbralLance: formSkill = FormSkillId.UmbralLance; return true;
+                default: formSkill = FormSkillId.DawnbrandArc; return false;
+            }
+        }
+
+        /// <summary>Short HUD label for a form (button face).</summary>
+        public static string ShortName(FormId form)
+        {
+            switch (form)
+            {
+                case FormId.Sword: return "SWORD";
+                case FormId.Scythe: return "SCYTHE";
+                default: return "DUAL";
+            }
+        }
+
+        /// <summary>Short HUD label for a form skill/ultimate (button face).</summary>
+        public static string ShortName(FormSkillId skill)
+        {
+            switch (skill)
+            {
+                case FormSkillId.DawnbrandArc: return "DAWN";
+                case FormSkillId.TwinfallCross: return "TWIN";
+                case FormSkillId.RadiantWaltz: return "WALTZ";
+                case FormSkillId.CinderHalo: return "CINDER";
+                case FormSkillId.EmberfallCleave: return "EMBER";
+                case FormSkillId.ForgeheartAegis: return "AEGIS";
+                case FormSkillId.UmbralLance: return "UMBRAL";
+                case FormSkillId.ReapersToll: return "TOLL";
+                case FormSkillId.GraveOrbit: return "ORBIT";
+                default: return "ULT";
+            }
+        }
+
         /// <summary>
         /// Headless contract over the form tables; empty = legal. A failure
         /// blocks the tuning change, same convention as CombatValidator.
@@ -745,6 +792,18 @@ namespace Eclipsia.Core.Combat
             return true;
         }
 
+        /// <summary>
+        /// Sanctuary/death: cancel any morph + switch cooldown + ultimate
+        /// lock, keep the current form and every unlock (story progress).
+        /// </summary>
+        public void ResetTimers()
+        {
+            PendingForm = CurrentForm;
+            _morphTicksRemaining = 0;
+            _switchCooldownTicksRemaining = 0;
+            _ultimateLockActive = false;
+        }
+
         /// <summary>New game: back to Dual Blades only, timers and lock cleared.</summary>
         public void Reset()
         {
@@ -781,6 +840,15 @@ namespace Eclipsia.Core.Combat
         public bool IsReady(FormSkillId skill)
         {
             return _remainingTicks[(int)skill] <= 0;
+        }
+
+        /// <summary>Legacy SkillId view (Dawnbrand/Cinder/Umbral map to
+        /// their form Skill 1; basic/ultimate have no cooldown).</summary>
+        public bool IsReady(SkillId skill)
+        {
+            FormSkillId formSkill;
+            return !CrystalFormCatalog.TryMapLegacySkill(skill, out formSkill)
+                || IsReady(formSkill);
         }
 
         public int RemainingTicks(FormSkillId skill)
@@ -829,6 +897,120 @@ namespace Eclipsia.Core.Combat
         public void ResetAll()
         {
             Array.Clear(_remainingTicks, 0, _remainingTicks.Length);
+        }
+    }
+
+    /// <summary>
+    /// Which form skills Elyra has resonated with (ticket CF-2 wiring).
+    /// Form unlock itself lives in FormState; this owns the 9 skills +
+    /// the shared ultimate gate. Canon order: Dual Blades form from the
+    /// start, Dawnbrand Arc at the Ch.1 shrine resonance; Sword + Cinder
+    /// Halo Ch.2; Scythe + Umbral Lance Ch.4; Skill 2/3 by crystal-
+    /// upgrade / skill-tree milestones in the form's arc (progression
+    /// ticket owns the nodes; story code calls UnlockSkill then);
+    /// ultimates (all 3 variants together) Ch.8. Gate 1A greybox is
+    /// therefore Dual Blades + Dawnbrand only: every other button shows
+    /// its locked reason and refuses before anything is spent.
+    /// Sanctuary/death never re-locks.
+    /// </summary>
+    public sealed class FormSkillUnlocks
+    {
+        private readonly bool[] _skillUnlocked =
+            new bool[CrystalFormCatalog.FormCount * CrystalFormCatalog.SkillsPerForm];
+        private bool _ultimatesUnlocked;
+
+        public bool UltimatesUnlocked { get { return _ultimatesUnlocked; } }
+
+        /// <summary>Skill flag only (form gate checked separately).</summary>
+        public bool IsSkillUnlocked(FormSkillId skill)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            if (def.IsUltimate) return _ultimatesUnlocked;
+            return _skillUnlocked[(int)skill];
+        }
+
+        /// <summary>Full gate: form unlocked AND skill unlocked.</summary>
+        public bool IsUnlocked(FormSkillId skill, FormState forms)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            if (forms != null && !forms.IsUnlocked(def.Form)) return false;
+            return IsSkillUnlocked(skill);
+        }
+
+        /// <summary>Legacy SkillId view for save/HUD compatibility.</summary>
+        public bool IsUnlocked(SkillId skill)
+        {
+            if (skill == SkillId.BasicChain) return true;
+            if (skill == SkillId.EclipseRequiem) return _ultimatesUnlocked;
+            FormSkillId formSkill;
+            return CrystalFormCatalog.TryMapLegacySkill(skill, out formSkill)
+                && IsSkillUnlocked(formSkill);
+        }
+
+        public void UnlockSkill(FormSkillId skill)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            if (def.IsUltimate) { _ultimatesUnlocked = true; return; }
+            _skillUnlocked[(int)skill] = true;
+        }
+
+        /// <summary>Ch.8 Eclipse Requiem climax: all 3 variants together.</summary>
+        public void UnlockUltimates()
+        {
+            _ultimatesUnlocked = true;
+        }
+
+        /// <summary>
+        /// Legacy story unlock (skill flag only; ElyraAttackVerb.Unlock
+        /// also unlocks the owning form for Cinder/Umbral).
+        /// </summary>
+        public void Unlock(SkillId skill)
+        {
+            if (skill == SkillId.EclipseRequiem) { UnlockUltimates(); return; }
+            FormSkillId formSkill;
+            if (CrystalFormCatalog.TryMapLegacySkill(skill, out formSkill))
+                UnlockSkill(formSkill);
+        }
+
+        /// <summary>Sandbox/debug/loadout-complete saves only.</summary>
+        public void UnlockAll()
+        {
+            for (int i = 0; i < _skillUnlocked.Length; i++)
+                _skillUnlocked[i] = true;
+            _ultimatesUnlocked = true;
+        }
+
+        /// <summary>New game: nothing resonated yet (basic chain only).</summary>
+        public void Reset()
+        {
+            Array.Clear(_skillUnlocked, 0, _skillUnlocked.Length);
+            _ultimatesUnlocked = false;
+        }
+
+        /// <summary>
+        /// Short player-facing locked reason for the HUD button/toast;
+        /// "" when unlocked. Never silent, never a spoiler beyond the
+        /// chapter the design already names.
+        /// </summary>
+        public string LockedReason(FormSkillId skill, FormState forms)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            if (forms != null && !forms.IsUnlocked(def.Form))
+            {
+                CrystalFormDefinition form = CrystalFormCatalog.GetForm(def.Form);
+                return "LOCKED CH." + form.UnlockChapter + " "
+                    + CrystalFormCatalog.ShortName(def.Form);
+            }
+            if (IsSkillUnlocked(skill)) return "";
+            if (def.IsUltimate)
+                return "LOCKED CH." + CrystalFormCatalog.UltimateUnlockChapter;
+            if (def.Slot == 1)
+            {
+                // Dawnbrand is the Ch.1 shrine resonance, not a chapter gate.
+                if (skill == FormSkillId.DawnbrandArc) return "LOCKED RESONANCE";
+                return "LOCKED CH." + def.UnlockChapter;
+            }
+            return "LOCKED CRYSTAL UPGRADE";
         }
     }
 }

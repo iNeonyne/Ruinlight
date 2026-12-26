@@ -44,20 +44,33 @@ if [ -n "$EDITOR_DIR" ] && [ -f "$EDITOR_DIR/Data/DotNetSdkRoslyn/csc.dll" ]; th
     build Eclipsia.Core -- $(find Assets/Core -name '*.cs' | sort)
     # shellcheck disable=SC2046
     build Eclipsia.Data "/r:$TMP/Eclipsia.Core.dll" -- $(find Assets/Data -name '*.cs' | sort)
+    # Vendored Ink runtime (MIT, runtime-only, no UnityEngine).
+    build Eclipsia.InkRuntime -- $(find Assets/ThirdParty/InkRuntime -name '*.cs' | sort)
     # shellcheck disable=SC2046
+    ADDR_REFS=()
+    for dll in Unity.Addressables.dll Unity.ResourceManager.dll; do
+        if [ -f "$ROOT/Library/ScriptAssemblies/$dll" ]; then
+            ADDR_REFS+=("/r:$ROOT/Library/ScriptAssemblies/$dll")
+        else
+            echo "== Addressables ref $dll MISSING (open project in Unity once); Gameplay/Editor compile will fail honestly"
+        fi
+    done
     build Eclipsia.Gameplay "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
-        "${UE[@]}" -- $(find Assets/Gameplay -name '*.cs' | sort)
+        "/r:$TMP/Eclipsia.InkRuntime.dll" \
+        "${ADDR_REFS[@]}" "${UE[@]}" -- $(find Assets/Gameplay -name '*.cs' | sort)
     INPUT_DLL="$ROOT/Library/ScriptAssemblies/Unity.InputSystem.dll"
     if [ -f "$INPUT_DLL" ]; then
         # shellcheck disable=SC2046
         build Eclipsia.Presentation "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
-            "/r:$TMP/Eclipsia.Gameplay.dll" "/r:$INPUT_DLL" "${UE[@]}" \
+            "/r:$TMP/Eclipsia.Gameplay.dll" "/r:$TMP/Eclipsia.InkRuntime.dll" "/r:$INPUT_DLL" "${UE[@]}" \
             -- $(find Assets/Presentation -name '*.cs' | sort)
     else
         echo "== compile Eclipsia.Presentation SKIPPED (no Library/ScriptAssemblies/Unity.InputSystem.dll; open the project in Unity once)"
     fi
     # shellcheck disable=SC2046
     build Eclipsia.Editor "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
+        "/r:$TMP/Eclipsia.Gameplay.dll" "${ADDR_REFS[@]}" \
+        "/r:$ROOT/Library/ScriptAssemblies/Unity.Addressables.Editor.dll" \
         "/r:$EDITOR_DIR/Data/Managed/UnityEditor.dll" "${UE[@]}" \
         -- $(find Assets/Editor -name '*.cs' | sort)
     NUNIT="$(find "$ROOT/Library/PackageCache" -path '*ext.nunit*' -name 'nunit.framework.dll' 2>/dev/null | head -1)"
@@ -65,7 +78,12 @@ if [ -n "$EDITOR_DIR" ] && [ -f "$EDITOR_DIR/Data/DotNetSdkRoslyn/csc.dll" ]; th
         # shellcheck disable=SC2046
         build Eclipsia.Tests "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
             "/r:$TMP/Eclipsia.Gameplay.dll" "/r:$TMP/Eclipsia.Presentation.dll" \
-            "/r:$NUNIT" "${UE[@]}" -- $(find Assets/Tests -name '*.cs' | sort)
+            "/r:$NUNIT" "${UE[@]}" -- $(find Assets/Tests/EditMode -name '*.cs' | sort)
+        # PlayMode tests compile-check too (runtime run is Unity -runTests).
+        build Eclipsia.PlayModeTests "/r:$TMP/Eclipsia.Core.dll" "/r:$TMP/Eclipsia.Data.dll" \
+            "/r:$TMP/Eclipsia.Gameplay.dll" "${ADDR_REFS[@]}" \
+            "/r:$ROOT/Library/ScriptAssemblies/UnityEngine.TestRunner.dll" \
+            "/r:$NUNIT" "${UE[@]}" -- $(find Assets/Tests/PlayMode -name '*.cs' | sort)
     else
         echo "== compile Eclipsia.Tests SKIPPED (needs NUnit from Library/PackageCache + Presentation; open the project in Unity once)"
     fi
@@ -94,9 +112,11 @@ using Eclipsia.Core.Save;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
+using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Data;
 using Eclipsia.Gameplay.Sanctuary;
+using Eclipsia.Gameplay.Performance;
 using Eclipsia.Gameplay.Streaming;
 using Eclipsia.Presentation.Hud;
 internal static class Program
@@ -108,6 +128,7 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("CombatSelfTests", CombatSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AttackSelfTests", AttackSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("CrystalFormsSelfTests", CrystalFormsSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("CrystalFormWiringSelfTests", CrystalFormWiringSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("SaveSelfTests", SaveSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("StreamingSelfTests", StreamingSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AttackVerbSelfTests", AttackVerbSelfTests.RunAll),
@@ -117,9 +138,13 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("IntegratorSelfTests", IntegratorSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DifficultySelfTests", DifficultySelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("Chapter1SelfTests", Chapter1SelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("DialogueSelfTests", DialogueSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DifficultyChapterWiringSelfTests", DifficultyChapterWiringSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("WestMapSelfTests", WestMapSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("PlaceholderVisualSelfTests", PlaceholderVisualSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("CellPartitionSelfTests", CellPartitionSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("PerformanceSelfTests", PerformanceSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("AddressableCellLoaderSelfTests", AddressableCellLoaderSelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)
@@ -155,11 +180,13 @@ CS
 # with new MonoBehaviour files.
 PURE=()
 while IFS= read -r f; do PURE+=("$f"); done <<EOF
-$(find Assets/Core Assets/Data -name '*.cs' | sort)
+$(find Assets/Core Assets/Data Assets/ThirdParty/InkRuntime -name '*.cs' | sort)
 $(find Assets/Gameplay -name '*.cs' \
     ! -name ElyraController.cs ! -name GreyboxLevelBuilder.cs \
     ! -name SanctuaryZone.cs ! -name StreamingDirector.cs ! -name WestCellLoader.cs \
-    ! -name PlaceholderArt.cs | sort)
+    ! -name AddressablesCellSceneBackend.cs ! -name ComponentPool.cs \
+    ! -name PooledNodes.cs ! -name PerfMarkers.cs \
+    ! -name PlaceholderArt.cs ! -name PoolStateEqualitySelfTest.cs | sort)
 Assets/Presentation/HUD/HudLayout.cs
 Assets/Presentation/HUD/HudState.cs
 Assets/Presentation/HUD/HudSelfTests.cs

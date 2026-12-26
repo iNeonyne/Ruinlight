@@ -1,0 +1,401 @@
+{
+  "status": "PLACEHOLDER",
+  "ppu": 48,
+  "sheet": "Resources/Placeholder/west_placeholder_sheet.png",
+  "sheet_grid": {
+    "cols": 4,
+    "rows": 4,
+    "cell_px": [
+      96,
+      128
+    ],
+    "order": [
+      "prop_house_briarford",
+      "prop_house_millow",
+      "prop_house_veywatch",
+      "prop_signpost",
+      "prop_gate_marble",
+      "prop_wall_marble",
+      "prop_fence_wood",
+      "prop_marker_villager",
+      "prop_tree_dead",
+      "prop_stall_market",
+      "prop_crystal_corruption",
+      "tile_field",
+      "tile_corruption_ground",
+      "tile_village_plaza",
+      "tile_graves_ground",
+      "tile_road"
+    ]
+  },
+  "assets": [
+    {
+      "id": "prop_house_briarford",
+      "file": "prop_house_briarford.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_house_footprint_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_house_millow",
+      "file": "prop_house_millow.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_house_footprint_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_house_veywatch",
+      "file": "prop_house_veywatch.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_house_footprint_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_signpost",
+      "file": "prop_signpost.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_small_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_gate_marble",
+      "file": "prop_gate_marble.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_gate_footprint_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_wall_marble",
+      "file": "prop_wall_marble.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_wall_segment_repeated_along_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_fence_wood",
+      "file": "prop_fence_wood.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_fence_segment_repeated_along_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_marker_villager",
+      "file": "prop_marker_villager.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "decor_marker_nonblocking_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_tree_dead",
+      "file": "prop_tree_dead.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_trunk_only_canopy_occluder",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_stall_market",
+      "file": "prop_stall_market.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_stall_footprint_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_crystal_corruption",
+      "file": "prop_crystal_corruption.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_small_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_field",
+      "file": "tile_field.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_corruption_ground",
+      "file": "tile_corruption_ground.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable_hazard_visual_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_village_plaza",
+      "file": "tile_village_plaza.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_graves_ground",
+      "file": "tile_graves_ground.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_road",
+      "file": "tile_road.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    }
+  ]
+}

@@ -55,10 +55,9 @@ residency, activation budget held, teleport recovery bounded.
 
 ## Not yet / next tickets
 
-- Addressables additive cell scenes behind `ICellLoader`
-  (`com.unity.addressables` 2.7.4 already pinned, official Unity
-  package — no licence blocker; scene work deferred until this proof
-  and the POCO trace exist).
+- Addressables additive cell scenes behind `ICellLoader`: loader +
+  backend + editor generation landed (proof subset, fallback for the
+  rest) — `Docs/ADDRESSABLES-PROOF.md`. Real bundle/POCO proof pending.
 - POCO residency trace: replace assumed latency/overlap numbers with
   measured load+activate time, frame p95/max across seams, peak memory.
 - Authored overlap content (≥ camera half-view + lookahead) with

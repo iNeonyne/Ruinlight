@@ -6,13 +6,25 @@
 // a target's OnHit is where the integrator calls EnemyBrain.OnHit() /
 // Kill() and frees encounter slots on death.
 //
-// Cast model (audit fix - skills/ultimate were instant): TryBeginCast /
-// TryBeginUltimate enter Startup for the definition's StartupTicks,
-// then one hit-ready tick (ResolveCast lands the strike, deduped per
-// target per cast), then Recovery. Cancels: skill cancels basic
-// recovery; dash and ultimate cancel cast recovery only; nothing
-// cancels startup/active; ultimate never cancels a basic swing.
-// Locked skills (SkillUnlocks) refuse before anything is spent.
+// Crystal forms (ticket CF-2, canon crystal-forms/DESIGN.md): the verb
+// owns FormState (current/unlocked/morph/switch-cooldown/ult lock),
+// FormSkillUnlocks (story gating) and FormSkillCooldowns (per skill,
+// persist across forms, keep ticking). Skill buttons cast the CURRENT
+// form's kit only; a legacy SkillId cast maps to its form Skill 1 and
+// refuses in the wrong form - no early access, no rotation exploit.
+// Switching: 0.35 s morph + 1 s switch cooldown, cancels basic recovery
+// only, never cancels a cast or basic startup/active, grants no
+// i-frames. During the morph basic/skill/ultimate refuse (shards are
+// reassembling; ASSUMPTION where the design is silent) - dash, repair
+// and movement stay live in CombatLoop. The ultimate locks the form
+// from cast begin until its 12 s buff ends.
+//
+// Cast model: TryBeginCast / TryBeginUltimate enter Startup for the
+// definition's StartupTicks, then one hit-ready tick (ResolveCast
+// lands the strike, deduped per target per cast), then Recovery.
+// Cancels: skill cancels basic recovery; dash and ultimate cancel cast
+// recovery only; nothing cancels startup/active; ultimate never
+// cancels a basic swing. Locked skills refuse before anything is spent.
 using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
@@ -38,7 +50,8 @@ namespace Eclipsia.Gameplay.Combat
         public readonly HitOutcome Outcome;
         /// <summary>Effects actually applied by this hit (none if immune).</summary>
         public readonly SkillEffectFlags Effects;
-        /// <summary>Knockback distance for gameplay to apply (0 = none).</summary>
+        /// <summary>Knockback distance for gameplay to apply (0 = none;
+        /// negative = pull toward Elyra, Radiant Waltz / Scythe finisher).</summary>
         public readonly double KnockbackUnits;
 
         public ResolvedHit(int targetId, DamageQuote quote, HitOutcome outcome)
@@ -71,6 +84,7 @@ namespace Eclipsia.Gameplay.Combat
         HitReady = 1,     // startup finished: ResolveCast THIS tick
         CastEnded = 2,    // recovery finished, back to Idle
         CastFizzled = 4,  // hit-ready tick passed without ResolveCast
+        MorphCompleted = 8, // form morph finished this tick; new kit live
     }
 
     /// <summary>Why a cast/ultimate refused - caller grey-flashes, never silent.</summary>
@@ -84,30 +98,51 @@ namespace Eclipsia.Gameplay.Combat
         NotASkill = 5,       // basic/ultimate passed to TryBeginCast
         GaugeNotFull = 6,
         Dead = 7,
+        Morphing = 8,        // shards reassembling; weapon not formed yet
+        WrongForm = 9,       // skill belongs to another form's kit
+        OrbitActive = 10,    // Grave Orbit: basic blocked while blade orbits
     }
 
     /// <summary>
-    /// Owns the basic chain, skill cooldowns, unlocks, cast state and
-    /// Eclipse timer as one verb surface. Repair energy and the ultimate
-    /// gauge stay separate pools (canon); this class only spends them at
-    /// the priced moment and reports landed hits so the caller can fill
-    /// them at authored rates - fill rates are never invented here.
+    /// Owns the basic chain, crystal form state, skill cooldowns,
+    /// unlocks, cast state and Eclipse timer as one verb surface.
+    /// Repair energy and the ultimate gauge stay separate pools (canon);
+    /// this class only spends them at the priced moment and reports
+    /// landed hits so the caller can fill them at authored rates.
     /// </summary>
     public sealed class ElyraAttackVerb
     {
+        /// <summary>ASSUMPTION Grave Orbit lifetime: 2 orbits over 2.0 s
+        /// (design prices radius/orbits, not duration).</summary>
+        public const int GraveOrbitDurationTicks = 120;
+        /// <summary>ASSUMPTION pull distance, Waltz / Scythe finisher.</summary>
+        public const double PullUnits = 0.8;
+        /// <summary>ASSUMPTION knockback for Forgeheart burst / Waltz none;
+        /// Cinder keeps its catalogued 1.2 u.</summary>
+        public const double ForgeheartKnockbackUnits = 1.2;
+
         private readonly SwingHitRegistry _swingHits = new SwingHitRegistry();
         private readonly SwingHitRegistry _castHits = new SwingHitRegistry();
         private bool _hitReady;
         private bool _castResolved;
+        private int _graveOrbitTicksLeft;
+        private FormId _activeUltimateForm;
+        private bool _hasActiveUltimateForm;
 
         public AttackChainState Chain { get; private set; }
-        public SkillCooldowns Cooldowns { get; private set; }
-        public SkillUnlocks Unlocks { get; private set; }
+        /// <summary>Per-form-skill cooldowns; persist across forms.</summary>
+        public FormSkillCooldowns Cooldowns { get; private set; }
+        /// <summary>Story unlock flags for the 9 skills + ultimates.</summary>
+        public FormSkillUnlocks Unlocks { get; private set; }
+        /// <summary>Current/unlocked forms, morph + switch timers, ult lock.</summary>
+        public FormState Forms { get; private set; }
         public EclipseState Eclipse { get; private set; }
 
         public CastPhase CastPhase { get; private set; }
-        /// <summary>Skill being cast; meaningful only while CastPhase != Idle.</summary>
+        /// <summary>Legacy view of the live cast; meaningful only while casting.</summary>
         public SkillId CurrentCast { get; private set; }
+        /// <summary>Form skill being cast; meaningful only while casting.</summary>
+        public FormSkillId CurrentFormCast { get; private set; }
         public int CastTicksInPhase { get; private set; }
         /// <summary>Increments per cast; keys the per-cast dedup registry.</summary>
         public int CastId { get; private set; }
@@ -118,32 +153,148 @@ namespace Eclipsia.Gameplay.Combat
         /// <summary>Hitstop ticks presentation should freeze for the last resolve (0 = whiff).</summary>
         public int LastHitstopTicks { get; private set; }
 
+        public FormId CurrentForm { get { return Forms.CurrentForm; } }
+        public bool IsMorphing { get { return Forms.IsMorphing; } }
+        public bool GraveOrbitActive { get { return _graveOrbitTicksLeft > 0; } }
+        public int GraveOrbitTicksLeft { get { return _graveOrbitTicksLeft; } }
+        /// <summary>Form whose ultimate variant is enhancing Elyra now.</summary>
+        public bool TryGetActiveUltimateForm(out FormId form)
+        {
+            form = _activeUltimateForm;
+            return _hasActiveUltimateForm && Eclipse.IsActive;
+        }
+
         public ElyraAttackVerb()
         {
             Chain = new AttackChainState();
-            Cooldowns = new SkillCooldowns();
-            Unlocks = new SkillUnlocks();
+            Cooldowns = new FormSkillCooldowns();
+            Unlocks = new FormSkillUnlocks();
+            Forms = new FormState();
             Eclipse = new EclipseState();
             CastPhase = CastPhase.Idle;
             CurrentCast = SkillId.BasicChain;
+            CurrentFormCast = FormSkillId.DawnbrandArc;
+        }
+
+        // ---------------------------------------------------------- unlocks
+
+        /// <summary>
+        /// Legacy story unlock: Dawnbrand = Ch.1 resonance skill;
+        /// Cinder/Umbral also unlock their form (Ch.2 Sword / Ch.4
+        /// Scythe beats); Eclipse = ultimates (Ch.8).
+        /// </summary>
+        public void Unlock(SkillId skill)
+        {
+            FormSkillId formSkill;
+            if (CrystalFormCatalog.TryMapLegacySkill(skill, out formSkill))
+            {
+                FormSkillDefinition def = CrystalFormCatalog.GetSkill(formSkill);
+                if (def.Form != FormId.DualBlades) Forms.Unlock(def.Form);
+            }
+            Unlocks.Unlock(skill);
+        }
+
+        /// <summary>Form unlock beat: form + its Skill 1 together.</summary>
+        public void UnlockForm(FormId form)
+        {
+            Forms.Unlock(form);
+            Unlocks.UnlockSkill(CrystalFormCatalog.GetForm(form).Skill1);
+        }
+
+        /// <summary>Skill 2/3 milestone (crystal upgrade / skill tree).</summary>
+        public void UnlockFormSkill(FormSkillId skill)
+        {
+            Unlocks.UnlockSkill(skill);
+        }
+
+        public void UnlockUltimates()
+        {
+            Unlocks.UnlockUltimates();
+        }
+
+        public bool IsUnlocked(SkillId skill)
+        {
+            FormSkillId formSkill;
+            if (CrystalFormCatalog.TryMapLegacySkill(skill, out formSkill))
+                return Unlocks.IsUnlocked(formSkill, Forms);
+            return Unlocks.IsUnlocked(skill);
+        }
+
+        public bool IsUnlocked(FormSkillId skill)
+        {
+            return Unlocks.IsUnlocked(skill, Forms);
+        }
+
+        /// <summary>HUD locked reason for a form skill; "" when unlocked.</summary>
+        public string LockedReason(FormSkillId skill)
+        {
+            return Unlocks.LockedReason(skill, Forms);
+        }
+
+        // ---------------------------------------------------------- switching
+
+        /// <summary>
+        /// Start a morph to <paramref name="target"/>. Cancels basic
+        /// recovery only; refuses (nothing spent, denial says why) while
+        /// casting, in basic startup/active, orbiting, ult-locked,
+        /// morphing, on switch cooldown, or into a locked form.
+        /// </summary>
+        public bool TrySwitchForm(FormId target, out FormSwitchDenial denial)
+        {
+            if (Forms.UltimateLockActive)
+            { denial = FormSwitchDenial.UltimateLocked; return false; }
+            if (IsCasting) { denial = FormSwitchDenial.Casting; return false; }
+            if (GraveOrbitActive) { denial = FormSwitchDenial.OrbitActive; return false; }
+            if (Chain.IsSwinging && Chain.Phase != SwingPhase.Recovery)
+            { denial = FormSwitchDenial.BasicCommitment; return false; }
+            if (!Forms.CanSwitch(target, out denial)) return false;
+            if (Chain.IsSwinging)
+                Chain.TryCancel(AttackCancelKind.FormSwitch);
+            return Forms.TrySwitch(target, out denial);
+        }
+
+        /// <summary>Form-button tap: cycle to the next unlocked form.</summary>
+        public bool TrySwitchNextForm(out FormSwitchDenial denial)
+        {
+            if (Forms.UnlockedCount < 2)
+            { denial = FormSwitchDenial.NoOtherForm; return false; }
+            for (int step = 1; step <= CrystalFormCatalog.FormCount; step++)
+            {
+                FormId candidate = (FormId)(((int)Forms.CurrentForm + step)
+                    % CrystalFormCatalog.FormCount);
+                if (Forms.IsUnlocked(candidate))
+                    return TrySwitchForm(candidate, out denial);
+            }
+            denial = FormSwitchDenial.NoOtherForm;
+            return false;
         }
 
         public AttackPressResult PressAttack()
         {
-            if (IsCasting) return AttackPressResult.Refused;
+            if (IsCasting || IsMorphing || GraveOrbitActive)
+                return AttackPressResult.Refused;
             return Chain.Press();
         }
 
         /// <summary>
         /// One 60 Hz sim tick. Cooldowns drain at Eclipse speed (2x while
-        /// live) before the Eclipse timer itself ticks down.
+        /// live) in every form; morph/switch timers and Grave Orbit
+        /// advance; morph completion adopts the new form's basic chain.
         /// </summary>
         public AttackTickEvents Tick(out CastTickEvents castEvents)
         {
             Cooldowns.Tick(Eclipse.CooldownSpeedMultiplier);
             Eclipse.Tick();
+            if (!Eclipse.IsActive) _hasActiveUltimateForm = false;
+            SyncUltimateLock();
+            if (_graveOrbitTicksLeft > 0) _graveOrbitTicksLeft--;
             AttackTickEvents chainEvents = Chain.Tick();
             castEvents = TickCast();
+            if (Forms.Tick())
+            {
+                Chain.SetForm(Forms.CurrentForm);
+                castEvents |= CastTickEvents.MorphCompleted;
+            }
             return chainEvents;
         }
 
@@ -153,11 +304,20 @@ namespace Eclipsia.Gameplay.Combat
             return Tick(out ignored);
         }
 
-        /// <summary>Hitstop freeze: swing/cast hold, cooldowns/Eclipse keep time.</summary>
+        /// <summary>Hitstop freeze: swing/cast/morph hold, cooldowns/Eclipse keep time.</summary>
         public void TickCooldownsOnly()
         {
             Cooldowns.Tick(Eclipse.CooldownSpeedMultiplier);
             Eclipse.Tick();
+            if (!Eclipse.IsActive) _hasActiveUltimateForm = false;
+            SyncUltimateLock();
+        }
+
+        private void SyncUltimateLock()
+        {
+            bool ultCasting = IsCasting
+                && CrystalFormCatalog.GetSkill(CurrentFormCast).IsUltimate;
+            Forms.SetUltimateLock(Eclipse.IsActive || ultCasting);
         }
 
         private CastTickEvents TickCast()
@@ -171,7 +331,7 @@ namespace Eclipsia.Gameplay.Combat
                 if (!_castResolved) events |= CastTickEvents.CastFizzled;
             }
             CastTicksInPhase++;
-            SkillDefinition def = SkillCatalog.Get(CurrentCast);
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(CurrentFormCast);
             if (CastPhase == CastPhase.Startup && CastTicksInPhase >= def.StartupTicks)
             {
                 CastPhase = CastPhase.Recovery;
@@ -208,6 +368,7 @@ namespace Eclipsia.Gameplay.Combat
             CastPhase = CastPhase.Idle;
             CastTicksInPhase = 0;
             _hitReady = false;
+            SyncUltimateLock();
             return true;
         }
 
@@ -216,7 +377,8 @@ namespace Eclipsia.Gameplay.Combat
         /// of the active window with current positions (swept arc); the
         /// registry guarantees one hit per target per swing. Dead targets
         /// are skipped without consuming a registry slot. Marked targets
-        /// take the mark bonus. Returns hits written into results.
+        /// take the mark bonus. Twin Seraphim phantom blades mirror each
+        /// landed basic hit at 40% AP. Returns hits written into results.
         /// </summary>
         public int ResolveBasicSwing(
             Vec2 origin, Vec2 facing, double attackPower,
@@ -226,6 +388,16 @@ namespace Eclipsia.Gameplay.Combat
             if (!Chain.IsHitWindowOpen || targets == null || results == null) return 0;
             _swingHits.BeginSwing(Chain.SwingId);
             SwingSpec spec = Chain.CurrentSpec;
+            FormId form = Forms.CurrentForm;
+            FormId ultForm;
+            bool paleHarvest = TryGetActiveUltimateForm(out ultForm)
+                && ultForm == FormId.Scythe;
+            bool phantom = TryGetActiveUltimateForm(out ultForm)
+                && ultForm == FormId.DualBlades;
+            float range = spec.RangeUnits * (paleHarvest
+                ? (float)CrystalFormCatalog.PaleHarvestArcRadiusMultiplier : 1f);
+            bool finisherPull = spec.IsFinisher
+                && CrystalFormCatalog.GetForm(form).FinisherPullsLightEnemies;
             int written = 0;
             for (int i = 0; i < targets.Count && written < results.Length; i++)
             {
@@ -233,36 +405,56 @@ namespace Eclipsia.Gameplay.Combat
                 if (target == null || target.Vitals == null || target.Vitals.IsDead) continue;
                 if (_swingHits.Contains(target.Id)) continue;
                 if (!ArcHitTest.IsInArc(origin, facing, target.Position, target.Radius,
-                        spec.RangeUnits, spec.ArcDegrees))
+                        range, spec.ArcDegrees))
                     continue;
                 if (!_swingHits.TryRegister(target.Id)) continue;
                 DamageQuote quote = DamagePricing.PriceBasicHit(
-                    attackPower, spec.HitIndex, Eclipse.IsActive,
+                    attackPower, form, spec.HitIndex, Eclipse.IsActive,
                     target.Vitals.MarkDamageMultiplier);
                 HitOutcome outcome = target.Vitals.ApplyHit(quote);
                 target.OnHit(outcome, quote);
-                results[written++] = new ResolvedHit(target.Id, quote, outcome);
-                NoteHitstop(SkillId.BasicChain, spec.HitIndex, quote, outcome);
+                double pull = finisherPull
+                    && outcome.Kind == HitOutcomeKind.Applied ? -PullUnits : 0.0;
+                results[written++] = new ResolvedHit(
+                    target.Id, quote, outcome, SkillEffectFlags.None, pull);
+                NoteBasicHitstop(form, spec.HitIndex, quote, outcome);
+                if (phantom && written < results.Length
+                    && outcome.Kind == HitOutcomeKind.Applied
+                    && !target.Vitals.IsDead)
+                {
+                    DamageQuote phantomQuote = DamagePricing.Price(
+                        attackPower, SkillId.BasicChain, Element.None,
+                        CrystalFormCatalog.TwinSeraphimPhantomApRatio,
+                        AffinityProfile.Neutral, Eclipse.IsActive,
+                        target.Vitals.MarkDamageMultiplier);
+                    HitOutcome phantomOutcome = target.Vitals.ApplyHit(phantomQuote);
+                    target.OnHit(phantomOutcome, phantomQuote);
+                    results[written++] = new ResolvedHit(
+                        target.Id, phantomQuote, phantomOutcome);
+                }
             }
             return written;
         }
 
         /// <summary>
-        /// Begin casting one fixed-element skill. Refusal (locked, on
-        /// cooldown, already casting, basic startup/active) spends
-        /// nothing; LastRefusal says why. A skill cancels basic recovery.
-        /// Cooldown starts now; the strike lands via ResolveCast on the
+        /// Begin casting a skill of the CURRENT form. Refusal (locked,
+        /// wrong form, morphing, on cooldown, already casting, basic
+        /// startup/active) spends nothing; LastRefusal says why. A skill
+        /// cancels basic recovery. Cooldown starts now and persists
+        /// across forms; the strike lands via ResolveCast on the
         /// HitReady tick (definition StartupTicks later).
         /// </summary>
-        public bool TryBeginCast(SkillId skill)
+        public bool TryBeginCast(FormSkillId skill)
         {
             LastRefusal = CastRefusal.None;
-            if (skill == SkillId.BasicChain || skill == SkillId.EclipseRequiem)
-            { LastRefusal = CastRefusal.NotASkill; return false; }
-            if (!Unlocks.IsUnlocked(skill))
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            if (def.IsUltimate) { LastRefusal = CastRefusal.NotASkill; return false; }
+            if (IsCasting) { LastRefusal = CastRefusal.AlreadyCasting; return false; }
+            if (IsMorphing) { LastRefusal = CastRefusal.Morphing; return false; }
+            if (def.Form != Forms.CurrentForm)
+            { LastRefusal = CastRefusal.WrongForm; return false; }
+            if (!Unlocks.IsUnlocked(skill, Forms))
             { LastRefusal = CastRefusal.Locked; return false; }
-            if (IsCasting)
-            { LastRefusal = CastRefusal.AlreadyCasting; return false; }
             if (!Cooldowns.IsReady(skill))
             { LastRefusal = CastRefusal.OnCooldown; return false; }
             if (Chain.IsSwinging && !Chain.TryCancel(AttackCancelKind.Skill))
@@ -272,20 +464,32 @@ namespace Eclipsia.Gameplay.Combat
             return true;
         }
 
+        /// <summary>Legacy cast: maps to the form Skill 1, same gating.</summary>
+        public bool TryBeginCast(SkillId skill)
+        {
+            FormSkillId formSkill;
+            if (!CrystalFormCatalog.TryMapLegacySkill(skill, out formSkill))
+            { LastRefusal = CastRefusal.NotASkill; return false; }
+            return TryBeginCast(formSkill);
+        }
+
         /// <summary>
-        /// Begin Eclipse Requiem: full gauge + unlocked, pay 8% max HP
-        /// (never below 1 HP, bypasses shield) at cast begin; the 400%
-        /// burst and +35%/2x-cooldown-speed buff land on ResolveCast.
-        /// Cancels skill recovery; never cancels a basic swing or a
-        /// cast startup. Refusal spends nothing.
+        /// Begin the current form's Eclipse Requiem variant: ultimates
+        /// unlocked (Ch.8), full shared gauge, pay 8% max HP (never
+        /// below 1 HP, bypasses shield) at cast begin; the 400% burst
+        /// and 12 s form enhancement land on ResolveCast, and the form
+        /// locks from cast begin until the buff ends. Cancels skill
+        /// recovery; never cancels a basic swing or a cast startup.
+        /// Refusal spends nothing.
         /// </summary>
         public bool TryBeginUltimate(UltimateGauge gauge, HealthState health)
         {
             LastRefusal = CastRefusal.None;
-            if (!Unlocks.IsUnlocked(SkillId.EclipseRequiem))
+            if (!Unlocks.UltimatesUnlocked)
             { LastRefusal = CastRefusal.Locked; return false; }
             if (gauge == null || health == null || health.IsDead)
             { LastRefusal = CastRefusal.Dead; return false; }
+            if (IsMorphing) { LastRefusal = CastRefusal.Morphing; return false; }
             if (Chain.IsSwinging)
             { LastRefusal = CastRefusal.BasicSwinging; return false; }
             if (!gauge.IsFull)
@@ -294,13 +498,16 @@ namespace Eclipsia.Gameplay.Combat
             { LastRefusal = CastRefusal.AlreadyCasting; return false; }
             gauge.TryConsumeAll();
             health.ApplyUltimateSelfDamage();
-            BeginCast(SkillId.EclipseRequiem);
+            BeginCast(CrystalFormCatalog.GetForm(Forms.CurrentForm).Ultimate);
+            SyncUltimateLock();
             return true;
         }
 
-        private void BeginCast(SkillId skill)
+        private void BeginCast(FormSkillId skill)
         {
-            CurrentCast = skill;
+            CurrentFormCast = skill;
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            CurrentCast = def.HasLegacySkillId ? def.LegacySkillId : SkillId.BasicChain;
             CastPhase = CastPhase.Startup;
             CastTicksInPhase = 0;
             CastId++;
@@ -314,12 +521,14 @@ namespace Eclipsia.Gameplay.Combat
         /// Land the cast strike on its hit-ready tick into caller-selected
         /// targets (skill volume/aim is gameplay geometry; pricing,
         /// weakness, mark, burn, dedup and death are decided here).
-        /// Each target is hit once per cast (Dawnbrand: both 110% hits);
-        /// calling again, or on any other tick, deals nothing. Size
-        /// results for targets x HitCount. shieldGranted is Cinder's 8%
-        /// ally shield per ally (caller grants it + clears projectiles
-        /// when effects say so, even on a whiff). Eclipse burst is not
-        /// boosted by its own buff; the buff starts as the burst lands.
+        /// Each target is hit once per cast (multi-hit skills land every
+        /// hit); calling again, or on any other tick, deals nothing.
+        /// Size results for targets x HitCount. shieldGranted is the
+        /// cast's shield per ally (Cinder 8%, Forgeheart 14%, +50% under
+        /// Cinder Sovereign); caller grants it even on a whiff, and
+        /// clears enemy projectiles when effects say so. The Eclipse
+        /// burst is not boosted by its own buff; the buff + form lock
+        /// run from the burst. Grave Orbit starts its orbit here.
         /// </summary>
         public bool ResolveCast(
             double attackPower, double allyMaxHp,
@@ -334,11 +543,20 @@ namespace Eclipsia.Gameplay.Combat
             _hitReady = false;
             _castResolved = true;
 
-            SkillDefinition def = SkillCatalog.Get(CurrentCast);
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(CurrentFormCast);
             effects = def.Effects;
-            if (CurrentCast == SkillId.CinderHalo)
-                shieldGranted = SkillCatalog.CinderShieldAmount(allyMaxHp);
-            bool eclipseBoost = CurrentCast != SkillId.EclipseRequiem && Eclipse.IsActive;
+            FormId ultForm;
+            bool sovereign = TryGetActiveUltimateForm(out ultForm)
+                && ultForm == FormId.Sword;
+            bool paleHarvest = TryGetActiveUltimateForm(out ultForm)
+                && ultForm == FormId.Scythe;
+            if (def.ShieldPercentOfMaxHp > 0.0 && allyMaxHp > 0.0)
+            {
+                shieldGranted = allyMaxHp * def.ShieldPercentOfMaxHp;
+                if (sovereign)
+                    shieldGranted *= CrystalFormCatalog.CinderSovereignShieldMultiplier;
+            }
+            bool eclipseBoost = !def.IsUltimate && Eclipse.IsActive;
 
             for (int i = 0; i < targets.Count; i++)
             {
@@ -347,56 +565,115 @@ namespace Eclipsia.Gameplay.Combat
                 if (_castHits.Contains(target.Id)) continue;
                 if (hitCount + def.HitCount > results.Length) continue;
                 if (!_castHits.TryRegister(target.Id)) continue;
+                bool wasMarked = target.Vitals.IsMarked;
                 for (int hit = 0; hit < def.HitCount; hit++)
                 {
                     if (target.Vitals.IsDead && hit > 0) break;
-                    DamageQuote quote = DamagePricing.PriceSkillHit(
-                        attackPower, CurrentCast, target.Vitals.Affinities,
-                        eclipseBoost, target.Vitals.MarkDamageMultiplier);
+                    double other = target.Vitals.MarkDamageMultiplier;
+                    if (CurrentFormCast == FormSkillId.ReapersToll && wasMarked)
+                        other *= 1.0 + CrystalFormCatalog.ReapersTollMarkedBonusPercent;
+                    DamageQuote quote = DamagePricing.PriceFormSkillHit(
+                        attackPower, CurrentFormCast, target.Vitals.Affinities,
+                        eclipseBoost, other);
                     HitOutcome outcome = target.Vitals.ApplyHit(quote);
                     SkillEffectFlags applied = SkillEffectFlags.None;
                     double knockback = 0.0;
                     if (outcome.Kind == HitOutcomeKind.Applied)
                     {
                         applied = def.Effects;
-                        if ((def.Effects & SkillEffectFlags.Burn) != 0)
+                        // Cinder's burn is its own payload; Emberfall's
+                        // burning ground is a CombatLoop zone, not a DoT
+                        // on every cleaved target.
+                        if (CurrentFormCast == FormSkillId.CinderHalo)
                             target.Vitals.ApplyBurn(ElyraStats.Damage(
                                 attackPower, SkillCatalog.CinderBurnTotalApRatio,
                                 quote.Affinity, eclipseBoost));
                         if ((def.Effects & SkillEffectFlags.Mark) != 0)
                             target.Vitals.ApplyMark();
                         if ((def.Effects & SkillEffectFlags.Knockback) != 0)
-                            knockback = SkillCatalog.CinderKnockbackUnits;
+                            knockback = CurrentFormCast == FormSkillId.ForgeheartAegis
+                                ? ForgeheartKnockbackUnits
+                                : SkillCatalog.CinderKnockbackUnits;
+                        if ((def.FormEffects & FormSkillEffectFlags.PullsLightEnemiesInward) != 0)
+                            knockback = -PullUnits;
                     }
                     target.OnHit(outcome, quote);
                     results[hitCount++] = new ResolvedHit(
                         target.Id, quote, outcome, applied, knockback);
-                    NoteHitstop(CurrentCast, 0, quote, outcome);
+                    NoteHitstop(def, quote, outcome);
                 }
+                // Reaper's Toll consumes the mark it paid out on, unless
+                // Pale Harvest suspends consumption.
+                if (CurrentFormCast == FormSkillId.ReapersToll && wasMarked
+                    && !paleHarvest)
+                    target.Vitals.ClearMark();
             }
 
-            if (CurrentCast == SkillId.EclipseRequiem) Eclipse.Activate();
+            if (CurrentFormCast == FormSkillId.GraveOrbit)
+                _graveOrbitTicksLeft = GraveOrbitDurationTicks;
+            if (def.IsUltimate)
+            {
+                Eclipse.Activate();
+                _activeUltimateForm = def.Form;
+                _hasActiveUltimateForm = true;
+                SyncUltimateLock();
+            }
             return true;
         }
 
-        private void NoteHitstop(SkillId skill, int basicHitIndex,
+        /// <summary>
+        /// One Grave Orbit pass hit (CombatLoop owns orbit geometry and
+        /// per-target pass counting; pricing/mark/death decided here).
+        /// </summary>
+        public bool ResolveGraveOrbitHit(
+            double attackPower, IAttackTarget target, out ResolvedHit result)
+        {
+            result = new ResolvedHit();
+            if (!GraveOrbitActive || target == null || target.Vitals == null
+                || target.Vitals.IsDead)
+                return false;
+            DamageQuote quote = DamagePricing.PriceFormSkillHit(
+                attackPower, FormSkillId.GraveOrbit, target.Vitals.Affinities,
+                Eclipse.IsActive, target.Vitals.MarkDamageMultiplier);
+            HitOutcome outcome = target.Vitals.ApplyHit(quote);
+            target.OnHit(outcome, quote);
+            result = new ResolvedHit(target.Id, quote, outcome);
+            return true;
+        }
+
+        private void NoteBasicHitstop(FormId form, int hitIndex,
             DamageQuote quote, HitOutcome outcome)
         {
             if (outcome.Kind != HitOutcomeKind.Applied) return;
             int ticks = HitstopRules.TicksFor(
-                skill, basicHitIndex, quote.IsWeakness, outcome.Died);
+                form, hitIndex, quote.IsWeakness, outcome.Died);
+            if (ticks > LastHitstopTicks) LastHitstopTicks = ticks;
+        }
+
+        private void NoteHitstop(FormSkillDefinition def,
+            DamageQuote quote, HitOutcome outcome)
+        {
+            if (outcome.Kind != HitOutcomeKind.Applied) return;
+            int ticks = HitstopRules.TicksFor(
+                def.IsUltimate ? SkillId.EclipseRequiem
+                    : (def.HasLegacySkillId ? def.LegacySkillId : SkillId.Dawnbrand),
+                0, quote.IsWeakness, outcome.Died);
             if (ticks > LastHitstopTicks) LastHitstopTicks = ticks;
         }
 
         /// <summary>
-        /// Death / sanctuary: chain, cast, cooldowns, Eclipse, registries
-        /// reset. Unlocks are story progress and are NOT reset.
+        /// Death / sanctuary: chain, cast, cooldowns, Eclipse, morph,
+        /// orbit and registries reset. Form + skill unlocks are story
+        /// progress and are NOT reset; current form is kept.
         /// </summary>
         public void ResetForSanctuary()
         {
-            Chain.Reset();
+            Chain.SetForm(Forms.CurrentForm);
             Cooldowns.ResetAll();
             Eclipse.Clear();
+            _hasActiveUltimateForm = false;
+            Forms.ResetTimers();
+            _graveOrbitTicksLeft = 0;
             _swingHits.Clear();
             _castHits.Clear();
             CastPhase = CastPhase.Idle;

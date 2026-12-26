@@ -12,10 +12,11 @@ namespace Eclipsia.Presentation
     /// which makes W move up-screen and D move right-screen.
     ///
     /// Keyboard: WASD/arrows move, Shift run, Space dash, J attack
-    /// (hold = keep swinging), 1 Dawnbrand, 2 Cinder Halo, 3 Umbral
-    /// Lance, Q Eclipse ultimate, R crystal repair.
+    /// (hold = keep swinging), 1/2/3 current form skills, Q Eclipse
+    /// ultimate, R crystal repair, Tab/F cycle crystal form.
     /// Gamepad: left stick move, RT run, south dash, west attack,
-    /// LB/RB/D-pad-up skills 1/2/3, north ultimate, east repair.
+    /// LB/RB/D-pad-up skills 1/2/3, north ultimate, east repair,
+    /// D-pad-down cycle crystal form.
     /// Presses are edge events; CombatLoop buffers them 200 ms.
     /// </summary>
     public sealed class InputSystemAdapter : IElyraInputSource
@@ -27,6 +28,7 @@ namespace Eclipsia.Presentation
         private bool _skill3WasHeld;
         private bool _ultimateWasHeld;
         private bool _repairWasHeld;
+        private bool _formWasHeld;
 
         public ElyraInput Read()
         {
@@ -34,7 +36,7 @@ namespace Eclipsia.Presentation
             bool run = false;
             bool dashHeld = false, attackHeld = false;
             bool skill1Held = false, skill2Held = false, skill3Held = false;
-            bool ultimateHeld = false, repairHeld = false;
+            bool ultimateHeld = false, repairHeld = false, formHeld = false;
 
             Keyboard kb = Keyboard.current;
             if (kb != null)
@@ -51,6 +53,7 @@ namespace Eclipsia.Presentation
                 skill3Held |= kb.digit3Key.isPressed;
                 ultimateHeld |= kb.qKey.isPressed;
                 repairHeld |= kb.rKey.isPressed;
+                formHeld |= kb.tabKey.isPressed || kb.fKey.isPressed;
             }
 
             Gamepad pad = Gamepad.current;
@@ -66,6 +69,7 @@ namespace Eclipsia.Presentation
                 skill3Held |= pad.dpad.up.isPressed;
                 ultimateHeld |= pad.buttonNorth.isPressed;
                 repairHeld |= pad.buttonEast.isPressed;
+                formHeld |= pad.dpad.down.isPressed;
             }
 
             var screen = new Vec2(sx, sy);
@@ -85,6 +89,7 @@ namespace Eclipsia.Presentation
                 Skill3Pressed = Edge(skill3Held, ref _skill3WasHeld),
                 UltimatePressed = Edge(ultimateHeld, ref _ultimateWasHeld),
                 RepairPressed = Edge(repairHeld, ref _repairWasHeld),
+                FormPressed = Edge(formHeld, ref _formWasHeld),
             };
         }
 

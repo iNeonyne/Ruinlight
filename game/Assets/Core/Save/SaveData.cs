@@ -43,6 +43,23 @@ namespace Eclipsia.Core.Save
         public int PlayerLevel = 1;
         public long Experience;
         public long CrystalShards;                 // crystal progression currency; no gear (canon)
+        /// <summary>Chapter 1 objective-chain step (Chapter1Slice.CurrentStepId);
+        /// "" = no step persisted yet (fresh/legacy save, chain starts over).
+        /// Additive field: older saves load with "", older builds ignore it.</summary>
+        public string CurrentStepId = "";
+
+        // Difficulty (integrator wiring of Ticket B presets). Preset label
+        // is derived from the sliders on load; both are stored so a Custom
+        // mix round-trips exactly and the settings UI can show its label
+        // without re-deriving. "" / 1.0 defaults = Standard (authored).
+        public string DifficultyPresetId = "";     // story|standard|hard|custom|""
+        public double DifficultyDamageTaken = 1.0;
+        public double DifficultyDamageDealt = 1.0;
+        public double DifficultyEnemyHp = 1.0;
+        public double DifficultyWindup = 1.0;
+        public double DifficultyEnemyRecovery = 1.0;
+        public double DifficultySoftAim = 1.0;
+        public int DifficultyAttackTokenDelta;
 
         // Sanctuary / respawn state (owned by Gameplay.Sanctuary, stored here).
         public string LastSanctuaryId = "";         // "" = none rested at yet
@@ -80,6 +97,15 @@ namespace Eclipsia.Core.Save
                 PlayerLevel = PlayerLevel,
                 Experience = Experience,
                 CrystalShards = CrystalShards,
+                CurrentStepId = CurrentStepId ?? "",
+                DifficultyPresetId = DifficultyPresetId ?? "",
+                DifficultyDamageTaken = DifficultyDamageTaken,
+                DifficultyDamageDealt = DifficultyDamageDealt,
+                DifficultyEnemyHp = DifficultyEnemyHp,
+                DifficultyWindup = DifficultyWindup,
+                DifficultyEnemyRecovery = DifficultyEnemyRecovery,
+                DifficultySoftAim = DifficultySoftAim,
+                DifficultyAttackTokenDelta = DifficultyAttackTokenDelta,
                 LastSanctuaryId = LastSanctuaryId ?? "",
                 DiscoveredSanctuaryIds = Copy(DiscoveredSanctuaryIds),
                 Deaths = Deaths,
@@ -143,11 +169,37 @@ namespace Eclipsia.Core.Save
                 errors.Add("lastSanctuaryId is not a stable id: " + LastSanctuaryId);
             if (!string.IsNullOrEmpty(CurrentRegionId) && !IsValidId(CurrentRegionId))
                 errors.Add("currentRegionId is not a stable id: " + CurrentRegionId);
+            if (!string.IsNullOrEmpty(CurrentStepId) && !IsValidId(CurrentStepId))
+                errors.Add("currentStepId is not a stable id: " + CurrentStepId);
+            if (!string.IsNullOrEmpty(DifficultyPresetId)
+                && DifficultyPresetId != "story" && DifficultyPresetId != "standard"
+                && DifficultyPresetId != "hard" && DifficultyPresetId != "custom")
+                errors.Add("difficultyPresetId unknown: " + DifficultyPresetId);
+            // Slider bounds mirror DifficultyRules legal ranges (kept as
+            // literals here so Core.Save stays decoupled; the fairness
+            // clamps re-apply on load regardless, this refuses tampering).
+            ValidateSlider(errors, "difficultyDamageTaken", DifficultyDamageTaken, 0.40, 1.50);
+            ValidateSlider(errors, "difficultyDamageDealt", DifficultyDamageDealt, 0.70, 1.40);
+            ValidateSlider(errors, "difficultyEnemyHp", DifficultyEnemyHp, 0.70, 1.40);
+            ValidateSlider(errors, "difficultyWindup", DifficultyWindup, 0.85, 1.60);
+            ValidateSlider(errors, "difficultyEnemyRecovery", DifficultyEnemyRecovery, 0.80, 1.40);
+            ValidateSlider(errors, "difficultySoftAim", DifficultySoftAim, 0.75, 1.40);
+            if (DifficultyAttackTokenDelta < 0 || DifficultyAttackTokenDelta > 1)
+                errors.Add("difficultyAttackTokenDelta out of range: "
+                    + DifficultyAttackTokenDelta);
             ValidateIds(errors, "discoveredSanctuaryIds", DiscoveredSanctuaryIds);
             ValidateIds(errors, "storyFlags", StoryFlags);
             ValidateIds(errors, "collectedIds", CollectedIds);
             ValidateIds(errors, "clearedEncounterIds", ClearedEncounterIds);
             ValidateIds(errors, "unlockedSkillIds", UnlockedSkillIds);
+        }
+
+        private static void ValidateSlider(List<string> errors, string field,
+            double value, double min, double max)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value)
+                || value < min - 1e-9 || value > max + 1e-9)
+                errors.Add(field + " out of range: " + value);
         }
 
         private static void ValidateIds(List<string> errors, string field, List<string> ids)

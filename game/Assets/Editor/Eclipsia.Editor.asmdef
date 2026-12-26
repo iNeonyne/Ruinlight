@@ -9,7 +9,11 @@
   "name": "Eclipsia.Editor",
   "references": [
     "Eclipsia.Core",
-    "Eclipsia.Data"
+    "Eclipsia.Data",
+    "Eclipsia.Gameplay",
+    "Unity.Addressables",
+    "Unity.Addressables.Editor",
+    "Unity.ResourceManager"
   ],
   "includePlatforms": [
     "Editor"

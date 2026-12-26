@@ -34,8 +34,21 @@ namespace Eclipsia.Core.Combat
             Check(failures, "finisher wider/longer",
                 AttackChainRules.SpecFor(2).RangeUnits > AttackChainRules.SpecFor(0).RangeUnits
                 && AttackChainRules.SpecFor(2).ArcDegrees > AttackChainRules.SpecFor(0).ArcDegrees);
+            // CF-2 per-form chains sum to their priced durations.
+            Check(failures, "dual chain 55 ticks / 4 hits",
+                AttackChainRules.TotalChainTicksFor(FormId.DualBlades) == 55
+                && AttackChainRules.HitCountFor(FormId.DualBlades) == 4);
+            Check(failures, "scythe chain 87 ticks / 200 deg",
+                AttackChainRules.TotalChainTicksFor(FormId.Scythe) == 87
+                && AttackChainRules.SpecFor(FormId.Scythe, 0).ArcDegrees == 200f);
+            Near(failures, "dual ratios sum 3.10",
+                CrystalFormCatalog.GetForm(FormId.DualBlades).BasicChainTotalApRatio, 3.10);
+            Near(failures, "scythe ratios sum 4.00",
+                CrystalFormCatalog.GetForm(FormId.Scythe).BasicChainTotalApRatio, 4.00);
 
+            // Sword timing fixture (default chain is Dual Blades, Ch.1).
             var chain = new AttackChainState();
+            chain.SetForm(FormId.Sword);
             Check(failures, "idle before press",
                 chain.Phase == SwingPhase.Idle && chain.HitIndex == -1 && !chain.IsHitWindowOpen);
             Check(failures, "press starts hit 1",
@@ -67,6 +80,7 @@ namespace Eclipsia.Core.Combat
             // mash cannot beat the priced DPS. Buffer widened (audit):
             // 12 ticks in startup/active, held through all of recovery.
             var chain = new AttackChainState();
+            chain.SetForm(FormId.Sword);
             chain.Press();
             Tick(chain, 4 + 5); // into recovery of hit 1 (9 ticks)
             Check(failures, "press at recovery start buffers",
@@ -82,6 +96,7 @@ namespace Eclipsia.Core.Combat
             // Press during startup of hit 1 now survives (12-tick buffer
             // covers 4 startup + 5 active, then recovery holds it).
             var early = new AttackChainState();
+            early.SetForm(FormId.Sword);
             early.Press();
             early.Press();
             Tick(early, 18);
@@ -91,6 +106,7 @@ namespace Eclipsia.Core.Combat
             // Finisher startup+active is 15 ticks > buffer: a press at
             // finisher start still expires before recovery.
             var finisher = new AttackChainState();
+            finisher.SetForm(FormId.Sword);
             finisher.Press();
             ChainNext(failures, finisher, 1);
             ChainNext(failures, finisher, 2);
@@ -103,6 +119,7 @@ namespace Eclipsia.Core.Combat
 
             // Full chain to finisher, then recovery press restarts at hit 1.
             var full = new AttackChainState();
+            full.SetForm(FormId.Sword);
             full.Press();
             ChainNext(failures, full, 1);
             ChainNext(failures, full, 2);
@@ -115,6 +132,7 @@ namespace Eclipsia.Core.Combat
 
             // Cancels: recovery only, dash/skill only, never ultimate.
             var cancel = new AttackChainState();
+            cancel.SetForm(FormId.Sword);
             cancel.Press();
             Check(failures, "no dash cancel in startup",
                 !cancel.TryCancel(AttackCancelKind.Dash) && cancel.IsSwinging);

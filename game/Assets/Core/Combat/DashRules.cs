@@ -63,9 +63,18 @@ namespace Eclipsia.Core.Combat
         private int _elapsedTicks;
         private bool _started;
 
+        /// <summary>Cooldown multiplier (0.5 while Twin Seraphim is live,
+        /// else 1). Gameplay syncs it each tick; duration/i-frames unchanged.</summary>
+        public double CooldownScale { get; set; } = 1.0;
+
+        public double EffectiveCooldownSeconds
+        {
+            get { return DashRules.CooldownSeconds * (CooldownScale > 0.0 ? CooldownScale : 1.0); }
+        }
+
         public bool IsReady
         {
-            get { return !_started || CombatClock.TicksToSeconds(_elapsedTicks) >= DashRules.CooldownSeconds - 1e-9; }
+            get { return !_started || CombatClock.TicksToSeconds(_elapsedTicks) >= EffectiveCooldownSeconds - 1e-9; }
         }
 
         public bool IsDashing
@@ -88,7 +97,7 @@ namespace Eclipsia.Core.Combat
             get
             {
                 if (IsReady) return 0.0;
-                return DashRules.CooldownSeconds - ElapsedSeconds;
+                return EffectiveCooldownSeconds - ElapsedSeconds;
             }
         }
 

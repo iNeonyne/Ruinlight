@@ -44,3 +44,30 @@ not production, not for Final Assets Space, no code integration done.
 - Labelled show sheet (white + dark): `~/workspace/your_files/placeholder-art/environment-sheet.png`
 - Validation: 16 assets (5 tiles + 11 props), exact sizes, alpha present,
   plum outline present, blue-dominant 2.97% (navy banner only), teal 0.00%
+
+## PLACEHOLDER West set (16 sprites, West map props pass)
+
+Fills the West kinds that rendered grey quads. Same style/palette/pivots
+as above; placeholder only, not production, not for Final Assets Space.
+
+- Props 96x128, foot pivot (48,120): `prop_house_briarford` (cream +
+  terracotta roof), `prop_house_millow` (timber + straw roof, grain
+  sacks), `prop_house_veywatch` (stone + slate roof, navy banner),
+  `prop_signpost`, `prop_gate_marble`, `prop_wall_marble`,
+  `prop_fence_wood` (wall/fence repeat along long footprints in the
+  builder), `prop_marker_villager` (generic stand-in, not a character),
+  `prop_tree_dead`, `prop_stall_market`, `prop_crystal_corruption`
+  (**purple** — white crystals stay Elyra's)
+- Tiles 96x48 iso diamond: `tile_field`, `tile_corruption_ground`,
+  `tile_village_plaza`, `tile_graves_ground`, `tile_road`
+- Generator: `generate_west_placeholder.py` (deterministic PIL; also
+  writes `.meta` files, the Resources sheet and the contact sheet)
+- Pivots/roles/grid: `west_placeholder.json`; Resources sheet:
+  `Assets/Resources/Placeholder/west_placeholder_sheet.png`
+- Mapping (zone/kind -> sprite, pure + self-tested):
+  `Assets/Data/PlaceholderVisualMap.cs`; validate:
+  `Tools/validate_west_placeholder.py`
+- Contact sheet (PIL replica, light + dark + zone vignettes, NOT a Unity
+  screenshot): `~/workspace/your_files/west-placeholder/west-placeholder-contact-sheet.png`
+- Validation: 16 assets (5 tiles + 11 props), exact sizes, plum outline,
+  diamond-clipped tiles, blue-dominant 3.26% (navy banner only), teal 0%

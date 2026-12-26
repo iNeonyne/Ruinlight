@@ -21,7 +21,7 @@
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## STATE digest (2026-12-26 — Framework V2 built, next-gate docs cleanup; neither 1A-Greybox nor 1A-Production passed)
+## STATE digest (2026-12-26 — Framework V2 + CF-2/West placeholder/Addressables-proof/perf-budgets integration; neither 1A-Greybox nor 1A-Production passed)
 
 Cold-start orientation; this digest supersedes the snapshot below where
 they conflict (snapshot retained as pre-Framework-V2 history). Live
@@ -40,6 +40,32 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   **1A-Production** (production art/audio, POCO verdict) — and
   **neither is passed**: no playable-proof verdict, no POCO verdict,
   no production art, no APK.
+- **Integration sync 2026-12-26 (4 tickets landed, coordinator-verified:
+  `run_self_tests.sh` 20/20 suites ALL GREEN, validators 65/65,
+  `validate_west_map` + `validate_west_placeholder` ALL PASS):**
+  - *CF-2 crystal form switching + HUD wiring — DONE* (headless/editor
+    proof only; placeholder form art only). Suites went 19/19 → 20/20
+    with the wiring tests. No POCO/Play feel proof; Gate 1A scope/verdict
+    unchanged (Dual Blades + Dawnbrand in Ch.1).
+  - *West placeholder props/tiles — DONE (placeholder, not production
+    art):* 16 new placeholder sprites + `PlaceholderVisualMap` mapping
+    West props/tiles to placeholder visuals.
+  - *Addressables loader proof — proof subset DONE, remainder unproven:*
+    `com.unity.addressables` 2.7.4 was already pinned (no new package);
+    2x2 proof cells, Linux editor bundle 592 KB, editor PlayMode load
+    283 ms (`Docs/ADDRESSABLES-PROOF.md` in the Unity project).
+    Unproven remainder: Android-player content, POCO runtime
+    load/unload + frame/thermal under streaming, full 16-cell
+    generation, delta persistence through real scene unload. Library
+    bundles are build output and are not committed.
+  - *Open-world performance audit + pooling + budgets — DONE as
+    audit/infrastructure, with a failing budget:* `Docs/PERFORMANCE-BUDGETS.md`.
+    Key finding: ~10k active renderers in the 3x3 active ring fails the
+    2000 active-renderer budget by ~5x (one renderer per 1x1u ground
+    tile). **Next ticket: ground merge** (Tilemap/combined chunk mesh
+    per cell) to reach ≤2000. No POCO FPS/thermal claim.
+  Honest labels: placeholder art, no POCO/Play feel proof, Gate 1A
+  (1A-Greybox and 1A-Production) **not passed**, no publish, no APK.
 - **Implemented in code [integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]:**
   - *Attack* — `Assets/Core/Combat/` (stats, fixed-element skill
     catalog + independent cooldowns, dash, telegraphs, TTK/balance,
@@ -58,9 +84,9 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   - *Streaming* — `Assets/Core/Streaming/` pure residency authority
     (predictive load ring, pins/refcounts, epoch, delta persistence by
     stable ID, seam-walk simulation) + `Assets/Gameplay/Streaming/`
-    adapter (`ICellLoader`, fake loader, `StreamingDirector`). No
-    Addressables scene loader or scene wiring yet — residency proof
-    scaffolding, not production content.
+    adapter (`ICellLoader`, fake loader, `StreamingDirector`); Addressables
+    loader proof subset landed 2026-12-26 (see integration bullet) —
+    residency scaffolding + proof cells, not production content.
   Each module carries framework-free self-tests (`RunAll()`).
   **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
   Headless proof only — not POCO, APK, production-art, 1A-Greybox or
@@ -184,8 +210,10 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   production, gear/parry/stamina/lock-on, placeholder art/audio in
   1A-Production builds (labelled placeholder allowed only in
   1A-Greybox), or dialogue drafting for now.
-- **Blockers / open:** Addressables streaming
-  loader + persistent base scene; sanctuary respawn-point authoring;
+- **Blockers / open:** ground-merge ticket (renderer budget failure
+  above: ~10k active renderers vs 2000 budget); Addressables remainder
+  (Android-player content, POCO streaming proof, full 16 cells — proof
+  subset done, see integration bullet); sanctuary respawn-point authoring;
   Elyra concept/identity sheet; Android packaging proof (not done, no
   waiver — above), 1A-Greybox playable proof and the 1A-Production
   POCO verdict still ahead; difficulty
@@ -194,8 +222,9 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   combat `DashRules`: dash 3.6 u / 0.32 s, input buffer 200 ms vs
   controller 120 ms — code discrepancy flagged in mechanics proposal
   §2, integrator to pick one tune).
-- **Next up:** next-gate tickets under the coordinator (code, art and
-  docs cleanup in parallel, disjoint files). 1A-Greybox and
+- **Next up:** ground merge (Tilemap/combined chunk mesh per cell) as
+  the next performance ticket, then next-gate tickets under the
+  coordinator (code, art and docs cleanup in parallel, disjoint files). 1A-Greybox and
   1A-Production both remain **not passed**: no playable-proof or
   POCO verdict, no APK, no publish, no production art yet.
 
@@ -746,7 +775,9 @@ labelled placeholder and never enters Final Assets.
 - **CF-1 Gate 1A-Greybox — unchanged scope:** Dual Blades + Dawnbrand
   Arc only (Ch.1). No Form button (hidden with one form), no Sword/
   Scythe, no ultimates in 1A-Greybox or 1A-Production.
-- **CF-2 Form-switch / HUD wiring** (after 1A verdict, before C2):
+- **CF-2 Form-switch / HUD wiring — DONE 2026-12-26** (landed ahead of
+  C2; headless/editor proof, placeholder form art only, no POCO/Play
+  feel proof; Gate 1A verdict unchanged):
   Form button cycles unlocked forms; 0.35 s morph (21 ticks) cancelling
   basic recovery only, no i-frames, 1.0 s switch cooldown; skill/ult
   buttons show current form's kit; per-skill cooldowns persist/tick
@@ -785,7 +816,7 @@ labelled placeholder and never enters Final Assets.
   god-stance data with no Protector/Purist bloc state, blame-myth lore
   flagged believed-but-false, procedural handcrafted-room dungeons,
   optional bosses, enemy ecology/analysis/bestiary/rare variants,
-  world-state save/migration. Addressables: superseded by Framework V2 framework (persistent base + Addressables cells; scene loader still pending — see STATE digest).
+  world-state save/migration. Addressables: superseded by Framework V2 framework (persistent base + Addressables cells; loader proof subset done 2026-12-26, remainder unproven — see STATE digest).
   **Gate 2:** unaided POCO route discover → cleanse sanctuary → fast travel →
   dungeon → death loses dungeon progress → sanctuary; locked region truly
   unreachable; map/bestiary locations correct; rares ~5% unmarked and absent

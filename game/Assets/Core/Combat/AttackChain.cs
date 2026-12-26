@@ -1,18 +1,22 @@
-// Eclipsia Framework V2 ticket A - the basic attack verb (pure rules,
-// no UnityEngine). Three floating-shard swings, swing-paced: the chain
+// Eclipsia Framework V2 ticket A + CF-2 - the basic attack verb (pure
+// rules, no UnityEngine). Swing-paced per crystal form: the chain
 // advances only when a swing's recovery ends, so a buffered mash can
-// never beat the priced chain duration (3.30 AP / 1.16 s, SkillCatalog).
-// Dash/skill cancels are the only way to shorten a swing, and only out
-// of recovery (design-specs: "attack recovery -> dash, skill cancels
-// basic recovery, ultimate cancels skill recovery only").
+// never beat the priced chain duration. Dash/skill/form-switch cancels
+// are the only way to shorten a swing, and only out of recovery
+// (switching cancels basic recovery only - crystal-forms DESIGN.md).
 //
-// Timing (design-specs combat table, ms -> nearest 60 Hz tick):
-//   hit 1: startup 70 / active 90  / recovery 150 ->  4 / 5 /  9 = 18
-//   hit 2: startup 80 / active 100 / recovery 170 ->  5 / 6 / 10 = 21
-//   hit 3: startup 110/ active 140 / recovery 260 ->  7 / 8 / 16 = 31
-//   total 70 ticks = 1.167 s, matching SkillCatalog.BasicChainDurationSeconds.
-// Arc/range: 2.35 u / 120 deg, finisher 2.75 u / 155 deg, point-blank
-// always hits (enforced in HitResolution.ArcHitTest).
+// Per-form chains (ratios/durations canon in CrystalFormCatalog;
+// startup/active/recovery split + range/arc are ASSUMPTION tuning
+// summing to the priced duration, change here only):
+//   Dual Blades 4 hits 60/60/70/120 over 0.92 s = 55 ticks:
+//     3/4/5 + 3/4/5 + 4/4/6 + 5/5/7, 2.00 u/110 deg, finisher 2.30/140
+//     (shortest reach, step-in on every hit - gameplay displacement).
+//   Sword 3 hits 90/100/140 over 1.16 s = 70 ticks (existing tune):
+//     4/5/9 + 5/6/10 + 7/8/16, 2.35 u/120 deg, finisher 2.75/155.
+//   Scythe 3 hits 110/120/170 over 1.45 s = 87 ticks:
+//     6/7/13 + 7/7/14 + 8/9/16, 3.00 u/200 deg, finisher 3.20/200
+//     (longest reach, finisher pulls light enemies - gameplay).
+// Point-blank always hits (enforced in HitResolution.ArcHitTest).
 // Hitstop is a local clock: the caller simply does not Tick() this state
 // during hitstop, which also freezes buffer expiry. Durations are
 // HitstopRules below (audit: numbers were absent). Input buffering
@@ -45,6 +49,7 @@ namespace Eclipsia.Core.Combat
         Dash = 0,
         Skill = 1,
         Ultimate = 2, // cancels skill recovery only, never a basic swing
+        FormSwitch = 3, // cancels basic recovery only (morph commitment)
     }
 
     [Flags]
@@ -68,11 +73,11 @@ namespace Eclipsia.Core.Combat
         public readonly double ApRatio;      // from SkillCatalog, one source
         public readonly float RangeUnits;
         public readonly float ArcDegrees;
-        public bool IsFinisher { get { return HitIndex == AttackChainRules.HitCount - 1; } }
+        public readonly bool IsFinisher;
         public int TotalTicks { get { return StartupTicks + ActiveTicks + RecoveryTicks; } }
 
         public SwingSpec(int hitIndex, int startupTicks, int activeTicks, int recoveryTicks,
-            double apRatio, float rangeUnits, float arcDegrees)
+            double apRatio, float rangeUnits, float arcDegrees, bool isFinisher = false)
         {
             HitIndex = hitIndex;
             StartupTicks = startupTicks;
@@ -81,45 +86,92 @@ namespace Eclipsia.Core.Combat
             ApRatio = apRatio;
             RangeUnits = rangeUnits;
             ArcDegrees = arcDegrees;
+            IsFinisher = isFinisher;
         }
     }
 
     public static class AttackChainRules
     {
+        /// <summary>Sword chain hit count (legacy name; per-form counts
+        /// via HitCountFor). Kept so old pricing/tests read one source.</summary>
         public const int HitCount = 3;
         /// <summary>200 ms input buffer at 60 Hz. In recovery the buffer
         /// does not age at all (see AttackChainState.Tick).</summary>
         public const int BufferTicks = 12;
-        public const float RangeUnits = 2.35f;
-        public const float ArcDegrees = 120f;
-        public const float FinisherRangeUnits = 2.75f;
-        public const float FinisherArcDegrees = 155f;
+        public const float RangeUnits = 2.35f;          // Sword
+        public const float ArcDegrees = 120f;           // Sword
+        public const float FinisherRangeUnits = 2.75f;  // Sword
+        public const float FinisherArcDegrees = 155f;   // Sword
         /// <summary>Step-in lunge cap; gameplay moves Elyra, never past reach.</summary>
         public const float StepInLungeUnits = 0.55f;
 
-        private static readonly SwingSpec[] Specs =
-        {
-            new SwingSpec(0, 4, 5, 9,  SkillCatalog.BasicChainApRatios[0], RangeUnits, ArcDegrees),
-            new SwingSpec(1, 5, 6, 10, SkillCatalog.BasicChainApRatios[1], RangeUnits, ArcDegrees),
-            new SwingSpec(2, 7, 8, 16, SkillCatalog.BasicChainApRatios[2],
-                FinisherRangeUnits, FinisherArcDegrees),
-        };
+        // Ratios come from CrystalFormCatalog (one source); only the
+        // tick split + geometry are authored here (ASSUMPTION, header).
+        private static readonly SwingSpec[][] FormSpecs = BuildFormSpecs();
 
+        private static SwingSpec[][] BuildFormSpecs()
+        {
+            double[] dual = CrystalFormCatalog.GetForm(FormId.DualBlades).BasicChainApRatios;
+            double[] sword = CrystalFormCatalog.GetForm(FormId.Sword).BasicChainApRatios;
+            double[] scythe = CrystalFormCatalog.GetForm(FormId.Scythe).BasicChainApRatios;
+            return new[]
+            {
+                new[]
+                {
+                    new SwingSpec(0, 3, 4, 5, dual[0], 2.00f, 110f),
+                    new SwingSpec(1, 3, 4, 5, dual[1], 2.00f, 110f),
+                    new SwingSpec(2, 4, 4, 6, dual[2], 2.10f, 120f),
+                    new SwingSpec(3, 5, 5, 7, dual[3], 2.30f, 140f, true),
+                },
+                new[]
+                {
+                    new SwingSpec(0, 4, 5, 9, sword[0], RangeUnits, ArcDegrees),
+                    new SwingSpec(1, 5, 6, 10, sword[1], RangeUnits, ArcDegrees),
+                    new SwingSpec(2, 7, 8, 16, sword[2],
+                        FinisherRangeUnits, FinisherArcDegrees, true),
+                },
+                new[]
+                {
+                    new SwingSpec(0, 6, 7, 13, scythe[0], 3.00f,
+                        (float)CrystalFormCatalog.ScytheBasicArcDegrees),
+                    new SwingSpec(1, 7, 7, 14, scythe[1], 3.00f,
+                        (float)CrystalFormCatalog.ScytheBasicArcDegrees),
+                    new SwingSpec(2, 8, 9, 16, scythe[2], 3.20f,
+                        (float)CrystalFormCatalog.ScytheBasicArcDegrees, true),
+                },
+            };
+        }
+
+        public static int HitCountFor(FormId form)
+        {
+            return FormSpecs[(int)form].Length;
+        }
+
+        public static SwingSpec SpecFor(FormId form, int hitIndex)
+        {
+            SwingSpec[] specs = FormSpecs[(int)form];
+            if (hitIndex < 0 || hitIndex >= specs.Length)
+                throw new ArgumentOutOfRangeException("hitIndex");
+            return specs[hitIndex];
+        }
+
+        /// <summary>Legacy Sword spec (pre-forms callers/tests).</summary>
         public static SwingSpec SpecFor(int hitIndex)
         {
-            if (hitIndex < 0 || hitIndex >= HitCount)
-                throw new ArgumentOutOfRangeException("hitIndex");
-            return Specs[hitIndex];
+            return SpecFor(FormId.Sword, hitIndex);
+        }
+
+        public static int TotalChainTicksFor(FormId form)
+        {
+            int total = 0;
+            SwingSpec[] specs = FormSpecs[(int)form];
+            for (int i = 0; i < specs.Length; i++) total += specs[i].TotalTicks;
+            return total;
         }
 
         public static int TotalChainTicks
         {
-            get
-            {
-                int total = 0;
-                for (int i = 0; i < Specs.Length; i++) total += Specs[i].TotalTicks;
-                return total;
-            }
+            get { return TotalChainTicksFor(FormId.Sword); }
         }
     }
 
@@ -132,8 +184,10 @@ namespace Eclipsia.Core.Combat
     {
         private int _bufferedTicksLeft;
 
+        /// <summary>Form whose chain this state swings (morph completion sets it).</summary>
+        public FormId Form { get; private set; }
         public SwingPhase Phase { get; private set; }
-        /// <summary>Current chain hit 0..2, or -1 while Idle.</summary>
+        /// <summary>Current chain hit, or -1 while Idle.</summary>
         public int HitIndex { get; private set; }
         public int TicksInPhase { get; private set; }
         /// <summary>Increments per swing; keys the one-hit-per-swing registry.</summary>
@@ -144,13 +198,23 @@ namespace Eclipsia.Core.Combat
 
         public SwingSpec CurrentSpec
         {
-            get { return AttackChainRules.SpecFor(HitIndex < 0 ? 0 : HitIndex); }
+            get { return AttackChainRules.SpecFor(Form, HitIndex < 0 ? 0 : HitIndex); }
         }
 
         public AttackChainState()
         {
+            Form = FormId.DualBlades; // Ch.1 form (Gate 1A)
             Phase = SwingPhase.Idle;
             HitIndex = -1;
+        }
+
+        /// <summary>Morph completed (or sanctuary): adopt the new form's
+        /// chain from Idle. Never called mid-swing by gameplay - the
+        /// switch already cancelled basic recovery before morphing.</summary>
+        public void SetForm(FormId form)
+        {
+            Form = form;
+            Reset();
         }
 
         /// <summary>
@@ -175,7 +239,8 @@ namespace Eclipsia.Core.Combat
         public bool CanCancel(AttackCancelKind kind)
         {
             if (Phase != SwingPhase.Recovery) return false;
-            return kind == AttackCancelKind.Dash || kind == AttackCancelKind.Skill;
+            return kind == AttackCancelKind.Dash || kind == AttackCancelKind.Skill
+                || kind == AttackCancelKind.FormSwitch;
         }
 
         /// <summary>
@@ -225,7 +290,8 @@ namespace Eclipsia.Core.Combat
                         if (HasBufferedPress)
                         {
                             _bufferedTicksLeft = 0;
-                            StartSwing(HitIndex + 1 < AttackChainRules.HitCount ? HitIndex + 1 : 0);
+                            StartSwing(HitIndex + 1 < AttackChainRules.HitCountFor(Form)
+                                ? HitIndex + 1 : 0);
                             events |= AttackTickEvents.ChainAdvanced;
                         }
                         else
@@ -283,6 +349,16 @@ namespace Eclipsia.Core.Combat
         public const int WeaknessBonusTicks = 1;
         public const int KillBonusTicks = 2;
         public const int MaxTicks = 8;
+
+        /// <summary>Form-aware basic finisher (Dual hit 4, Sword/Scythe hit 3).</summary>
+        public static int TicksFor(FormId form, int basicHitIndex, bool weakness, bool killed)
+        {
+            int ticks = basicHitIndex >= AttackChainRules.HitCountFor(form) - 1
+                ? BasicFinisherTicks : BasicHitTicks;
+            if (weakness) ticks += WeaknessBonusTicks;
+            if (killed) ticks += KillBonusTicks;
+            return ticks > MaxTicks ? MaxTicks : ticks;
+        }
 
         /// <summary>Ticks to freeze for one landed hit; 0 for a whiff/immune tickle.</summary>
         public static int TicksFor(SkillId skill, int basicHitIndex, bool weakness, bool killed)

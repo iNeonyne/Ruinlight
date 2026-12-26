@@ -1,9 +1,14 @@
-// Eclipsia Framework V2 ticket B - touch HUD state + input intents (pure).
-// Canon guardrails encoded here: exactly 3 skills + 1 ultimate, elements
-// fixed (Dawnbrand Radiance / Cinder Halo Ember / Umbral Lance Void),
-// cooldowns, crystal-repair energy and the ultimate gauge are three
-// separate resources, corruption is not an element and never a HUD colour
-// for Elyra's own resources. The HUD never polls gameplay: gameplay pushes
+// Eclipsia Framework V2 ticket B + CF-2 - touch HUD state + input
+// intents (pure). Canon guardrails encoded here: basic + dash + 3 skill
+// buttons + 1 ultimate + 1 Form button; skill/ult buttons show the
+// CURRENT crystal form's kit (Dual Blades Radiance Ch.1 / Sword Ember
+// Ch.2 / Scythe Void Ch.4, ultimates Ch.8), elements fixed per form,
+// white crystals with element edge glow only, corruption is not an
+// element and never a HUD colour for Elyra's own resources. The Form
+// button stays hidden until a second form unlocks (Gate 1A greybox =
+// Dual Blades + Dawnbrand only). Cooldowns, crystal-repair energy and
+// the ultimate gauge are separate resources; per-skill cooldowns
+// persist across forms. The HUD never polls gameplay: gameplay pushes
 // a HudState snapshot on change (plus once at startup), the HUD emits
 // HudAction presses; combat decides what they do.
 using System;
@@ -15,11 +20,12 @@ namespace Eclipsia.Presentation.Hud
     {
         Attack = 0,   // basic shard chain (held = keep swinging)
         Dash = 1,
-        Skill1 = 2,   // Dawnbrand
-        Skill2 = 3,   // Cinder Halo
-        Skill3 = 4,   // Umbral Lance
-        Ultimate = 5, // Eclipse Requiem
+        Skill1 = 2,   // current form Skill 1
+        Skill2 = 3,   // current form Skill 2
+        Skill3 = 4,   // current form Skill 3
+        Ultimate = 5, // current form Eclipse Requiem variant
         Repair = 6,   // crystal repair (spends repair energy, heals)
+        Form = 7,     // cycle crystal form (hidden until 2nd form)
     }
 
     /// <summary>Why a press was refused; HUD shows the reason, never silence.</summary>
@@ -33,6 +39,10 @@ namespace Eclipsia.Presentation.Hud
         RepairNotEnough = 5, // repair energy below the 25 cost
         HealthFull = 6,      // repair would be wasted
         Dead = 7,
+        NoOtherForm = 8,     // only one form unlocked (button hidden)
+        Morphing = 9,        // morph in progress
+        SwitchCooldown = 10, // 1 s switch cooldown running
+        UltimateFormLock = 11, // ultimate active: form locked 12 s
     }
 
     /// <summary>One skill button's display state. Cooldowns stay independent.</summary>
@@ -41,6 +51,14 @@ namespace Eclipsia.Presentation.Hud
         public bool Unlocked;
         public float CooldownRemaining; // seconds, 0 = ready
         public float CooldownTotal;     // seconds, for the sweep fraction
+        /// <summary>Current form's skill in this slot (kit display).</summary>
+        public FormSkillId Skill;
+        /// <summary>Short button label (DAWN/TWIN/WALTZ/...).</summary>
+        public string ShortName;
+        /// <summary>Fixed element of the skill (edge glow colour).</summary>
+        public Element Element;
+        /// <summary>Locked reason shown on the button; "" when unlocked.</summary>
+        public string LockedReason;
 
         public bool Ready { get { return Unlocked && CooldownRemaining <= 0f; } }
 
@@ -77,8 +95,23 @@ namespace Eclipsia.Presentation.Hud
         public HudSkillSlot Skill1;
         public HudSkillSlot Skill2;
         public HudSkillSlot Skill3;
-        /// <summary>Eclipse Requiem story gate (locked through Ch.1).</summary>
+        /// <summary>Eclipse Requiem story gate (locked through Ch.7).</summary>
         public bool UltimateUnlocked;
+        /// <summary>Current crystal form; skill/ult slots show its kit.</summary>
+        public FormId CurrentForm;
+        /// <summary>Morph target while morphing, else CurrentForm.</summary>
+        public FormId PendingForm;
+        /// <summary>False in Gate 1A: Form button hidden, one form only.</summary>
+        public bool FormButtonVisible;
+        public bool Morphing;
+        public float MorphRemaining;      // seconds
+        public float MorphTotal;          // 0.35 s
+        public float SwitchCooldownRemaining; // seconds, 0 = can switch
+        public float SwitchCooldownTotal;     // 1.0 s
+        /// <summary>Ultimate variant of the current form (button label).</summary>
+        public FormSkillId UltimateSkill;
+        public string UltimateShortName;
+        public string UltimateLockedReason;
         /// <summary>One-line current objective; "" hides the line.</summary>
         public string Objective;
         /// <summary>Boss bar: shown only while BossMaxHp > 0 and engaged.</summary>
@@ -128,9 +161,20 @@ namespace Eclipsia.Presentation.Hud
             // Qualified: the UltimateGauge field above shadows the type name.
             s.UltimateMax = (float)Eclipsia.Core.Combat.UltimateGauge.DefaultMax;
             s.DashCooldownTotal = (float)DashRules.CooldownSeconds;
-            s.Skill1 = LockedSlot(SkillId.Dawnbrand);
-            s.Skill2 = LockedSlot(SkillId.CinderHalo);
-            s.Skill3 = LockedSlot(SkillId.UmbralLance);
+            s.CurrentForm = FormId.DualBlades;
+            s.PendingForm = FormId.DualBlades;
+            s.FormButtonVisible = false;
+            s.MorphTotal = (float)CrystalFormCatalog.MorphSeconds;
+            s.SwitchCooldownTotal = (float)CrystalFormCatalog.SwitchCooldownSeconds;
+            s.Skill1 = LockedFormSlot(FormSkillId.DawnbrandArc, "LOCKED RESONANCE");
+            s.Skill2 = LockedFormSlot(FormSkillId.TwinfallCross,
+                "LOCKED CRYSTAL UPGRADE");
+            s.Skill3 = LockedFormSlot(FormSkillId.RadiantWaltz,
+                "LOCKED CRYSTAL UPGRADE");
+            s.UltimateSkill = FormSkillId.TwinSeraphim;
+            s.UltimateShortName = "ULT";
+            s.UltimateLockedReason = "LOCKED CH."
+                + CrystalFormCatalog.UltimateUnlockChapter;
             s.UltimateUnlocked = false;
             s.Objective = "";
             s.BossName = "";
@@ -139,11 +183,42 @@ namespace Eclipsia.Presentation.Hud
 
         private static HudSkillSlot LockedSlot(SkillId id)
         {
+            FormSkillId formSkill;
+            CrystalFormCatalog.TryMapLegacySkill(id, out formSkill);
+            return LockedFormSlot(formSkill, "LOCKED");
+        }
+
+        private static HudSkillSlot LockedFormSlot(FormSkillId skill, string reason)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
             return new HudSkillSlot
             {
                 Unlocked = false,
                 CooldownRemaining = 0f,
-                CooldownTotal = (float)SkillCatalog.Get(id).CooldownSeconds,
+                CooldownTotal = (float)def.CooldownSeconds,
+                Skill = skill,
+                ShortName = CrystalFormCatalog.ShortName(skill),
+                Element = def.Element,
+                LockedReason = reason,
+            };
+        }
+
+        private static HudSkillSlot FormSlot(FormSkillCooldowns cooldowns,
+            FormSkillUnlocks unlocks, FormState forms, FormSkillId skill)
+        {
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(skill);
+            bool unlocked = unlocks != null && unlocks.IsUnlocked(skill, forms);
+            return new HudSkillSlot
+            {
+                Unlocked = unlocked,
+                CooldownRemaining = cooldowns != null
+                    ? (float)cooldowns.RemainingSeconds(skill) : 0f,
+                CooldownTotal = (float)def.CooldownSeconds,
+                Skill = skill,
+                ShortName = CrystalFormCatalog.ShortName(skill),
+                Element = def.Element,
+                LockedReason = unlocked || unlocks == null
+                    ? "" : unlocks.LockedReason(skill, forms),
             };
         }
 
@@ -220,13 +295,85 @@ namespace Eclipsia.Presentation.Hud
 
         private static HudSkillSlot Slot(SkillCooldowns cooldowns, SkillId id, bool unlocked)
         {
+            FormSkillId formSkill;
+            CrystalFormCatalog.TryMapLegacySkill(id, out formSkill);
+            FormSkillDefinition def = CrystalFormCatalog.GetSkill(formSkill);
             return new HudSkillSlot
             {
                 Unlocked = unlocked,
                 CooldownRemaining = cooldowns != null
                     ? (float)cooldowns.RemainingSeconds(id) : 0f,
                 CooldownTotal = (float)SkillCatalog.Get(id).CooldownSeconds,
+                Skill = formSkill,
+                ShortName = CrystalFormCatalog.ShortName(formSkill),
+                Element = def.Element,
+                LockedReason = unlocked ? "" : "LOCKED",
             };
+        }
+
+        /// <summary>
+        /// CF-2 integrator snapshot: current form kit (3 skills + ult
+        /// variant), morph/switch timers, locked reasons, Form button
+        /// visibility. Objective/boss ride along like the legacy overload.
+        /// </summary>
+        public static HudState FromCombat(
+            HealthState health, RepairEnergyPool repair, UltimateGauge ultimate,
+            FormSkillCooldowns cooldowns, EclipseState eclipse,
+            FormState forms, FormSkillUnlocks unlocks,
+            float dashCooldownRemaining, float dashCooldownTotal,
+            string objective, string bossName, float bossHp, float bossMaxHp,
+            int bossPhase)
+        {
+            var s = Default();
+            if (health != null)
+            {
+                s.Hp = (float)health.CurrentHp;
+                s.MaxHp = (float)health.MaxHp;
+                s.Shield = (float)health.ShieldHp;
+            }
+            if (repair != null)
+            {
+                s.RepairEnergy = (float)repair.Current;
+                s.RepairMax = (float)repair.Max;
+            }
+            if (ultimate != null)
+            {
+                s.UltimateGauge = (float)ultimate.Current;
+                s.UltimateMax = (float)ultimate.Max;
+            }
+            if (eclipse != null)
+            {
+                s.UltimateActive = eclipse.IsActive;
+                s.UltimateActiveRemaining = (float)eclipse.RemainingSeconds;
+            }
+            FormId form = forms != null ? forms.CurrentForm : FormId.DualBlades;
+            s.CurrentForm = form;
+            s.PendingForm = forms != null ? forms.PendingForm : form;
+            s.FormButtonVisible = forms != null && forms.FormButtonVisible;
+            s.Morphing = forms != null && forms.IsMorphing;
+            s.MorphRemaining = forms != null
+                ? (float)CombatClock.TicksToSeconds(forms.MorphTicksRemaining) : 0f;
+            s.SwitchCooldownRemaining = forms != null
+                ? (float)CombatClock.TicksToSeconds(
+                    forms.SwitchCooldownTicksRemaining) : 0f;
+            CrystalFormDefinition def = CrystalFormCatalog.GetForm(form);
+            s.Skill1 = FormSlot(cooldowns, unlocks, forms, def.Skill1);
+            s.Skill2 = FormSlot(cooldowns, unlocks, forms, def.Skill2);
+            s.Skill3 = FormSlot(cooldowns, unlocks, forms, def.Skill3);
+            s.UltimateSkill = def.Ultimate;
+            s.UltimateShortName = CrystalFormCatalog.ShortName(def.Ultimate);
+            s.UltimateUnlocked = unlocks != null && unlocks.UltimatesUnlocked;
+            s.UltimateLockedReason = s.UltimateUnlocked || unlocks == null
+                ? "" : unlocks.LockedReason(def.Ultimate, forms);
+            s.DashCooldownRemaining = dashCooldownRemaining;
+            s.DashCooldownTotal = dashCooldownTotal > 0f
+                ? dashCooldownTotal : (float)DashRules.CooldownSeconds;
+            s.Objective = objective ?? "";
+            s.BossName = bossName ?? "";
+            s.BossHp = bossHp;
+            s.BossMaxHp = bossMaxHp;
+            s.BossPhase = bossPhase;
+            return s;
         }
     }
 
@@ -259,6 +406,13 @@ namespace Eclipsia.Presentation.Hud
                     if (!state.RepairAffordable) return HudDenied.RepairNotEnough;
                     if (state.Hp >= state.MaxHp) return HudDenied.HealthFull;
                     return HudDenied.None;
+                case HudAction.Form:
+                    if (!state.FormButtonVisible) return HudDenied.NoOtherForm;
+                    if (state.UltimateActive) return HudDenied.UltimateFormLock;
+                    if (state.Morphing) return HudDenied.Morphing;
+                    if (state.SwitchCooldownRemaining > 0f)
+                        return HudDenied.SwitchCooldown;
+                    return HudDenied.None;
                 default:
                     return HudDenied.None;
             }
@@ -275,6 +429,10 @@ namespace Eclipsia.Presentation.Hud
                 case HudDenied.UltimateActive: return "ECLIPSE ACTIVE";
                 case HudDenied.RepairNotEnough: return "NEED " + (int)ElyraStats.RepairEnergyCost + " REPAIR";
                 case HudDenied.HealthFull: return "HP FULL";
+                case HudDenied.NoOtherForm: return "NO OTHER FORM YET";
+                case HudDenied.Morphing: return "MORPHING";
+                case HudDenied.SwitchCooldown: return "FORM COOLDOWN";
+                case HudDenied.UltimateFormLock: return "ECLIPSE ACTIVE - FORM LOCKED";
                 case HudDenied.Dead: return "";
                 default: return "";
             }
@@ -292,8 +450,8 @@ namespace Eclipsia.Presentation.Hud
     {
         public const float DefaultWindowSeconds = 0.200f;
 
-        private readonly float[] _pressedAt = new float[7];
-        private readonly bool[] _pending = new bool[7];
+        private readonly float[] _pressedAt = new float[8];
+        private readonly bool[] _pending = new bool[8];
 
         public void Press(HudAction action, float nowSeconds)
         {

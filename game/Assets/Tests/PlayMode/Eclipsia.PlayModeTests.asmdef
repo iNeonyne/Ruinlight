@@ -1,0 +1,1 @@
+{"allowUnsafeCode":false,"autoReferenced":true,"defineConstraints":[],"includePlatforms":[],"name":"Eclipsia.PlayModeTests","optionalUnityReferences":["TestAssemblies"],"overrideReferences":false,"precompiledReferences":[],"references":["Eclipsia.Core","Eclipsia.Data","Eclipsia.Gameplay","Unity.Addressables","Unity.ResourceManager"],"rootNamespace":"","versionDefines":[]}

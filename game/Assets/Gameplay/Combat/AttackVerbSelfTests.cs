@@ -57,7 +57,7 @@ namespace Eclipsia.Gameplay.Combat
             Tick(verb, 4); // active
             int hits = verb.ResolveBasicSwing(origin, east, 100, targets, results);
             Check(failures, "only front target hit", hits == 1 && results[0].TargetId == 1);
-            Near(failures, "hit 1 damage 90%", results[0].Outcome.DamageDealt, 90.0);
+            Near(failures, "dual hit 1 damage 60%", results[0].Outcome.DamageDealt, 60.0);
             Check(failures, "basic hitstop 2 ticks", verb.LastHitstopTicks == 2);
             Tick(verb, 2); // still active, sweep again
             Check(failures, "sweep cannot multi-hit same swing",
@@ -77,7 +77,7 @@ namespace Eclipsia.Gameplay.Combat
 
             // Cast model: startup (no damage), hit-ready tick, recovery.
             var skillVerb = new ElyraAttackVerb();
-            skillVerb.Unlocks.UnlockAll();
+            UnlockAllForms(skillVerb);
             var weak = new FakeTarget(3, new Vec2(2f, 0f), 1000, AffinityProfile.WeakTo(Element.Radiance));
             var skillTargets = new List<IAttackTarget> { weak };
             Check(failures, "basic is not a skill cast",
@@ -122,7 +122,11 @@ namespace Eclipsia.Gameplay.Combat
                 !skillVerb.TryBeginCast(SkillId.Dawnbrand)
                 && skillVerb.LastRefusal == CastRefusal.OnCooldown);
 
-            // Cinder Halo: 160% + burn/knockback/projectile-clear + 8% shield.
+            // Cinder Halo is Sword Skill 1: morph first (CF-2). Dawnbrand
+            // cooldown persists across the switch and keeps ticking.
+            SwitchTo(skillVerb, FormId.Sword);
+            Check(failures, "dawnbrand cooldown persists across forms",
+                !skillVerb.Cooldowns.IsReady(FormSkillId.DawnbrandArc));
             Check(failures, "Cinder casts while Dawnbrand cools (independent)",
                 skillVerb.TryBeginCast(SkillId.CinderHalo));
             Tick(skillVerb, SkillCatalog.Get(SkillId.CinderHalo).StartupTicks);
@@ -143,7 +147,8 @@ namespace Eclipsia.Gameplay.Combat
 
             // Fizzle: hit-ready tick passes unresolved, no late damage.
             var fizzleVerb = new ElyraAttackVerb();
-            fizzleVerb.Unlocks.UnlockAll();
+            UnlockAllForms(fizzleVerb);
+            SwitchTo(fizzleVerb, FormId.Scythe);
             var fizzleTarget = new FakeTarget(5, new Vec2(2f, 0f), 1000, AffinityProfile.Neutral);
             var fizzleTargets = new List<IAttackTarget> { fizzleTarget };
             fizzleVerb.TryBeginCast(SkillId.UmbralLance);
@@ -159,7 +164,8 @@ namespace Eclipsia.Gameplay.Combat
 
             // Umbral: 300% pierce (all supplied targets) + mark (+15% after).
             var umbralVerb = new ElyraAttackVerb();
-            umbralVerb.Unlocks.UnlockAll();
+            UnlockAllForms(umbralVerb);
+            SwitchTo(umbralVerb, FormId.Scythe);
             var first = new FakeTarget(6, new Vec2(2f, 0f), 2000, AffinityProfile.Neutral);
             var second = new FakeTarget(7, new Vec2(3f, 0f), 2000, AffinityProfile.Neutral);
             var lane = new List<IAttackTarget> { first, second, first };
@@ -175,10 +181,11 @@ namespace Eclipsia.Gameplay.Combat
                 && (effects & SkillEffectFlags.Mark) != 0);
             Tick(umbralVerb, SkillCatalog.Get(SkillId.UmbralLance).RecoveryTicks);
             umbralVerb.PressAttack();
-            Tick(umbralVerb, 4);
+            Tick(umbralVerb, AttackChainRules.SpecFor(FormId.Scythe, 0).StartupTicks);
             var markedTargets = new List<IAttackTarget> { first };
             umbralVerb.ResolveBasicSwing(origin, east, 100, markedTargets, results);
-            Near(failures, "marked target takes +15%", results[0].Outcome.DamageDealt, 103.5);
+            Near(failures, "marked scythe basic 110 x 1.15",
+                results[0].Outcome.DamageDealt, 126.5);
 
             // Skill cancels basic recovery, not startup.
             var cancelVerb = new ElyraAttackVerb();
@@ -195,7 +202,8 @@ namespace Eclipsia.Gameplay.Combat
 
             // Death through the verb: hook fires once, corpse skipped.
             var killVerb = new ElyraAttackVerb();
-            killVerb.Unlocks.UnlockAll();
+            UnlockAllForms(killVerb);
+            SwitchTo(killVerb, FormId.Scythe);
             var dying = new FakeTarget(4, new Vec2(1f, 0f), 100, AffinityProfile.Neutral);
             var killTargets = new List<IAttackTarget> { dying };
             killVerb.TryBeginCast(SkillId.UmbralLance);
@@ -285,6 +293,19 @@ namespace Eclipsia.Gameplay.Combat
                 && ultVerb.Unlocks.IsUnlocked(SkillId.Dawnbrand));
 
             return failures;
+        }
+
+        private static void UnlockAllForms(ElyraAttackVerb verb)
+        {
+            verb.Forms.UnlockAll();
+            verb.Unlocks.UnlockAll();
+        }
+
+        private static void SwitchTo(ElyraAttackVerb verb, FormId form)
+        {
+            FormSwitchDenial denial;
+            verb.TrySwitchForm(form, out denial);
+            Tick(verb, CrystalFormCatalog.MorphTicks);
         }
 
         private static void Tick(ElyraAttackVerb verb, int ticks)

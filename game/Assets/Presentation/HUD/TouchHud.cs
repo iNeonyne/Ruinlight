@@ -5,6 +5,9 @@
 // GUI.DrawTexture and generated textures only - zero new dependencies.
 // Layout/state/rules live in HudLayout.cs / HudState.cs (pure, tested);
 // migrating to uGUI later keeps those and replaces only this file.
+// CF-2: skill/ult buttons show the current crystal form's kit (white
+// crystal face, element edge glow only); the Form button cycles forms
+// and stays hidden until a second form unlocks (Gate 1A).
 // Integrator contract (see README.md in this folder):
 //   var hud = gameObject.AddComponent<TouchHud>();
 //   hud.SetState(HudState.FromCombat(...));   // initial push + on change
@@ -12,6 +15,7 @@
 //   elyra.InputSource = new CompositeInputSource(hud, keyboardAdapter);
 using System;
 using Eclipsia.Core;
+using Eclipsia.Core.Combat;
 using Eclipsia.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -65,12 +69,12 @@ namespace Eclipsia.Presentation.Hud
         private int _stickTouchId = NoTouch;
         private Vec2 _stickOrigin;   // top-left px
         private Vec2 _stickCurrent;  // top-left px
-        private readonly int[] _buttonTouchId = new int[7];
+        private readonly int[] _buttonTouchId = new int[8];
         private readonly int[] _seenTouchIds = new int[MaxTouches];
-        private readonly bool[] _buttonHeld = new bool[7];
+        private readonly bool[] _buttonHeld = new bool[8];
 
         // Feedback timestamps (unscaled seconds).
-        private readonly float[] _readyPopUntil = new float[7];
+        private readonly float[] _readyPopUntil = new float[8];
         private HudAction _deniedAction;
         private string _deniedText = "";
         private float _deniedUntil;
@@ -84,12 +88,12 @@ namespace Eclipsia.Presentation.Hud
         private float _styledScale = -1f;
         private string _hpText = "", _repairText = "", _ultText = "";
         private int _hpTextKey = int.MinValue, _repairTextKey = int.MinValue, _ultTextKey = int.MinValue;
-        private readonly string[] _cooldownText = new string[7];
-        private readonly int[] _cooldownTextKey = new int[7];
+        private readonly string[] _cooldownText = new string[8];
+        private readonly int[] _cooldownTextKey = new int[8];
 
         public TouchHud()
         {
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < 8; i++)
             {
                 _buttonTouchId[i] = NoTouch;
                 _cooldownText[i] = "";
@@ -148,6 +152,7 @@ namespace Eclipsia.Presentation.Hud
                 Skill3Pressed = ConsumePress(HudAction.Skill3),
                 UltimatePressed = ConsumePress(HudAction.Ultimate),
                 RepairPressed = ConsumePress(HudAction.Repair),
+                FormPressed = ConsumePress(HudAction.Form),
             };
         }
 
@@ -169,7 +174,7 @@ namespace Eclipsia.Presentation.Hud
             _stickTouchId = NoTouch;
             MoveScreen = Vec2.Zero;
             AttackHeld = false;
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < 8; i++)
             {
                 _buttonTouchId[i] = NoTouch;
                 _buttonHeld[i] = false;
@@ -243,7 +248,7 @@ namespace Eclipsia.Presentation.Hud
             // Release owners whose touch disappeared without an Ended phase.
             if (_stickTouchId != NoTouch && !Contains(seen, seenCount, _stickTouchId))
                 ReleaseStick();
-            for (int a = 0; a < 7; a++)
+            for (int a = 0; a < 8; a++)
             {
                 int id = _buttonTouchId[a];
                 if (id != NoTouch && !Contains(seen, seenCount, id))
@@ -272,7 +277,7 @@ namespace Eclipsia.Presentation.Hud
                 case TouchPhase.Ended:
                 case TouchPhase.Canceled:
                     if (id == _stickTouchId) ReleaseStick();
-                    for (int a = 0; a < 7; a++)
+                    for (int a = 0; a < 8; a++)
                         if (_buttonTouchId[a] == id) ReleaseButton((HudAction)a);
                     break;
             }
@@ -281,9 +286,11 @@ namespace Eclipsia.Presentation.Hud
         private void OnTouchBegan(int id, Vec2 pos)
         {
             // Buttons first (they never overlap the stick zone), then stick.
-            for (int a = 0; a < 7; a++)
+            for (int a = 0; a < 8; a++)
             {
                 var action = (HudAction)a;
+                if (action == HudAction.Form && !_state.FormButtonVisible)
+                    continue; // hidden until Ch.2: no invisible tap target
                 if (_buttonTouchId[a] == NoTouch && _layout.ButtonFor(action).Contains(pos))
                 {
                     _buttonTouchId[a] = id;
@@ -303,7 +310,7 @@ namespace Eclipsia.Presentation.Hud
 
         private void CancelButtonIfSlidOff(int id, Vec2 pos)
         {
-            for (int a = 0; a < 7; a++)
+            for (int a = 0; a < 8; a++)
             {
                 if (_buttonTouchId[a] != id) continue;
                 HudCircle button = _layout.ButtonFor((HudAction)a);
@@ -347,9 +354,32 @@ namespace Eclipsia.Presentation.Hud
                 return;
             }
             _deniedAction = action;
-            _deniedText = HudRules.DeniedText(denied);
+            _deniedText = denied == HudDenied.Locked
+                ? LockedReasonFor(action) : HudRules.DeniedText(denied);
             _deniedUntil = now + 0.9f;
             if (Denied != null) Denied(action, denied);
+        }
+
+        private string LockedReasonFor(HudAction action)
+        {
+            if (action == HudAction.Ultimate
+                && !string.IsNullOrEmpty(_state.UltimateLockedReason))
+                return _state.UltimateLockedReason;
+            HudSkillSlot slot = _state.SlotFor(action);
+            return !string.IsNullOrEmpty(slot.LockedReason)
+                ? slot.LockedReason : HudRules.DeniedText(HudDenied.Locked);
+        }
+
+        private static Color ElementColour(Element element)
+        {
+            // Edge glow only; the crystal itself stays white.
+            switch (element)
+            {
+                case Element.Radiance: return Radiance;
+                case Element.Ember: return Ember;
+                case Element.Void: return VoidViolet;
+                default: return Gold;
+            }
         }
 
         private void UpdateStickVector()
@@ -392,13 +422,22 @@ namespace Eclipsia.Presentation.Hud
             DrawObjective();
             DrawBossBar();
             DrawStick();
-            DrawButton(HudAction.Attack, "ATK", "shards", Coral);
+            DrawButton(HudAction.Attack, "ATK",
+                CrystalFormCatalog.ShortName(_state.CurrentForm), Coral);
             DrawButton(HudAction.Dash, "DASH", "", Pale);
-            DrawButton(HudAction.Skill1, "DAWN", "radiance", Radiance);
-            DrawButton(HudAction.Skill2, "CINDER", "ember", Ember);
-            DrawButton(HudAction.Skill3, "UMBRAL", "void", VoidViolet);
-            DrawButton(HudAction.Ultimate, "ULT", "eclipse", Gold);
+            DrawSkillButton(HudAction.Skill1, _state.Skill1);
+            DrawSkillButton(HudAction.Skill2, _state.Skill2);
+            DrawSkillButton(HudAction.Skill3, _state.Skill3);
+            DrawButton(HudAction.Ultimate,
+                string.IsNullOrEmpty(_state.UltimateShortName)
+                    ? "ULT" : _state.UltimateShortName, "eclipse", Gold);
             DrawButton(HudAction.Repair, "REPAIR", "crystal", Crystal);
+            if (_state.FormButtonVisible)
+                DrawButton(HudAction.Form, "FORM",
+                    CrystalFormCatalog.ShortName(_state.Morphing
+                        ? _state.PendingForm : _state.CurrentForm),
+                    ElementColour(CrystalFormCatalog
+                        .GetForm(_state.CurrentForm).Element));
             DrawDeniedToast();
 
             GUI.color = previous;
@@ -540,6 +579,15 @@ namespace Eclipsia.Presentation.Hud
                     "RUN", _smallStyle);
         }
 
+        private void DrawSkillButton(HudAction action, HudSkillSlot slot)
+        {
+            string label = string.IsNullOrEmpty(slot.ShortName)
+                ? "SKILL" : slot.ShortName;
+            string sub = slot.Element == Element.None
+                ? "" : slot.Element.ToString().ToLowerInvariant();
+            DrawButton(action, label, sub, ElementColour(slot.Element));
+        }
+
         private void DrawButton(HudAction action, string label, string subLabel, Color accent)
         {
             HudCircle button = _layout.ButtonFor(action);
@@ -564,7 +612,9 @@ namespace Eclipsia.Presentation.Hud
                 HudSkillSlot slot = _state.SlotFor(action);
                 locked = !slot.Unlocked;
                 cooldownFraction = slot.ReadyFraction;
-                if (locked) status = "LOCKED";
+                if (locked)
+                    status = string.IsNullOrEmpty(slot.LockedReason)
+                        ? "LOCKED" : slot.LockedReason;
                 else if (slot.CooldownRemaining > 0f)
                     status = CooldownText(action, slot.CooldownRemaining);
             }
@@ -577,8 +627,9 @@ namespace Eclipsia.Presentation.Hud
             {
                 locked = !_state.UltimateUnlocked;
                 cooldownFraction = _state.UltimateActive ? 1f : _state.UltimateFraction;
-                if (locked) status = "LOCKED";
-                if (locked) { /* status stays LOCKED */ }
+                if (locked)
+                    status = string.IsNullOrEmpty(_state.UltimateLockedReason)
+                        ? "LOCKED" : _state.UltimateLockedReason;
                 else if (_state.UltimateActive)
                     status = CooldownText(action, _state.UltimateActiveRemaining) + "s";
                 else if (_state.UltimateFull)
@@ -590,6 +641,27 @@ namespace Eclipsia.Presentation.Hud
                 }
                 else status = CachedIntText(action, Mathf.FloorToInt(_state.UltimateGauge),
                     Mathf.RoundToInt(_state.UltimateMax));
+            }
+            else if (action == HudAction.Form)
+            {
+                if (_state.UltimateActive)
+                {
+                    locked = true;
+                    status = "ULT LOCK";
+                }
+                else if (_state.Morphing)
+                {
+                    cooldownFraction = _state.MorphTotal > 0f
+                        ? 1f - _state.MorphRemaining / _state.MorphTotal : 1f;
+                    status = "MORPH";
+                }
+                else if (_state.SwitchCooldownRemaining > 0f)
+                {
+                    cooldownFraction = _state.SwitchCooldownTotal > 0f
+                        ? 1f - _state.SwitchCooldownRemaining
+                            / _state.SwitchCooldownTotal : 1f;
+                    status = CooldownText(action, _state.SwitchCooldownRemaining);
+                }
             }
             else if (action == HudAction.Repair)
             {
@@ -603,9 +675,16 @@ namespace Eclipsia.Presentation.Hud
             Color face = locked ? Grey : accent;
             if (_state.Dead) face = Grey;
             DrawDisc(button.Center, radius, WithAlpha(Ink, 0.85f));
+            // Element edge glow ring; crystal face stays white/pale
+            // (placeholder HUD, production iconography is a later gate).
             DrawDisc(button.Center, radius * 0.92f,
                 WithAlpha(face, held ? 0.95f : 0.72f));
-            DrawDisc(button.Center, radius * 0.78f, WithAlpha(Panel, 0.88f));
+            bool crystalFace = action == HudAction.Skill1
+                || action == HudAction.Skill2 || action == HudAction.Skill3
+                || action == HudAction.Form || action == HudAction.Ultimate;
+            DrawDisc(button.Center, radius * 0.78f,
+                WithAlpha(crystalFace && !locked ? Pale : Panel,
+                    crystalFace && !locked ? 0.92f : 0.88f));
 
             // Cooldown sweep: dark veil over the un-ready fraction + seconds.
             if (cooldownFraction < 1f)
@@ -619,13 +698,14 @@ namespace Eclipsia.Presentation.Hud
             }
 
             float s = _layout.Scale;
+            bool paleFace = crystalFace && !locked && !_state.Dead;
             DrawCenteredText(new Rect2(
                 button.Center.X - radius, button.Center.Y - 34f * s, radius * 2f, 40f * s),
-                label, _labelStyle);
+                label, _labelStyle, paleFace);
             if (!string.IsNullOrEmpty(status))
                 DrawCenteredText(new Rect2(
                     button.Center.X - radius, button.Center.Y + 8f * s, radius * 2f, 32f * s),
-                    status, _smallStyle);
+                    status, _smallStyle, paleFace);
         }
 
         private string CachedIntText(HudAction action, int value, int max)
@@ -712,10 +792,16 @@ namespace Eclipsia.Presentation.Hud
 
         private void DrawCenteredText(Rect2 rect, string text, GUIStyle style)
         {
+            DrawCenteredText(rect, text, style, false);
+        }
+
+        private void DrawCenteredText(Rect2 rect, string text, GUIStyle style,
+            bool darkText)
+        {
             Rect r = ToRect(rect);
-            GUI.color = WithAlpha(Ink, 0.9f);
+            GUI.color = WithAlpha(darkText ? Pale : Ink, 0.9f);
             GUI.Label(new Rect(r.x + 1f, r.y + 1f, r.width, r.height), text, style);
-            GUI.color = WithAlpha(Pale, 1f);
+            GUI.color = WithAlpha(darkText ? Ink : Pale, 1f);
             GUI.Label(r, text, style);
         }
 

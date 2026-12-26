@@ -18,11 +18,12 @@ namespace Eclipsia.Gameplay
         // presses are edge events; the combat loop buffers them 200 ms.
         public bool AttackPressed;
         public bool AttackHeld;
-        public bool Skill1Pressed;   // Dawnbrand
-        public bool Skill2Pressed;   // Cinder Halo
-        public bool Skill3Pressed;   // Umbral Lance
-        public bool UltimatePressed; // Eclipse Requiem
+        public bool Skill1Pressed;   // current form Skill 1
+        public bool Skill2Pressed;   // current form Skill 2
+        public bool Skill3Pressed;   // current form Skill 3
+        public bool UltimatePressed; // current form Eclipse variant
         public bool RepairPressed;
+        public bool FormPressed;     // cycle crystal form (CF-2)
     }
 
     public interface IElyraInputSource
@@ -244,6 +245,35 @@ namespace Eclipsia.Gameplay
             int baseOrder = IsoMath.SortingOrder(ground, height);
             for (int i = 0; i < _renderers.Count; i++)
                 _renderers[i].sortingOrder = baseOrder + _rendererOrderOffsets[i];
+        }
+
+        /// <summary>
+        /// Combat displacement (Dual Blades step-in, Twinfall Cross
+        /// dash-through): moved through the same collision/height rules
+        /// as a movement tick, in small steps so walls stop it. Grants
+        /// no i-frames - Twinfall through a telegraph still hurts.
+        /// </summary>
+        public void Displace(Vec2 delta)
+        {
+            if (_level == null || delta.LengthSquared < 1e-8f) return;
+            _prevGround = GroundPosition;
+            int steps = System.Math.Max(1,
+                (int)System.Math.Ceiling(delta.Length / 0.2f));
+            Vec2 stepDelta = delta * (1f / steps);
+            for (int i = 0; i < steps; i++)
+            {
+                Band = _heightField.BandAt(GroundPosition);
+                Vec2 from = GroundPosition;
+                Vec2 moved = _collision.Move(from, stepDelta, Band);
+                if (_heightField.HeightAt(moved) > _heightField.HeightAt(from) + 0.1f
+                    && !_heightField.IsOnStair(moved))
+                    break; // terrace edge: displacement stops, never climbs
+                GroundPosition = moved;
+                if ((moved - from).LengthSquared < 1e-8f) break; // wall
+            }
+            HeightUnits = _heightField.HeightAt(GroundPosition);
+            Band = _heightField.BandAt(GroundPosition);
+            UpdateZoneAndFlags();
         }
 
         /// <summary>Hard-cut respawn/teleport: no interpolation smear, camera snaps.</summary>

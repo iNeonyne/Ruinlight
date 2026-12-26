@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: WestCells
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: WestCells
+  m_GUID: 2d3f5107b407fde3085cdcb6a4c70c18
+  m_SerializeEntries:
+  - m_GUID: 9384e2b6324715f1fb4aa821991998d7
+    m_Address: west/cell/0,0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - west-cells
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab22423894a0ef9cc9e159cd29b2832b
+    m_Address: west/cell/-1,-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - west-cells
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd905e13cbce53998974e08d4c35fbe9
+    m_Address: west/cell/-1,0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - west-cells
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1445194bf914fc46b7efa8397bb91fd
+    m_Address: west/cell/0,-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - west-cells
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e941e4cfb8b05d443a215e0f32d39aeb, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d5472f9a85205fda5b9ec4e085de30b3, type: 2}

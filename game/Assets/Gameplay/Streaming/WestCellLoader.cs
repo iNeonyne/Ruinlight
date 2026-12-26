@@ -51,6 +51,7 @@ namespace Eclipsia.Gameplay.Streaming
 
         private readonly Dictionary<CellCoord, LevelDef> _partition;
         private readonly Transform _parent;
+        private readonly IList<ZoneDef> _sourceZones;
         private readonly Dictionary<CellCoord, GameObject> _roots =
             new Dictionary<CellCoord, GameObject>();
         private readonly HashSet<CellCoord> _live = new HashSet<CellCoord>();
@@ -80,10 +81,16 @@ namespace Eclipsia.Gameplay.Streaming
         /// under (may be null for scene root). Cell visuals are built
         /// in world/render coordinates, so the parent must stay at
         /// identity transform.</param>
-        public WestCellLoader(Dictionary<CellCoord, LevelDef> partition, Transform parent)
+        /// <param name="sourceZones">Source level's zones, for
+        /// placeholder tile/prop choice by zone. Cells carry no zones
+        /// (global data, never copied); null = wilds tile fallback.</param>
+        public WestCellLoader(Dictionary<CellCoord, LevelDef> partition,
+                              Transform parent,
+                              IList<ZoneDef> sourceZones = null)
         {
             _partition = partition ?? new Dictionary<CellCoord, LevelDef>();
             _parent = parent;
+            _sourceZones = sourceZones;
         }
 
         public void Execute(StreamingCommand command, StreamingManager manager)
@@ -171,7 +178,8 @@ namespace Eclipsia.Gameplay.Streaming
             var root = new GameObject("cell_" + cellLevel.Id);
             if (_parent != null) root.transform.SetParent(_parent, false);
             root.SetActive(false); // built inactive; Activate shows it
-            GreyboxLevelBuilder.BuildCellVisuals(cellLevel, root.transform);
+            GreyboxLevelBuilder.BuildCellVisuals(cellLevel, root.transform,
+                _sourceZones);
             _roots[cell] = root;
         }
 

@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Gameplay.Combat;
 
 namespace Eclipsia.Presentation.Hud
 {
@@ -19,6 +20,7 @@ namespace Eclipsia.Presentation.Hud
             Buffer(failures);
             Rules(failures);
             FromCombatSeparation(failures);
+            FormKit(failures);
             return failures;
         }
 
@@ -59,6 +61,7 @@ namespace Eclipsia.Presentation.Hud
             Check(failures, "dash target >=64dp", poco.Dash.Radius * 2f * dp >= 64f);
             Check(failures, "ult target >=64dp", poco.Ultimate.Radius * 2f * dp >= 64f);
             Check(failures, "repair target >=64dp", poco.Repair.Radius * 2f * dp >= 64f);
+            Check(failures, "form target >=64dp", poco.Form.Radius * 2f * dp >= 64f);
 
             // Scale policy: reference size = 1, match-0.5 between axes.
             Near(failures, "scale at reference", HudLayout.ComputeScale(1920f, 1080f), 1f);
@@ -70,9 +73,9 @@ namespace Eclipsia.Presentation.Hud
             HudCircle[] buttons =
             {
                 layout.Attack, layout.Dash, layout.Skill1, layout.Skill2,
-                layout.Skill3, layout.Ultimate, layout.Repair,
+                layout.Skill3, layout.Ultimate, layout.Repair, layout.Form,
             };
-            string[] names = { "attack", "dash", "skill1", "skill2", "skill3", "ult", "repair" };
+            string[] names = { "attack", "dash", "skill1", "skill2", "skill3", "ult", "repair", "form" };
 
             for (int i = 0; i < buttons.Length; i++)
             {
@@ -311,6 +314,45 @@ namespace Eclipsia.Presentation.Hud
                 new Rect2(0f, 0f, 2712f, 1220f), true);
             Check(failures, "mirrored boss bar inside safe area",
                 Inside(mirrored.BossBar, mirrored.Safe));
+        }
+
+        // CF-2: HUD shows current form kit + locked reasons; Form
+        // button hidden in Gate 1A, visible after Sword unlocks.
+        private static void FormKit(List<string> failures)
+        {
+            var loop = new CombatLoop(1);
+            HudState s = Snapshot(loop);
+            Check(failures, "hud gate1a dual kit",
+                s.CurrentForm == FormId.DualBlades && !s.FormButtonVisible
+                && s.Skill1.ShortName == "DAWN"
+                && s.Skill2.ShortName == "TWIN"
+                && s.Skill1.LockedReason.Contains("RESONANCE")
+                && s.UltimateLockedReason.Contains("CH.8"));
+            Check(failures, "hud form denied no other form",
+                HudRules.DeniedReason(HudAction.Form, s)
+                    == HudDenied.NoOtherForm);
+            loop.Unlock(SkillId.Dawnbrand);
+            loop.Unlock(SkillId.CinderHalo);
+            loop.QueueAction(CombatAction.Form);
+            for (int t = 0; t < CrystalFormCatalog.SwitchCooldownTicks + 2; t++)
+                loop.Tick(Vec2.Zero, new Vec2(1f, 0f),
+                    new List<IAttackTarget>(), false);
+            s = Snapshot(loop);
+            Check(failures, "hud sword kit after switch",
+                s.CurrentForm == FormId.Sword && s.FormButtonVisible
+                && s.Skill1.ShortName == "CINDER"
+                && s.Skill1.Element == Element.Ember
+                && s.Skill1.Unlocked
+                && s.Skill2.LockedReason.Contains("CRYSTAL UPGRADE"));
+            Check(failures, "hud form allowed when settled",
+                HudRules.DeniedReason(HudAction.Form, s) == HudDenied.None);
+        }
+
+        private static HudState Snapshot(CombatLoop loop)
+        {
+            return HudState.FromCombat(loop.Health, loop.Repair, loop.Ultimate,
+                loop.Verb.Cooldowns, loop.Verb.Eclipse, loop.Verb.Forms,
+                loop.Verb.Unlocks, 0f, 0.55f, "", "", 0f, 0f, 0);
         }
 
         // ------------------------------------------------------------ helpers

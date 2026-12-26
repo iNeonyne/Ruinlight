@@ -60,6 +60,15 @@ namespace Eclipsia.Gameplay.Combat
             return failures;
         }
 
+        /// <summary>Queue Form and tick through the 0.35 s morph.</summary>
+        private static void SwitchForm(CombatLoop loop,
+            IReadOnlyList<IAttackTarget> targets)
+        {
+            loop.QueueAction(CombatAction.Form);
+            for (int t = 0; t < CrystalFormCatalog.MorphTicks + 2; t++)
+                Tick(loop, targets);
+        }
+
         private static void DashTune(List<string> failures)
         {
             // ONE tune: metrics mirror DashRules exactly, walk 3.2.
@@ -146,8 +155,8 @@ namespace Eclipsia.Gameplay.Combat
             for (int t = 0; t < 30 && hits == 0; t++)
                 hits += Tick(loop, targets).HitsLanded;
             Check(failures, "basic hit 1 lands", hits == 1);
-            Near(failures, "basic hit 1 = 90% AP",
-                hpBefore - target.Vitals.CurrentHp, 90.0, 0.01);
+            Near(failures, "dual basic hit 1 = 60% AP",
+                hpBefore - target.Vitals.CurrentHp, 60.0, 0.01);
             Check(failures, "landed hit fills repair + ult",
                 loop.Repair.Current > 0.0 && loop.Ultimate.Current > 0.0);
 
@@ -213,8 +222,8 @@ namespace Eclipsia.Gameplay.Combat
             Near(failures, "dawnbrand damage priced with weakness",
                 hpBefore - target.Vitals.CurrentHp, 2 * 110.0 * 1.35, 0.01);
             Check(failures, "dawnbrand on 5s cooldown, others untouched",
-                !loop.Verb.Cooldowns.IsReady(SkillId.Dawnbrand)
-                && loop.Verb.Cooldowns.IsReady(SkillId.CinderHalo));
+                !loop.Verb.Cooldowns.IsReady(FormSkillId.DawnbrandArc)
+                && loop.Verb.Cooldowns.IsReady(FormSkillId.TwinfallCross));
         }
 
         private static void DashCancelAndBuffer(List<string> failures)
@@ -248,10 +257,11 @@ namespace Eclipsia.Gameplay.Combat
         {
             // Cinder: shield + knockback + burn ticking in the enemy loop.
             var loop = new CombatLoop(1);
-            loop.Unlock(SkillId.CinderHalo);
+            loop.Unlock(SkillId.CinderHalo); // Ch.2: Sword + Cinder Halo
             EnemyActor target = ActorAt(EnemyRole.FrontLine, new Vec2(1.5f, 0f));
             var targets = Targets(target);
-            loop.QueueAction(CombatAction.Skill2);
+            SwitchForm(loop, targets); // Dual -> Sword morph
+            loop.QueueAction(CombatAction.Skill1); // Cinder = Sword Skill 1
             bool resolved = false;
             for (int t = 0; t < 40 && !resolved; t++)
                 resolved = Tick(loop, targets).CastResolved;
@@ -271,10 +281,11 @@ namespace Eclipsia.Gameplay.Combat
 
             // Umbral: mark, then basic hits +15% harder.
             var loop2 = new CombatLoop(1);
-            loop2.Unlock(SkillId.UmbralLance);
+            loop2.Unlock(SkillId.UmbralLance); // Ch.4: Scythe + Umbral
             EnemyActor marked = ActorAt(EnemyRole.FrontLine, new Vec2(3f, 0f));
             var targets2 = Targets(marked);
-            loop2.QueueAction(CombatAction.Skill3);
+            SwitchForm(loop2, targets2); // Dual -> Scythe (Sword locked, skipped)
+            loop2.QueueAction(CombatAction.Skill1); // Umbral = Scythe Skill 1
             resolved = false;
             for (int t = 0; t < 40 && !resolved; t++)
                 resolved = Tick(loop2, targets2).CastResolved;
@@ -289,8 +300,8 @@ namespace Eclipsia.Gameplay.Combat
             int hits = 0;
             for (int t = 0; t < 30 && hits == 0; t++)
                 hits += Tick(loop2, targets2).HitsLanded;
-            Near(failures, "marked basic = 90 x 1.15",
-                hpBefore - marked.Vitals.CurrentHp, 103.5, 0.01);
+            Near(failures, "marked scythe basic = 110 x 1.15",
+                hpBefore - marked.Vitals.CurrentHp, 126.5, 0.01);
 
             // Eclipse: gauge + 8% HP price + burst + buff, floor 1 HP.
             var loop3 = new CombatLoop(1);
