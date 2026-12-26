@@ -226,6 +226,19 @@ final assets (gdd-canon §26).
   into body frames; they must not cover face or core.
 - Do not redesign without Neonyne's approval. Concept picture first,
   approval, fresh identity sheet/turnaround lock, then production batch.
+- **Crystal forms (gdd §27, Neonyne 2026-12-26) — placeholder art only
+  for now** (labelled placeholder, never Final Assets/production):
+  shards visibly assemble into the weapon. **Dual Blades:** two short
+  white blades of 3–4 separated shard segments with gaps at her hands,
+  warm white-gold Radiance edge. **Sword:** one long white segmented
+  blade, shard crossguard, floating telekinetic grip (never a physical
+  hilt); Ember-orange edge glow on skills/ult only, idle blade white.
+  **Scythe:** crescent of overlapping white shard segments on a segmented
+  shard shaft, Void indigo-black edge with white rim — never corruption
+  purple. Morph (0.35 s): shards break apart, orbit Elyra, reassemble;
+  shards stay a separate rig/VFX element, never baked into body frames,
+  never covering face/core. Production form art follows the
+  identity-sheet/turnaround gate like Elyra herself.
 
 ## Consistency rules (per-character and cross-character)
 
@@ -272,7 +285,7 @@ the data format still supports 16.
 - Directional pixel sprite parts on a rig: cape/cloth back, far/near
   leg/boot, torso, skirt panels, belt, far/near arm/glove, head, hair
   back/front, face, ear units, halo, hanging crystal, core glow overlay,
-  shards, per-skill weapon form, damage overlay. Expressions are face-module
+  shards, per-form weapon (Dual Blades/Sword/Scythe, gdd §27), damage overlay. Expressions are face-module
   swaps only. Shards/halo/cloth/core pulse procedurally, pixel-snapped, with
   1–2 frame follow-through lag.
 - Naming/metadata: e.g. `char_elyra_walk_se_03_cape_back.png` plus metadata

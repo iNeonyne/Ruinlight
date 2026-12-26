@@ -271,7 +271,7 @@ parked; POCO X6 Pro 5G touch + keyboard, safe-area/punch-hole; 120 FPS
 render + 60 Hz combat, interpolation, ~120 ms buffering, thermal ladder;
 48×72 hero in 96×128 cell, 48 PPU, foot pivot, point filtering/no compression;
 production first-area assets/UI/audio done, Unity integration in progress/not
-POCO-proven; exactly 3 skills + ultimate, fixed elements, separate resources,
+POCO-proven; crystal forms (gdd §27, Neonyne 2026-12-26: Dual Blades/Radiance Ch.1, Sword/Ember Ch.2, Scythe/Void Ch.4, each 3 skills + form-enhancing ultimate Ch.8, Form-button switching, placeholder art only — settled, not open), fixed elements, separate resources,
 hit-to-reveal bestiary, ~5% unmarked rares with Q200 unique drops, everything
 scales, death to last sanctuary (gameplay only, no in-story explanation/reference), no conventional gear, fixed authored story (chapter count not a hard limit — Neonyne, 2026-12-26; **12ch/3 arcs, finale Ch.12**, is the working outline Muse may change as the story needs — labelled history: superseded 15-chapter outline, do not author from it); unlocks Dawnbrand 1 / Cinder 2 / Severance 3 (limit §24.2) / Umbral 4 / Aegis 5 / Stoneheart+Stormstep 6 / Frostveil 7 / Tidebound+Eclipse 8 / grave 9; god deaths Morvain 7, Ashkar 10, Thalor 11 + Aevon 12; route/gating §24.8; side quests 2/region (10); no journey-begins/travelling-alone ending;
 **building stopped (Neonyne, 2026-12-26) until Neonyne says to resume**;

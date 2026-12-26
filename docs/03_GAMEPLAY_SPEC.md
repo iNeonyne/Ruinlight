@@ -32,27 +32,27 @@ Combat is melee-first: Elyra's floating crystal shards are her weapon, skills ex
 - **Free isometric movement** in the dimetric play space: Elyra moves continuously in the direction of input, in exploration and combat alike. Facing follows movement/aim; there is no grid-locked or tile-step movement.
 - **Dash:** a short, committed burst of movement with i-frames, usable to evade telegraphed attacks and reposition. Dash direction follows current input direction, falling back to facing/aim direction when no movement input is held. Dash cancels basic-attack recovery; commitment elsewhere is what gives attacks weight.
 - **Soft auto-aim:** attacks prefer a valid enemy inside a forward aim cone (scoring angle, distance, and threat — e.g. an enemy attacking Elyra first), snap facing at attack startup, and may step Elyra in toward the target within reach. There is no hard lock-on; with no valid target, Elyra attacks in her facing/input direction. Aim-assist strength may be a player setting; it changes cone/lunge, never damage.
-- **Input:** touch (virtual joystick and buttons) and keyboard both drive the same actions — move, basic attack, dash, three skills, ultimate, interact. Input is buffered so presses during recovery/hitstop are honoured on the next 60 Hz tick rather than dropped.
+- **Input:** touch (virtual joystick and buttons) and keyboard both drive the same actions — move, basic attack, dash, three skills, ultimate, Form (switch crystal form, §27; hidden until Ch.2), interact. Input is buffered so presses during recovery/hitstop are honoured on the next 60 Hz tick rather than dropped.
 
 ### Crystal weapon
 
-**Confirmed.** Floating crystal shards are integrated into Elyra's body — not equipment. They split, recombine, and change shape (swords, spears, bows, shields, other forms), controlled telekinetically, offensive and defensive; this is a melee weapon first, and skill forms extend its range and role. Skill activation automatically selects/transforms the weapon form; each form carries its skill's element. **Never add manual weapon switching** and never add a manual element swap: form and element are consequences of the skill used, not player-managed loadout state. There is no conventional weapon/armor gear.
+**Confirmed (gdd §27, Neonyne 2026-12-26 — supersedes "never manual weapon switching").** Floating white crystal shards are integrated into Elyra's body — not equipment. They **assemble into a weapon form**: **Dual Blades** (Radiance, Ch.1), **Sword** (Ember, Ch.2), **Scythe** (Void, Ch.4) — visually made of shard segments, telekinetically controlled, melee first. **Form = playstyle + element identity:** each form has its own element-neutral basic chain, **3 skills** (all of the form's element) and **1 ultimate that enhances that form** (all ults Ch.8). Tap **Form** to cycle unlocked forms: morph **0.35 s (21 ticks)**, cancels basic recovery only, never cancels skill startup, no i-frames, **1.0 s switch cooldown**. Cooldowns are per skill and **persist/tick across forms**; ult gauge is shared; **ultimate locks the form** for its 12 s. No manual element swap, no conventional weapon/armor gear, no guard/parry/lock-on/stamina. Full design: `~/workspace/ruinlight-design/crystal-forms/DESIGN.md`. **Placeholder art only for forms** (Neonyne); Gate 1A-Greybox = Dual Blades + Dawnbrand only.
 
 **Crystal damage/repair (Confirmed):** the system begins damaged and partly locked (Chapter 1). Crystals repair/regenerate by consuming the dedicated crystal-repair energy (separate resource, below). Severe damage shows visible mechanical/body damage; at critical health Elyra becomes more aggressive and desperate. Ultimate end-state body damage is repaired the same way.
 
 ### Skills
 
-**Confirmed loadout:** exactly **three normal skills plus one ultimate**, each with a permanently fixed element. Normal skills unlock at fixed story points; the ultimate unlocks through a major recovered memory; skill upgrades come through the skill trees. **Working-canon proposal (§22.5)** — the exact kit:
+**Confirmed loadout (gdd §27):** HUD shows basic, dash, **3 skill buttons + 1 ultimate button** (current form's kit) plus the **Form button** — no fourth skill button. A form unlock grants its basic chain + Skill 1; Skill 2/3 unlock by crystal upgrade / skill-tree milestones in the same arc. Dawnbrand/Cinder/Umbral keep names, elements, cooldowns and numbers as Skill 1 of their form.
 
-| Skill | Element | Form | Role | Unlock |
-|---|---|---|---|---|
-| Dawnbrand Arc | Radiance | Greatblade | Fast close/mid arcs; combo starter | Chapter 1 |
-| Cinder Halo | Ember | Orbiting shard ring / shield-burst | Defensive AoE, knockback, interrupts | Chapter 2 |
-| Umbral Lance | Void | Spear/bow | Piercing ranged line; marks targets | Chapter 4 |
+| Form (unlock) | Basic chain (element-neutral) | S1 | S2 | S3 | Ultimate (Ch.8) |
+|---|---|---|---|---|---|
+| **Dual Blades**, Radiance (Ch.1, Dawnbrand resonance) | 4 hits/0.92 s, 60/60/70/120% AP, step-in | **Dawnbrand Arc** 2×110%, CD 5 s | **Twinfall Cross** 3×80%, CD 7 s, dash-through 3.2u, no i-frames | **Radiant Waltz** 5×55%, CD 10 s, blade orbit 1.6u | **Twin Seraphim**: 400% burst; phantom blades mirror basics 40% AP, dash CD halved |
+| **Sword**, Ember (Ch.2, Cinder protection choice) | 3 hits/1.16 s, 90/100/140% AP, wide arcs | **Cinder Halo** 160%, CD 8 s, burn/knockback/shield | **Emberfall Cleave** 220%, CD 9 s, cone + burning line | **Forgeheart Aegis** 120%, CD 12 s, shield dome, bursts | **Cinder Sovereign**: 400% burst; arcs leave burning ground, shields +50% |
+| **Scythe**, Void (Ch.4, Umbral beat) | 3 hits/1.45 s, 110/120/170% AP, 200° arcs | **Umbral Lance** 300%, CD 12 s, pierce + mark | **Reaper's Toll** 180%, CD 9 s, 360° sweep, mark payoff | **Grave Orbit** 4×45%, CD 11 s, orbiting blade | **Pale Harvest**: 400% burst marks all; marked deaths explode/spread mark |
 
-Ultimate: **Eclipse Requiem**, a Radiance + Void eclipse transformation; it enhances all crystal abilities/forms, transforms her armour, reveals more of her original divine-weapon design as memories return, and manifests shard wings — terrifying and unstable, representing her original purpose. It unlocks through a major memory in **Chapter 8** (Inland Sea / Eclipse Memory: Tidebound Recall, then Eclipse Requiem alone as climax, Aurelith name fragment, purpose partial, creator withheld — gdd §22.6/§24.3). Ultimate upgrades (Confirmed categories): duration, damage/effectiveness, reduced body damage. Self-damage rule below.
+Ultimates are **Eclipse Requiem** variants (Eclipse): 400% burst, then 12 s enhanced (+35% damage, 2× cooldown speed, shard wings, form locked), unlocking through the major memory in **Chapter 8** (Tidebound Recall, then Eclipse Requiem climax, Aurelith fragment, purpose partial, creator withheld — gdd §22.6/§24.3). Ultimate upgrades (Confirmed categories): duration, damage/effectiveness, reduced body damage. Self-damage rule below. Balance: form DPS parity ±10%/60 s; no form mandatory; weakness ×1.35 / resistance ×0.65, nothing immune.
 
-No fourth skill button. Optional-boss or memory rewards may add combo finishers, passives, or form modifiers — never extra skill slots, and never a way to change a skill's element.
+Optional-boss or memory rewards may add combo finishers, passives, or form modifiers — never extra skill slots, and never a way to change a skill's element.
 
 ### Major abilities
 
@@ -79,7 +79,7 @@ death, Tidebound→Lirien, Eclipse→all+entity):
 - **Frostveil (Frost, Ch.7)** — no-parry modifier: dash leaves Frost echo that slows/freezes attackers (no perfect-dodge verb).
 - **Tidebound Recall (Tide, Ch.8)** — shard recall through enemies; a clean combo partially refunds the last skill's cooldown.
 
-These are combo-route/major-ability additions, not extra skill slots. Combo routes are skill sequences, not weapon switching.
+These are combo-route/major-ability additions, not extra skill slots or form skills (gdd §27).
 
 ### Combos, skill trees, memories
 

@@ -268,7 +268,7 @@ Canon rules enforced by data/validation:
   local clocks while the input buffer keeps filling.
 - Skills: exactly 3 normal skills + 1 ultimate, each with a **permanently
   fixed element**; activation auto-transforms the crystal weapon form —
-  there is no manual weapon switching and no element swapping. Cooldowns
+  form switching is the Form-button morph (gdd-canon §27); there is no element swapping. Cooldowns
   are individual timers.
 - Resources, kept independent in data, UI, save, and balance: (1) individual
   skill cooldowns, (2) crystal repair energy, (3) ultimate gauge.
@@ -396,7 +396,7 @@ must be explicit and it must never be the shared asset.
 
 Validation covers duplicate/missing IDs, missing references, out-of-range
 values, missing localisation, broken content links, and canon violations
-(fixed elements, exactly 3 skills + ultimate, separate cooldown/repair/
+(fixed elements, 3 crystal forms each 3 skills + form ultimate per gdd-canon §27, separate cooldown/repair/
 ultimate resources, no gear stats, no exclusive species territory,
 no Protector/Purist bloc state, Kharum encoded as a permanent capital,
 Threnos encoded as claimed/restored empire, a blame myth encoded as a

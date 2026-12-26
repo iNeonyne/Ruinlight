@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Combat;
+using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Presentation.Hud;
@@ -18,6 +20,7 @@ namespace Eclipsia.Tests
     {
         [Test] public void CombatCore() { AssertPass(CombatSelfTests.RunAll()); }
         [Test] public void AttackChainAndPricing() { AssertPass(AttackSelfTests.RunAll()); }
+        [Test] public void CrystalForms() { AssertPass(CrystalFormsSelfTests.RunAll()); }
         [Test] public void SaveIntegrity() { AssertPass(SaveSelfTests.RunAll()); }
         [Test] public void StreamingResidency() { AssertPass(StreamingSelfTests.RunAll()); }
         [Test] public void AttackVerb() { AssertPass(AttackVerbSelfTests.RunAll()); }
@@ -25,6 +28,9 @@ namespace Eclipsia.Tests
         [Test] public void Sanctuary() { AssertPass(SanctuarySelfTests.RunAll()); }
         [Test] public void Hud() { AssertPass(HudSelfTests.RunAll()); }
         [Test] public void IntegratorWiring() { AssertPass(IntegratorSelfTests.RunAll()); }
+        [Test] public void DifficultyPresets() { AssertPass(DifficultySelfTests.RunAll()); }
+        [Test] public void Chapter1Slice() { AssertPass(Chapter1SelfTests.RunAll()); }
+        [Test] public void DifficultyChapterWiring() { AssertPass(DifficultyChapterWiringSelfTests.RunAll()); }
 
         private static void AssertPass(List<string> failures)
         {

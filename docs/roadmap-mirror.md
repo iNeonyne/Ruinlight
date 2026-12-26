@@ -11,9 +11,11 @@
 > **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
 > Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
 > §24 story fix-all 12; §25 story completion (12-chapter working outline,
-> no dialogue drafts for now); **§26 Elyra redesign — Option A porcelain
-> mourner, white crystals — is the latest canon section** and supersedes
-> the old locked Elyra design. Mechanics decisions applied 2026-12-26 to
+> no dialogue drafts for now); §26 Elyra redesign — Option A porcelain
+> mourner, white crystals; **§27 crystal forms (Dual Blades/Sword/
+> Scythe, Neonyne 2026-12-26) is the latest canon section** and
+> supersedes the old 3-skill/no-manual-switching loadout (see Crystal
+> forms tickets below; Gate 1A-Greybox scope unchanged). Mechanics decisions applied 2026-12-26 to
 > gdd §§3.3/4.3/4.5/5.7/6.1 (see STATE digest); difficulty presets are
 > still open and are not canon. Live status:
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
@@ -345,8 +347,8 @@ must not be claimed from greybox evidence:
   all directions and at arena edges, room-graph gating/soft-lock
   check (Dawnbrand resonance) passing.
 - **Skill elements immutable at runtime**: Dawnbrand Arc is always
-  Radiance; no manual weapon switching, no element swapping, no
-  fourth skill slot.
+  Radiance (Dual Blades form, gdd §27 — the only form in Gate 1A;
+  Form button hidden); no element swapping, no fourth skill slot.
 - **Independent resources**: individual skill cooldowns, crystal
   repair energy, and ultimate gauge operate and display separately;
   ultimate self-damage never drops Elyra below 1 HP; bestiary is
@@ -624,14 +626,14 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 #### C1 — Chapter 1 — Ashes of the West (West)
 
 - **Player goal:** wake, meet Nia/Maren, first sanctuary, Dawnbrand.
-- **Boss:** corrupted battlefield remnant. **Ability:** Dawnbrand Arc.
+- **Boss:** corrupted battlefield remnant. **Ability:** Dual Blades form + Dawnbrand Arc (gdd §27; Gate 1A scope unchanged, placeholder form art only).
 - **Story beat:** Nia names her; Alba first meal; recipe want begins.
 - **Acceptance:** 1A-Greybox playable proof first (seamless slice; camera follow/clipping/sorting proven; placeholder allowed, labelled), then 1A-Production (production art/audio, POCO verdict); Nia/Alba/Maren voice cards pass blind test before dialogue authoring; C1 passes only at 1A-Production.
 
 #### C2 — Chapter 2 — The Marble Ruin (West)
 
 - **Player goal:** explore Aldenmere/villages, protect Nia.
-- **Boss:** Gate-Widow of Aldenmere (corrupted gate-warden statue; Cinder shields Nia from falling masonry). **Ability:** Cinder Halo (succeeds).
+- **Boss:** Gate-Widow of Aldenmere (corrupted gate-warden statue; Cinder shields Nia from falling masonry). **Ability:** Sword form unlock + Cinder Halo (succeeds); form-switch/HUD wiring ticket CF-2 lands before/with C2.
 - **Story beat:** ordinary life; Nia's Briarford place.
 - **Acceptance:** Cinder shield readable, brief/local limit taught in play; inherited 1A-Production bar applies.
 
@@ -645,7 +647,7 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 #### C4 — Chapter 4 — Kingdom of Dust (South)
 
 - **Player goal:** cross badlands, beastfolk clans.
-- **Boss:** Thornmother (sever corruption tethers; she lives scarred). **Ability:** Umbral Lance.
+- **Boss:** Thornmother (sever corruption tethers; she lives scarred). **Ability:** Scythe form unlock + Umbral Lance (ticket CF-4).
 - **Story beat:** Pip refusal; Maren leaves; soup attempt.
 - **Acceptance:** South side quests 2 only; Pip not Nia replacement in voice/art; inherited 1A-Production bar applies.
 
@@ -675,7 +677,7 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 #### C8 — Chapter 8 — The Inland Sea / Eclipse Memory (North shore)
 
 - **Player goal:** Tide shrine, memory dive.
-- **Boss:** none by design — Echo of Aurelith memory trial. **Ability:** Tidebound Recall + Eclipse Requiem climax.
+- **Boss:** none by design — Echo of Aurelith memory trial. **Ability:** Tidebound Recall + Eclipse Requiem climax (all three form ultimates unlock, ticket CF-5).
 - **Story beat:** Aurelith fragment; Nia-voice mimicry refused.
 - **Acceptance:** Eclipse alone as climax; mimicry wrong in voice-card terms; inherited 1A-Production bar applies.
 
@@ -708,6 +710,34 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 - **Boss:** Aevon's corpse (entity-controlled). **Ability:** — (powers lost).
 - **Story beat:** creator revealed by Aevon; quiet meal/garden.
 - **Acceptance:** finale verbs playable in order; absorption cost visible; no travelling-alone epilogue; inherited 1A-Production bar applies.
+
+### Crystal forms tickets (gdd §27, Neonyne 2026-12-26)
+
+Design: `~/workspace/ruinlight-design/crystal-forms/DESIGN.md`.
+**Placeholder art only for forms** (Neonyne) until production form art
+passes the identity-sheet/turnaround gate; placeholder form art is
+labelled placeholder and never enters Final Assets.
+
+- **CF-1 Gate 1A-Greybox — unchanged scope:** Dual Blades + Dawnbrand
+  Arc only (Ch.1). No Form button (hidden with one form), no Sword/
+  Scythe, no ultimates in 1A-Greybox or 1A-Production.
+- **CF-2 Form-switch / HUD wiring** (after 1A verdict, before C2):
+  Form button cycles unlocked forms; 0.35 s morph (21 ticks) cancelling
+  basic recovery only, no i-frames, 1.0 s switch cooldown; skill/ult
+  buttons show current form's kit; per-skill cooldowns persist/tick
+  across forms; shared ult gauge; ultimate locks form (HUD shows why);
+  save/load of unlocked forms + current form; tests for cooldown
+  persistence, morph cancel rules, ult lock. Placeholder form art only.
+- **CF-3 Sword form (C2):** Ember basic chain 90/100/140, Cinder Halo
+  (S1, existing beat/numbers), Emberfall Cleave + Forgeheart Aegis
+  unlock milestones in Arc I; first real form-switch teaching beat.
+- **CF-4 Scythe form (C4):** Void basic chain 110/120/170 wide arcs,
+  Umbral Lance (S1, existing beat/numbers), Reaper's Toll + Grave Orbit
+  milestones; mark/harvest loop acceptance vs Sword/Dual Blades parity.
+- **CF-5 Ultimate variants (C8):** Eclipse Requiem Twin Seraphim /
+  Cinder Sovereign / Pale Harvest (400% burst, 12 s +35% / 2× cooldown
+  speed, form locked, shard wings); form DPS parity ±10%/60 s check;
+  no boss requires a specific form.
 
 ## Later phases (HISTORY — superseded sequencing, requirements retained)
 

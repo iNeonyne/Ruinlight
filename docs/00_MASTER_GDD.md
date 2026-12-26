@@ -128,8 +128,13 @@ split, recombine, reshape into swords, spears, bows, shields and other forms,
 offensive and defensive. Melee crystal shards are the core weapon. Not
 ordinary equipment.
 
-- Transformations happen automatically through skill animations; each skill
-  determines its form and fixed element. **No manual weapon switching.**
+- **Crystal forms (gdd §27, Neonyne 2026-12-26; supersedes "no manual
+  weapon switching"):** shards assemble into **Dual Blades** (Radiance,
+  Ch.1), **Sword** (Ember, Ch.2) or **Scythe** (Void, Ch.4), each with
+  its own basic chain, 3 skills and a form-enhancing ultimate (Ch.8).
+  Tap Form to cycle unlocked forms (0.35 s morph, 1.0 s switch cooldown,
+  no i-frames); cooldowns persist across forms, ult gauge shared,
+  ultimate locks the form. Placeholder art only for forms for now.
 - System begins damaged and partly locked. Crystals repair/regenerate with a
   dedicated energy resource. Severe damage shows visible mechanical/body
   damage; at critical health she becomes more aggressive/desperate.
@@ -165,18 +170,20 @@ ordinary equipment.
 
 ### Loadout **[Confirmed structure; Working exact kit]**
 
-Exactly **3 normal skills + 1 ultimate**. Individual cooldowns, no shared
-normal-skill energy pool. Normal skills unlock at fixed story points;
-ultimate unlocks through a major recovered memory; upgrades via skill tree.
-Optional-boss unique abilities integrate as combo finishers/major-ability
-variants, never a fourth button or equip/swap system **[Working]**.
+Per crystal form (gdd §27): **3 skills + 1 form-enhancing ultimate** on
+the HUD (basic/dash/3 skills/ult + Form button; no fourth skill button).
+Individual cooldowns persist across forms, no shared normal-skill energy
+pool, ult gauge shared. Form unlock grants basic chain + Skill 1;
+Skill 2/3 via crystal/skill-tree milestones in the same arc; ultimates
+unlock through the Ch.8 major memory. Optional-boss unique abilities
+integrate as combo finishers/major-ability variants, never a fourth
+button **[Working]**.
 
-| Slot | Skill | Element | Form | Role |
-|---|---|---|---|---|
-| Normal 1, Ch.1 | **Dawnbrand Arc** | Radiance | Greatblade | Fast close/mid arcs, combo starter, analysis builds fastest |
-| Normal 2, Ch.2 | **Cinder Halo** | Ember | Orbiting shard ring/shield-burst | Defensive AoE, knockback, interrupts, protects others |
-| Normal 3, Ch.4 | **Umbral Lance** | Void | Spear/bow | Piercing line, long range, marks targets for finishers |
-| Ultimate, Ch.8 memory | **Eclipse Requiem** | Radiance + Void | All forms enhanced, shard wings | Transformation; eclipse variant of every skill |
+| Form | Element / unlock | Skills (S1/S2/S3) | Ultimate (Ch.8) |
+|---|---|---|---|
+| **Dual Blades** | Radiance, Ch.1 | Dawnbrand Arc / Twinfall Cross / Radiant Waltz | Eclipse Requiem: Twin Seraphim |
+| **Sword** | Ember, Ch.2 | Cinder Halo / Emberfall Cleave / Forgeheart Aegis | Eclipse Requiem: Cinder Sovereign |
+| **Scythe** | Void, Ch.4 | Umbral Lance / Reaper's Toll / Grave Orbit | Eclipse Requiem: Pale Harvest |
 
 ### Skill trees, combos, memories **[Confirmed]**
 

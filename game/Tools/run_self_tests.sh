@@ -89,9 +89,11 @@ cat > "$TMP/Program.cs" <<'CS'
 using System;
 using System.Collections.Generic;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
 using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Combat;
+using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Presentation.Hud;
@@ -103,6 +105,7 @@ internal static class Program
         {
             new KeyValuePair<string, Func<List<string>>>("CombatSelfTests", CombatSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AttackSelfTests", AttackSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("CrystalFormsSelfTests", CrystalFormsSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("SaveSelfTests", SaveSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("StreamingSelfTests", StreamingSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AttackVerbSelfTests", AttackVerbSelfTests.RunAll),
@@ -110,6 +113,9 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("SanctuarySelfTests", SanctuarySelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("HudSelfTests", HudSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("IntegratorSelfTests", IntegratorSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("DifficultySelfTests", DifficultySelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("Chapter1SelfTests", Chapter1SelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("DifficultyChapterWiringSelfTests", DifficultyChapterWiringSelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)

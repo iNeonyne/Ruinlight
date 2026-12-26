@@ -15,6 +15,7 @@ class Program {
         var failures = new List<string>();
         foreach (var f in CombatSelfTests.RunAll()) failures.Add("core: " + f);
         foreach (var f in AttackSelfTests.RunAll()) failures.Add("attack: " + f);
+        foreach (var f in CrystalFormsSelfTests.RunAll()) failures.Add("forms: " + f);
         foreach (var f in AttackVerbSelfTests.RunAll()) failures.Add("verb: " + f);
         if (failures.Count == 0) { Console.WriteLine("PASS: all combat self-tests"); return 0; }
         foreach (var f in failures) Console.WriteLine("FAIL: " + f);
@@ -49,7 +50,7 @@ open(path, "w").write(src)
 PY
     dotnet run --project "$TMP/tests.csproj"
 elif command -v mcs >/dev/null 2>&1; then
-    mcs -out:"$TMP/tests.exe" "${SOURCES[@]}"
+    mcs -langversion:latest -out:"$TMP/tests.exe" "${SOURCES[@]}"
     mono "$TMP/tests.exe"
 else
     echo "No C# compiler found (need dotnet, or mcs+mono). Tests not run." >&2

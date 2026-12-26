@@ -329,6 +329,17 @@ Each element has completely different weapon forms and skills.
 
 ## 4.3 Loadout
 
+> **Superseded in part by §27 CRYSTAL FORMS (Neonyne, 2026-12-26):**
+> the kit below is no longer the whole loadout. Elyra now has three
+> crystal forms (Dual Blades/Radiance Ch.1, Sword/Ember Ch.2,
+> Scythe/Void Ch.4), each with its own basic chain, 3 skills and a
+> form-enhancing ultimate (Ch.8), switched with a Form button.
+> Dawnbrand/Cinder/Umbral below become Skill 1 of their form (names,
+> elements, cooldowns, numbers kept); their old weapon forms
+> (greatblade / ring / spear-bow) and "no manual weapon switching"
+> are retired. Read §27 first; this section is history + the retained
+> rules (individual cooldowns, no shared pool, element-neutral basics).
+
 - Three normal skills.
 - One ultimate.
 
@@ -2694,3 +2705,119 @@ Current Elyra visual anchors:
   approves, then production batch; a fresh identity sheet/turnaround
   lock is required before any new Elyra batch. Existing Elyra assets in
   the old design are superseded/replaced sets, not final assets.
+
+---
+
+# 27. CRYSTAL FORMS (Neonyne decision, 2026-12-26)
+
+**Decision (Neonyne, 2026-12-26):** "For the combat I want different
+forms (weapon types) each with 3 skills and the ultimate that enhance
+them. Visual they look like the crystal shards made them. For start make
+a Dual blade, sword, scythe." Follow-up: "Placeholder art only for
+forms." Full design: `~/workspace/ruinlight-design/crystal-forms/DESIGN.md`.
+
+**Supersession:** this section supersedes the old loadout canon wherever
+it appears — "exactly 3 normal skills + 1 ultimate" as the whole kit
+(§4.3, §22.5), "never manual weapon switching", and the old skill forms
+(Dawnbrand = greatblade, Cinder Halo = orbiting ring as the weapon,
+Umbral Lance = spear/bow). Everything not named here stays: fixed
+element per skill, individual cooldowns, crystal-repair energy and
+ultimate gauge as separate resources, ultimate self-damage never below
+1 HP, no conventional gear, no guard/parry/lock-on/stamina, corruption
+is not an element, white crystals (§26), 200 ms input buffer, 60 Hz
+combat sim, soft auto-aim, dash. Major abilities (Aegis Bloom,
+Stoneheart, Stormstep, Frostveil, Tidebound, Severance) stay as-is:
+combo-route/passive additions, not form skills.
+
+## 27.1 Core rule
+
+- Elyra's floating white crystal shards **assemble into a weapon form**.
+  Three forms to start; a 4th form needs a new Neonyne decision.
+- **Form = playstyle + element identity.** Each form has its own basic
+  chain, **3 skills** (all of the form's element) and **1 ultimate that
+  enhances that form**.
+- HUD count unchanged: basic, dash, **3 skill buttons, 1 ultimate
+  button**, plus one **Form button**. Skill/ult buttons show the current
+  form's kit. No fourth skill button. Until Ch.2 there is one form and
+  the Form button is hidden.
+- **Switching:** tap Form cycles unlocked forms (hold = radial later if
+  needed). Morph **0.35 s (21 ticks)**: shards break apart, orbit Elyra,
+  reassemble. Switching cancels basic-attack recovery only; never cancels
+  skill startup, never grants i-frames; **1.0 s switch cooldown** — a
+  commitment, not a dodge.
+- **Cooldowns are per skill and persist across forms** — switching never
+  resets or pauses another form's cooldowns (they keep ticking; no
+  rotation exploit). Ult gauge is shared across forms.
+- **Ultimate locks the form** for its 12 s duration; switching is denied
+  (HUD shows why) until it ends.
+- Basic chains stay **element-neutral**; weakness play is choosing the
+  form whose skills hit the weakness. Chain shape/speed/reach differ per
+  form (so the old universal "basic 3-hit chain" now describes Sword;
+  Dual Blades is 4 hits, Scythe 3 slower wide hits).
+- Skill-tree nodes may modify a form/skill but never change an element,
+  add a button, or gate story progress.
+
+## 27.2 Unlock order (story beats unchanged)
+
+| Form | Element | Unlock | Beat |
+|---|---|---|---|
+| **Dual Blades** | Radiance | Ch.1 | Dawnbrand resonance at first sanctuary |
+| **Sword** | Ember | Ch.2 | Cinder Halo first protection choice for Nia |
+| **Scythe** | Void | Ch.4 | Umbral Lance beat, Kingdom of Dust |
+| Ultimates (all 3) | Eclipse | Ch.8 | Eclipse Requiem memory climax |
+
+A form unlock grants its basic chain + Skill 1 immediately; Skill 2 and
+Skill 3 unlock by crystal upgrade / skill-tree milestones in the same
+arc (exact nodes = progression ticket). Dawnbrand Arc / Cinder Halo /
+Umbral Lance keep their names, elements, cooldowns and numbers — they
+become Skill 1 of their form.
+
+## 27.3 The three forms (numbers = tuning data, AP = attack power)
+
+- **Dual Blades — Radiance — fast, mobile, single-target.** Two short
+  white crystal blades of 3–4 separated shard segments at her hands,
+  warm white-gold edge light. Basic 4 hits/0.92 s: 60/60/70/120% AP.
+  S1 **Dawnbrand Arc** 2×110% CD 5 s. S2 **Twinfall Cross** 3×80% CD 7 s
+  (dash-through strike, fixed 3.2u, no i-frames — not a dodge). S3
+  **Radiant Waltz** 5×55% CD 10 s (spinning blade orbit, 1.6u, slight
+  pull-in). Ult **Eclipse Requiem: Twin Seraphim** — 400% burst, 12 s
+  +35% / 2× cooldown speed, phantom 3rd/4th blades mirror basics at 40%
+  AP, dash cooldown halved, step-in +50%, shard wings.
+- **Sword — Ember — balanced, wide arcs, protection.** One long white
+  crystal sword, segmented blade, shard crossguard, floating telekinetic
+  grip (never a physical hilt); Ember-orange edge glow on skills/ult
+  only, idle blade white. Basic 3 hits/1.16 s: 90/100/140% AP. S1
+  **Cinder Halo** 160% CD 8 s (shards briefly leave the sword to form
+  the halo ring, then reassemble). S2 **Emberfall Cleave** 220% CD 9 s
+  (cone 2.4u, burning line 3 s). S3 **Forgeheart Aegis** 120% CD 12 s
+  (shard shield dome 2.2u, 14% max-HP shield 5 s, bursts on break/expiry;
+  no parry timing). Ult **Eclipse Requiem: Cinder Sovereign** — 400%
+  burst, 12 s +35% / 2× cooldown speed, arcs leave burning ground,
+  shields +50%, knockback immunity (not damage immunity), shard wings.
+- **Scythe — Void — slow, huge arcs, mark and harvest.** Crescent blade
+  of overlapping white shard segments on a segmented shard shaft; Void
+  indigo-black edge with white rim — never corruption purple. Basic
+  3 hits/1.45 s: 110/120/170% AP, 200° arcs, finisher pulls light
+  enemies in. S1 **Umbral Lance** 300% CD 12 s (pierce + mark). S2
+  **Reaper's Toll** 180% CD 9 s (360° sweep 2.6u; marked +50%, mark
+  consumed). S3 **Grave Orbit** 4×45% CD 11 s (blade orbits twice at
+  2.4u while she walks; no basics during it). Ult **Eclipse Requiem:
+  Pale Harvest** — 400% burst marking all hit, 12 s +35% / 2× cooldown
+  speed, arcs +40% radius, marked deaths explode 150% AP Void and spread
+  the mark, Reaper's Toll stops consuming marks, shard wings.
+
+Startup/recovery ticks, cancel rules (dash/ult cancel recovery only,
+nothing cancels startup) and per-skill detail: DESIGN.md.
+
+## 27.4 Balance guardrails and art status
+
+- Form DPS parity ±10% on a training dummy over 60 s including skills;
+  identity from shape/range/utility, not raw output.
+- No form mandatory: every boss beatable in any unlocked form; weakness
+  ×1.35 rewards switching, resistance ×0.65 never walls, nothing immune.
+- Telegraph fairness unchanged: ≤6 enemies, ≤3 telegraphs, player
+  skills never obscure enemy telegraphs (VFX budget per form).
+- **Placeholder art only for forms (Neonyne, 2026-12-26)** — labelled
+  placeholder, not production, not Final Assets. Production form art
+  follows the identity-sheet/turnaround gate like Elyra herself.
+- Gate 1A-Greybox scope unchanged: Dual Blades + Dawnbrand only (Ch.1).
