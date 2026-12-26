@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Gameplay.Enemies;
 
 namespace Eclipsia.Gameplay.Combat
@@ -62,6 +63,7 @@ namespace Eclipsia.Gameplay.Combat
         private readonly ResolvedHit[] _results = new ResolvedHit[64];
         private readonly List<IAttackTarget> _castTargets = new List<IAttackTarget>();
         private int _hitstopTicksLeft;
+        private readonly DifficultySelection _difficulty; // null = Standard
 
         public int Level { get; private set; }
         public ElyraAttackVerb Verb { get; private set; }
@@ -71,7 +73,27 @@ namespace Eclipsia.Gameplay.Combat
         public DashState Dash { get; private set; }
         public ShieldTimer Shield { get; private set; }
         public bool IsDead { get { return Health.IsDead; } }
-        public double AttackPower { get { return ElyraStats.AttackPower(Level); } }
+        /// <summary>AP after difficulty DamageDealt (Story hits harder,
+        /// Hard never weaker than authored by preset design).</summary>
+        public double AttackPower
+        {
+            get
+            {
+                double authored = ElyraStats.AttackPower(Level);
+                return _difficulty == null ? authored
+                    : DifficultyRules.PlayerDamage(authored, _difficulty.Active);
+            }
+        }
+        /// <summary>Soft-aim reach after difficulty (cone/lunge help only).</summary>
+        public float PricedSoftAimRange
+        {
+            get
+            {
+                return _difficulty == null ? SoftAimRange
+                    : SoftAimRange * (float)DifficultyRules.SoftAimStrength(
+                        _difficulty.Active);
+            }
+        }
         public bool InHitstop { get { return _hitstopTicksLeft > 0; } }
 
         public float MoveSpeedScale
@@ -85,8 +107,9 @@ namespace Eclipsia.Gameplay.Combat
             }
         }
 
-        public CombatLoop(int level)
+        public CombatLoop(int level, DifficultySelection difficulty = null)
         {
+            _difficulty = difficulty;
             Level = ElyraStats.ClampLevel(level);
             Verb = new ElyraAttackVerb();
             Health = new HealthState(ElyraStats.MaxHp(Level));
@@ -215,7 +238,7 @@ namespace Eclipsia.Gameplay.Combat
                 {
                     Consume(skills[i]);
                     result.CastStarted = true;
-                    AimAtNearest(origin, targets, SoftAimRange, ref result);
+                    AimAtNearest(origin, targets, PricedSoftAimRange, ref result);
                     break; // one cast at a time
                 }
                 if (Verb.LastRefusal == CastRefusal.Locked)
@@ -230,7 +253,7 @@ namespace Eclipsia.Gameplay.Combat
                 if (Verb.PressAttack() != AttackPressResult.Refused)
                 {
                     Consume(CombatAction.Attack);
-                    AimAtNearest(origin, targets, SoftAimRange, ref result);
+                    AimAtNearest(origin, targets, PricedSoftAimRange, ref result);
                 }
                 // Refused while casting: buffered press retries next tick.
             }

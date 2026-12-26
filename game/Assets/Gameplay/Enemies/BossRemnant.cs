@@ -18,6 +18,7 @@ using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Gameplay.Combat;
 
 namespace Eclipsia.Gameplay.Enemies
@@ -86,6 +87,8 @@ namespace Eclipsia.Gameplay.Enemies
         public const double Phase3Fraction = 0.33;
 
         private readonly double _elyraMaxHp;
+        private readonly double _authoredMaxHp;
+        private readonly DifficultySelection _difficulty; // null = Standard
         private readonly List<BossTelegraph> _live = new List<BossTelegraph>();
         private int _decisionCooldownTicks;
         private int _attackRotation;
@@ -115,14 +118,24 @@ namespace Eclipsia.Gameplay.Enemies
         public int Id { get { return BossTargetId; } }
         public float Radius { get { return 1.1f; } } // remnant_boss prop is 2x2
 
-        public BossRemnant(Vec2 position, Rect2 arena, int elyraLevel, double elyraMaxHp)
+        public BossRemnant(Vec2 position, Rect2 arena, int elyraLevel, double elyraMaxHp,
+            DifficultySelection difficulty = null)
         {
             Position = position;
             Arena = arena;
+            _difficulty = difficulty;
             _elyraMaxHp = elyraMaxHp > 0.0 ? elyraMaxHp : ElyraStats.BaseMaxHp;
-            MaxHp = EnemyPricing.RemnantBossMaxHp(elyraLevel);
+            _authoredMaxHp = EnemyPricing.RemnantBossMaxHp(elyraLevel);
+            MaxHp = PricedMaxHp();
             Vitals = NewVitals();
             Phase = 1;
+        }
+
+        /// <summary>Boss HP after difficulty (spawn/reset pricing only).</summary>
+        private double PricedMaxHp()
+        {
+            return _difficulty == null ? _authoredMaxHp
+                : DifficultyRules.EnemyMaxHp(_authoredMaxHp, _difficulty.Active);
         }
 
         private EnemyVitals NewVitals()
@@ -230,7 +243,13 @@ namespace Eclipsia.Gameplay.Enemies
             }
 
             // Punish window between decisions; phase 3 presses harder.
-            _decisionCooldownTicks = Phase >= 3 ? 42 : (Phase == 2 ? 54 : 66);
+            // Difficulty scales it inside the recovery floor.
+            int authoredCooldown = Phase >= 3 ? 42 : (Phase == 2 ? 54 : 66);
+            _decisionCooldownTicks = _difficulty == null ? authoredCooldown
+                : CombatClock.SecondsToTicksCeil(
+                    DifficultyRules.EnemyRecoverySeconds(
+                        authoredCooldown * CombatClock.TickSeconds,
+                        _difficulty.Active));
         }
 
         /// <summary>Hard cap: never more than 3 live telegraphs, whatever phase asks.</summary>
@@ -239,7 +258,13 @@ namespace Eclipsia.Gameplay.Enemies
             Vec2 direction, float radius, float arcDegrees)
         {
             if (_live.Count >= TelegraphRules.MaxConcurrentTelegraphs) return false;
-            var spec = new TelegraphSpec(tier, shape, windupSeconds,
+            // Difficulty windup trims authored slack only, never the tier
+            // floor; damage percent stays authored in-band and difficulty
+            // re-prices at resolve (see EnemyBrain).
+            double pricedWindup = _difficulty == null ? windupSeconds
+                : DifficultyRules.WindupSeconds(tier, windupSeconds,
+                    _difficulty.Active);
+            var spec = new TelegraphSpec(tier, shape, pricedWindup,
                 EnemyPricing.StrikeDamagePercent(tier), _elyraMaxHp);
             string error;
             if (!spec.ValidateAgainst(_elyraMaxHp, out error)) return false;
@@ -258,6 +283,7 @@ namespace Eclipsia.Gameplay.Enemies
         {
             if (IsDead) return; // a kill is permanent; reward idempotent
             RetireAllTelegraphs();
+            MaxHp = PricedMaxHp(); // boundary re-price point
             Vitals = NewVitals();
             Phase = 1;
             Engaged = false;

@@ -155,6 +155,15 @@ namespace Eclipsia.Core.Save
             Num(sb, "playerLevel", d.PlayerLevel); sb.Append(',');
             Num(sb, "experience", d.Experience); sb.Append(',');
             Num(sb, "crystalShards", d.CrystalShards); sb.Append(',');
+            Str(sb, "currentStepId", d.CurrentStepId ?? ""); sb.Append(',');
+            Str(sb, "difficultyPresetId", d.DifficultyPresetId ?? ""); sb.Append(',');
+            Dbl(sb, "difficultyDamageTaken", d.DifficultyDamageTaken); sb.Append(',');
+            Dbl(sb, "difficultyDamageDealt", d.DifficultyDamageDealt); sb.Append(',');
+            Dbl(sb, "difficultyEnemyHp", d.DifficultyEnemyHp); sb.Append(',');
+            Dbl(sb, "difficultyWindup", d.DifficultyWindup); sb.Append(',');
+            Dbl(sb, "difficultyEnemyRecovery", d.DifficultyEnemyRecovery); sb.Append(',');
+            Dbl(sb, "difficultySoftAim", d.DifficultySoftAim); sb.Append(',');
+            Num(sb, "difficultyAttackTokenDelta", d.DifficultyAttackTokenDelta); sb.Append(',');
             Str(sb, "lastSanctuaryId", d.LastSanctuaryId ?? ""); sb.Append(',');
             Ids(sb, "discoveredSanctuaryIds", d.DiscoveredSanctuaryIds); sb.Append(',');
             Num(sb, "deaths", d.Deaths); sb.Append(',');
@@ -235,6 +244,18 @@ namespace Eclipsia.Core.Save
             d.PlayerLevel = (int)GetNumber(p, "playerLevel", d.PlayerLevel);
             d.Experience = GetLong(p, "experience", d.Experience);
             d.CrystalShards = GetLong(p, "crystalShards", d.CrystalShards);
+            // Additive fields (integrator): missing in older saves = the
+            // defaults already on d ("" step, Standard sliders).
+            d.CurrentStepId = GetString(p, "currentStepId", "");
+            d.DifficultyPresetId = GetString(p, "difficultyPresetId", "");
+            d.DifficultyDamageTaken = GetNumber(p, "difficultyDamageTaken", 1.0);
+            d.DifficultyDamageDealt = GetNumber(p, "difficultyDamageDealt", 1.0);
+            d.DifficultyEnemyHp = GetNumber(p, "difficultyEnemyHp", 1.0);
+            d.DifficultyWindup = GetNumber(p, "difficultyWindup", 1.0);
+            d.DifficultyEnemyRecovery = GetNumber(p, "difficultyEnemyRecovery", 1.0);
+            d.DifficultySoftAim = GetNumber(p, "difficultySoftAim", 1.0);
+            d.DifficultyAttackTokenDelta =
+                (int)GetNumber(p, "difficultyAttackTokenDelta", 0);
             d.LastSanctuaryId = GetString(p, "lastSanctuaryId", "");
             d.DiscoveredSanctuaryIds = GetIds(p, "discoveredSanctuaryIds");
             d.Deaths = (int)GetNumber(p, "deaths", 0);

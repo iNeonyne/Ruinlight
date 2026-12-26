@@ -30,8 +30,10 @@ using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
 using Eclipsia.Gameplay.Combat;
+using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Sanctuary;
 
 namespace Eclipsia.Gameplay
@@ -217,6 +219,140 @@ namespace Eclipsia.Gameplay
                 Data.PlaytimeSeconds +=
                     sessionPlaytimeSeconds - _playtimeCapturedSeconds;
                 _playtimeCapturedSeconds = sessionPlaytimeSeconds;
+            }
+        }
+
+        /// <summary>
+        /// Fold the Chapter 1 chain step + difficulty selection into the
+        /// working data (integrator wiring of Ticket B). Called by the
+        /// bootstrap at the same safe boundaries as CaptureSafeBoundary,
+        /// before Autosave. The step only ever moves forward: a capture
+        /// behind the stored step (stale chain after a restore race)
+        /// never regresses persisted progress. Difficulty stores the
+        /// ACTIVE sliders + derived label; a pending change is not
+        /// persisted until it applies at an encounter boundary.
+        /// </summary>
+        public void CaptureProgress(Chapter1Slice chapter1,
+            DifficultySelection difficulty)
+        {
+            if (chapter1 != null)
+            {
+                Chapter1Step stored = Chapter1Content.StepById(Data.CurrentStepId);
+                int storedIndex = stored == null
+                    ? -1 : Array.IndexOf(Chapter1Content.Steps, stored);
+                if (chapter1.CurrentStepIndex >= storedIndex)
+                    Data.CurrentStepId = chapter1.CurrentStepId;
+                if (chapter1.CurrentStepIndex > 0 && Data.Chapter < 1)
+                    Data.Chapter = 1;
+            }
+            if (difficulty != null)
+            {
+                DifficultySliders s = difficulty.Active;
+                Data.DifficultyPresetId = DifficultyPresetSaveId(
+                    difficulty.ActiveLabel);
+                Data.DifficultyDamageTaken = s.DamageTaken;
+                Data.DifficultyDamageDealt = s.DamageDealt;
+                Data.DifficultyEnemyHp = s.EnemyHp;
+                Data.DifficultyWindup = s.Windup;
+                Data.DifficultyEnemyRecovery = s.EnemyRecovery;
+                Data.DifficultySoftAim = s.SoftAim;
+                Data.DifficultyAttackTokenDelta = s.AttackTokenDelta;
+            }
+        }
+
+        /// <summary>
+        /// Restore the chain from the persisted step, reconciled against
+        /// harder facts in the same save: a cleared remnant means the
+        /// slice is complete and a Dawnbrand unlock means resonance
+        /// already happened, even if the stored step lags (legacy save
+        /// written before step persistence, or a boundary race). The
+        /// chain never restores behind those facts. Returns the step id
+        /// the chain now sits on.
+        /// </summary>
+        public string RestoreChapter1(Chapter1Slice chapter1)
+        {
+            if (chapter1 == null) return "";
+            if (HasLoadedSave && !string.IsNullOrEmpty(Data.CurrentStepId))
+                chapter1.TryRestoreStepId(Data.CurrentStepId);
+            if (IsBossCleared)
+                chapter1.TryRestoreStepId("ch1_slice_complete");
+            else if (chapter1.CurrentStepIndex <= DawnbrandStepIndex()
+                     && HasDawnbrandUnlock())
+                chapter1.TryRestoreStepId("ch1_causeway");
+            return chapter1.CurrentStepId;
+        }
+
+        private static int DawnbrandStepIndex()
+        {
+            for (int i = 0; i < Chapter1Content.Steps.Length; i++)
+                if (Chapter1Content.Steps[i].UnlocksSkill == SkillId.Dawnbrand)
+                    return i;
+            return int.MaxValue;
+        }
+
+        private bool HasDawnbrandUnlock()
+        {
+            for (int i = 0; i < Data.UnlockedSkillIds.Count; i++)
+            {
+                SkillId skill;
+                if (TryParseSkillSaveId(Data.UnlockedSkillIds[i], out skill)
+                    && skill == SkillId.Dawnbrand)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Difficulty selection restored from the save: stored sliders
+        /// (clamped by DifficultySelection), label derived from them.
+        /// Fresh/legacy/blocked sessions get the Standard default; a
+        /// stored preset id with default sliders (hand-edited) still
+        /// honours the named preset bundle.
+        /// </summary>
+        public DifficultySelection RestoreDifficulty()
+        {
+            if (!HasLoadedSave) return new DifficultySelection();
+            var sliders = new DifficultySliders
+            {
+                DamageTaken = Data.DifficultyDamageTaken,
+                DamageDealt = Data.DifficultyDamageDealt,
+                EnemyHp = Data.DifficultyEnemyHp,
+                Windup = Data.DifficultyWindup,
+                EnemyRecovery = Data.DifficultyEnemyRecovery,
+                SoftAim = Data.DifficultySoftAim,
+                AttackTokenDelta = Data.DifficultyAttackTokenDelta,
+            };
+            DifficultyPreset named;
+            if (TryParseDifficultyPresetId(Data.DifficultyPresetId, out named)
+                && named != DifficultyPreset.Custom
+                && sliders.NearlyEquals(
+                    DifficultyPresets.For(DifficultyPreset.Standard))
+                && named != DifficultyPreset.Standard)
+                sliders = DifficultyPresets.For(named);
+            return new DifficultySelection(sliders);
+        }
+
+        public static string DifficultyPresetSaveId(DifficultyPreset preset)
+        {
+            switch (preset)
+            {
+                case DifficultyPreset.Story: return "story";
+                case DifficultyPreset.Hard: return "hard";
+                case DifficultyPreset.Custom: return "custom";
+                default: return "standard";
+            }
+        }
+
+        public static bool TryParseDifficultyPresetId(string id,
+            out DifficultyPreset preset)
+        {
+            switch (id)
+            {
+                case "story": preset = DifficultyPreset.Story; return true;
+                case "standard": preset = DifficultyPreset.Standard; return true;
+                case "hard": preset = DifficultyPreset.Hard; return true;
+                case "custom": preset = DifficultyPreset.Custom; return true;
+                default: preset = DifficultyPreset.Standard; return false;
             }
         }
 

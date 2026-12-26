@@ -205,6 +205,12 @@ namespace Eclipsia.Gameplay
                 go.transform.position = new Vector3(centre.X, centre.Y, 0f);
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = sprite;
+                // Depth: deterministic per-tile value variation so the
+                // ground plane never reads as one flat sheet. Hash of
+                // tile coords only - stable across cells/reloads.
+                int hash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
+                float v = 0.88f + ((hash & 0xff) / 255f) * 0.16f;
+                sr.color = new Color(v, v, v * 1.02f);
                 sr.sortingOrder = -1000;
             }
         }
@@ -226,6 +232,20 @@ namespace Eclipsia.Gameplay
         private static void BuildTerrace(Terrace t, Transform parent)
         {
             int order = -900 + t.Band * 10;
+            // Depth (not flat): extruded cliff faces on the two front
+            // edges, darker than the top, left face lighter than right
+            // (locked light above/front-left). Without these a terrace
+            // is a floating diamond and height does not read.
+            if (t.Band > 0)
+            {
+                Vec2 sw = new Vec2(t.Rect.X, t.Rect.Y);
+                Vec2 se = new Vec2(t.Rect.MaxX, t.Rect.Y);
+                Vec2 nw = new Vec2(t.Rect.X, t.Rect.MaxY);
+                CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_se",
+                    sw, se, t.Band, new Color(0.20f, 0.19f, 0.23f), order - 2);
+                CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_nw",
+                    nw, sw, t.Band, new Color(0.27f, 0.26f, 0.30f), order - 2);
+            }
             Diamond(parent, "terrace_" + t.Id, t.Rect, t.Band,
                     new Color(0.30f, 0.29f, 0.33f), order);
             // PLACEHOLDER tiles on the terrace top at band height.
@@ -241,6 +261,7 @@ namespace Eclipsia.Gameplay
                 go.transform.position = new Vector3(centre.X, centre.Y, 0f);
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = sprite;
+                sr.color = new Color(1.06f, 1.04f, 1.0f); // raised = lighter
                 sr.sortingOrder = order + 1;
             }
         }
@@ -260,6 +281,19 @@ namespace Eclipsia.Gameplay
                 float v = 0.34f + 0.05f * i;
                 Diamond(parent, "stair_" + s.Id, slice, height,
                         new Color(v, v, v + 0.03f), order);
+                // Riser: dark vertical face under the tread's front
+                // edge so steps read as steps, not a ramp decal.
+                float rise = Mathf.Abs(s.ToBand - s.FromBand) / steps;
+                if (rise > 0.01f)
+                {
+                    Vec2 a = new Vec2(slice.X, slice.Y);
+                    Vec2 b = s.AlongX
+                        ? new Vec2(slice.X, slice.MaxY)
+                        : new Vec2(slice.MaxX, slice.Y);
+                    CliffFace(parent, "stair_" + s.Id + "_riser_" + i,
+                        a, b, height, new Color(0.16f, 0.15f, 0.19f),
+                        order - 1, rise);
+                }
             }
         }
 
@@ -290,9 +324,20 @@ namespace Eclipsia.Gameplay
                 return;
             }
 
-            // Contact shadow at the foot print.
+            // Directional cast shadow: footprint stretched away from
+            // the locked front-left light (toward back-right on the
+            // ground), length scales with prop height. Then the darker
+            // contact shadow at the foot print. Two shadows = volume.
+            float castLen = Mathf.Clamp(prop.HeightUnits * 0.35f, 0.15f, 1.2f);
+            var castRect = new Rect2(
+                prop.Footprint.X + castLen * 0.6f,
+                prop.Footprint.Y + castLen * 0.6f,
+                prop.Footprint.W + castLen * 0.5f,
+                prop.Footprint.H + castLen * 0.5f);
+            Diamond(parent, prop.Id + "_cast_shadow", castRect, prop.Band,
+                    new Color(0f, 0f, 0f, 0.20f), order - 2);
             Diamond(parent, prop.Id + "_shadow", prop.Footprint, prop.Band,
-                    new Color(0f, 0f, 0f, 0.35f), order - 1);
+                    new Color(0f, 0f, 0f, 0.38f), order - 1);
 
             // Body: width from footprint diamond, height authored. Grey value
             // by kind; shrine/gate/boss get the reserved signal accents.
@@ -315,12 +360,32 @@ namespace Eclipsia.Gameplay
             }
             else
             {
+                // Grey volume, not a flat card: two front faces
+                // (left lighter, right darker - locked front-left
+                // light) meeting at a centre edge, plus a top cap
+                // diamond at full height. Footprint/collision unchanged.
                 float bodyWidth = Mathf.Max(0.35f,
                     (prop.Footprint.W + prop.Footprint.H) * 0.62f);
+                Color baseColour = ColourFor(prop.Kind);
                 go.transform.localScale =
-                    new Vector3(bodyWidth, prop.HeightUnits, 1f);
+                    new Vector3(bodyWidth * 0.5f, prop.HeightUnits, 1f);
+                go.transform.position = new Vector3(
+                    footRender.X - bodyWidth * 0.25f, footRender.Y, 0f);
                 sr.sprite = UnitSprite;
-                sr.color = ColourFor(prop.Kind);
+                sr.color = baseColour;
+                var rightGo = new GameObject(prop.Id + "_face_r");
+                rightGo.transform.SetParent(parent, false);
+                rightGo.transform.position = new Vector3(
+                    footRender.X + bodyWidth * 0.25f, footRender.Y, 0f);
+                rightGo.transform.localScale =
+                    new Vector3(bodyWidth * 0.5f, prop.HeightUnits, 1f);
+                var rightSr = rightGo.AddComponent<SpriteRenderer>();
+                rightSr.sprite = UnitSprite;
+                rightSr.color = baseColour * 0.62f;
+                rightSr.sortingOrder = order;
+                Diamond(parent, prop.Id + "_top", prop.Footprint,
+                    prop.Band + prop.HeightUnits / ElyraMetrics.HeightBandLift,
+                    baseColour * 1.25f, order + 1);
             }
         }
 
@@ -355,6 +420,40 @@ namespace Eclipsia.Gameplay
                 case "rubble": return new Color(0.45f, 0.43f, 0.42f);
                 default: return new Color(0.52f, 0.50f, 0.52f);         // wall grey
             }
+        }
+
+        /// <summary>Vertical cliff/riser face: quad from ground edge
+        /// a-b at height band down by dropBands (default: to ground).
+        /// Render-space quad, vertex-coloured, sorted with its terrace.</summary>
+        private static void CliffFace(Transform parent, string name,
+            Vec2 a, Vec2 b, float band, Color colour, int sortingOrder,
+            float dropBands = -1f)
+        {
+            float drop = dropBands < 0f ? band : dropBands;
+            Vec2 topA = IsoMath.GroundToRender(a, band);
+            Vec2 topB = IsoMath.GroundToRender(b, band);
+            Vec2 botA = IsoMath.GroundToRender(a, band - drop);
+            Vec2 botB = IsoMath.GroundToRender(b, band - drop);
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var mesh = new Mesh { name = name };
+            mesh.vertices = new[]
+            {
+                new Vector3(botA.X, botA.Y, 0f),
+                new Vector3(botB.X, botB.Y, 0f),
+                new Vector3(topB.X, topB.Y, 0f),
+                new Vector3(topA.X, topA.Y, 0f),
+            };
+            mesh.colors = new[] { colour * 0.8f, colour * 0.8f, colour, colour };
+            mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            mesh.RecalculateBounds();
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = go.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = DiamondMaterial;
+            renderer.sortingOrder = sortingOrder;
+            renderer.shadowCastingMode =
+                UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
         }
 
         // Shared flat-colour material + per-size mesh cache for diamonds.

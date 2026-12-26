@@ -25,11 +25,33 @@ namespace Eclipsia.Gameplay.Enemies
         private readonly HashSet<int> _telegraphing = new HashSet<int>();
 
         public TokenPhase Phase { get; private set; }
-        public int TokenCap { get { return Phase == TokenPhase.Chapter1 ? TelegraphRules.AttackTokensChapter1 : Phase == TokenPhase.Standard ? TelegraphRules.AttackTokensStandard : TelegraphRules.AttackTokensLate; } }
+        private int _tokenCapOverride; // 0 = phase cap; difficulty wiring sets it
+        public int TokenCap
+        {
+            get
+            {
+                if (_tokenCapOverride > 0)
+                    return _tokenCapOverride > MaxConcurrentTelegraphs
+                        ? MaxConcurrentTelegraphs : _tokenCapOverride;
+                return Phase == TokenPhase.Chapter1 ? TelegraphRules.AttackTokensChapter1 : Phase == TokenPhase.Standard ? TelegraphRules.AttackTokensStandard : TelegraphRules.AttackTokensLate;
+            }
+        }
         public int TokensHeld { get { return _tokenHolders.Count; } }
         public int ActiveTelegraphs { get { return _telegraphing.Count; } }
 
         public AttackTokenPool(TokenPhase phase) { Phase = phase; }
+
+        /// <summary>
+        /// Difficulty token cap (DifficultyRules.AttackTokenCap: Ch.1
+        /// always 1, Hard +1 from Ch.2, never past 3). Applied only at
+        /// encounter boundaries by the encounter; existing holders are
+        /// never evicted mid-telegraph, the cap gates new acquisitions.
+        /// </summary>
+        public void SetTokenCap(int cap)
+        {
+            _tokenCapOverride = cap < 1 ? 1
+                : cap > MaxConcurrentTelegraphs ? MaxConcurrentTelegraphs : cap;
+        }
 
         public static TokenPhase PhaseForChapter(int chapter)
         {

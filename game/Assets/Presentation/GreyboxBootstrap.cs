@@ -214,6 +214,10 @@ namespace Eclipsia.Presentation
             _camera = cam.GetComponent<GreyboxCamera>();
             if (_camera == null) _camera = cam.gameObject.AddComponent<GreyboxCamera>();
             _camera.Initialise(_elyra, built.RenderBounds);
+            // Depth layers (background ruins/mist + foreground edge
+            // occluders, parallax) so the greybox never reads flat.
+            if (GetComponent<DepthLayers>() == null)
+                gameObject.AddComponent<DepthLayers>();
         }
 
         private void OnResonanceGranted()

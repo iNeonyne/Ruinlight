@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 
 namespace Eclipsia.Gameplay.Enemies
 {
@@ -16,6 +17,8 @@ namespace Eclipsia.Gameplay.Enemies
         private readonly List<EnemyBrain> _enemies = new List<EnemyBrain>();
         private readonly List<EnemyActor> _actors = new List<EnemyActor>();
         private int _nextId = 1;
+        private readonly int _chapter;
+        private readonly DifficultySelection _difficulty; // null = Standard
 
         public AttackTokenPool Tokens { get; private set; }
         public IReadOnlyList<EnemyBrain> Enemies { get { return _enemies; } }
@@ -33,9 +36,34 @@ namespace Eclipsia.Gameplay.Enemies
         }
         public bool Cleared { get { return LiveCount == 0; } }
 
-        public EnemyEncounter(int chapter)
+        public EnemyEncounter(int chapter, DifficultySelection difficulty = null)
         {
+            _chapter = chapter;
+            _difficulty = difficulty;
             Tokens = new AttackTokenPool(AttackTokenPool.PhaseForChapter(chapter));
+            ApplyTokenCap();
+        }
+
+        private void ApplyTokenCap()
+        {
+            if (_difficulty != null)
+                Tokens.SetTokenCap(DifficultyRules.AttackTokenCap(
+                    _chapter, _difficulty.Active));
+        }
+
+        /// <summary>
+        /// Encounter boundary (encounter cleared / sanctuary rest /
+        /// respawn): apply any pending difficulty change and re-derive
+        /// the token cap. Never call mid-telegraph. Returns true if the
+        /// active sliders changed. Living enemies keep their priced HP
+        /// until their next reset; new telegraphs read the new windup.
+        /// </summary>
+        public bool ApplyDifficultyAtEncounterBoundary()
+        {
+            if (_difficulty == null) return false;
+            bool changed = _difficulty.ApplyAtEncounterBoundary();
+            ApplyTokenCap();
+            return changed;
         }
 
         /// <summary>Validate the whole pack before spawning any of it (atomic).</summary>
@@ -62,9 +90,9 @@ namespace Eclipsia.Gameplay.Enemies
                 EnemyModifier mod = modifiers != null && i < modifiers.Count
                     ? modifiers[i] : EnemyModifier.None;
                 var brain = new EnemyBrain(_nextId++, roles[i], mod, homes[i], Tokens,
-                    elyraMaxHp, 0.0);
+                    elyraMaxHp, 0.0, _difficulty);
                 _enemies.Add(brain);
-                _actors.Add(new EnemyActor(brain, elyraLevel));
+                _actors.Add(new EnemyActor(brain, elyraLevel, _difficulty));
             }
             error = null;
             return true;

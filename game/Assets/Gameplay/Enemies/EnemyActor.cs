@@ -6,6 +6,7 @@
 using System;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 using Eclipsia.Gameplay.Combat;
 
 namespace Eclipsia.Gameplay.Enemies
@@ -14,6 +15,8 @@ namespace Eclipsia.Gameplay.Enemies
     {
         private bool _rewardPaid;
         private bool _wasReturning;
+        private readonly double _authoredMaxHp;
+        private readonly DifficultySelection _difficulty; // null = Standard
 
         public EnemyBrain Brain { get; private set; }
         public EnemyVitals Vitals { get; private set; }
@@ -24,12 +27,24 @@ namespace Eclipsia.Gameplay.Enemies
         public float Radius { get { return EnemyPricing.RadiusFor(Brain.Role); } }
         public bool IsDead { get { return Vitals.IsDead; } }
 
-        public EnemyActor(EnemyBrain brain, int elyraLevel)
+        public EnemyActor(EnemyBrain brain, int elyraLevel,
+            DifficultySelection difficulty = null)
         {
             if (brain == null) throw new ArgumentNullException("brain");
             Brain = brain;
-            MaxHp = EnemyPricing.MaxHpFor(brain.Role, brain.Modifier, elyraLevel);
+            _difficulty = difficulty;
+            _authoredMaxHp = EnemyPricing.MaxHpFor(
+                brain.Role, brain.Modifier, elyraLevel);
+            MaxHp = PricedMaxHp();
             Vitals = NewVitals();
+        }
+
+        /// <summary>HP after difficulty (spawn/reset pricing; a boundary
+        /// difficulty change re-prices on the next reset, never mid-fight).</summary>
+        private double PricedMaxHp()
+        {
+            return _difficulty == null ? _authoredMaxHp
+                : DifficultyRules.EnemyMaxHp(_authoredMaxHp, _difficulty.Active);
         }
 
         private EnemyVitals NewVitals()
@@ -99,6 +114,7 @@ namespace Eclipsia.Gameplay.Enemies
         public void RestoreFull()
         {
             if (IsDead) return;
+            MaxHp = PricedMaxHp(); // encounter-boundary re-price point
             Vitals = NewVitals();
         }
 

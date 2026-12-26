@@ -8,6 +8,7 @@
 using System;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 
 namespace Eclipsia.Gameplay.Enemies
 {
@@ -47,6 +48,7 @@ namespace Eclipsia.Gameplay.Enemies
         private Strike _strike;
         private readonly double _elyraMaxHp;
         private readonly double _strikeDamagePercent;
+        private readonly DifficultySelection _difficulty; // null = Standard
 
         public int Id { get; private set; }
         public EnemyRole Role { get; private set; }
@@ -75,8 +77,10 @@ namespace Eclipsia.Gameplay.Enemies
         /// 0 = EnemyPricing default for the role's telegraph tier. The old
         /// placeholder absolute 1.0 is retired.</param>
         public EnemyBrain(int id, EnemyRole role, EnemyModifier modifier, Vec2 home,
-            AttackTokenPool pool, double elyraMaxHp = 0.0, double strikeDamagePercent = 0.0)
+            AttackTokenPool pool, double elyraMaxHp = 0.0, double strikeDamagePercent = 0.0,
+            DifficultySelection difficulty = null)
         {
+            _difficulty = difficulty;
             if (pool == null) throw new ArgumentNullException("pool");
             Id = id; Role = role; Modifier = modifier; Home = home; Position = home;
             _pool = pool; State = EnemyState.Idle; MoveIntent = Vec2.Zero;
@@ -154,7 +158,7 @@ namespace Eclipsia.Gameplay.Enemies
                 if (_telegraph.TryResolve())
                 {
                     _pool.ReleaseAll(Id); // token rotates during recovery punish window
-                    _recoveryTicks = RecoveryTicks;
+                    _recoveryTicks = DifficultyRecoveryTicks();
                     _interruptHits = 0;
                     Integrate();
                     return true; // caller consumes PendingStrike against Elyra/cover/dash
@@ -189,8 +193,18 @@ namespace Eclipsia.Gameplay.Enemies
                 Integrate();
                 return false;
             }
-            TelegraphSpec spec = TelegraphSpec.ProposalPercent(
-                Profile.DefaultTier, Profile.DefaultShape,
+            // Difficulty windup: Story lengthens, Hard trims slack only,
+            // never below the tier floor (DifficultyRules). The spec's
+            // damage percent stays the AUTHORED in-band value; difficulty
+            // re-prices the strike at resolve (Story may go below the
+            // band floor, which a spec must never carry).
+            double windup = _difficulty == null
+                ? TelegraphRules.WindupSeconds(Profile.DefaultTier)
+                : DifficultyRules.WindupSeconds(Profile.DefaultTier,
+                    TelegraphRules.WindupSeconds(Profile.DefaultTier),
+                    _difficulty.Active);
+            var spec = new TelegraphSpec(
+                Profile.DefaultTier, Profile.DefaultShape, windup,
                 _strikeDamagePercent, _elyraMaxHp);
             string error;
             if (!_pool.TryBeginTelegraph(Id, spec, out error))
@@ -208,6 +222,16 @@ namespace Eclipsia.Gameplay.Enemies
             _interruptHits = 0;
             Integrate();
             return false;
+        }
+
+        /// <summary>Punish window after difficulty, floored (DifficultyRules).</summary>
+        private int DifficultyRecoveryTicks()
+        {
+            if (_difficulty == null) return RecoveryTicks;
+            double seconds = DifficultyRules.EnemyRecoverySeconds(
+                RecoveryTicks * CombatClock.TickSeconds, _difficulty.Active);
+            int ticks = CombatClock.SecondsToTicksCeil(seconds);
+            return ticks < 1 ? 1 : ticks;
         }
 
         private void MoveToward(Vec2 target, float speedScale)
@@ -240,7 +264,7 @@ namespace Eclipsia.Gameplay.Enemies
             _interruptHits++;
             if (_interruptHits < Profile.InterruptPoints) return false;
             CancelAttack();
-            _recoveryTicks = RecoveryTicks;
+            _recoveryTicks = DifficultyRecoveryTicks();
             return true;
         }
 
