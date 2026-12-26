@@ -121,3 +121,12 @@ Own wording, gaps only, no install/router/code/text copied, not legal advice.
 - stanestane/game-dev-budget-estimator — licence not verified (author's other work PolyForm Noncommercial): generic range/assumptions/buckets ideas only, nothing copied.
 Rejected: legal-document drafting as advice, jurisdiction-specific clauses, paid CI/hosted services, Unity CLI secret-reading scripts, web-OWASP boilerplate for offline game, install machinery.
 - Final gap audit 2026-12-26: bindaksu gamedev-localization-specialist MIT stated; others unverified generic ideas only. Details in final-gap-story-workflow.md header.
+
+## Continuous-improvement merge 2026-12-26 (continuous-improvement-merge.md)
+Own wording, gaps only, no install/router/code/text copied.
+- caronyan-gh/kaizen — MIT verified via GitHub API 2026-12-26, HEAD 9604c239. Taken, reworded: review own friction, A/B/C/Z ranking, remember done/declined so not re-proposed. Rejected: SQLite recording machinery/install.
+- haabe/mycelium retrospective — MIT per GitHub API; generic bounded-retro-after-cycle ideas only.
+- SkillMD bradtaylorsf continuous-improvement, juankcadavid kaizen, construct-ai-primary continuous-improvement, tomevault-io/flpbalada kaizen, hellinckx/jonnyslt A/B-experimentation — upstream licences unverified: generic PDCA/Start-Stop-Continue/5-Whys/pre-registered decision-rule ideas only, no text/scripts copied. Rejected: npx installs, experimentation SDKs/platforms, sprint-ceremony machinery.
+
+## AGENTS.md merge 2026-12-26
+SkillMD create-agents-md plugin, licence unverified: generic ideas only, own wording.
