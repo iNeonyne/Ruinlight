@@ -14,7 +14,7 @@ The pilot must be recognisably part of the current West setting and the approved
 
 - Work inside the existing Western Awakening Battlefield greybox and its current camera, collision, and sorting data. Do not move boundaries or change map scale as an art shortcut.
 - Art is 100% 2D pixel artwork authored directly on the approved grid. No 3D model, render, bake, or 3D-to-sprite conversion is permitted.
-- Use current 48 PPU standard art and 96×48 ground diamonds. A 128 PPU asset is allowed only under the explicit HD prop exception in the Art & Asset Bible.
+- Author new pilot art at 256 PPU, using 512×256 px standard ground diamonds for 2×1 world units. Existing 48/128 PPU assets may appear only as clearly tracked legacy placeholders during migration, never as evidence that the new standard is implemented.
 - Use the current Elyra production-v3 identity and current palette semantics. Do not use superseded Elyra concepts or old research palette sheets.
 - No new placeholders. Use approved existing candidates/final assets, or create production candidates through a scoped ticket. Any test stand-in requires explicit greybox/form-test authorisation and must be clearly labelled.
 - Keep asset status truthful: concept, candidate, production, final. The pilot itself does not make an asset final.
