@@ -45,6 +45,7 @@ to manage the team.
 - **One integrator** merges, compiles, resolves conflicts, owns the
   status digest. Parallel writers get disjoint files; overlapping
   code gets branches/worktrees or sequencing, decided by coordinator.
+- **Decision quality:** use `agent-decision-protocol.md` for research, option comparison, evidence language and the independent reviewer's challenge checklist. The coordinator records why the selected approach is the smallest reversible change that meets acceptance.
 - **Briefs are self-contained:** ticket, acceptance, files in/out,
   skills to read by name, evidence required, stop conditions.
   Subagents never inherit chat context — put facts in the brief.
