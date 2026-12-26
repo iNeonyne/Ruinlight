@@ -58,12 +58,12 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
     load/unload + frame/thermal under streaming, full 16-cell
     generation, delta persistence through real scene unload. Library
     bundles are build output and are not committed.
-  - *Open-world performance audit + pooling + budgets — DONE as
-    audit/infrastructure, with a failing budget:* `Docs/PERFORMANCE-BUDGETS.md`.
-    Key finding: ~10k active renderers in the 3x3 active ring fails the
-    2000 active-renderer budget by ~5x (one renderer per 1x1u ground
-    tile). **Next ticket: ground merge** (Tilemap/combined chunk mesh
-    per cell) to reach ≤2000. No POCO FPS/thermal claim.
+  - *Open-world performance audit + pooling + budgets — DONE:*
+    `Docs/PERFORMANCE-BUDGETS.md`. **Ground merge landed 2026-12-26:**
+    ground/terrace tiles combine into ≤2 meshes per cell (was 1024
+    tile renderers/cell, ~10k in the 3x3 ring); real Unity screenshot
+    capture logged 1,151 active renderers vs the 2000 budget
+    (placeholder greybox editor capture). No device FPS/thermal claim.
   Honest labels: placeholder art, no POCO/Play feel proof, Gate 1A
   (1A-Greybox and 1A-Production) **not passed**, no publish, no APK.
 - **Implemented in code [integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]:**
@@ -210,8 +210,7 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   production, gear/parry/stamina/lock-on, placeholder art/audio in
   1A-Production builds (labelled placeholder allowed only in
   1A-Greybox), or dialogue drafting for now.
-- **Blockers / open:** ground-merge ticket (renderer budget failure
-  above: ~10k active renderers vs 2000 budget); Addressables remainder
+- **Blockers / open:** Addressables remainder
   (Android-player content, POCO streaming proof, full 16 cells — proof
   subset done, see integration bullet); sanctuary respawn-point authoring;
   Elyra concept/identity sheet; Android packaging proof (not done, no
@@ -222,8 +221,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   combat `DashRules`: dash 3.6 u / 0.32 s, input buffer 200 ms vs
   controller 120 ms — code discrepancy flagged in mechanics proposal
   §2, integrator to pick one tune).
-- **Next up:** ground merge (Tilemap/combined chunk mesh per cell) as
-  the next performance ticket, then next-gate tickets under the
+- **Next up:** regenerate Addressables cell scenes with merged ground
+  before the next content build, then next-gate tickets under the
   coordinator (code, art and docs cleanup in parallel, disjoint files). 1A-Greybox and
   1A-Production both remain **not passed**: no playable-proof or
   POCO verdict, no APK, no publish, no production art yet.

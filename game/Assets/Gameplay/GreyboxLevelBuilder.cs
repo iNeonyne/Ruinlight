@@ -164,9 +164,17 @@ namespace Eclipsia.Gameplay
         private static void BuildVisuals(LevelDef level, Transform parent,
                                          IList<ZoneDef> zones)
         {
-            BuildGround(level, parent, zones);
+            // Ground merge (renderer-budget fix): all ground + terrace-top
+            // tiles collect into combined meshes, grouped by sheet texture,
+            // sorting order and 32x32 world chunk (= one streaming cell),
+            // instead of one SpriteRenderer per 1x1 tile (~10k active
+            // renderers in a 3x3 ring vs the 2000 budget). A cell now
+            // costs <=2 ground renderers; see Docs/PERFORMANCE-BUDGETS.md.
+            var ground = new GroundMerger(parent);
+            BuildGround(level, ground, zones);
             for (int i = 0; i < level.Terraces.Count; i++)
-                BuildTerrace(level.Terraces[i], parent, zones);
+                BuildTerrace(level.Terraces[i], parent, zones, ground);
+            ground.Flush();
             for (int i = 0; i < level.Stairs.Count; i++)
                 BuildStair(level.Stairs[i], parent);
             for (int i = 0; i < level.Props.Count; i++)
@@ -192,7 +200,7 @@ namespace Eclipsia.Gameplay
             return new Rect2(minX, minY, maxX - minX, maxY - minY);
         }
 
-        private static void BuildGround(LevelDef level, Transform parent,
+        private static void BuildGround(LevelDef level, GroundMerger ground,
                                         IList<ZoneDef> zones)
         {
             // PLACEHOLDER tiles by authored zone (not production): 1x1
@@ -211,16 +219,11 @@ namespace Eclipsia.Gameplay
                     bool alt = ((int)(gx - b.X) + (int)(gy - b.Y)) % 2 == 0;
                     Color c = alt ? new Color(0.16f, 0.15f, 0.18f)
                                   : new Color(0.19f, 0.18f, 0.21f);
-                    Diamond(parent, "ground", new Rect2(gx, gy, 1f, 1f), 0f, c, -1000);
+                    ground.AddDiamond(new Rect2(gx, gy, 1f, 1f), 0f, c, -1000);
                     continue;
                 }
-                var go = new GameObject("ground_tile_placeholder_" + zoneId);
-                go.transform.SetParent(parent, false);
                 Vec2 centre = IsoMath.GroundToRender(
                     new Vec2(gx + 0.5f, gy + 0.5f), 0f);
-                go.transform.position = new Vector3(centre.X, centre.Y, 0f);
-                var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = sprite;
                 // Depth: deterministic per-tile value variation so the
                 // ground plane never reads as one flat sheet, times the
                 // zone tint (corruption dark/purple, graves pale,
@@ -229,8 +232,8 @@ namespace Eclipsia.Gameplay
                 int hash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
                 float v = 0.88f + ((hash & 0xff) / 255f) * 0.16f;
                 Color tint = ZoneTint(zoneId);
-                sr.color = new Color(v * tint.r, v * tint.g, v * tint.b);
-                sr.sortingOrder = -1000;
+                ground.AddSprite(sprite, centre, gx, gy,
+                    new Color(v * tint.r, v * tint.g, v * tint.b), -1000);
             }
         }
 
@@ -273,7 +276,8 @@ namespace Eclipsia.Gameplay
         }
 
         private static void BuildTerrace(Terrace t, Transform parent,
-                                         IList<ZoneDef> zones)
+                                         IList<ZoneDef> zones,
+                                         GroundMerger ground)
         {
             int order = -900 + t.Band * 10;
             // Depth (not flat): extruded cliff faces on the two front
@@ -302,15 +306,10 @@ namespace Eclipsia.Gameplay
                 Sprite sprite = TileSpriteFor(
                     PlaceholderVisualMap.TileKeyFor(zoneId, gx, gy));
                 if (sprite == null) continue;
-                var go = new GameObject("terrace_tile_placeholder");
-                go.transform.SetParent(parent, false);
                 Vec2 centre = IsoMath.GroundToRender(
                     new Vec2(gx + 0.5f, gy + 0.5f), t.Band);
-                go.transform.position = new Vector3(centre.X, centre.Y, 0f);
-                var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = sprite;
-                sr.color = new Color(1.06f, 1.04f, 1.0f); // raised = lighter
-                sr.sortingOrder = order + 1;
+                ground.AddSprite(sprite, centre, gx, gy,
+                    new Color(1.06f, 1.04f, 1.0f), order + 1); // raised = lighter
             }
         }
 
@@ -663,6 +662,156 @@ namespace Eclipsia.Gameplay
             renderer.receiveShadows = false;
         }
 
+
+        // ---- Ground merge (renderer budget) ----
+        // One combined mesh per (sheet texture, sorting order, 32x32
+        // world chunk). Tile quads keep exact sprite size/UV/vertex tint,
+        // so the merged ground renders identically to per-tile sprites;
+        // only the renderer count changes (1024 -> <=2 per cell).
+        private sealed class GroundMerger
+        {
+            private const int ChunkTiles = 32; // = streaming cell size
+
+            private sealed class Group
+            {
+                public Texture Texture; // null = grey fallback diamonds
+                public int SortingOrder;
+                public int ChunkX, ChunkY;
+                public readonly List<Vector3> Vertices = new List<Vector3>();
+                public readonly List<Vector2> Uvs = new List<Vector2>();
+                public readonly List<Color> Colours = new List<Color>();
+                public readonly List<int> Triangles = new List<int>();
+            }
+
+            private readonly Transform _parent;
+            private readonly Dictionary<string, Group> _groups =
+                new Dictionary<string, Group>();
+
+            public GroundMerger(Transform parent) { _parent = parent; }
+
+            private Group GroupFor(Texture texture, int sortingOrder,
+                                   float gx, float gy)
+            {
+                int cx = Mathf.FloorToInt(gx / ChunkTiles);
+                int cy = Mathf.FloorToInt(gy / ChunkTiles);
+                string key = (texture == null ? 0 : texture.GetInstanceID())
+                    + ":" + sortingOrder + ":" + cx + ":" + cy;
+                Group g;
+                if (!_groups.TryGetValue(key, out g))
+                {
+                    g = new Group
+                    {
+                        Texture = texture, SortingOrder = sortingOrder,
+                        ChunkX = cx, ChunkY = cy
+                    };
+                    _groups[key] = g;
+                }
+                return g;
+            }
+
+            /// <summary>Sprite tile quad centred at render centre, exact
+            /// sprite bounds (centre pivot) and sheet UVs.</summary>
+            public void AddSprite(Sprite sprite, Vec2 centre,
+                                  float gx, float gy, Color colour,
+                                  int sortingOrder)
+            {
+                Group g = GroupFor(sprite.texture, sortingOrder, gx, gy);
+                float hw = sprite.bounds.size.x * 0.5f;
+                float hh = sprite.bounds.size.y * 0.5f;
+                Rect r = sprite.textureRect;
+                float tw = sprite.texture.width, th = sprite.texture.height;
+                float u0 = r.x / tw, u1 = (r.x + r.width) / tw;
+                float v0 = r.y / th, v1 = (r.y + r.height) / th;
+                int b = g.Vertices.Count;
+                g.Vertices.Add(new Vector3(centre.X - hw, centre.Y - hh, 0f));
+                g.Vertices.Add(new Vector3(centre.X + hw, centre.Y - hh, 0f));
+                g.Vertices.Add(new Vector3(centre.X + hw, centre.Y + hh, 0f));
+                g.Vertices.Add(new Vector3(centre.X - hw, centre.Y + hh, 0f));
+                g.Uvs.Add(new Vector2(u0, v0));
+                g.Uvs.Add(new Vector2(u1, v0));
+                g.Uvs.Add(new Vector2(u1, v1));
+                g.Uvs.Add(new Vector2(u0, v1));
+                for (int i = 0; i < 4; i++) g.Colours.Add(colour);
+                g.Triangles.Add(b); g.Triangles.Add(b + 1); g.Triangles.Add(b + 2);
+                g.Triangles.Add(b); g.Triangles.Add(b + 2); g.Triangles.Add(b + 3);
+            }
+
+            /// <summary>Grey fallback tile: exact iso diamond footprint,
+            /// vertex-coloured, untextured (sheet missing).</summary>
+            public void AddDiamond(Rect2 rect, float height, Color colour,
+                                   int sortingOrder)
+            {
+                Group g = GroupFor(null, sortingOrder, rect.X, rect.Y);
+                Vec2[] corners =
+                {
+                    IsoMath.GroundToRender(new Vec2(rect.X, rect.Y), height),
+                    IsoMath.GroundToRender(new Vec2(rect.MaxX, rect.Y), height),
+                    IsoMath.GroundToRender(new Vec2(rect.MaxX, rect.MaxY), height),
+                    IsoMath.GroundToRender(new Vec2(rect.X, rect.MaxY), height),
+                };
+                int b = g.Vertices.Count;
+                for (int i = 0; i < 4; i++)
+                {
+                    g.Vertices.Add(new Vector3(corners[i].X, corners[i].Y, 0f));
+                    g.Uvs.Add(Vector2.zero);
+                    g.Colours.Add(colour);
+                }
+                g.Triangles.Add(b); g.Triangles.Add(b + 1); g.Triangles.Add(b + 2);
+                g.Triangles.Add(b); g.Triangles.Add(b + 2); g.Triangles.Add(b + 3);
+            }
+
+            public void Flush()
+            {
+                foreach (KeyValuePair<string, Group> pair in _groups)
+                {
+                    Group g = pair.Value;
+                    if (g.Vertices.Count == 0) continue;
+                    var go = new GameObject("ground_merged_chunk_"
+                        + g.ChunkX + "_" + g.ChunkY + "_sort" + g.SortingOrder
+                        + (g.Texture == null ? "_grey" : "_" + g.Texture.name));
+                    go.transform.SetParent(_parent, false);
+                    var mesh = new Mesh { name = go.name };
+                    if (g.Vertices.Count > 65535)
+                        mesh.indexFormat =
+                            UnityEngine.Rendering.IndexFormat.UInt32;
+                    mesh.SetVertices(g.Vertices);
+                    mesh.SetUVs(0, g.Uvs);
+                    mesh.SetColors(g.Colours);
+                    mesh.SetTriangles(g.Triangles, 0);
+                    mesh.RecalculateBounds();
+                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var renderer = go.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial = g.Texture == null
+                        ? DiamondMaterial : GroundMaterial(g.Texture);
+                    renderer.sortingOrder = g.SortingOrder;
+                    renderer.shadowCastingMode =
+                        UnityEngine.Rendering.ShadowCastingMode.Off;
+                    renderer.receiveShadows = false;
+                    // Runtime mesh ownership: cell unload Destroy(root)
+                    // must free the mesh (not an asset). Edit-mode scene
+                    // baking keeps the mesh for the saved scene instead.
+                    if (Application.isPlaying)
+                        go.AddComponent<MergedGroundMeshOwner>().Mesh = mesh;
+                }
+                _groups.Clear();
+            }
+        }
+
+        private static readonly Dictionary<Texture, Material> GroundMaterials =
+            new Dictionary<Texture, Material>();
+
+        private static Material GroundMaterial(Texture texture)
+        {
+            Material m;
+            if (GroundMaterials.TryGetValue(texture, out m)) return m;
+            m = new Material(Shader.Find("Sprites/Default"))
+            {
+                mainTexture = texture, color = Color.white
+            };
+            GroundMaterials[texture] = m;
+            return m;
+        }
+
         private static Mesh DiamondMesh(float w, float h, Color colour)
         {
             // Colour is baked into vertices, so it is part of the cache key.
@@ -697,6 +846,17 @@ namespace Eclipsia.Gameplay
             mesh.RecalculateBounds();
             DiamondMeshes[key] = mesh;
             return mesh;
+        }
+    }
+
+    /// <summary>Owns a runtime merged-ground mesh; frees it when the
+    /// streaming cell root is destroyed (meshes are not assets).</summary>
+    public sealed class MergedGroundMeshOwner : MonoBehaviour
+    {
+        public Mesh Mesh;
+        private void OnDestroy()
+        {
+            if (Mesh != null) Destroy(Mesh);
         }
     }
 }

@@ -78,6 +78,20 @@ namespace Eclipsia.Editor
 
                 Directory.CreateDirectory(Path.GetDirectoryName(outPath));
                 File.WriteAllBytes(outPath, tex.EncodeToPNG());
+                Renderer[] renderers =
+                    UnityEngine.Object.FindObjectsByType<Renderer>(
+                        FindObjectsSortMode.None);
+                int active = 0, mergedGround = 0;
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    if (!renderers[i].gameObject.activeInHierarchy) continue;
+                    active++;
+                    if (renderers[i].gameObject.name.StartsWith(
+                            "ground_merged_chunk_")) mergedGround++;
+                }
+                Debug.Log("[Gate1A] Active renderers: " + active
+                          + " (merged ground chunks: " + mergedGround
+                          + ", budget 2000)");
                 Debug.Log("[Gate1A] Screenshot written: " + outPath
                           + " (" + Width + "x" + Height + ", greybox placeholder)");
                 EditorApplication.Exit(0);

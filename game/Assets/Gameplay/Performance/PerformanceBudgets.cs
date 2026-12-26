@@ -39,11 +39,12 @@ namespace Eclipsia.Gameplay.Performance
         public const int DrawCallsPreferred = 100;
         public const int DrawCallsHard = 120;
         /// <summary>Active (enabled, in an active cell) renderers the
-        /// camera pipeline must cull/sort per frame. Greybox today is
-        /// ~10,000 in a 3x3 active ring (1024 ground tiles/cell) and
-        /// FAILS this by ~5x; production ground must be merged/chunked
-        /// (Tilemap or combined mesh), not one GameObject per tile.
-        /// Budget is the target the merge must hit, not current state.</summary>
+        /// camera pipeline must cull/sort per frame. Ground merge landed
+        /// 2026-12-26: tiles combine into <=2 meshes per cell (one per
+        /// placeholder sheet texture; grey fallback = 1), so a 3x3 ring
+        /// is ~827 prop renderers + <=18 ground = well under budget
+        /// (was ~10,043 with one SpriteRenderer per tile). Device
+        /// cull/sort cost still unmeasured until the mobile soak.</summary>
         public const int MaxActiveRenderers = 2000;
         public const int MaxActiveProps = 220;        // greybox worst 9-cell ~213
         public const int MaxPropsPerCell = 48;        // authored worst 43 (C2,2)
@@ -59,9 +60,10 @@ namespace Eclipsia.Gameplay.Performance
         /// loader ticket must enforce or re-justify it with POCO data.</summary>
         public const int MaxResidentBuiltCells = 13;
         /// <summary>Cell build/activate work spread per rendered frame.
-        /// One synchronous cell is ~1050-1184 nodes today; at this
-        /// slice a cell spreads over ~9 frames (~75 ms at 120 FPS),
-        /// far inside the ~2 s predictive horizon.</summary>
+        /// After the ground merge one cell is ~162 renderer nodes worst
+        /// case (<=2 ground + 160 props); the 1024-tile CPU merge loop
+        /// still runs inside the synchronous build, so slice pacing
+        /// stays until build ms is measured on device.</summary>
         public const int CellBuildNodesPerFrame = 128;
         public const float CellBuildSliceMs = 0.5f;
         public const float CellLoadActivateMsTarget = 500f;
@@ -106,14 +108,32 @@ namespace Eclipsia.Gameplay.Performance
         public const int MinAtlasPaddingPx = 4;
         public const int PixelsPerUnit = 48;
 
-        /// <summary>Estimated renderer nodes to build one cell:
-        /// ground tiles + prop renderers + terrace/stair extras.
-        /// propRenderers: pool=2, placeholder-sprite prop=3 (2 fake
-        /// shadows + body), grey-volume prop=5 (2 shadows + 2 faces +
-        /// top). Caller passes the counted sum; this only adds ground.</summary>
+        /// <summary>Merged ground renderers per 32x32 chunk/cell: one
+        /// combined mesh per placeholder sheet texture present
+        /// (environment + west = 2; a missing sheet falls back to one
+        /// grey mesh, so 2 is also the mixed worst case). Terrace-top
+        /// tiles merge into the same groups by sorting order and are
+        /// counted by the caller in terraceStairNodes if a new band
+        /// adds a group.</summary>
+        public const int MaxGroundRenderersPerCell = 2;
+
+        /// <summary>Estimated renderer nodes to build one cell after
+        /// the ground merge: merged ground + prop renderers +
+        /// terrace/stair extras. propRenderers: pool=2,
+        /// placeholder-sprite prop=3 (2 fake shadows + body),
+        /// grey-volume prop=5 (2 shadows + 2 faces + top).</summary>
         public static int EstimateCellNodes(int propRenderers, int terraceStairNodes)
         {
-            return GroundTilesPerCell + propRenderers + terraceStairNodes;
+            return MaxGroundRenderersPerCell + propRenderers + terraceStairNodes;
+        }
+
+        /// <summary>Worst-case active renderers in the 3x3 ring if
+        /// every cell matched the worst authored prop count. Real
+        /// West ring is lower (~827 prop renderers counted).</summary>
+        public static int EstimateActiveRenderersWorstCase(int propRenderersPerCell)
+        {
+            return MaxActiveCells
+                * EstimateCellNodes(propRenderersPerCell, 0);
         }
 
         /// <summary>Frames a cell build spreads over at the per-frame

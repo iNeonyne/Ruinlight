@@ -34,18 +34,24 @@ namespace Eclipsia.Gameplay.Performance
                 f.Add("budget table: " + errors[i]);
             Check(f, "32u cell is 1024 ground tiles",
                 PerformanceBudgets.GroundTilesPerCell == 1024);
-            // Worst authored cell C2,2: 1024 + 160 prop renderers.
-            Check(f, "worst cell node estimate",
-                PerformanceBudgets.EstimateCellNodes(160, 0) == 1184);
-            Check(f, "worst cell spreads over 10 frames at 128/frame",
-                PerformanceBudgets.CellBuildFrames(1184) == 10);
+            // Worst authored cell C2,2 after ground merge:
+            // <=2 merged ground + 160 prop renderers.
+            Check(f, "worst cell node estimate after ground merge",
+                PerformanceBudgets.EstimateCellNodes(160, 0) == 162);
+            Check(f, "worst cell spreads over 2 frames at 128/frame",
+                PerformanceBudgets.CellBuildFrames(162) == 2);
             Check(f, "empty cell build takes 0 frames",
                 PerformanceBudgets.CellBuildFrames(0) == 0);
-            // 9 active cells of ground alone already break the
-            // renderer budget: the merge requirement, as arithmetic.
-            Check(f, "9-cell ground tiles exceed renderer budget (merge required)",
-                9 * PerformanceBudgets.GroundTilesPerCell
-                    > PerformanceBudgets.MaxActiveRenderers);
+            // Renderer budget: merged ground keeps even the worst-case
+            // 3x3 ring (every cell at worst prop count) under 2000.
+            Check(f, "merged ground fits renderer budget worst case",
+                PerformanceBudgets.EstimateActiveRenderersWorstCase(160)
+                    == 1458
+                && PerformanceBudgets.EstimateActiveRenderersWorstCase(160)
+                    <= PerformanceBudgets.MaxActiveRenderers);
+            Check(f, "merged ground per ring is <=18 renderers",
+                PerformanceBudgets.MaxActiveCells
+                    * PerformanceBudgets.MaxGroundRenderersPerCell == 18);
         }
 
         private static void ParticleAdmission(List<string> f)

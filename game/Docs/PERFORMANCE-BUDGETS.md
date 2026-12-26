@@ -20,7 +20,7 @@ separate ticket.
 
 ## Audit findings, ranked (2026-12-26, code-read + counts, unmeasured)
 
-### 1. Active renderer count: ~10,000 in a 3×3 active ring — FAILS budget ~5×
+### 1. Active renderer count: ground merge LANDED — 1,151 active in capture (budget 2,000)
 
 `GreyboxLevelBuilder.BuildGround` creates **one GameObject +
 SpriteRenderer per 1×1 u ground tile**: 1024 tiles/cell. Props add
@@ -34,10 +34,16 @@ while the camera (ortho half-height 6 u, ~13 u half-width) sees only
 a few hundred tiles. Same-texture ground sprites may batch into few
 draw calls, but CPU culling/sorting/submission is per renderer, and
 per-tile `sr.color` variation + prop sorting orders break batches.
-**Fix direction (prop-rendering ticket, not this one): merge ground**
-— Tilemap or combined chunk mesh per cell — to ≤2000 active
-renderers. Pooling 1024 tile nodes/cell would not fix this and is
-deliberately not done.
+**Fixed 2026-12-26 (ground-merge ticket):** `GreyboxLevelBuilder`
+now collects ground + terrace-top tiles into combined meshes grouped
+by sheet texture, sorting order and 32×32 world chunk (one streaming
+cell), preserving exact sprite quad size/UV/per-tile vertex tint.
+Per cell: ≤2 ground renderers (was 1024); grey fallback merges to 1.
+Runtime meshes are freed on cell unload (`MergedGroundMeshOwner`).
+Proof: compile 8/8 assemblies, self-tests 20/20, real Unity
+screenshot capture logged **1,151 active renderers (23 merged ground
+chunks)** vs the 2,000 budget (`Docs/greybox-gate1a-screenshot.png`,
+placeholder greybox, editor capture — not a device result).
 
 ### 2. Synchronous cell build + Destroy/rebuild churn
 
@@ -160,7 +166,7 @@ telegraph/enemy caps enforced in Core (6/3).
 | Sim tick (60 Hz, every other frame) | ≤2.5 ms typical, ≤3.5 ms p95 |
 | Main-thread render+UI | ≤4 ms typical |
 | Draw calls (combat) | ≤100 preferred, ≤120 hard |
-| Active renderers | ≤2000 (today ~10,043 greybox: **fail, merge ground**) |
+| Active renderers | ≤2000 (merged ground: 1,151 in editor capture; device unmeasured) |
 | Allocation, steady combat/streaming | **0 B/frame, 0 B/sim tick**; spikes are bugs |
 
 Typical split of the sustained 5.4 ms on a tick frame (ceilings are
@@ -183,7 +189,7 @@ slice shrinks or the ladder steps):
 | Active cells | ≤9 (3×3 LoadRadius ring) + quest/sanctuary pins |
 | Resident built cells | ≤13 (active ring + one hysteresis row). `UnloadRadius 2` permits 25 in an unbounded region — loader ticket must cap or re-justify with POCO data |
 | Active props | ≤220 (greybox worst 9-cell ~213); ≤48/cell (authored worst 43) |
-| Cell build slice | ≤128 nodes/frame and ≤0.5 ms/frame; worst cell 1184 nodes ≈ 10 frames ≈ 83 ms at 120 FPS |
+| Cell build slice | ≤128 nodes/frame and ≤0.5 ms/frame; worst cell ≈162 renderer nodes after merge (1024-tile CPU merge loop still synchronous — measure build ms) |
 | Cell load+activate | ≤500 ms target, ≤1500 ms assumed worst (replace with measured); predictive horizon ~2 s |
 | Cell activate toggle | ≤1 ms (`SetActive` subtree; measure — 1100-node subtree today) |
 | Activation budget | ≤2 cells/tick (existing config), current cell first |
@@ -322,9 +328,9 @@ load/sanctuary.
    return prop/shadow nodes via pools instead of `new`/`Destroy(root)`;
    cap resident built cells ≤13 or re-justify; `TickInto` buffer
    reuse in `StreamingManager`; cap `StreamingDirector` accumulator.
-3. **Prop rendering:** merge ground tiles (Tilemap/combined mesh)
-   to ≤2000 active renderers; cliff-face mesh ownership/cache;
-   bounded `DiamondMeshes`; fake-shadow merge at production art.
+3. **Prop rendering:** ground merge done (above); remaining:
+   cliff-face mesh ownership/cache, bounded `DiamondMeshes`,
+   fake-shadow merge at production art.
 4. **PlaceholderArt:** import preset (Sprite type, Point, mips off,
    uncompressed pixel sheets), leave `Resources/` with placeholders.
 5. **Combat/HUD (CF-2):** damage numbers/telegraph/VFX spawns via
