@@ -1,0 +1,17 @@
+{
+  "rootNamespace": "",
+  "autoReferenced": true,
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "defineConstraints": [],
+  "versionDefines": [],
+  "name": "Eclipsia.Editor",
+  "references": [
+    "Eclipsia.Core",
+    "Eclipsia.Data"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

@@ -1,0 +1,724 @@
+// Eclipsia Framework V2 ticket B - touch HUD view + multitouch input.
+// Greybox implementation on core IMGUI + Input System touch: the
+// Presentation asmdef has no UnityEngine.UI (uGUI) reference and compile
+// files are outside this ticket's disjoint scope, so this draws with
+// GUI.DrawTexture and generated textures only - zero new dependencies.
+// Layout/state/rules live in HudLayout.cs / HudState.cs (pure, tested);
+// migrating to uGUI later keeps those and replaces only this file.
+// Integrator contract (see README.md in this folder):
+//   var hud = gameObject.AddComponent<TouchHud>();
+//   hud.SetState(HudState.FromCombat(...));   // initial push + on change
+//   hud.Pressed += action => { ... };          // or hud.ConsumePress(a)
+//   elyra.InputSource = new CompositeInputSource(hud, keyboardAdapter);
+using System;
+using Eclipsia.Core;
+using Eclipsia.Gameplay;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
+
+namespace Eclipsia.Presentation.Hud
+{
+    public sealed class TouchHud : MonoBehaviour, IElyraInputSource
+    {
+        [SerializeField] private bool _mirrored;       // left-handed layout
+        [SerializeField] private float _opacity = 0.94f;
+        [SerializeField] private bool _visible = true;
+        [SerializeField] private bool _mouseFallback = true; // editor testing
+
+        /// <summary>Accepted press (already passed HudRules). Attack also sets AttackHeld.</summary>
+        public event Action<HudAction> Pressed;
+        /// <summary>Refused press with reason; HUD already flashes the reason on screen.</summary>
+        public event Action<HudAction, HudDenied> Denied;
+
+        public HudInputBuffer Buffer { get { return _buffer; } }
+        public bool AttackHeld { get; private set; }
+        public Vec2 MoveScreen { get; private set; }   // screen space, y-up, 0..1
+        public bool StickActive { get { return _stickTouchId != NoTouch; } }
+        public HudLayout Layout { get { EnsureLayout(); return _layout; } }
+
+        public bool Mirrored
+        {
+            get { return _mirrored; }
+            set { if (_mirrored != value) { _mirrored = value; _hasLayout = false; } }
+        }
+
+        public bool Visible
+        {
+            get { return _visible; }
+            set { _visible = value; if (!value) ReleaseAll(); }
+        }
+
+        private const int NoTouch = int.MinValue;
+        private const int MouseTouchId = -100;
+        private const int MaxTouches = 16;
+
+        private readonly HudInputBuffer _buffer = new HudInputBuffer();
+        private HudState _state = HudState.Default();
+
+        private HudLayout _layout;
+        private bool _hasLayout;
+        private int _lastWidth, _lastHeight;
+        private Rect _lastSafeArea;
+
+        // Touch ownership: one stick touch, buttons tracked per action.
+        private int _stickTouchId = NoTouch;
+        private Vec2 _stickOrigin;   // top-left px
+        private Vec2 _stickCurrent;  // top-left px
+        private readonly int[] _buttonTouchId = new int[7];
+        private readonly int[] _seenTouchIds = new int[MaxTouches];
+        private readonly bool[] _buttonHeld = new bool[7];
+
+        // Feedback timestamps (unscaled seconds).
+        private readonly float[] _readyPopUntil = new float[7];
+        private HudAction _deniedAction;
+        private string _deniedText = "";
+        private float _deniedUntil;
+
+        // Cached draw resources (no per-frame allocation in steady state).
+        private Texture2D _disc;
+        private Texture2D _white;
+        private GUIStyle _labelStyle;
+        private GUIStyle _smallStyle;
+        private GUIStyle _barStyle;
+        private float _styledScale = -1f;
+        private string _hpText = "", _repairText = "", _ultText = "";
+        private int _hpTextKey = int.MinValue, _repairTextKey = int.MinValue, _ultTextKey = int.MinValue;
+        private readonly string[] _cooldownText = new string[7];
+        private readonly int[] _cooldownTextKey = new int[7];
+
+        public TouchHud()
+        {
+            for (int i = 0; i < 7; i++)
+            {
+                _buttonTouchId[i] = NoTouch;
+                _cooldownText[i] = "";
+                _cooldownTextKey[i] = int.MinValue;
+            }
+        }
+
+        /// <summary>
+        /// Push current gameplay state. Call once at startup (events do not
+        /// replay) and whenever HP/energy/gauge/cooldowns change; cheap
+        /// enough to call every frame during greybox, but change-only is
+        /// the contract the uGUI version will rely on.
+        /// </summary>
+        public void SetState(HudState state)
+        {
+            float now = Time.unscaledTime;
+            PopIfBecameReady(HudAction.Skill1, _state.Skill1, state.Skill1, now);
+            PopIfBecameReady(HudAction.Skill2, _state.Skill2, state.Skill2, now);
+            PopIfBecameReady(HudAction.Skill3, _state.Skill3, state.Skill3, now);
+            if (!_state.UltimateFull && state.UltimateFull)
+                _readyPopUntil[(int)HudAction.Ultimate] = now + 0.45f;
+            if (!_state.RepairAffordable && state.RepairAffordable)
+                _readyPopUntil[(int)HudAction.Repair] = now + 0.45f;
+            _state = state;
+        }
+
+        private void PopIfBecameReady(HudAction action, HudSkillSlot before, HudSkillSlot after, float now)
+        {
+            if (!before.Ready && after.Ready)
+                _readyPopUntil[(int)action] = now + 0.45f;
+        }
+
+        /// <summary>Buffered press check for combat's 60 Hz tick (120 ms window).</summary>
+        public bool ConsumePress(HudAction action)
+        {
+            return _buffer.Consume(action, Time.unscaledTime);
+        }
+
+        /// <summary>
+        /// Semantic movement for ElyraController. Note: this consumes the
+        /// buffered Dash press; combat should not also ConsumePress(Dash)
+        /// when the HUD is the movement source.
+        /// </summary>
+        public ElyraInput Read()
+        {
+            return new ElyraInput
+            {
+                Move = HudStick.ScreenToGround(MoveScreen),
+                RunHeld = HudStick.IsRun(MoveScreen),
+                DashPressed = ConsumePress(HudAction.Dash),
+            };
+        }
+
+        private void Update()
+        {
+            EnsureLayout();
+            if (!_visible) return;
+            PollTouches();
+            UpdateStickVector();
+        }
+
+        private void OnDisable() { ReleaseAll(); }
+        private void OnApplicationPause(bool paused) { if (paused) ReleaseAll(); }
+        private void OnApplicationFocus(bool focused) { if (!focused) ReleaseAll(); }
+
+        /// <summary>Cancel/background/blur: no stuck stick or held button, ever.</summary>
+        public void ReleaseAll()
+        {
+            _stickTouchId = NoTouch;
+            MoveScreen = Vec2.Zero;
+            AttackHeld = false;
+            for (int i = 0; i < 7; i++)
+            {
+                _buttonTouchId[i] = NoTouch;
+                _buttonHeld[i] = false;
+            }
+            _buffer.Clear();
+        }
+
+        // ---------------------------------------------------------- layout
+
+        private void EnsureLayout()
+        {
+            int w = Screen.width, h = Screen.height;
+            Rect safe = Screen.safeArea;
+            if (_hasLayout && w == _lastWidth && h == _lastHeight && safe == _lastSafeArea)
+                return;
+            // OS may report an empty safe area mid-rotation: keep last good.
+            if (_hasLayout && (safe.width <= 0f || safe.height <= 0f)
+                && w == _lastWidth && h == _lastHeight)
+                return;
+            Rect2 safeTopLeft = HudLayout.SafeRectTopLeft(
+                w, h, safe.x, safe.y, safe.width, safe.height);
+            _layout = HudLayout.Compute(w, h, safeTopLeft, _mirrored);
+            _lastWidth = w;
+            _lastHeight = h;
+            _lastSafeArea = safe;
+            _hasLayout = true;
+        }
+
+        // ----------------------------------------------------------- input
+
+        private void PollTouches()
+        {
+            // Seen ids this frame, to release touches that vanished silently.
+            int[] seen = _seenTouchIds;
+            int seenCount = 0;
+
+            Touchscreen screen = Touchscreen.current;
+            if (screen != null)
+            {
+                var touches = screen.touches;
+                for (int i = 0; i < touches.Count && seenCount < MaxTouches; i++)
+                {
+                    var touch = touches[i];
+                    TouchPhase phase = touch.phase.ReadValue();
+                    if (phase == TouchPhase.None) continue;
+                    int id = touch.touchId.ReadValue();
+                    Vector2 pos = touch.position.ReadValue(); // bottom-left origin
+                    Vec2 topLeft = new Vec2(pos.x, Screen.height - pos.y);
+                    seen[seenCount++] = id;
+                    HandleTouch(id, topLeft, phase);
+                }
+            }
+
+            if (_mouseFallback && Mouse.current != null)
+            {
+                var mouse = Mouse.current;
+                bool down = mouse.leftButton.isPressed;
+                if (down || mouse.leftButton.wasReleasedThisFrame)
+                {
+                    Vector2 pos = mouse.position.ReadValue();
+                    Vec2 topLeft = new Vec2(pos.x, Screen.height - pos.y);
+                    TouchPhase phase = mouse.leftButton.wasPressedThisFrame
+                        ? TouchPhase.Began
+                        : (mouse.leftButton.wasReleasedThisFrame
+                            ? TouchPhase.Ended : TouchPhase.Moved);
+                    if (seenCount < MaxTouches) seen[seenCount++] = MouseTouchId;
+                    HandleTouch(MouseTouchId, topLeft, phase);
+                }
+            }
+
+            // Release owners whose touch disappeared without an Ended phase.
+            if (_stickTouchId != NoTouch && !Contains(seen, seenCount, _stickTouchId))
+                ReleaseStick();
+            for (int a = 0; a < 7; a++)
+            {
+                int id = _buttonTouchId[a];
+                if (id != NoTouch && !Contains(seen, seenCount, id))
+                    ReleaseButton((HudAction)a);
+            }
+        }
+
+        private static bool Contains(int[] ids, int count, int id)
+        {
+            for (int i = 0; i < count; i++) if (ids[i] == id) return true;
+            return false;
+        }
+
+        private void HandleTouch(int id, Vec2 pos, TouchPhase phase)
+        {
+            switch (phase)
+            {
+                case TouchPhase.Began:
+                    OnTouchBegan(id, pos);
+                    break;
+                case TouchPhase.Moved:
+                case TouchPhase.Stationary:
+                    if (id == _stickTouchId) _stickCurrent = pos;
+                    else CancelButtonIfSlidOff(id, pos);
+                    break;
+                case TouchPhase.Ended:
+                case TouchPhase.Canceled:
+                    if (id == _stickTouchId) ReleaseStick();
+                    for (int a = 0; a < 7; a++)
+                        if (_buttonTouchId[a] == id) ReleaseButton((HudAction)a);
+                    break;
+            }
+        }
+
+        private void OnTouchBegan(int id, Vec2 pos)
+        {
+            // Buttons first (they never overlap the stick zone), then stick.
+            for (int a = 0; a < 7; a++)
+            {
+                var action = (HudAction)a;
+                if (_buttonTouchId[a] == NoTouch && _layout.ButtonFor(action).Contains(pos))
+                {
+                    _buttonTouchId[a] = id;
+                    _buttonHeld[a] = true;
+                    if (action == HudAction.Attack) AttackHeld = true;
+                    OnButtonPressed(action);
+                    return;
+                }
+            }
+            if (_stickTouchId == NoTouch && _layout.StickZone.Contains(pos))
+            {
+                _stickTouchId = id;
+                _stickOrigin = _layout.ClampStickOrigin(pos); // floating origin
+                _stickCurrent = pos;
+            }
+        }
+
+        private void CancelButtonIfSlidOff(int id, Vec2 pos)
+        {
+            for (int a = 0; a < 7; a++)
+            {
+                if (_buttonTouchId[a] != id) continue;
+                HudCircle button = _layout.ButtonFor((HudAction)a);
+                float dx = pos.X - button.Center.X, dy = pos.Y - button.Center.Y;
+                float cancel = button.Radius * 1.6f;
+                if (dx * dx + dy * dy > cancel * cancel)
+                    ReleaseButton((HudAction)a);
+            }
+        }
+
+        private void ReleaseStick()
+        {
+            _stickTouchId = NoTouch;
+            MoveScreen = Vec2.Zero;
+        }
+
+        private void ReleaseButton(HudAction action)
+        {
+            _buttonTouchId[(int)action] = NoTouch;
+            _buttonHeld[(int)action] = false;
+            if (action == HudAction.Attack) AttackHeld = false;
+        }
+
+        private void OnButtonPressed(HudAction action)
+        {
+            float now = Time.unscaledTime;
+            HudDenied denied = HudRules.DeniedReason(action, _state);
+            if (denied == HudDenied.None)
+            {
+                _buffer.Press(action, now);
+                if (Pressed != null) Pressed(action);
+                return;
+            }
+            // Pressing a skill inside the buffer window before it readies
+            // still counts; combat re-checks cooldown when consuming.
+            if (denied == HudDenied.OnCooldown
+                && _state.SlotFor(action).CooldownRemaining <= HudInputBuffer.DefaultWindowSeconds)
+            {
+                _buffer.Press(action, now);
+                if (Pressed != null) Pressed(action);
+                return;
+            }
+            _deniedAction = action;
+            _deniedText = HudRules.DeniedText(denied);
+            _deniedUntil = now + 0.9f;
+            if (Denied != null) Denied(action, denied);
+        }
+
+        private void UpdateStickVector()
+        {
+            if (_stickTouchId == NoTouch)
+            {
+                MoveScreen = Vec2.Zero;
+                return;
+            }
+            // HudStick works y-up; stored positions are top-left origin.
+            Vec2 originYUp = new Vec2(_stickOrigin.X, -_stickOrigin.Y);
+            Vec2 currentYUp = new Vec2(_stickCurrent.X, -_stickCurrent.Y);
+            MoveScreen = HudStick.Evaluate(originYUp, currentYUp, _layout.StickBase.Radius);
+        }
+
+        // ----------------------------------------------------------- draw
+
+        private static readonly Color Ink = new Color(0.07f, 0.05f, 0.11f);
+        private static readonly Color Panel = new Color(0.10f, 0.08f, 0.16f);
+        private static readonly Color Gold = new Color(0.85f, 0.64f, 0.25f);
+        private static readonly Color CoreRed = new Color(0.85f, 0.02f, 0.16f);
+        private static readonly Color Coral = new Color(1.00f, 0.46f, 0.56f);
+        private static readonly Color Radiance = new Color(1.00f, 0.85f, 0.45f);
+        private static readonly Color Ember = new Color(1.00f, 0.45f, 0.15f);
+        private static readonly Color VoidViolet = new Color(0.42f, 0.16f, 0.72f);
+        private static readonly Color Crystal = new Color(0.78f, 0.49f, 1.00f);
+        private static readonly Color Pale = new Color(0.92f, 0.90f, 0.96f);
+        private static readonly Color Grey = new Color(0.38f, 0.36f, 0.44f);
+
+        private void OnGUI()
+        {
+            if (!_visible) return;
+            EnsureLayout();
+            EnsureDrawResources();
+            Color previous = GUI.color;
+            int previousDepth = GUI.depth;
+            GUI.depth = -10;
+
+            DrawBars();
+            DrawStick();
+            DrawButton(HudAction.Attack, "ATK", "shards", Coral);
+            DrawButton(HudAction.Dash, "DASH", "", Pale);
+            DrawButton(HudAction.Skill1, "DAWN", "radiance", Radiance);
+            DrawButton(HudAction.Skill2, "CINDER", "ember", Ember);
+            DrawButton(HudAction.Skill3, "UMBRAL", "void", VoidViolet);
+            DrawButton(HudAction.Ultimate, "ULT", "eclipse", Gold);
+            DrawButton(HudAction.Repair, "REPAIR", "crystal", Crystal);
+            DrawDeniedToast();
+
+            GUI.color = previous;
+            GUI.depth = previousDepth;
+        }
+
+        private void DrawBars()
+        {
+            float s = _layout.Scale;
+            // HP (+ shield overlay, low-HP pulse + LOW label: never colour alone)
+            Rect2 hp = _layout.HpBar;
+            DrawBarFrame(hp);
+            Color hpColor = _state.LowHp
+                ? Color.Lerp(CoreRed, Coral, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f))
+                : CoreRed;
+            FillBar(hp, _state.HpFraction, hpColor);
+            if (_state.Shield > 0f)
+            {
+                float x = hp.X + hp.W * _state.HpFraction;
+                float w = Mathf.Min(hp.W * _state.ShieldFraction, hp.MaxX - x);
+                if (w > 0f) DrawRect(new Rect(x, hp.Y, w, hp.H), WithAlpha(Pale, 0.75f));
+            }
+            int hpKey = Mathf.RoundToInt(_state.Hp) * 100000
+                + Mathf.RoundToInt(_state.MaxHp) + (_state.LowHp ? 1 : 0);
+            if (hpKey != _hpTextKey)
+            {
+                _hpTextKey = hpKey;
+                _hpText = "HP " + Mathf.CeilToInt(_state.Hp) + "/" + Mathf.RoundToInt(_state.MaxHp)
+                    + (_state.Shield > 0f ? "  +" + Mathf.RoundToInt(_state.Shield) + " shield" : "")
+                    + (_state.LowHp ? "  LOW" : "");
+            }
+            DrawBarText(hp, _hpText);
+
+            // Repair energy (separate pool; gold tick = 25-energy cost)
+            Rect2 repair = _layout.RepairBar;
+            DrawBarFrame(repair);
+            FillBar(repair, _state.RepairFraction,
+                _state.RepairAffordable ? Crystal : VoidViolet);
+            float tickX = repair.X + repair.W * _state.RepairCostFraction;
+            DrawRect(new Rect(tickX - 1.5f * s, repair.Y - 2f * s, 3f * s, repair.H + 4f * s),
+                WithAlpha(Gold, 0.95f));
+            int repairKey = Mathf.FloorToInt(_state.RepairEnergy) * 10
+                + (_state.RepairAffordable ? 1 : 0);
+            if (repairKey != _repairTextKey)
+            {
+                _repairTextKey = repairKey;
+                _repairText = "REPAIR " + Mathf.FloorToInt(_state.RepairEnergy)
+                    + "/" + Mathf.RoundToInt(_state.RepairMax)
+                    + (_state.RepairAffordable ? "  READY" : "");
+            }
+            DrawBarText(repair, _repairText);
+
+            // Ultimate gauge (separate pool; full/active stated in text)
+            Rect2 ult = _layout.UltBar;
+            DrawBarFrame(ult);
+            FillBar(ult, _state.UltimateActive ? 1f : _state.UltimateFraction,
+                _state.UltimateFull || _state.UltimateActive ? Gold : Grey);
+            int ultKey = _state.UltimateActive
+                ? 100000 + Mathf.CeilToInt(_state.UltimateActiveRemaining * 10f)
+                : Mathf.FloorToInt(_state.UltimateGauge) * 10 + (_state.UltimateFull ? 1 : 0);
+            if (ultKey != _ultTextKey)
+            {
+                _ultTextKey = ultKey;
+                _ultText = _state.UltimateActive
+                    ? "ECLIPSE " + _state.UltimateActiveRemaining.ToString("0.0") + "s"
+                    : "ULT " + Mathf.FloorToInt(_state.UltimateGauge)
+                        + "/" + Mathf.RoundToInt(_state.UltimateMax)
+                        + (_state.UltimateFull ? "  READY" : "");
+            }
+            DrawBarText(ult, _ultText);
+        }
+
+        private void DrawStick()
+        {
+            Vec2 origin = StickActive ? _stickOrigin : _layout.StickBase.Center;
+            float r = _layout.StickBase.Radius;
+            DrawDisc(origin, r, WithAlpha(Ink, 0.45f));
+            DrawDisc(origin, r * 0.94f, WithAlpha(Panel, 0.45f));
+            Vec2 knob = origin;
+            if (StickActive)
+            {
+                Vec2 delta = new Vec2(_stickCurrent.X - origin.X, _stickCurrent.Y - origin.Y);
+                float max = r * 0.62f;
+                if (delta.Length > max) delta = delta.Normalized * max;
+                knob = new Vec2(origin.X + delta.X, origin.Y + delta.Y);
+            }
+            bool run = HudStick.IsRun(MoveScreen);
+            DrawDisc(knob, _layout.StickKnobRadius, WithAlpha(run ? Gold : Pale, 0.85f));
+            DrawDisc(knob, _layout.StickKnobRadius * 0.72f, WithAlpha(Panel, 0.9f));
+            if (run)
+                DrawCenteredText(
+                    new Rect2(origin.X - r, origin.Y + r + 4f * _layout.Scale, r * 2f, 30f * _layout.Scale),
+                    "RUN", _smallStyle);
+        }
+
+        private void DrawButton(HudAction action, string label, string subLabel, Color accent)
+        {
+            HudCircle button = _layout.ButtonFor(action);
+            float now = Time.unscaledTime;
+            bool held = _buttonHeld[(int)action];
+            float radius = button.Radius * (held ? 0.94f : 1f);
+
+            // Ready pop: expanding gold ring flash (shape + motion, not colour alone).
+            float popLeft = _readyPopUntil[(int)action] - now;
+            if (popLeft > 0f)
+            {
+                float t = 1f - popLeft / 0.45f;
+                DrawDisc(button.Center, button.Radius * (1f + 0.18f * t),
+                    WithAlpha(Gold, 0.55f * (1f - t)));
+            }
+
+            bool locked = false;
+            float cooldownFraction = 1f; // 1 = ready
+            string status = subLabel;
+            if (action == HudAction.Skill1 || action == HudAction.Skill2 || action == HudAction.Skill3)
+            {
+                HudSkillSlot slot = _state.SlotFor(action);
+                locked = !slot.Unlocked;
+                cooldownFraction = slot.ReadyFraction;
+                if (locked) status = "LOCKED";
+                else if (slot.CooldownRemaining > 0f)
+                    status = CooldownText(action, slot.CooldownRemaining);
+            }
+            else if (action == HudAction.Dash)
+            {
+                if (_state.DashCooldownTotal > 0f && _state.DashCooldownRemaining > 0f)
+                    cooldownFraction = 1f - _state.DashCooldownRemaining / _state.DashCooldownTotal;
+            }
+            else if (action == HudAction.Ultimate)
+            {
+                cooldownFraction = _state.UltimateActive ? 1f : _state.UltimateFraction;
+                if (_state.UltimateActive)
+                    status = CooldownText(action, _state.UltimateActiveRemaining) + "s";
+                else if (_state.UltimateFull)
+                {
+                    status = "READY";
+                    float pulse = 0.5f + 0.5f * Mathf.Sin(now * 6f);
+                    DrawDisc(button.Center, button.Radius * (1.05f + 0.05f * pulse),
+                        WithAlpha(Gold, 0.35f + 0.3f * pulse));
+                }
+                else status = CachedIntText(action, Mathf.FloorToInt(_state.UltimateGauge),
+                    Mathf.RoundToInt(_state.UltimateMax));
+            }
+            else if (action == HudAction.Repair)
+            {
+                cooldownFraction = _state.RepairCost > 0f
+                    ? Mathf.Clamp01(_state.RepairEnergy / _state.RepairCost) : 1f;
+                status = _state.RepairAffordable
+                    ? "READY" : CachedIntText(action, Mathf.FloorToInt(_state.RepairEnergy),
+                        Mathf.RoundToInt(_state.RepairCost));
+            }
+
+            Color face = locked ? Grey : accent;
+            if (_state.Dead) face = Grey;
+            DrawDisc(button.Center, radius, WithAlpha(Ink, 0.85f));
+            DrawDisc(button.Center, radius * 0.92f,
+                WithAlpha(face, held ? 0.95f : 0.72f));
+            DrawDisc(button.Center, radius * 0.78f, WithAlpha(Panel, 0.88f));
+
+            // Cooldown sweep: dark veil over the un-ready fraction + seconds.
+            if (cooldownFraction < 1f)
+            {
+                float veilH = radius * 1.56f * (1f - cooldownFraction);
+                DrawRect(new Rect(
+                    button.Center.X - radius * 0.78f,
+                    button.Center.Y + radius * 0.78f - veilH,
+                    radius * 1.56f, veilH),
+                    WithAlpha(Ink, 0.62f));
+            }
+
+            float s = _layout.Scale;
+            DrawCenteredText(new Rect2(
+                button.Center.X - radius, button.Center.Y - 34f * s, radius * 2f, 40f * s),
+                label, _labelStyle);
+            if (!string.IsNullOrEmpty(status))
+                DrawCenteredText(new Rect2(
+                    button.Center.X - radius, button.Center.Y + 8f * s, radius * 2f, 32f * s),
+                    status, _smallStyle);
+        }
+
+        private string CachedIntText(HudAction action, int value, int max)
+        {
+            int key = value * 100000 + max;
+            int i = (int)action;
+            if (_cooldownTextKey[i] != key)
+            {
+                _cooldownTextKey[i] = key;
+                _cooldownText[i] = value + "/" + max;
+            }
+            return _cooldownText[i];
+        }
+
+        private string CooldownText(HudAction action, float remaining)
+        {
+            int key = Mathf.CeilToInt(remaining * 10f);
+            int i = (int)action;
+            if (_cooldownTextKey[i] != key)
+            {
+                _cooldownTextKey[i] = key;
+                _cooldownText[i] = (key / 10f).ToString("0.0");
+            }
+            return _cooldownText[i];
+        }
+
+        private void DrawDeniedToast()
+        {
+            if (Time.unscaledTime > _deniedUntil || _deniedText.Length == 0) return;
+            HudCircle button = _layout.ButtonFor(_deniedAction);
+            float s = _layout.Scale;
+            var rect = new Rect2(
+                button.Center.X - 130f * s,
+                button.Center.Y - button.Radius - 52f * s,
+                260f * s, 40f * s);
+            DrawRect(ToRect(rect), WithAlpha(Ink, 0.85f));
+            DrawCenteredText(rect, _deniedText, _smallStyle);
+        }
+
+        // ------------------------------------------------------ primitives
+
+        private Color WithAlpha(Color c, float alpha)
+        {
+            c.a = alpha * _opacity;
+            return c;
+        }
+
+        private void DrawDisc(Vec2 center, float radius, Color color)
+        {
+            GUI.color = color;
+            GUI.DrawTexture(
+                new Rect(center.X - radius, center.Y - radius, radius * 2f, radius * 2f),
+                _disc);
+        }
+
+        private void DrawRect(Rect rect, Color color)
+        {
+            GUI.color = color;
+            GUI.DrawTexture(rect, _white);
+        }
+
+        private void DrawBarFrame(Rect2 bar)
+        {
+            float s = _layout.Scale;
+            DrawRect(new Rect(bar.X - 2f * s, bar.Y - 2f * s, bar.W + 4f * s, bar.H + 4f * s),
+                WithAlpha(Gold, 0.55f));
+            DrawRect(ToRect(bar), WithAlpha(Ink, 0.82f));
+        }
+
+        private void FillBar(Rect2 bar, float fraction, Color color)
+        {
+            if (fraction <= 0f) return;
+            DrawRect(new Rect(bar.X, bar.Y, bar.W * fraction, bar.H), WithAlpha(color, 0.92f));
+        }
+
+        private void DrawBarText(Rect2 bar, string text)
+        {
+            var rect = new Rect(bar.X + 10f * _layout.Scale, bar.Y, bar.W, bar.H);
+            GUI.color = WithAlpha(Ink, 0.9f);
+            GUI.Label(new Rect(rect.x + 1f, rect.y + 1f, rect.width, rect.height), text, _barStyle);
+            GUI.color = WithAlpha(Pale, 1f);
+            GUI.Label(rect, text, _barStyle);
+        }
+
+        private void DrawCenteredText(Rect2 rect, string text, GUIStyle style)
+        {
+            Rect r = ToRect(rect);
+            GUI.color = WithAlpha(Ink, 0.9f);
+            GUI.Label(new Rect(r.x + 1f, r.y + 1f, r.width, r.height), text, style);
+            GUI.color = WithAlpha(Pale, 1f);
+            GUI.Label(r, text, style);
+        }
+
+        private static Rect ToRect(Rect2 r)
+        {
+            return new Rect(r.X, r.Y, r.W, r.H);
+        }
+
+        private void EnsureDrawResources()
+        {
+            if (_disc == null)
+            {
+                const int size = 128;
+                _disc = new Texture2D(size, size, TextureFormat.RGBA32, false);
+                var pixels = new Color32[size * size];
+                float half = size * 0.5f;
+                for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x + 0.5f - half) / half;
+                    float dy = (y + 0.5f - half) / half;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01((1f - d) * half); // 1px soft edge
+                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)(a * 255f));
+                }
+                _disc.SetPixels32(pixels);
+                _disc.Apply(false, true);
+                _disc.wrapMode = TextureWrapMode.Clamp;
+                _disc.filterMode = FilterMode.Bilinear;
+                _disc.hideFlags = HideFlags.HideAndDontSave;
+
+                _white = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+                _white.SetPixel(0, 0, Color.white);
+                _white.Apply(false, true);
+                _white.hideFlags = HideFlags.HideAndDontSave;
+            }
+
+            float s = _layout.Scale;
+            if (_labelStyle == null || Mathf.Abs(s - _styledScale) > 0.01f)
+            {
+                _styledScale = s;
+                _labelStyle = MakeStyle(30f * s, TextAnchor.MiddleCenter, FontStyle.Bold);
+                _smallStyle = MakeStyle(21f * s, TextAnchor.MiddleCenter, FontStyle.Bold);
+                _barStyle = MakeStyle(23f * s, TextAnchor.MiddleLeft, FontStyle.Bold);
+            }
+        }
+
+        private static GUIStyle MakeStyle(float fontSize, TextAnchor anchor, FontStyle fontStyle)
+        {
+            return new GUIStyle
+            {
+                fontSize = Mathf.Max(10, Mathf.RoundToInt(fontSize)),
+                alignment = anchor,
+                fontStyle = fontStyle,
+                clipping = TextClipping.Overflow,
+            };
+        }
+
+        private void OnDestroy()
+        {
+            if (_disc != null) Destroy(_disc);
+            if (_white != null) Destroy(_white);
+        }
+    }
+}

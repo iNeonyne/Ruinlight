@@ -28,3 +28,13 @@ Assets/AssetStore*/
 # Logs / OS
 *.log
 .DS_Store
+
+**/Library/
+**/Temp/
+**/Obj/
+**/Logs/
+**/UserSettings/
+*.keystore
+__pycache__/
+*.pyc
+.write-lock

@@ -1,0 +1,131 @@
+using System.Collections.Generic;
+using Eclipsia.Core;
+
+namespace Eclipsia.Data
+{
+    /// <summary>Authored greybox level data: plain types, stable string IDs.
+    /// Story text never lives here; zones carry beat type + intensity only.</summary>
+    public sealed class PropDef
+    {
+        public string Id;
+        public Rect2 Footprint;
+        public int Band;
+        public bool Blocking;
+        public bool Tall;
+        public float HeightUnits;   // visual height of the grey primitive
+        public string Kind;         // wall|column|shrine|banner|pool|rubble|crystal|marker|boss|gate
+
+        public PropDef(string id, Rect2 footprint, int band, bool blocking, bool tall,
+                       float heightUnits, string kind)
+        {
+            Id = id; Footprint = footprint; Band = band; Blocking = blocking;
+            Tall = tall; HeightUnits = heightUnits; Kind = kind;
+        }
+    }
+
+    public sealed class ZoneDef
+    {
+        public string Id;
+        public Rect2 Rect;
+        public float Intensity;     // 0..1 pacing sawtooth
+        public string BeatType;     // teach|rest|combat|climax
+        public string GrantsFlag;   // flag granted on first entry, "" = none
+
+        public ZoneDef(string id, Rect2 rect, float intensity, string beatType, string grantsFlag)
+        {
+            Id = id; Rect = rect; Intensity = intensity;
+            BeatType = beatType; GrantsFlag = grantsFlag;
+        }
+    }
+
+    public sealed class EdgeDef
+    {
+        public string From;
+        public string To;
+        public string RequiresFlag; // "" = open
+        public EdgeDef(string from, string to, string requiresFlag)
+        {
+            From = from; To = to; RequiresFlag = requiresFlag;
+        }
+    }
+
+    public sealed class LevelDef
+    {
+        public string Id;
+        public Rect2 GroundBounds;
+        public Vec2 Spawn;
+        public readonly List<PropDef> Props = new List<PropDef>();
+        public readonly List<Terrace> Terraces = new List<Terrace>();
+        public readonly List<Stair> Stairs = new List<Stair>();
+        public readonly List<ZoneDef> Zones = new List<ZoneDef>();
+        public readonly List<EdgeDef> Edges = new List<EdgeDef>();
+        public string StartZone;
+        public string GoalZone;
+
+        public ZoneDef ZoneAt(Vec2 p)
+        {
+            for (int i = 0; i < Zones.Count; i++)
+                if (Zones[i].Rect.Contains(p)) return Zones[i];
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Room-graph validation: reachability tracking held flags in order.
+    /// Connectivity alone passes while a key sits behind its own door; this
+    /// check fails that soft-lock before art (level_design).
+    /// </summary>
+    public static class LevelGraphValidator
+    {
+        public static List<string> Validate(LevelDef level)
+        {
+            var errors = new List<string>();
+            var held = new HashSet<string>();
+            var reached = new HashSet<string>();
+            bool progressed = true;
+            while (progressed)
+            {
+                progressed = false;
+                for (int i = 0; i < level.Zones.Count; i++)
+                {
+                    ZoneDef z = level.Zones[i];
+                    if (reached.Contains(z.Id)) continue;
+                    bool enterable = z.Id == level.StartZone;
+                    if (!enterable)
+                    {
+                        for (int e = 0; e < level.Edges.Count; e++)
+                        {
+                            EdgeDef edge = level.Edges[e];
+                            if (edge.To != z.Id) continue;
+                            if (!reached.Contains(edge.From)) continue;
+                            if (edge.RequiresFlag.Length > 0 && !held.Contains(edge.RequiresFlag)) continue;
+                            enterable = true;
+                            break;
+                        }
+                    }
+                    if (!enterable) continue;
+                    reached.Add(z.Id);
+                    progressed = true;
+                    if (z.GrantsFlag.Length > 0) held.Add(z.GrantsFlag);
+                }
+            }
+            for (int i = 0; i < level.Zones.Count; i++)
+                if (!reached.Contains(level.Zones[i].Id))
+                    errors.Add("Zone unreachable (soft-lock?): " + level.Zones[i].Id);
+            if (!reached.Contains(level.GoalZone))
+                errors.Add("Goal zone unreachable: " + level.GoalZone);
+
+            var ids = new HashSet<string>();
+            for (int i = 0; i < level.Props.Count; i++)
+                if (!ids.Add(level.Props[i].Id))
+                    errors.Add("Duplicate prop id: " + level.Props[i].Id);
+            for (int i = 0; i < level.Stairs.Count; i++)
+            {
+                Stair s = level.Stairs[i];
+                if (s.FromBand == s.ToBand)
+                    errors.Add("Stair changes no band: " + s.Id);
+            }
+            return errors;
+        }
+    }
+}

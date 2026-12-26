@@ -1,0 +1,16 @@
+{
+  "rootNamespace": "",
+  "autoReferenced": true,
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "defineConstraints": [],
+  "versionDefines": [],
+  "name": "Eclipsia.Presentation",
+  "references": [
+    "Eclipsia.Core",
+    "Eclipsia.Data",
+    "Eclipsia.Gameplay",
+    "Unity.InputSystem"
+  ]
+}

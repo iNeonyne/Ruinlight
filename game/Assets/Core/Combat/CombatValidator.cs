@@ -1,0 +1,131 @@
+// Headless contract checks over the combat table. A failure here blocks
+// the tuning change (it is not a warning): fixed elements, legal windups,
+// monotonic salience, caps, ascending TTK bands, non-lethal ultimate.
+using System;
+using System.Collections.Generic;
+
+namespace Eclipsia.Core.Combat
+{
+    public static class CombatValidator
+    {
+        /// <summary>Empty list = table is legal. Run in EditMode tests and before content commits.</summary>
+        public static List<string> ValidateCatalog()
+        {
+            var errors = new List<string>();
+
+            // Fixed elements, forever.
+            ExpectElement(errors, SkillId.Dawnbrand, Element.Radiance);
+            ExpectElement(errors, SkillId.CinderHalo, Element.Ember);
+            ExpectElement(errors, SkillId.UmbralLance, Element.Void);
+            if (Enum.IsDefined(typeof(Element), 4))
+                errors.Add("a fourth element exists; corruption is not an element");
+
+            // Basic chain arithmetic.
+            double sum = 0.0;
+            foreach (double ratio in SkillCatalog.BasicChainApRatios) sum += ratio;
+            if (Math.Abs(sum - SkillCatalog.BasicChainTotalApRatio) > 1e-9)
+                errors.Add("basic chain hits do not sum to the stated total AP ratio");
+            if (SkillCatalog.BasicChainDurationSeconds <= 0.0)
+                errors.Add("basic chain duration must be positive");
+
+            // Cooldown skills: positive cooldown, positive damage.
+            foreach (SkillId id in new[] { SkillId.Dawnbrand, SkillId.CinderHalo, SkillId.UmbralLance })
+            {
+                SkillDefinition def = SkillCatalog.Get(id);
+                if (def.CooldownSeconds <= 0.0) errors.Add(id + " must have a cooldown");
+                if (def.ApRatio <= 0.0) errors.Add(id + " must deal damage");
+            }
+
+            // Cinder shield can never be permanently up.
+            if (SkillCatalog.CinderShieldDurationSeconds >= SkillCatalog.Get(SkillId.CinderHalo).CooldownSeconds)
+                errors.Add("Cinder Halo shield lifetime must stay under its cooldown");
+            if (SkillCatalog.CinderShieldPercentOfMaxHp <= 0.0)
+                errors.Add("Cinder Halo shield must be positive");
+
+            // Ultimate: buff, gauge-gated, never lethal at any HP.
+            SkillDefinition ult = SkillCatalog.Get(SkillId.EclipseRequiem);
+            if (ult.CooldownSeconds != 0.0)
+                errors.Add("Eclipse Requiem is gauge-gated; it must not also carry a cooldown");
+            if (SkillCatalog.EclipseDamageBonusPercent <= 0.0)
+                errors.Add("Eclipse Requiem damage bonus must be positive");
+            foreach (double hp in new[] { 1.0, 2.0, 50.0, 500.0, 1000.0 })
+            {
+                double paid = ElyraStats.UltimateSelfDamage(hp, 1000.0);
+                if (hp - paid < ElyraStats.UltimateHpFloor - 1e-9)
+                    errors.Add("ultimate self-damage is lethal at " + hp + " HP");
+            }
+
+            // Dash: i-frames strictly inside the dash, cooldown outlasts it.
+            if (!(DashRules.IFrameStartSeconds > 0.0
+                  && DashRules.IFrameStartSeconds < DashRules.IFrameEndSeconds
+                  && DashRules.IFrameEndSeconds < DashRules.DurationSeconds))
+                errors.Add("dash i-frames must start after dash start and end before dash end");
+            if (DashRules.CooldownSeconds <= DashRules.DurationSeconds)
+                errors.Add("dash cooldown must outlast the dash itself");
+
+            // Telegraphs: legal, monotonic windup and salience with tier.
+            double previousWindup = 0.0;
+            int previousSalience = -1;
+            foreach (TelegraphTier tier in Enum.GetValues(typeof(TelegraphTier)))
+            {
+                double windup = TelegraphRules.WindupSeconds(tier);
+                if (!TelegraphRules.IsWindupLegal(tier, windup))
+                    errors.Add(tier + " windup is below its own legal minimum");
+                if (windup <= previousWindup)
+                    errors.Add("telegraph windups must rise with tier (" + tier + ")");
+                if (TelegraphRules.SalienceRank(tier) <= previousSalience)
+                    errors.Add("telegraph salience must rise with tier (" + tier + ")");
+                previousWindup = windup;
+                previousSalience = TelegraphRules.SalienceRank(tier);
+            }
+
+            // Caps (applied mechanics, gdd-canon S5.7).
+            if (TelegraphRules.MaxLiveEnemies != 6) errors.Add("live-enemy cap must be 6");
+            if (TelegraphRules.MaxConcurrentTelegraphs != 3) errors.Add("telegraph cap must be 3");
+            if (TelegraphRules.StandardThreatMin != 8 || TelegraphRules.StandardThreatMax != 12)
+                errors.Add("standard pack threat must be 8-12");
+            if (TelegraphRules.PeakThreatMin != 14 || TelegraphRules.PeakThreatMax != 18)
+                errors.Add("peak pack threat must be 14-18");
+            if (TelegraphRules.AttackTokenCapForChapter(1) != 1)
+                errors.Add("Ch.1 attack token cap must be 1");
+            if (TelegraphRules.AttackTokenCapForChapter(2) != 2)
+                errors.Add("standard attack token cap must be 2");
+            if (TelegraphRules.AttackTokenCapForChapter(TelegraphRules.LateTokenChapterStart) != 3)
+                errors.Add("late attack token cap must be 3");
+            if (TelegraphRules.AttackTokensLate > TelegraphRules.MaxConcurrentTelegraphs)
+                errors.Add("attack tokens must not exceed the telegraph cap");
+
+            // Applied prices/multipliers (gdd-canon 2026-12-26).
+            if (ElyraStats.RepairEnergyCost != 25.0) errors.Add("repair cost must be 25 energy");
+            if (ElyraStats.ResistantMultiplier != 0.65) errors.Add("resist multiplier must be x0.65");
+            if (ElyraStats.WeakMultiplier != 1.35) errors.Add("weak multiplier must be x1.35");
+
+            // TTK bands: positive, ordered, ascending by tier.
+            double previousMax = 0.0;
+            foreach (EnemyTier tier in Enum.GetValues(typeof(EnemyTier)))
+            {
+                TtkBand band = TtkBalance.BandFor(tier);
+                if (band.MinSeconds <= 0.0 || band.MaxSeconds <= band.MinSeconds)
+                    errors.Add(tier + " TTK band is malformed");
+                if (band.MinSeconds < previousMax)
+                    errors.Add(tier + " TTK band overlaps the previous tier");
+                previousMax = band.MaxSeconds;
+            }
+
+            // Scaling sanity.
+            if (ElyraStats.MaxHp(1) != ElyraStats.BaseMaxHp) errors.Add("L1 HP must equal base HP");
+            if (ElyraStats.AttackPower(1) != ElyraStats.BaseAttackPower) errors.Add("L1 AP must equal base AP");
+            if (ElyraStats.MaxHp(ElyraStats.LevelCap) <= ElyraStats.MaxHp(1))
+                errors.Add("HP must grow with level");
+
+            return errors;
+        }
+
+        private static void ExpectElement(List<string> errors, SkillId id, Element expected)
+        {
+            Element actual = SkillCatalog.Get(id).Element;
+            if (actual != expected)
+                errors.Add(id + " element is " + actual + ", fixed element is " + expected);
+        }
+    }
+}

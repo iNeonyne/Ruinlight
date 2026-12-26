@@ -1,0 +1,14 @@
+{
+  "rootNamespace": "",
+  "autoReferenced": true,
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "defineConstraints": [],
+  "versionDefines": [],
+  "name": "Eclipsia.Gameplay",
+  "references": [
+    "Eclipsia.Core",
+    "Eclipsia.Data"
+  ]
+}

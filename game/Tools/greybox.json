@@ -1,0 +1,1063 @@
+{
+  "schema_version": 1,
+  "id": "western_awakening_greybox_v2",
+  "label": "WORKING greybox data (not canon): S-curve crater -> sanctuary -> clearing, Western Awakening Battlefield slice",
+  "units": "1 tile = 1 world unit (u); x east, y south (foot-Y increases toward viewer); 48 PPU",
+  "grid": {
+    "width": 56,
+    "height": 36,
+    "rows": [
+      "########################################################",
+      "########################################################",
+      "########################################################",
+      "########################################################",
+      "############################################.........###",
+      "###########################################...........##",
+      "####################################..###....#.....#..##",
+      "##############........................................##",
+      "##############........................................##",
+      "##############........................................##",
+      "##############........................................##",
+      "##############........................................##",
+      "###############....#################.........#.....#..##",
+      "##############.~...#####.....##############...~~......##",
+      "##############.....#####..#..###############.........###",
+      "##############.....#####.....###########################",
+      "##############.....#####.....###########################",
+      "##############........#................#################",
+      "##############.........................#################",
+      "##############.........................#################",
+      "##############...............~~........#################",
+      "##############................#........#################",
+      "##################################.....#################",
+      "##################################.....#################",
+      "####.........#####################.....#################",
+      "###..#........####################.....#################",
+      "###..............~~............###.....#################",
+      "###....................................#################",
+      "###....................................#################",
+      "###....................................#################",
+      "###...........................#........#################",
+      "###.....~..#..##########....############################",
+      "####.........###########....############################",
+      "########################....############################",
+      "########################################################",
+      "########################################################"
+    ],
+    "legend": {
+      "#": "blocker tile",
+      ".": "walkable floor",
+      "~": "corruption hazard floor (walkable, damaging, never on critical path)"
+    }
+  },
+  "metrics": {
+    "hero_foot_radius_u": 0.3,
+    "hero_diameter_u": 0.6,
+    "walk_speed_u_s": 3.2,
+    "run_speed_u_s": 5.0,
+    "dash_distance_min_u": 3.2,
+    "dash_distance_max_u": 4.2,
+    "dash_time_s": 0.32,
+    "dash_cooldown_s": 0.55,
+    "melee_range_u": 2.35,
+    "melee_arc_deg": 120,
+    "finisher_range_u": 2.75,
+    "min_corridor_width_u": 1.5,
+    "reaction_allowance_s": 0.15,
+    "camera": {
+      "half_view_u": [
+        9.0,
+        4.05
+      ],
+      "aspect": "20:9",
+      "deadzone_u": [
+        1.2,
+        0.7
+      ],
+      "lookahead_max_u": 1.6,
+      "lookahead_rate_per_s": 3.0,
+      "follow_rate_per_s": 6.0
+    },
+    "level_bounds_u": [
+      0,
+      0,
+      56,
+      36
+    ]
+  },
+  "spawn": [
+    7,
+    28
+  ],
+  "critical_path_waypoints": [
+    [
+      7,
+      28
+    ],
+    [
+      24,
+      28
+    ],
+    [
+      36,
+      28
+    ],
+    [
+      36,
+      19
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      39,
+      9
+    ],
+    [
+      48,
+      9
+    ]
+  ],
+  "pois": [
+    {
+      "id": "crater_spawn",
+      "kind": "spawn",
+      "at": [
+        7,
+        28
+      ]
+    },
+    {
+      "id": "optional_cache",
+      "kind": "reward",
+      "at": [
+        25,
+        32
+      ]
+    },
+    {
+      "id": "optional_terrace",
+      "kind": "reward",
+      "at": [
+        25,
+        15
+      ]
+    },
+    {
+      "id": "sanctuary",
+      "kind": "sanctuary",
+      "at": [
+        39,
+        9
+      ]
+    },
+    {
+      "id": "clearing_boss",
+      "kind": "boss",
+      "at": [
+        48,
+        9
+      ]
+    },
+    {
+      "id": "clearing_exit",
+      "kind": "exit",
+      "at": [
+        52,
+        9
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "crater",
+      "kind": "teach",
+      "intensity": 0.2,
+      "grants": []
+    },
+    {
+      "id": "south_road",
+      "kind": "combat",
+      "intensity": 0.55,
+      "grants": []
+    },
+    {
+      "id": "optional_cache",
+      "kind": "reward",
+      "intensity": 0.3,
+      "grants": [],
+      "optional": true
+    },
+    {
+      "id": "east_rise",
+      "kind": "combat",
+      "intensity": 0.65,
+      "grants": []
+    },
+    {
+      "id": "middle_road",
+      "kind": "combat",
+      "intensity": 0.7,
+      "grants": []
+    },
+    {
+      "id": "optional_terrace",
+      "kind": "reward",
+      "intensity": 0.35,
+      "grants": [],
+      "optional": true
+    },
+    {
+      "id": "west_rise",
+      "kind": "combat",
+      "intensity": 0.6,
+      "grants": []
+    },
+    {
+      "id": "north_road",
+      "kind": "combat",
+      "intensity": 0.75,
+      "grants": []
+    },
+    {
+      "id": "sanctuary",
+      "kind": "rest",
+      "intensity": 0.1,
+      "grants": [
+        "dawnbrand_resonance"
+      ]
+    },
+    {
+      "id": "clearing",
+      "kind": "climax",
+      "intensity": 1.0,
+      "grants": []
+    }
+  ],
+  "exits": [
+    {
+      "from": "crater",
+      "to": "south_road",
+      "needs": []
+    },
+    {
+      "from": "south_road",
+      "to": "crater",
+      "needs": []
+    },
+    {
+      "from": "south_road",
+      "to": "optional_cache",
+      "needs": []
+    },
+    {
+      "from": "optional_cache",
+      "to": "south_road",
+      "needs": []
+    },
+    {
+      "from": "south_road",
+      "to": "east_rise",
+      "needs": []
+    },
+    {
+      "from": "east_rise",
+      "to": "south_road",
+      "needs": []
+    },
+    {
+      "from": "east_rise",
+      "to": "middle_road",
+      "needs": []
+    },
+    {
+      "from": "middle_road",
+      "to": "east_rise",
+      "needs": []
+    },
+    {
+      "from": "middle_road",
+      "to": "optional_terrace",
+      "needs": []
+    },
+    {
+      "from": "optional_terrace",
+      "to": "middle_road",
+      "needs": []
+    },
+    {
+      "from": "middle_road",
+      "to": "west_rise",
+      "needs": []
+    },
+    {
+      "from": "west_rise",
+      "to": "middle_road",
+      "needs": []
+    },
+    {
+      "from": "west_rise",
+      "to": "north_road",
+      "needs": []
+    },
+    {
+      "from": "north_road",
+      "to": "west_rise",
+      "needs": []
+    },
+    {
+      "from": "north_road",
+      "to": "sanctuary",
+      "needs": []
+    },
+    {
+      "from": "sanctuary",
+      "to": "north_road",
+      "needs": []
+    },
+    {
+      "from": "sanctuary",
+      "to": "clearing",
+      "needs": [
+        "dawnbrand_resonance"
+      ]
+    },
+    {
+      "from": "clearing",
+      "to": "sanctuary",
+      "needs": [
+        "dawnbrand_resonance"
+      ]
+    },
+    {
+      "from": "clearing",
+      "to": "crater",
+      "needs": [
+        "dawnbrand_resonance"
+      ],
+      "one_way": true,
+      "note": "telegraphed shortcut drop back to crater; landing must reach sanctuary/exit"
+    }
+  ],
+  "start_node": "crater",
+  "goal_node": "clearing",
+  "safe_nodes": [
+    "sanctuary",
+    "crater"
+  ],
+  "decision_points": [
+    {
+      "id": "crater_exit",
+      "at": [
+        11,
+        28
+      ],
+      "landmark": "broken_halo"
+    },
+    {
+      "id": "south_fork",
+      "at": [
+        25,
+        28
+      ],
+      "landmark": "banner_road"
+    },
+    {
+      "id": "east_turn",
+      "at": [
+        36,
+        24
+      ],
+      "landmark": "east_spire"
+    },
+    {
+      "id": "middle_fork",
+      "at": [
+        26,
+        19
+      ],
+      "landmark": "terrace_shrine"
+    },
+    {
+      "id": "west_turn",
+      "at": [
+        16,
+        14
+      ],
+      "landmark": "west_arch"
+    },
+    {
+      "id": "sanctuary_gate",
+      "at": [
+        39,
+        9
+      ],
+      "landmark": "sanctuary_shrine"
+    },
+    {
+      "id": "clearing_entry",
+      "at": [
+        44,
+        9
+      ],
+      "landmark": "remnant_boss"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "broken_halo",
+      "at": [
+        7,
+        25
+      ]
+    },
+    {
+      "id": "banner_road",
+      "at": [
+        30.5,
+        30.6
+      ]
+    },
+    {
+      "id": "east_spire",
+      "at": [
+        37,
+        21
+      ]
+    },
+    {
+      "id": "terrace_shrine",
+      "at": [
+        26.5,
+        15.5
+      ]
+    },
+    {
+      "id": "west_arch",
+      "at": [
+        15.5,
+        10.5
+      ]
+    },
+    {
+      "id": "sanctuary_shrine",
+      "at": [
+        39,
+        6.8
+      ]
+    },
+    {
+      "id": "remnant_boss",
+      "at": [
+        48,
+        9
+      ]
+    }
+  ],
+  "depth_bands": [
+    "floor",
+    "telegraph",
+    "decal",
+    "ysorted",
+    "vfx",
+    "floating_text",
+    "ui"
+  ],
+  "props": [
+    {
+      "id": "crater_rubble_w",
+      "kind": "rubble",
+      "role": "blocking",
+      "at": [
+        5.5,
+        25.5
+      ],
+      "foot_w": 1.0,
+      "foot_d": 1.0,
+      "height_u": 0.8,
+      "tiles": [
+        [
+          5,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "crater_rubble_se",
+      "kind": "rubble",
+      "role": "blocking",
+      "at": [
+        11.5,
+        31.5
+      ],
+      "foot_w": 1.0,
+      "foot_d": 1.0,
+      "height_u": 0.8,
+      "tiles": [
+        [
+          11,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "banner_south_1",
+      "kind": "banner",
+      "role": "blocking",
+      "at": [
+        20.5,
+        25.6
+      ],
+      "foot_w": 0.4,
+      "foot_d": 0.4,
+      "height_u": 2.6,
+      "tiles": [
+        [
+          20,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "banner_south_2",
+      "kind": "banner",
+      "role": "occluder",
+      "at": [
+        30.5,
+        30.6
+      ],
+      "foot_w": 0.4,
+      "foot_d": 0.4,
+      "height_u": 2.6,
+      "tiles": [
+        [
+          30,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "wagon_south",
+      "kind": "wagon",
+      "role": "blocking",
+      "at": [
+        32.5,
+        26.5
+      ],
+      "foot_w": 2.0,
+      "foot_d": 1.0,
+      "height_u": 1.4,
+      "tiles": [
+        [
+          31,
+          26
+        ],
+        [
+          32,
+          26
+        ],
+        [
+          33,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "column_middle_n",
+      "kind": "column",
+      "role": "blocking",
+      "at": [
+        22.5,
+        17.5
+      ],
+      "foot_w": 0.8,
+      "foot_d": 0.8,
+      "height_u": 3.2,
+      "tiles": [
+        [
+          22,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "column_middle_s",
+      "kind": "column",
+      "role": "occluder",
+      "at": [
+        30.5,
+        21.5
+      ],
+      "foot_w": 0.8,
+      "foot_d": 0.8,
+      "height_u": 3.2,
+      "tiles": [
+        [
+          30,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "tree_west",
+      "kind": "tree",
+      "role": "blocking",
+      "at": [
+        14.5,
+        12.5
+      ],
+      "foot_w": 0.7,
+      "foot_d": 0.7,
+      "height_u": 3.0,
+      "tiles": [
+        [
+          14,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "shrine_sanctuary",
+      "kind": "shrine",
+      "role": "blocking",
+      "at": [
+        39.5,
+        6.8
+      ],
+      "foot_w": 1.6,
+      "foot_d": 0.8,
+      "height_u": 2.4,
+      "tiles": [
+        [
+          38,
+          6
+        ],
+        [
+          39,
+          6
+        ],
+        [
+          40,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "column_clearing_nw",
+      "kind": "column",
+      "role": "blocking",
+      "at": [
+        45.5,
+        6.5
+      ],
+      "foot_w": 1.0,
+      "foot_d": 1.0,
+      "height_u": 3.4,
+      "tiles": [
+        [
+          45,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "column_clearing_ne",
+      "kind": "column",
+      "role": "blocking",
+      "at": [
+        51.5,
+        6.5
+      ],
+      "foot_w": 1.0,
+      "foot_d": 1.0,
+      "height_u": 3.4,
+      "tiles": [
+        [
+          51,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "column_clearing_sw",
+      "kind": "column",
+      "role": "occluder",
+      "at": [
+        45.5,
+        12.5
+      ],
+      "foot_w": 1.0,
+      "foot_d": 1.0,
+      "height_u": 3.4,
+      "tiles": [
+        [
+          45,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "column_clearing_se",
+      "kind": "column",
+      "role": "occluder",
+      "at": [
+        51.5,
+        12.5
+      ],
+      "foot_w": 1.0,
+      "foot_d": 1.0,
+      "height_u": 3.4,
+      "tiles": [
+        [
+          51,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "terrace_shrine",
+      "kind": "shrine",
+      "role": "blocking",
+      "at": [
+        26.5,
+        14.5
+      ],
+      "foot_w": 0.8,
+      "foot_d": 0.8,
+      "height_u": 1.8,
+      "tiles": [
+        [
+          26,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "grass_tuft_walkable",
+      "kind": "grass",
+      "role": "walkable",
+      "at": [
+        24.5,
+        28.5
+      ],
+      "foot_w": 0.6,
+      "foot_d": 0.4,
+      "height_u": 0.3,
+      "tiles": [
+        [
+          24,
+          28
+        ]
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "south_road_fight",
+      "node": "south_road",
+      "live_enemies": 3,
+      "simultaneous_telegraphs": 2,
+      "melee_tokens": 1,
+      "spawns": [
+        [
+          21,
+          26
+        ],
+        [
+          27,
+          30
+        ],
+        [
+          31,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "middle_road_fight",
+      "node": "middle_road",
+      "live_enemies": 5,
+      "simultaneous_telegraphs": 3,
+      "melee_tokens": 2,
+      "spawns": [
+        [
+          20,
+          18
+        ],
+        [
+          24,
+          20
+        ],
+        [
+          29,
+          18
+        ],
+        [
+          33,
+          20
+        ],
+        [
+          36,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "north_road_fight",
+      "node": "north_road",
+      "live_enemies": 4,
+      "simultaneous_telegraphs": 2,
+      "melee_tokens": 2,
+      "spawns": [
+        [
+          20,
+          8
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          30,
+          8
+        ],
+        [
+          34,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "clearing_boss",
+      "node": "clearing",
+      "live_enemies": 1,
+      "boss_adds": 2,
+      "simultaneous_telegraphs": 2,
+      "melee_tokens": 2,
+      "spawns": [
+        [
+          48,
+          9
+        ],
+        [
+          46,
+          6
+        ],
+        [
+          50,
+          12
+        ]
+      ]
+    }
+  ],
+  "combat": {
+    "elyra": {
+      "hp": 320,
+      "basic_chain": [
+        {
+          "damage": 18,
+          "startup_ms": 70,
+          "active_ms": 90,
+          "recovery_ms": 150
+        },
+        {
+          "damage": 20,
+          "startup_ms": 80,
+          "active_ms": 100,
+          "recovery_ms": 170
+        },
+        {
+          "damage": 28,
+          "startup_ms": 110,
+          "active_ms": 140,
+          "recovery_ms": 260
+        }
+      ],
+      "basic_uptime": 0.72,
+      "skills": [
+        {
+          "id": "dawnbrand_arc",
+          "damage": 90,
+          "cooldown_s": 5,
+          "cast_efficiency": 0.8,
+          "element": "fixed"
+        },
+        {
+          "id": "skill_2_placeholder",
+          "damage": 140,
+          "cooldown_s": 8,
+          "cast_efficiency": 0.7,
+          "element": "fixed"
+        },
+        {
+          "id": "skill_3_placeholder",
+          "damage": 220,
+          "cooldown_s": 12,
+          "cast_efficiency": 0.7,
+          "element": "fixed"
+        }
+      ],
+      "ultimate": {
+        "id": "ultimate_placeholder",
+        "damage": 420,
+        "gauge_fill_s": 60,
+        "min_hp_after": 1
+      },
+      "resources_separate": [
+        "skill_cooldowns",
+        "crystal_repair_energy",
+        "ultimate_gauge"
+      ],
+      "loadouts": {
+        "first_area": [
+          "dawnbrand_arc"
+        ],
+        "full": [
+          "dawnbrand_arc",
+          "skill_2_placeholder",
+          "skill_3_placeholder"
+        ]
+      }
+    },
+    "enemies": [
+      {
+        "id": "ash_husk",
+        "tier": "normal",
+        "hp": 110,
+        "ttk_band_s": [
+          1.5,
+          4.0
+        ],
+        "attacks": [
+          {
+            "id": "husk_swipe",
+            "shape": "circle",
+            "radius_u": 1.2,
+            "windup_s": 0.5,
+            "recovery_s": 0.55,
+            "damage": 12,
+            "big": false
+          }
+        ]
+      },
+      {
+        "id": "grave_spear",
+        "tier": "normal",
+        "hp": 160,
+        "ttk_band_s": [
+          1.5,
+          4.5
+        ],
+        "attacks": [
+          {
+            "id": "spear_thrust",
+            "shape": "line",
+            "length_u": 3.2,
+            "width_u": 1.0,
+            "windup_s": 0.55,
+            "recovery_s": 0.6,
+            "damage": 18,
+            "big": false
+          }
+        ]
+      },
+      {
+        "id": "cinder_caster",
+        "tier": "normal",
+        "hp": 130,
+        "ttk_band_s": [
+          1.5,
+          4.0
+        ],
+        "attacks": [
+          {
+            "id": "cinder_burst",
+            "shape": "circle",
+            "radius_u": 2.0,
+            "windup_s": 0.7,
+            "recovery_s": 0.8,
+            "damage": 16,
+            "big": true
+          }
+        ]
+      },
+      {
+        "id": "remnant_brute",
+        "tier": "elite",
+        "hp": 420,
+        "ttk_band_s": [
+          6.0,
+          10.0
+        ],
+        "attacks": [
+          {
+            "id": "brute_cleave",
+            "shape": "cone",
+            "radius_u": 2.6,
+            "angle_deg": 90,
+            "windup_s": 0.65,
+            "recovery_s": 0.9,
+            "damage": 30,
+            "big": true
+          }
+        ]
+      },
+      {
+        "id": "corrupted_battlefield_remnant",
+        "tier": "boss",
+        "hp": 2400,
+        "ttk_band_s": [
+          35.0,
+          60.0
+        ],
+        "attacks": [
+          {
+            "id": "remnant_slam",
+            "shape": "circle",
+            "radius_u": 3.4,
+            "windup_s": 0.95,
+            "recovery_s": 1.1,
+            "damage": 45,
+            "big": true
+          },
+          {
+            "id": "remnant_sweep",
+            "shape": "cone",
+            "radius_u": 3.0,
+            "angle_deg": 120,
+            "windup_s": 0.8,
+            "recovery_s": 0.9,
+            "damage": 28,
+            "big": true
+          }
+        ]
+      }
+    ],
+    "arena": {
+      "id": "clearing",
+      "rect_u": [
+        43,
+        4,
+        54,
+        15
+      ],
+      "min_safe_floor_fraction": 0.25
+    },
+    "caps": {
+      "max_live_normal": 6,
+      "max_simultaneous_telegraphs": 3,
+      "max_boss_adds": 4,
+      "max_melee_tokens": 2
+    },
+    "min_hits_survived": {
+      "normal": 8,
+      "elite": 6,
+      "boss": 5
+    }
+  }
+}
