@@ -153,7 +153,7 @@ until then use it as the title in docs and builds. See §22.1.
 
 ## 2.2 Appearance
 
-> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — Option A porcelain mourner, white crystals. The text below is retained as history only; do not use it for new art.
+> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — production v3 colder/less-gold, white crystals; the Option A porcelain-mourner/twin-tail concept is superseded history. The text below is retained as history only; do not use it for new art.
 
 Use the locked reference image
 `~/workspace/ruinlight-design/main-character-locked.png` as the canonical
