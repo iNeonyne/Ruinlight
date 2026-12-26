@@ -106,7 +106,7 @@ else:
 
 if os.path.isfile(PRODUCTION_CODE):
     code = read(PRODUCTION_CODE)
-    compact = re.sub(r"\\s+", "", code)
+    compact = "".join(code.split())
     check('Resources.Load<Texture2D>("Production/sanctuary_shrine_hd")'
           in compact, "runtime loads the HD shrine resource")
     check("SanctuaryShrine(string state, int frame)" not in code,
