@@ -3,8 +3,8 @@
 Probes are questions written *before* the session, each with the
 observation that would answer it. Record what players did, not what
 they said they would do; a probe with no observable signal is a survey,
-not a probe. Building is stopped until Neonyne resumes it — probes are
-prepared now, run only on an approved build.
+not a probe. Run only on an approved build within current scope
+(check roadmap/status).
 
 - Build/revision + device: · Tester profile (new / returning / expert):
 - Slice under test + spec/beat-map row: · Session length cap:

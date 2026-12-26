@@ -119,7 +119,7 @@ Open before tree/bush/grass/foliage tickets.
 - Cleansed variant returns to normal clumps with scar: pale bark
   patch, missing clump, new shoots at base. Never instant
   perfect tree.
-- Corrupted vegetation never uses Elyra red/coral, never hides
+- Corrupted vegetation never uses Elyra's white-crystal identity, never hides
   corruption pools/telegraph boundaries; thorn/corruption
   blockers declare collision like props.
 

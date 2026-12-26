@@ -1,7 +1,6 @@
-# Prototype brief — <question>  [HOLD-GATED]
+# Prototype brief — <question>
 
-> **HOLD-GATED: building is held.** Neonyne stopped building on
-> 2026-12-26; this brief authorises nothing. It is a prepared question,
+> This brief authorises nothing by itself. It is a prepared question,
 > not a ticket, not a build go-ahead, and **not Gate 1A evidence** —
 > a prototype result, if one is ever approved and run, does not count
 > toward the Phase 1A Western Awakening Battlefield slice gate unless

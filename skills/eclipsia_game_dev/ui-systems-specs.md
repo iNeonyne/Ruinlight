@@ -242,7 +242,7 @@ permadeath, branching-story or second dialogue system adopted.
   values so a bad setting cannot silently kill movement.
 - Accessibility floor: toggle-vs-hold alternatives, no required
   chords, adjustable buffer/hold windows, full remap — on top of the
-  existing left-handed/size/opacity options. The 120 ms buffer keeps
+  existing left-handed/size/opacity options. The 200 ms buffer keeps
   filling through hit-stop (existing rule wins over source advice).
 - Binding audit compares exactly (axis direction and modifiers count)
   and allow-lists pairs never live together (menu vs gameplay)

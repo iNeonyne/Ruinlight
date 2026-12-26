@@ -95,7 +95,7 @@
   in `Update`, never in the sim tick/`FixedUpdate`, where presses are missed or seen twice. Button
   actions read as edges (`performed`/`WasPressedThisFrame`), not as held values via `ReadValue`.
 - Eclipsia wiring: each rendered frame (120 Hz) polls semantic actions, timestamps edges and pushes
-  them into the 120 ms input buffer; the 60 Hz tick consumes each buffered edge exactly once. Two
+  them into the 200 ms input buffer; the 60 Hz tick consumes each buffered edge exactly once. Two
   render frames normally fall between ticks, and a catch-up tick must not re-consume an edge.
   Continuous move/aim keeps the latest sampled value; held state is tracked separately from press
   edges. `performed` callbacks enqueue timestamped intent; they never run combat logic directly. Touch

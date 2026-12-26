@@ -85,8 +85,8 @@ UI-as-UI audit, POCO readability gates. Sources/licences: THIRD_PARTY.md.
   ground tile steals the accent role. Audit by saturation-sorted
   swatch strip per region, not by eyeballing one sprite.
 - Colour-role registry per region: each hue family owns one job
-  (navy = West cloth/banner, purple = corruption/lining, red/coral
-  = Elyra only). A new asset borrowing another job's hue needs a
+  (navy = West cloth/banner, purple = corruption, white crystal
+  = Elyra only (red lining is dress accent, not identity)). A new asset borrowing another job's hue needs a
   recorded reason or a recolour. Element hues stay fixed game-wide.
 - Palette file is versioned with the assets: swatch strip PNG +
   ramp table in metadata; tools import it, nobody eyedrops from a

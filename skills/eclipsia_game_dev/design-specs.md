@@ -7,7 +7,7 @@ playtest, within the canon guardrails in `canon-guardrails.md`.
 Canon anchors: 2D isometric pixel art (no 3D), no conventional gear,
 stats Health / Attack / Energy / Mobility only, fixed skill elements,
 everything scales, POCO 120 FPS render over 60 Hz combat simulation,
-120 ms timestamped input buffer consumed on simulation ticks.
+200 ms timestamped input buffer consumed on simulation ticks.
 
 > Credit: selected methods distilled and rewritten for Eclipsia from
 > `awesome-gamedev-agent-skills` (commit `2edd54a`), Copyright 2026
@@ -175,7 +175,7 @@ smoke/glow stacking kills GPU.
   weakness label small. Dynamic range: biggest feedback ~1 in 10 events.
 - Overlap/restore: hitstop, perfect-dodge slow-mo and pause act on local
   clocks (attacker/target/presentation), never global `Time.timeScale`
-  stalling the 60 Hz sim, 120 ms buffer, HUD tweens or shake decay. One
+  stalling the 60 Hz sim, 200 ms buffer, HUD tweens or shake decay. One
   owner arbitrates: a second hit extends to the later deadline at the
   slowest rate, first timer never restores mid-freeze, hit during slow-mo
   never speeds up. Everything returns to rest (trauma→0 on unscaled time,
@@ -213,8 +213,8 @@ smoke/glow stacking kills GPU.
 
 | System | Start | Range |
 |---|---:|---:|
-| Combat tick | 60 Hz fixed | dt 16.667 ms; 120 FPS render interpolates between sim states; timestamped input buffered (120 ms) and consumed on next tick |
-| Input buffer attack/dash/skill | 120 ms | 80–180 ms, buffer during hitstop |
+| Combat tick | 60 Hz fixed | dt 16.667 ms; 120 FPS render interpolates between sim states; timestamped input buffered (200 ms) and consumed on next tick |
+| Input buffer attack/dash/skill | 200 ms | tune by playtest, buffer during hitstop |
 | Move accel / stop | 90 ms / 60–100 ms | no startup delay |
 | Turn/facing snap | 70 ms | 40–110 ms |
 | Basic chain | 3 hits | startup 70/80/110, active 90/100/140, recovery 150/170/260 ms |

@@ -98,7 +98,7 @@ separable without colour:
 - Void is **clean absence**: geometric, symmetric, brief, centred on
   a caster/skill, collapses and is gone. No eyes, no tendrils, no
   residue.
-- Corruption never uses Elyra's red/coral, never forms halo/arc/lance
+- Corruption never uses Elyra's white-crystal identity, never forms halo/arc/lance
   skill silhouettes, and its telegraphs still obey enemy-telegraph
   colour/shape rules (danger reads first, flavour second).
 - Cleansing/severance VFX: corruption breaks into dull fragments

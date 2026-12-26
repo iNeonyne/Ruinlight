@@ -73,10 +73,12 @@ search, web search, reading, and selective merge are the mechanism.
   secret access — a writing guide that reads secrets, or a formatter
   that calls the network, is a skip); or its origin is unclear
   (prefer verified, licensed, with a source repo that can be linked).
-- Show the user the 1–3 that pass, one line each: what it does, why
-  it fits, and anything it can do beyond reading instructions
-  (scripts, network, secrets). The user chooses; merge/install only
-  the chosen one, selectively and licence-checked as usual.
+- Standing rule (Neonyne, 2026-12-26): auto-merge a clearly needed,
+  non-duplicate gap without asking — licence-checked, gaps only, own
+  wording, credits in THIRD_PARTY.md, reported after. Ask first only
+  for paid/spend, scripts/network/secrets beyond the job, unclear
+  licence, or a weak/ambiguous match (then show 1–3, one line each).
+  This section is the canonical rule; other files point here.
 - If nothing passes, say so and do the task without a skill rather
   than installing or merging a weak match.
 
@@ -130,6 +132,24 @@ scripts, eval viewer, packaging, or CLI machinery.
   multi-step phrasings; one-step requests a plain tool handles
   are poor trigger tests either way. Prefer the description that
   wins on held-back queries, not just the ones it was tuned on.
+
+### Canonical owners (dedupe audit, 2026-12-26)
+
+Same rule in two skills drifts. Full rule lives with its owner; other
+skills keep a one-line pointer plus only their domain delta (numbers,
+names, thresholds). Current building state lives in roadmap/status,
+never embedded in a skill.
+
+| Topic | Owner | Others keep |
+|---|---|---|
+| Tickets/roles/review/gates/skill-merge | game_making_workflow | domain acceptance checks |
+| Canon/specs/balance/art identity/perf budgets | eclipsia_game_dev (+ gdd-canon/docs win) | generic principles |
+| Level/greybox/camera/streaming/POI method | level_design | Eclipsia layout specifics |
+| Android packaging/updater/build presentation | unity_android_game_builds | publish go, Gate criteria |
+| Installed-app routing | eclipsia_game_dev device-evidence §3 + tools/APPS.md | evidence-names-gate rule |
+| QA method (blind/exploratory/triage) | game_making_workflow | POCO profile, spatial diagnosis |
+| Release channel/secret-licence policy | game_making_workflow | updater mechanics (UNI), manifest (ECL) |
+
 
 ## 1. Onboard once per game (designer + user)
 
@@ -275,19 +295,10 @@ approved ticket
   to `iNeonyne/Eclipsia` hourly + after milestones without asking, after
   a `gitleaks` secret audit; publish/APK release still needs explicit go.)
 - Installed free apps are part of the pipeline, not optional extras
-  (Eclipsia, Neonyne 2026-12-26; versions/paths/licences in
-  `~/workspace/tools/APPS.md`, routing detail in eclipsia_game_dev
-  `device-evidence-and-property-testing-merge.md` §3): `gitleaks` before
-  every GitHub push (findings reported without secret values);
-  `inklecate` compile-gates `.ink` → JSON before Unity import (never
-  dialogue-drafting permission); `scrcpy` records POCO playtest evidence
-  in runs separate from FPS/thermal verdict runs; `spright` packs
-  QA/web/external atlas sheets only (Unity SpriteAtlas in-engine);
-  `astcenc` encodes/QAs non-pixel ASTC textures only unless a ticket
-  proves pixel use on device; `jsfxr` synthesises deterministic SFX
-  (seed+params recorded, cleaned in Audacity/ffmpeg); `uv`/`uvx` runs
-  agent Python scripts on demand. A ticket that skips its app gate
-  states why in its evidence.
+  (Eclipsia, Neonyne 2026-12-26). Canonical routing: eclipsia_game_dev
+  `device-evidence-and-property-testing-merge.md` §3; versions/paths/
+  licences in `~/workspace/tools/APPS.md`. Ticket evidence names the
+  app gate run or why it was skipped.
 - Respect plan/token budget: parallelise independent tickets, batch renders,
   low-sample previews first, no polling loops, no progress spam —
   milestone updates and blockers only, plus any live status page the user asked for.
@@ -419,7 +430,8 @@ After each milestone (or on request), present in one short message:
   before any black-box tester run — fresh screen-blind agent,
   diary/tags, stuck/quit protocol, screenshot-latency handling,
   arsenal/lessons, friction ranking, preflight validity. Never
-  while building is stopped; emulator is never a device verdict.
+  if building is currently stopped (check roadmap/status); emulator
+  is never a device verdict.
 
 ## Anti-patterns (learned the expensive way)
 

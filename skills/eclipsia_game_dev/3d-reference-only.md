@@ -125,7 +125,7 @@ now** (the Eclipsia reason it stays parked). A trigger firing means "raise a dec
 - **When it would matter:** death/despawn effects, target highlighting, shield/corruption materials — in 3D, or
   adapted to 2D sprites where the same maths applies in miniature.
 - **Why not now:** Eclipsia VFX language is authored pixel shapes, colour discipline and telegraph clarity;
-  corruption must stay visually distinct from Elyra's red/coral core. A shader effect may still be *proposed*
+  corruption must stay visually distinct from Elyra's white crystals. A shader effect may still be *proposed*
   for a specific 2D moment through the normal ticket/design route — this section is not approval, and no shader
   package/tool is approved by it.
 

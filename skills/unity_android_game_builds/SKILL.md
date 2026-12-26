@@ -21,11 +21,7 @@
 
 - Treat brainstorming as design work only, and start or resume building only on a clear go-ahead for that scope.
 
-- Show a concept picture before modelling a new area or asset set when the look is still being decided, and check the result for strong contrast between neighbouring elements rather than one dominant colour washing everything together.
-
 - Label every image and build you show with what it actually is, such as concept, mock scene, contact sheet or in-game screenshot, placeholder or production art, and local or published build with its version. Never let a mock or placeholder read as the game itself.
-
-- Check a cast or asset set as one style family before calling it done or integrating it, with all characters side by side at the same scale. Compare proportions, pixel density, outline, face language, palette and light direction, and view the sheet on white, light, dark and in-scene backgrounds so pale art does not vanish on light screens.
 
 ## Run parallel agents without collisions
 
@@ -89,16 +85,13 @@
 
 ## Installed app gates (Eclipsia, 2026-12-26)
 
-Versions/paths/licences: `~/workspace/tools/APPS.md`. `gitleaks` secret
-audit before every GitHub push (auto-upload authorised; publish/APK still
-explicit go; findings never printed with values). `scrcpy` (+bundled adb)
-mirrors/records the POCO for playtest evidence — recording runs stay
-separate from FPS/thermal verdict runs because capture perturbs both.
-`astcenc` encodes/QAs ASTC for non-pixel textures only; pixel sprites stay
-uncompressed at 48 PPU unless a ticket proves otherwise on device.
-`spright` is QA/web atlas packing only; Unity SpriteAtlas is in-engine.
-`inklecate` compile-gates Ink before import; `jsfxr` makes deterministic
-SFX (seed recorded); `uv`/`uvx` runs agent Python build/QA scripts.
+Canonical routing: eclipsia_game_dev
+`device-evidence-and-property-testing-merge.md` §3; versions/paths/
+licences in `~/workspace/tools/APPS.md`. Build-relevant here:
+`gitleaks` before every GitHub push (auto-upload authorised;
+publish/APK still explicit go; findings never printed with values),
+`scrcpy` POCO recording separate from FPS/thermal verdict runs,
+`astcenc` non-pixel ASTC only, `spright` QA/web atlases only.
 
 ## Available connectors
 

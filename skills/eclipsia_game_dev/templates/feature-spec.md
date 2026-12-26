@@ -6,7 +6,7 @@
 
 ## Player experience
 What the player sees, chooses, and learns (touch-first on POCO X6 Pro
-5G; semantic actions only, ~120 ms buffer, 60 Hz sim decides outcomes).
+5G; semantic actions only, 200 ms buffer, 60 Hz sim decides outcomes).
 
 ## Rules and states
 Inputs, states, transitions, outcomes, failure behaviour. Canon checks:

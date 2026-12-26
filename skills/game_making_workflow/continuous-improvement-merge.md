@@ -115,16 +115,13 @@ moving goalposts after is how A/B becomes decoration.
 
 ## 7. Horizon scan: better tools/skills
 
-- Search by task/job, not guessed tool name; vet 3–5 candidates on
-  exact fit, requested capabilities (scripts/network/secrets must
-  match the job), licence, maintenance date, and exit cost.
-- Prefer narrow exact fit over popular general; a weak match is
-  rejected and recorded, not merged to fill a gap.
-- Auto-merge clearly needed, non-duplicate skills (licence-checked,
-  gaps only, own wording, credits in THIRD_PARTY.md) per standing
-  user rule; paid/spend/publish/delete still need explicit go.
-- New app/tool adoption still goes through tool-evaluation +
-  benchmark (§5); installing is not improving until measured.
+Canonical rule: `SKILL.md` §0 "Finding a skill we don't have yet"
+(search by task, vet 3–5, auto-merge clearly needed licence-checked
+gaps, ask only for spend/scripts-secrets/unclear licence/weak match).
+Horizon-scan delta: also weigh maintenance date and exit cost, record
+rejected weak matches in the ledger (§3), and route new app/tool
+adoption through tool-evaluation + benchmark (§5) — installing is not
+improving until measured.
 
 ## 8. Standardise the win, kill the rest
 

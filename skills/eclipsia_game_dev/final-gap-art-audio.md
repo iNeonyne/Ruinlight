@@ -41,7 +41,7 @@ a sound not in the registry does not ship:
   flesh, water and corruption pool are different body/tail
   recipes under one crystal transient, so the ear learns
   *what was hit*, not only *who attacked*. Corruption sounds
-  stay in their own family, never Elyra's red/coral core
+  stay in their own family, never Elyra's white-crystal identity
   signature (visual rule, audio twin).
 - Onset discipline: main transient lands on the contact tick
   (existing same-tick feel rule); trim leading silence so

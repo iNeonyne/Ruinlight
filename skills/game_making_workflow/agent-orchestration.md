@@ -32,15 +32,16 @@ to manage the team.
 - **Briefs are self-contained:** ticket, acceptance, files in/out,
   skills to read by name, evidence required, stop conditions.
   Subagents never inherit chat context — put facts in the brief.
-- **Auto-merge skills:** clearly needed non-duplicate skill gaps are
-  merged licence-checked without asking (standing rule 2026-12-26).
+- **Auto-merge skills:** per canonical rule in `SKILL.md` §0.
 
 ## Gates: only four
 Stop and ask Neonyne only for:
 1. **Verdict** — look/feel/story/design choice only he can judge
    (show concrete options/pictures prepared in advance).
-2. **Publish/send** — GitHub release, APK, store, outreach, any
-   external send: explicit go each time, per channel/version.
+2. **Publish/send** — GitHub *release*, APK send, store, outreach:
+   explicit go each time, per channel/version. (Source auto-upload to
+   `iNeonyne/Eclipsia` hourly/after milestones is standing-authorised
+   after gitleaks; that is backup sync, not a release.)
 3. **Spend** — paid tools/assets/services, plan-heavy waves beyond
    the agreed scope.
 4. **Delete/scope** — deleting work, scrapping/changing locked

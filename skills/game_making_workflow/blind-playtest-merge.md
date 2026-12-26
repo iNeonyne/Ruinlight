@@ -2,10 +2,9 @@
 
 Black-box tester method. App-playtesting discipline, playtest
 probes, playtester role and Gate 1A checklist already held
-elsewhere are not repeated. While building is stopped, none of
-this runs — no builds, installs, device or emulator blind tests;
-first usable on an approved build after the user resumes. An
-emulator run is never a POCO verdict.
+elsewhere are not repeated. Check current building state in the
+roadmap/status before running: if building is stopped, none of this
+runs. An emulator run is never a POCO verdict.
 
 - Black-box fresh tester: a fresh agent — never coordinator,
   implementer, reviewer, or a fork of a context that knows the

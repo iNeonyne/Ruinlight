@@ -22,7 +22,7 @@ simulation ticks fixed at 60 Hz (dt 16.667 ms, normally every other rendered
 frame). Presentation interpolates transforms/shard orbit/VFX between the
 previous and current sim states; simulation alone decides hits, cooldowns,
 AI, gauges, and telegraph timers. Input is timestamped at touch/poll rate,
-buffered 120 ms, and consumed on the next sim tick, so buffering — not a
+buffered 200 ms, and consumed on the next sim tick, so buffering — not a
 faster tick — absorbs the ≤16.7 ms quantization. This is the design target,
 not a burst number: judge after 15–20 min thermal soak in representative
 combat. Dynamic resolution/quality protects the render target; fairness
@@ -136,7 +136,7 @@ Change one variable at a time; compare before/after.
   Flipbook VFX Lite is deferred while the project is Built-in RP.
 - Packages are implementation help only: no package owns canon, story
   branching, combat timing/rules, save format, progression, or gates.
-  Input System feeds the ~120 ms buffer/60 Hz sim; Cinemachine stays
+  Input System feeds the 200 ms buffer/60 Hz sim; Cinemachine stays
   isometric (side camera parked); Pixel Perfect preserves 48 PPU integer
   presentation and white/light readability; Addressables is for Phase 2/8
   content packs, not a Gate 1A blocker; Ink is dialogue text, while JSON
@@ -266,7 +266,7 @@ grafted above.
 
 Operational detail behind the already-merged ~65% sustained
 headline; budgets, thermal ladder, pooling and POCO gate above
-stand. Nothing here runs while building is stopped.
+stand. Check current building state in roadmap/status before running.
 
 - Sustained vs cold budget, reconciled: 6-7 ms is a cold/peak
   allowance inside the 8.33 ms refresh; sustained planning
