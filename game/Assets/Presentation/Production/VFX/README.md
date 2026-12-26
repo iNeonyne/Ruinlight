@@ -1,11 +1,34 @@
-# Eclipsia Chapter 1 VFX — PRODUCTION-CANDIDATE (not production)
+# Eclipsia Chapter 1 VFX — final-or-fail QC fix pass (NOT claimed final)
 
 Aligned to `~/workspace/ruinlight-design/chapter1-assets/SPEC.md` §4:
 **4 VFX sets only** (V-01…V-04, sub-cap 4 — sheets below are contents of
 those sets, not extra sets). **Dual Blades + Dawnbrand Arc only** in Ch.1:
 no Sword/Scythe/ultimate/Twinfall Cross/Radiant Waltz art. No characters.
-Label honestly: NOT FINAL - VFX re-QC FAIL (all sets), fix agent running; structure wired, sheets drop in. Candidate until re-QC + in-engine slice + cast side-by-side
-+ POCO thermal/FPS + Neonyne verdict; not in Final Assets Space yet.
+Label honestly: **not claimed final/production** until whole-set re-QC +
+in-engine slice + drawn-vs-true in game + 3-telegraph overlap screenshot +
+cast side-by-side + POCO thermal/FPS + Neonyne verdict; not in Final Assets
+Space yet. No placeholders, no characters.
+
+**Final-or-fail fix pass (2026-12-26, against `QC-VFX.md` final-or-fail
+section):** blades re-authored as 4 discrete pointed crystal shards with
+real transparent gaps (axis-sampled), cracked state = offset segment +
+missing chip + dim facet + detached chip (570 px diff vs bright, was 16);
+dash/death/block plum- and grey-blue-backed so they read on white; boss
+pivot `[0.5,0.5]` = shape centre; weakness = single cross-star (no
+wagon-wheel ring), stagger = large orbiting stars + chevron, pickup =
+large round motes; level-up ring plum-backed dark-gold; lane seam
+off-palette `#D64034` removed (declared dark-coral `#B0201C`); V-03
+`world_extra` **split** into per-item sheets (shrine glow / safe boundary /
+corruption wisps / resonance gate **overlay only** — doors are environment);
+boss defeat re-authored at boss scale 192×160 (wisp burst → fragments fall
+→ pool contracts, readable tail); heal loop real mote/shard/ring motion
+(adjacent diffs ~2000 px, was 135–344); unlock shards + plum-backed ring
+persist through tail; V-04 steam = shaded puff columns, hearth = flame
+tongues over crossed logs, leaves = veined leaves with stems, grass =
+bent tapered blades, dust shade-stepped for white; shadows/cast blob =
+soft radial alpha falloff (10–14 steps); night pool = quantised light
+falloff, no solid plate. Arc outline order verified: plum outermost,
+gold inside it, white core (both edges).
 
 **QC fix pass (2026-12-26, against `QC-VFX.md` FAILs):** Dawnbrand
 unclipped 160×160 with two genuinely crossing arcs and no ring; **all
@@ -93,8 +116,11 @@ white|marble|dark, normal-alpha composite, nearest-neighbour.
 | vfx_sanctuary_heal | 8×1, 96×128, 10 fps | Heal/repair/save: gold motes, white shards, slow ground ring; loop |
 | vfx_shrine_unlock_burst | 10×1, 192×192, 12 fps | Resonance/Dawnbrand unlock burst, expanding ring + rays + 6 shards |
 | vfx_corruption_pool | 4×1, 128×64, 8 fps, GroundDecals | Pool pulse: black core, violet rim, cracks, eyes; irregular edge ≠ telegraph |
-| vfx_world_extra | 8×3, 128×128, 10 fps | Shrine glow 8f soft breathe + safe-boundary ring/diamond ticks, tapered corruption wisps, resonance gate white-gold seam → seal-free open |
-| vfx_boss_defeat_dispersal | 12×1, 128×128, 10 fps | Boss defeat: wisp burst → dull fragments fall → pool shrinks (SPEC 10+ f) |
+| vfx_shrine_glow | 8×1, 128×128, 10 fps | Shrine idle glow 8f soft breathe (own sheet/pivot) |
+| vfx_safe_boundary | 4×1, 160×80, 6 fps | Safe-boundary plum-backed gold ring + diamond ticks, scales independently |
+| vfx_corruption_wisps | 8×1, 128×128, 10 fps | Tapered corruption wisps rising, no pool baked in |
+| vfx_resonance_gate_overlay | 8×1, 128×128, 10 fps | Resonance seam/lock/opening-light OVERLAY only (doors = environment E-06/L-02), zero purple |
+| vfx_boss_defeat_dispersal | 12×1, 192×160, 10 fps | Boss defeat at boss scale: large wisp cluster bursts → fragments fall+shrink → pool contracts, readable tail (SPEC 10+ f) |
 
 ### V-04 AmbientStaging → `Production/VFX/AmbientStaging/`
 One item per sheet, own pivot, independently placeable/culled. First
@@ -133,6 +159,6 @@ its true ground shape (0 px outside)**; Dawnbrand peak spans both
 crossing arcs; basic-hit rows pairwise distinct; dark-coral edge vs
 marble ≥3:1, plum vs white, analysis cyan vs dark, steam shade vs
 white; installed Unity copies md5-identical to source sheets.
-White|marble|dark preview inspected. **Not done:** re-QC verdict,
+White|marble|dark preview inspected. **Not done:** whole-set re-QC verdict,
 in-engine import/slice, drawn-vs-true in-game measurement, 3-telegraph
 overlap screenshot, POCO FPS/thermal, cast side-by-side, Neonyne verdict.

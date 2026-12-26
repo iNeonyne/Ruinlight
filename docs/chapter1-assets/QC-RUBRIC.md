@@ -1,0 +1,367 @@
+# Eclipsia Chapter 1 — Asset QC Rubric
+
+Status: QC criteria for Chapter 1 (Western Awakening Battlefield / Gate 1A).
+Sources: `eclipsia_game_dev` skill + `custom-skills/INDEX.md` routing
+(character-design / pixel-design / model-pixel / vfx merges), gdd-canon
+§26–§27 as summarised in the skill. This rubric judges execution only; it
+does not overturn Neonyne-approved identity designs. No art was made for
+this document — existing sheets were inspected visually and measured.
+
+Inspected 2026-12-26:
+
+- Production candidate: `your_files/elyra-uploaded-improved/`
+  (sheet 576×1024 = 8 directions × 6 frames of 96×128 cells, preview,
+  `elyra-improved-sprite.json`, 48 frame PNGs).
+- Production candidate: `your_files/sanctuary-shrine-production/`
+  (`sanctuary-shrine-v2-preview.png`, sprite 384×512, 192×256 downscale,
+  `sanctuary-shrine-v2.json`).
+- Placeholder (greybox only): `your_files/placeholder-art/cast-sheet.png`,
+  `enemy-boss-sheet.png`, `environment-sheet.png`.
+
+## 1. Verdict scale
+
+Every asset gets exactly one verdict, recorded with reasons:
+
+| Verdict | Meaning |
+|---|---|
+| **PASS (production)** | May enter the game and the Final Assets Space. Zero hard fails (§9), all §2–§8 checks pass or have a written, approved exception. |
+| **PASS (placeholder)** | Greybox use only. Readable role/scale, labelled placeholder, in the placeholder inventory, never in Final Assets. Palette/style hard fails are tolerated only if listed as known placeholder debt. |
+| **FAIL** | Do not integrate as the claimed class. Rework list required; re-QC from §2, not just the fixed item. |
+
+A concept/preview image can PASS as *concept* while the sprite derived
+from it FAILs as *production*. Always state which class is being graded,
+and label every image shown to Neonyne: concept / contact sheet / in-game
+screenshot, placeholder or production.
+
+## 2. Style family consistency (cast-wide gate)
+
+One sprite style family across Elyra, Nia, Maren, enemies, boss, props
+and environment. Before any set is called production, view the whole
+cast side by side at the same scale (§5 backgrounds, actual size and
+enlarged) and check:
+
+- [ ] Same pixel density: authored 1× at PPU 48 game-wide. No asset
+      authored at 2× detail and shrunk, no PPU exceptions (a 384×512
+      prop at "PPU 96" is a different style family, however pretty).
+- [ ] Same proportion system: hero body 48×72 px in a 96×128 cell
+      (128×160 wide skill/ult poses); NPCs 44–56×68–80; small enemies
+      32–48 tall; bosses scale by silhouette. Head size, eye height and
+      foot row agree across the cast within ±2 px at the same class.
+- [ ] Same outline language (§6), same face/eye language, same locked
+      light (above / front-left) that never flips on mirror.
+- [ ] Same rendering language: 3–4-value hue-shifted ramps per material,
+      clustered pixels, no gradients, blur, pillow shading or internal
+      anti-aliasing. Colour-count sanity: a character/enemy set should
+      sit in the tens of colours (roughly ≤32), a large prop roughly
+      ≤64. Thousands of colours = a downscaled painting, not a sprite.
+- [ ] Backgrounds/tiles narrower in value and saturation than
+      characters; props have 3D-like volume inside the isometric sprite
+      (not flat cut-outs, not real 3D in game).
+- [ ] Per-character identity is one construction: same face, hair,
+      outfit, colours and proportions across directions, expressions,
+      animations, concept, sprite and UI portrait. Parts/cels are
+      reused; poses are never generated independently and hoped to match.
+- [ ] Identity sheet exists before batching: silhouette dimensions,
+      grid/cell/foot row, palette hex ramps, face-module coordinates,
+      1–3 signature details, mirror policy, do-not-change vs
+      allowed-variation lists. Cardinal turnaround (S/E/N/W) approved
+      before diagonals; back view has no face.
+
+## 3. Palette semantics (hard rules)
+
+Colour meaning is gameplay information. No new colour for one pose,
+skill or enemy without palette approval; colour never carries critical
+information alone (pair shape / icon / motion / label); gameplay-critical
+shapes keep ≥3:1 local value contrast; elements keep strong contrast and
+must not blend together.
+
+| Colour | Allowed meaning | Forbidden |
+|---|---|---|
+| **White** (with pale lavender/grey shade steps) | **All crystals**: Elyra's core, floating shards, crystal weapons/effects, sanctuary crystal, crystal clusters. White is the *only* crystal colour. | Red/coral/purple crystals anywhere, including enemy chest diamonds that read as crystals. |
+| **Purple** | (a) **Corruption**: violet-magenta with near-black core, cracks, pools, glow — visibly *wrong*, never cloth-flat. (b) **Elyra's dress lining only**: flat, deep, matte cloth inside the skirt/dress, no glow, no cracks. | Purple crystals, purple telegraphs, purple as a general accent/curtain/cape colour (reads as corruption), lining so large it becomes the garment's main colour or a back emblem. |
+| **Red** | Elyra's **eyes and gems** (forehead, chest); **enemy telegraphs** (fill + edge, §8); the approved heraldic red cross on navy banners. | Red crystals/cores (superseded design), red lining on Elyra, red capes/cloth as decoration (dilutes telegraph meaning), red UI danger signals that clash with telegraph red without shape difference. |
+| **Gold** | Elyra's halo circlet, ear units, trim; sanctuary/shrine fittings. Trim and fittings, not a substitute outline. | Gold outline replacing the dark-plum outline (§6); gold crystal shards (shards are white; a thin gold *edge* on a shard is tolerable only if the shard still reads white on both backgrounds). |
+| **Black / dark plum** | Elyra's segmented armour dress, outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies must keep a rim/value step, §5). |
+| **Navy** | Banners with red cross (approved style reference). | Blue/teal on Elyra herself. |
+
+Corruption is not an element and must stay visually distinct from both
+white crystals and Void. Enemy "cores" are corruption, not crystals:
+give them a non-crystal silhouette (cracked, organic, black-violet)
+so the white-crystal rule is never ambiguous.
+
+## 4. Silhouette and readability at game size
+
+Judge at actual POCO size with HUD, not zoomed. Required passes:
+
+- [ ] 0.7 s glance: who/what is it, which way does it face, friend or
+      enemy, what is it about to do?
+- [ ] Silhouette test (filled black): character/enemy role still
+      identifiable; Elyra's halo + bob + dress, Nia's braid, Maren's
+      staff/satchel, shield enemy's shield, boss's mass.
+- [ ] 50% and 25% shrink, grayscale, busy battlefield background,
+      colour-vision simulation, low and bright light.
+- [ ] Signature details survive at 1×: if a detail needs zoom to see
+      (filigree, candle flames, vine leaves, glove fingers), it is
+      noise at game size — simplify or enlarge the shape.
+- [ ] Arms/hands/weapons read as separate shapes from the torso;
+      legs read as legs in walk frames (stride, not whole-body bob).
+- [ ] Facing is unambiguous in every direction, including E/W profile
+      and diagonals; SE/SW are not copies of S, NE/NW are not copies
+      of N. Elyra and major bosses: all 16 directions drawn, never
+      mirrored. Minor enemies/NPCs may use 8 (data still supports 16);
+      mirror 9→16 only after an asymmetry audit.
+
+## 5. White and dark background test
+
+Sprites must present well on white/light screens, not only the
+battlefield. Every production candidate is shown, at actual size and
+enlarged, on: white, light marble, dark, and the battlefield.
+
+- [ ] White hair / white crystals / pale stone keep a visible edge on
+      white (dark-plum outline or a deliberate shade step — an
+      outline-only shard whose interior vanishes on white fails).
+- [ ] Black armour / dark enemies keep a visible edge and internal
+      value steps on dark (no floating eyes/gems on an invisible body).
+- [ ] No baked drop shadows or grey ground ellipses in the sprite;
+      shadow is a separate layer (§7).
+
+## 6. Outline and pixel craft
+
+- [ ] Selective **1 px dark-plum outline** on the outer silhouette and
+      key internal separations (hair/face, arm/torso, leg/leg).
+      Coloured trim (gold) may sit *inside* the outline, never replace it.
+- [ ] No anti-aliased or semi-transparent edge pixels in body/prop
+      sprites (VFX and shadow layers excepted). Measured check:
+      semi-alpha pixel count = 0.
+- [ ] Author/export 1× PNG, integer scale only, nearest-neighbour, no
+      bilinear, no arbitrary bitmap rotation, no JPEG.
+- [ ] Clean clusters: no single stray pixels, no dither used to fake a
+      gradient, no pillow shading. Ramps hue-shift (shadow cooler/
+      deeper, highlight warmer/paler), 3–4 values per material.
+- [ ] Flat single-value fills across a whole garment/body = unfinished,
+      even if the palette is correct. Form needs its value steps.
+
+## 7. Foot pivot, sorting, metadata
+
+- [ ] Pivot = foot centre, stored in metadata, never eyeballed.
+      Characters: foot row fixed in the 96×128 cell (Elyra pivot
+      (0.5, 0.125), foot row y=112 from top); alpha bounding-box bottom
+      agrees with the pivot in every frame (±1 px bob excepted, and
+      bob must not move the feet).
+- [ ] Props: pivot at the footprint centre of the isometric base;
+      footprint declared in world units and matching the 2:1 ground
+      diamond; collision is the foot-box, not the sprite rectangle.
+- [ ] Sorting by foot Y; tall props occlude correctly when Elyra walks
+      behind them and never when she is in front. Telegraphs in the
+      GroundDecals band: above floor, below actors, boundary edge
+      above decorative VFX.
+- [ ] Floating shards, core glow, cloth follow-through and shadow are
+      separate layers/rig parts, never baked into body frames; shards
+      never cover face or core. Sockets declared (foot_center, core,
+      hand_near/far, shard_orbit_center, head_top, face_center,
+      hit_center).
+- [ ] Naming + metadata JSON per set: `char_elyra_walk_se_03_*.png`
+      style names; cell, PPU, pivot, palette, direction/mirror policy,
+      parts, layer order, sockets, timings, identity version.
+- [ ] One PPU game-wide: 48 (72 px = 1.5 u), centralised pixel import
+      policy (point filter, no compression).
+
+## 8. Animation consistency
+
+- [ ] Frame budgets per direction: idle 4–6, walk 6 (100–140 ms/f),
+      run 6–8, dash 3–5, basic melee 4–6/hit, skill 6–10, ult
+      transform 10–16, hit react 2–4, death 6–10, interact 4–8.
+      Held pose ≥80 ms. (A 2-frame idle / 4-frame walk set is a
+      placeholder budget, not production.)
+- [ ] Identity holds across frames: same head size, hair shape, gem
+      position, palette; volume does not breathe between frames.
+- [ ] Walk/run show leg stride and arm counter-swing; idle is breath/
+      cloth/shard motion, not whole-sprite translation. Frame-to-frame
+      pixel diffs concentrated in limbs/cloth, not spread over the
+      whole body (whole-body diff = bob-only animation).
+- [ ] Player anticipation tiny; enemy anticipation long and clear.
+      Every damaging attack telegraphed in pose, shape, colour and
+      sound: fixed shape vocabulary (circle = radial, cone = sweep,
+      line = lane, ring = safe centre, converging = targeted),
+      **red** fill/edge (§3), fill pattern encodes time-to-impact,
+      lock moment has its own beat. At most 6 live normal enemies and
+      3 simultaneous telegraphs in a room.
+- [ ] Expressions are face-module swaps only; shards/cloth/core pulse
+      procedural and pixel-snapped, follow-through lag 1–2 frames
+      settling 3→2→1→0 px.
+- [ ] 16-direction turn test: no popping of hair, gems, staff side,
+      satchel side or shard orbit between adjacent facings.
+
+## 9. Rejection criteria (any one = FAIL for the claimed class)
+
+1. Wrong crystal colour, or a non-white shape that reads as a crystal.
+2. Purple used outside corruption / Elyra lining; red used outside
+   eyes/gems/telegraph/heraldic cross.
+3. Pixel-density break: authored above 1×, PPU exception, downscaled
+   painting (thousands of colours, gradients, AA edges, semi-alpha).
+4. Missing/non-dark-plum outline where the silhouette needs it;
+   white-on-white or black-on-black disappearance (§5).
+5. Identity drift within a set or against the approved design;
+   mirrored Elyra/boss; back view with a face; facing ambiguous.
+6. Silhouette/role unreadable at game size, 50% shrink, or in
+   grayscale; signature detail only visible zoomed.
+7. Pivot/foot row wrong or inconsistent between frames; baked shadow;
+   sorting/occlusion failure; shards baked into body frames.
+8. Animation below budget or bob-only; telegraph missing, wrong
+   colour, or wrong shape vocabulary.
+9. Placeholder presented as production, or production set integrated
+   before the cast-wide side-by-side (§2) — process fail, asset held.
+10. Style-family break against the approved cast (proportions, head
+    size, rendering language) even if the asset is good alone.
+
+Fixes are re-QC'd as a whole set. "Good alone, wrong family" is the
+most common Chapter 1 failure mode and is still a FAIL.
+
+---
+
+## 10. Grades of existing assets (2026-12-26)
+
+### 10.1 Elyra, improved uploaded design — **FAIL (production)**, identity PASS
+
+Files: `your_files/elyra-uploaded-improved/` — 8 directions ×
+(idle×2 + walk×4), 96×128 cells, pivot (0.5, 0.125), 13 opaque colours,
+0 semi-alpha pixels. The *design* (white bob, gold halo circlet + red
+forehead gem, round gold ear units, black/gold armour dress, purple
+lining, red chest gem, white shards separate layer) is Neonyne-approved
+and is not in question; the *sprite execution* is not production yet.
+
+Passes:
+
+- Cell/body/PPU/pivot metadata correct; foot row consistent
+  (bbox bottom y=113 in all sampled frames).
+- Palette semantics correct: white shards (separate layer, not baked),
+  red confined to eyes + forehead/chest gems, purple confined to
+  lining, no blue/teal on the character.
+- Clean pixel craft in the narrow sense: no AA, no semi-alpha, tidy
+  clusters; reads instantly on dark background; halo/bob/gems give a
+  strong S-facing silhouette.
+
+Fails (rejection criteria in brackets):
+
+- **Only 8 directions, idle×2 / walk×4** — below the 16-direction,
+  idle 4–6 / walk 6 production budget for Elyra [8]. Acceptable as a
+  greybox/placeholder set, not production.
+- **Gold outline instead of 1 px dark-plum** [4]: the dress, hair and
+  legs are edged in gold trim; on white, the white/lavender hair
+  (#EEE8F5) and the white shard interiors nearly vanish, leaving
+  floating gold outlines. Fails the white-background test (§5).
+- **Flat rendering** [10, §6]: 13 colours total, single-value black
+  dress box, no 3–4-value ramps, no locked light, no segmented
+  armour read. Beside Nia/Maren placeholders (shaded, ramped) she is
+  from a different, flatter style family.
+- **Proportions/anatomy** [6, 10]: head dominates, torso is a black
+  rectangle, arms are tiny side loops with no mechanical gloves,
+  legs are stub rectangles with no segmentation. At game size she
+  reads as a cute doll, not an android hero; hands/weapons sockets
+  have nothing to attach to.
+- **Walk is whole-body bob** [8]: frame diffs spread across every
+  16-row band (head to feet) with bbox oscillating y=17/18; no leg
+  stride, no arm swing.
+- **Back view purple diamond** [2]: the large purple diamond on the
+  back (N/NE/NW rows) is no longer "lining" — it reads as a purple
+  crystal emblem, exactly the ambiguity §3 forbids. Lining must stay
+  inside the skirt/dress opening.
+- Chest gem is oversized and heart-shaped; forehead gem + chest gem +
+  red eyes compete at 1×. Gems should shrink and differentiate
+  (forehead diamond, chest core) so the eye lands once.
+
+Rework path: keep identity and palette; re-author at production budget
+(16 directions, ramped shading, dark-plum outline, real arms/gloves/
+segmented legs, stride walk, lining contained, gems reduced), then
+cast-wide side-by-side before calling it production. Until then:
+**PASS (placeholder)** for greybox, labelled as such.
+
+### 10.2 Sanctuary shrine v2 — **FAIL (production sprite)**, PASS (concept)
+
+Files: `your_files/sanctuary-shrine-production/` — sprite 384×512,
+192×256 downscale, pivot (0.5, 0.078), footprint 3×2 u declared.
+
+Passes:
+
+- Composition and landmark read are strong on both white and dark:
+  black/gold arch, white crystal on pedestal, navy banners with red
+  cross, stone steps with a clear isometric footprint diamond.
+- Crystal is white; red confined to banner crosses; pivot agrees with
+  the alpha bbox bottom; footprint/pivot metadata present.
+- As a *concept reference* for the production shrine, it is approved
+  material to re-author from.
+
+Fails:
+
+- **Downscaled painting, not an authored sprite** [3]: 43,913 unique
+  colours at 384×512 (20,201 in the 192×256 version, plus 1,481
+  semi-alpha pixels). Gradients, AA and painterly detail throughout;
+  no 1 px dark-plum outline; no limited ramps.
+- **Pixel-density / PPU break** [3, 10]: the JSON's "PPU 96 keeps same
+  world size" is an exception to one-PPU-48 and makes the shrine's
+  pixels half the size of every character's — a different style
+  family standing next to Elyra. At PPU 48 it would be a double-size
+  landmark (512 px ≈ 10.7 u tall vs Elyra's 1.5 u).
+- **Detail noise at game size** [6]: vines, candle clusters, gold
+  filigree and stone cracks are sub-pixel at the size it will be seen;
+  they shimmer rather than read.
+- **Large purple curtains** [2]: flat purple cloth at this scale reads
+  as corruption (or as Elyra's lining colour used as decoration).
+  Sanctuary cloth should move to navy/black/gold, reserving purple
+  for corruption and Elyra's lining.
+
+Rework path: re-author as a true sprite at 192×256 @ PPU 48 (or the
+agreed footprint) with a limited palette, dark-plum outline, ramped
+stone/gold, simplified vines/candles, curtains recoloured; keep v2 as
+the concept reference only. Do not add v2 to Final Assets as production.
+
+### 10.3 Placeholder cast sheet (Nia + Maren) — **PASS (placeholder)**
+
+Readable roles and silhouettes on split white/dark cells, correct
+48×72-in-96×128 scale claim, braid/scarf and staff/satchel/beard read
+at 1×, back views faceless. Known placeholder debt: walk rows are
+near-identical to idle (no stride), SE≈S and E still front-leaning
+(facing ambiguity), and the "ELYRA ref" row is the superseded long-hair
+A design with red lining — **do not use that row for scale or style**
+against the improved Elyra; replace the reference row before any
+cast-wide production comparison.
+
+### 10.4 Placeholder enemy/boss sheet — **PASS (placeholder)**, palette debt
+
+Roles distinguishable by silhouette (frontline, rusher claws, small
+swarm, shield, large remnant boss), windup/strike poses present,
+white/dark rows both shown. Debt that must not carry into production:
+telegraph arcs are **purple, not red** [2/8]; purple diamond chest
+pieces read as purple crystals [1] — recolour/re-shape as black-violet
+corruption cores; red capes dilute telegraph red [2]; black bodies
+nearly vanish on the dark row (floating purple eyes) [4].
+
+### 10.5 Placeholder environment sheet — **PASS (placeholder)**, style debt
+
+Tiles use correct 2:1 diamonds; banner (navy/red cross), corruption
+pool (purple, black core) and sanctuary floor match palette semantics.
+Debt: grass/tree/bush saturation far above character values (background
+must be narrower, §2); baked grey ground ellipses under props [7];
+props flat/front-facing rather than isometric volume; white crystal
+cluster reads beige-grey, not white [1-adjacent]; placeholder shrine
+design differs from shrine v2 concept — production environment must
+be re-authored against the approved style reference, not this sheet.
+
+---
+
+## 11. QC procedure for each new Chapter 1 asset
+
+1. State claimed class (concept / placeholder / production) and ticket.
+2. Identity sheet + palette hexes present? (§2)
+3. Measure: cell, bbox/foot row per frame, colour count, semi-alpha
+   count, PPU/pivot metadata. (§6–§7)
+4. View at actual size + enlarged on white, light marble, dark,
+   battlefield; silhouette, grayscale, 50%/25% shrink, 0.7 s glance. (§4–§5)
+5. Palette-semantics scan (§3) — crystals white, purple contained,
+   red contained.
+6. Animation flip-through all directions; walk stride, telegraph
+   colour/shape/timing. (§8)
+7. Cast-wide side-by-side at same scale before any production call. (§2)
+8. Record verdict + reasons + rework list; placeholders enter the
+   placeholder inventory, production enters Final Assets, fails enter
+   neither.

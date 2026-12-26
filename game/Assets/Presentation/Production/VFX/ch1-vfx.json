@@ -1,10 +1,10 @@
 {
   "game": "Eclipsia",
   "chapter": 1,
-  "gate": "1A-Production candidate (QC fix pass)",
+  "gate": "1A final-or-fail QC fix pass",
   "ppu": 48,
   "spec": "ruinlight-design/chapter1-assets/SPEC.md s4 VFX 4 sets (V-01..V-04); Dual Blades + Dawnbrand only, no Sword/Scythe/ult/Twinfall/Waltz art; no characters",
-  "label": "PRODUCTION-CANDIDATE VFX \u2014 QC-VFX.md FAIL fixes applied, awaiting re-QC; not production, not in Final Assets until re-QC + Neonyne verdict",
+  "label": "VFX final-or-fail fix pass \u2014 QC-VFX.md final-or-fail section fixes applied, awaiting whole-set re-QC; NOT claimed final/production, not in Final Assets until re-QC + engine/POCO/Neonyne gates",
   "blend_policy": "normal alpha for every effect (no additive): opaque plum/dark-coral edge carries white/gold/coral on white, marble and dark; preview composite == in-game composite",
   "iso_projection": "IsoMath.GroundToRender: render=(gx-gy, -(gx+gy)/2) screen px, ground px 48=1 unit; telegraph fill+outline classified per-pixel in ground space so drawn==true, spill impossible",
   "occluder_fade": {
@@ -94,8 +94,8 @@
           160
         ],
         "unique_colours": 6,
-        "opaque_px": 18888,
-        "semi_alpha_px": 6006,
+        "opaque_px": 19594,
+        "semi_alpha_px": 5300,
         "alpha_steps": [
           130,
           190,
@@ -113,7 +113,7 @@
         3.333
       ],
       "duration_s": 0.571,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_dual_blade_slash",
@@ -155,8 +155,8 @@
           512
         ],
         "unique_colours": 6,
-        "opaque_px": 27093,
-        "semi_alpha_px": 7877,
+        "opaque_px": 28089,
+        "semi_alpha_px": 6881,
         "alpha_steps": [
           130,
           190,
@@ -174,7 +174,7 @@
         2.667
       ],
       "duration_s": 1.5,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_dash_trail",
@@ -215,19 +215,20 @@
           480,
           64
         ],
-        "unique_colours": 6,
-        "opaque_px": 679,
-        "semi_alpha_px": 4172,
+        "unique_colours": 5,
+        "opaque_px": 1091,
+        "semi_alpha_px": 5439,
         "alpha_steps": [
-          110,
-          140,
-          160,
+          165,
+          190,
           200,
-          220,
+          210,
+          225,
+          235,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 5,
+        "min_frame_margin_px": 4,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -236,7 +237,7 @@
         1.333
       ],
       "duration_s": 0.278,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_shard_blades_states",
@@ -277,18 +278,15 @@
           384,
           288
         ],
-        "unique_colours": 7,
-        "opaque_px": 13371,
-        "semi_alpha_px": 1453,
+        "unique_colours": 10,
+        "opaque_px": 13117,
+        "semi_alpha_px": 50,
         "alpha_steps": [
-          100,
-          150,
-          210,
-          230,
+          180,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 3,
+        "min_frame_margin_px": 2,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -297,7 +295,7 @@
         2.0
       ],
       "duration_s": 1.286,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_death_respawn",
@@ -338,19 +336,17 @@
           960,
           128
         ],
-        "unique_colours": 6,
-        "opaque_px": 1440,
-        "semi_alpha_px": 7452,
+        "unique_colours": 8,
+        "opaque_px": 7981,
+        "semi_alpha_px": 4052,
         "alpha_steps": [
-          100,
-          140,
-          160,
           200,
-          230,
+          225,
+          235,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 6,
+        "min_frame_margin_px": 4,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -359,7 +355,7 @@
         2.667
       ],
       "duration_s": 1.0,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_enemy_telegraph",
@@ -436,12 +432,12 @@
           384,
           240
         ],
-        "unique_colours": 4,
+        "unique_colours": 3,
         "opaque_px": 10039,
         "semi_alpha_px": 28773,
         "alpha_steps": [
           90,
-          150,
+          170,
           180,
           255
         ],
@@ -455,7 +451,7 @@
         1.0
       ],
       "duration_s": 2.5,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_boss_sweep_slam",
@@ -469,7 +465,7 @@
       ],
       "pivot": [
         0.5,
-        0.46
+        0.5
       ],
       "fps": 10,
       "blend": "normal alpha, GroundDecals band",
@@ -482,7 +478,7 @@
       "fse": 0.35,
       "loop": false,
       "wiring": "Row0 sweep sector, row1 slam circle; cols0-4 red telegraph fill+lock, cols5-7 corruption impact INSIDE same true shape. Stretch cols0-4 to boss timing (>=0.85s heavy), never shorten",
-      "notes": "Danger=RED telegraph; impact=black-violet/magenta ONLY (QC fix: no white/gold Radiance colours), ground-projected, unclipped.",
+      "notes": "Pivot [0.5,0.5] = shape centre (final-or-fail QC fix). Danger=RED telegraph; impact=black-violet/magenta ONLY (QC fix: no white/gold Radiance colours), ground-projected, unclipped.",
       "direction_policy": "authored facing ground SE (screen-east) for cone, ground E for lane; other facings re-authored parametrically in ground space via IsoMath projection, never bitmap-rotated; uniform ground-space scale only",
       "true_geometry": {
         "sweep": {
@@ -533,7 +529,7 @@
         2.0
       ],
       "duration_s": 1.6,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_hit_spark",
@@ -574,16 +570,16 @@
           320,
           256
         ],
-        "unique_colours": 7,
-        "opaque_px": 4614,
-        "semi_alpha_px": 3867,
+        "unique_colours": 11,
+        "opaque_px": 11412,
+        "semi_alpha_px": 1568,
         "alpha_steps": [
-          140,
-          215,
+          175,
+          230,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 3,
+        "min_frame_margin_px": 2,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -592,7 +588,7 @@
         1.333
       ],
       "duration_s": 1.111,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_feedback_extra",
@@ -633,18 +629,18 @@
           384,
           192
         ],
-        "unique_colours": 5,
-        "opaque_px": 6904,
-        "semi_alpha_px": 1374,
+        "unique_colours": 7,
+        "opaque_px": 12964,
+        "semi_alpha_px": 474,
         "alpha_steps": [
-          140,
-          170,
-          210,
-          225,
+          190,
+          200,
+          235,
+          240,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 4,
+        "min_frame_margin_px": 3,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -653,7 +649,7 @@
         1.333
       ],
       "duration_s": 1.5,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_levelup_shard_orbit",
@@ -695,23 +691,22 @@
           128
         ],
         "unique_colours": 6,
-        "opaque_px": 10092,
-        "semi_alpha_px": 15926,
+        "opaque_px": 14516,
+        "semi_alpha_px": 15801,
         "alpha_steps": [
-          85,
-          110,
-          135,
-          160,
-          185,
-          190,
-          210,
-          220,
-          230,
+          163,
+          175,
+          187,
+          199,
+          211,
+          223,
+          235,
+          245,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 13,
-        "loop_first_last_diff_px": 1883
+        "min_frame_margin_px": 9,
+        "loop_first_last_diff_px": 1985
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -719,7 +714,7 @@
         2.667
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_sanctuary_heal",
@@ -760,20 +755,20 @@
           768,
           128
         ],
-        "unique_colours": 6,
-        "opaque_px": 5016,
-        "semi_alpha_px": 16777,
+        "unique_colours": 7,
+        "opaque_px": 7733,
+        "semi_alpha_px": 9957,
         "alpha_steps": [
-          80,
+          45,
+          85,
           140,
-          170,
-          190,
-          230,
+          210,
+          240,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 7,
-        "loop_first_last_diff_px": 245
+        "min_frame_margin_px": 5,
+        "loop_first_last_diff_px": 1983
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -781,7 +776,7 @@
         2.667
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_shrine_unlock_burst",
@@ -823,19 +818,19 @@
           192
         ],
         "unique_colours": 6,
-        "opaque_px": 15784,
-        "semi_alpha_px": 28259,
+        "opaque_px": 28430,
+        "semi_alpha_px": 8391,
         "alpha_steps": [
-          95,
-          155,
-          170,
-          205,
-          215,
-          235,
+          200,
+          220,
+          230,
+          240,
+          245,
+          250,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 3,
+        "min_frame_margin_px": 6,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -844,7 +839,7 @@
         4.0
       ],
       "duration_s": 0.833,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_corruption_pool",
@@ -902,14 +897,14 @@
         1.333
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
-      "id": "vfx_world_extra",
+      "id": "vfx_shrine_glow",
       "set": "V-03 SanctuaryCorruption",
       "folder": "SanctuaryCorruption",
       "cols": 8,
-      "rows": 3,
+      "rows": 1,
       "cell": [
         128,
         128
@@ -919,33 +914,33 @@
         0.5
       ],
       "fps": 10,
-      "blend": "normal alpha (glow row soft alpha falloff, glow exception)",
+      "blend": "normal alpha (soft falloff, glow exception)",
       "role": "world",
-      "owner": "world/boss",
-      "element": "Radiance/corruption",
-      "particles": 12,
+      "owner": "world",
+      "element": "Radiance/sanctuary",
+      "particles": 8,
       "pool": 2,
       "worst": 1,
-      "fse": 0.16,
+      "fse": 0.1,
       "loop": true,
-      "wiring": "Row0 shrine idle glow 8f breathe + safe-boundary ring with diamond ticks (secured=steady, stop breathe), row1 tapered corruption wisps loop, row2 resonance gate closed->open (white-gold seam fading, open frame seal-free)",
-      "notes": "QC conditional fixes: gate seam white-gold zero purple in gate row; wisps tapered+magenta edge; glow soft falloff 8f; boundary shape+icon backup. Gold/violet never swap.",
+      "wiring": "Shrine idle glow 8f breathe at shrine crystal socket (secured=steady, stop breathe); OWN sheet/pivot, safe boundary is a separate sheet that scales independently",
+      "notes": "Split from coupled world_extra (final-or-fail QC V-03.1). No purple.",
       "direction_policy": "direction-independent; no rotation/mirror",
-      "file": "vfx_world_extra_sheet.png",
+      "file": "vfx_shrine_glow_sheet.png",
       "ppu": 48,
       "validation": {
-        "frames": 24,
+        "frames": 8,
         "cell": [
           128,
           128
         ],
         "sheet_px": [
           1024,
-          384
+          128
         ],
-        "unique_colours": 12,
-        "opaque_px": 38998,
-        "semi_alpha_px": 72897,
+        "unique_colours": 5,
+        "opaque_px": 4072,
+        "semi_alpha_px": 46808,
         "alpha_steps": [
           16,
           24,
@@ -964,18 +959,14 @@
           128,
           144,
           152,
-          165,
-          190,
-          210,
-          215,
-          220,
-          225,
-          235,
+          160,
+          184,
+          200,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 3,
-        "loop_first_last_diff_px": 7309
+        "min_frame_margin_px": 15,
+        "loop_first_last_diff_px": 5980
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -983,7 +974,183 @@
         2.667
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+    },
+    {
+      "id": "vfx_safe_boundary",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        160,
+        80
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 6,
+      "blend": "normal alpha, GroundDecals",
+      "role": "world",
+      "owner": "world",
+      "element": "Radiance/sanctuary",
+      "particles": 0,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.06,
+      "loop": true,
+      "wiring": "Safe-area boundary ring, scales independently of shrine socket; diamond tick icons = shape backup, not colour-only",
+      "notes": "Plum-backed gold ring + 12 diamond ticks (final-or-fail QC V-03.1).",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_safe_boundary_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 4,
+        "cell": [
+          160,
+          80
+        ],
+        "sheet_px": [
+          640,
+          80
+        ],
+        "unique_colours": 5,
+        "opaque_px": 3084,
+        "semi_alpha_px": 4646,
+        "alpha_steps": [
+          245,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 5,
+        "loop_first_last_diff_px": 2082
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        3.333,
+        1.667
+      ],
+      "duration_s": null,
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+    },
+    {
+      "id": "vfx_corruption_wisps",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 8,
+      "rows": 1,
+      "cell": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "fps": 10,
+      "blend": "normal alpha",
+      "role": "world",
+      "owner": "world/boss",
+      "element": "corruption (not an element)",
+      "particles": 10,
+      "pool": 4,
+      "worst": 2,
+      "fse": 0.08,
+      "loop": true,
+      "wiring": "Tapered corruption wisps rising loop over pools/remnant; OWN sheet, no pool baked in (pool = vfx_corruption_pool)",
+      "notes": "Split from coupled world_extra (final-or-fail QC V-03.1). Magenta edge, zero coral/gold.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_corruption_wisps_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 8,
+        "cell": [
+          128,
+          128
+        ],
+        "sheet_px": [
+          1024,
+          128
+        ],
+        "unique_colours": 3,
+        "opaque_px": 0,
+        "semi_alpha_px": 8808,
+        "alpha_steps": [
+          220,
+          240
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 7,
+        "loop_first_last_diff_px": 1829
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        2.667
+      ],
+      "duration_s": null,
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+    },
+    {
+      "id": "vfx_resonance_gate_overlay",
+      "set": "V-03 SanctuaryCorruption",
+      "folder": "SanctuaryCorruption",
+      "cols": 8,
+      "rows": 1,
+      "cell": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "fps": 10,
+      "blend": "normal alpha",
+      "role": "world",
+      "owner": "world",
+      "element": "Radiance/sanctuary",
+      "particles": 12,
+      "pool": 2,
+      "worst": 1,
+      "fse": 0.1,
+      "loop": false,
+      "wiring": "Resonance lock/seam/opening-light OVERLAY ONLY over environment gate kit (E-06/L-02 doors/frame are environment, not VFX): cols0-3 sealed seam+lock diamond, col4 seam breaks, cols5-7 seal-free opening light",
+      "notes": "No doors/portal oval (final-or-fail QC V-03.2). White-gold seam, zero purple.",
+      "direction_policy": "direction-independent; no rotation/mirror",
+      "file": "vfx_resonance_gate_overlay_sheet.png",
+      "ppu": 48,
+      "validation": {
+        "frames": 8,
+        "cell": [
+          128,
+          128
+        ],
+        "sheet_px": [
+          1024,
+          128
+        ],
+        "unique_colours": 7,
+        "opaque_px": 9465,
+        "semi_alpha_px": 3824,
+        "alpha_steps": [
+          140,
+          200,
+          230,
+          255
+        ],
+        "empty_frames": [],
+        "min_frame_margin_px": 10,
+        "loop_first_last_diff_px": null
+      },
+      "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
+      "world_size_units": [
+        2.667,
+        2.667
+      ],
+      "duration_s": 0.8,
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_boss_defeat_dispersal",
@@ -992,8 +1159,8 @@
       "cols": 12,
       "rows": 1,
       "cell": [
-        128,
-        128
+        192,
+        160
       ],
       "pivot": [
         0.5,
@@ -1010,50 +1177,41 @@
       "fse": 0.2,
       "loop": false,
       "wiring": "Boss defeat: 12f dispersal (SPEC 10+), wisps burst -> dull fragments fall -> pool shrinks; sanctuary-secured steady light follows",
-      "notes": "Black-violet/magenta only, gradual dispersal (QC fix, was ~3 dot frames).",
+      "notes": "Boss-scale 192x160: large wisp cluster bursts, fragments fall+shrink, pool contracts, readable tail (final-or-fail QC fix).",
       "direction_policy": "direction-independent; no rotation/mirror",
       "file": "vfx_boss_defeat_dispersal_sheet.png",
       "ppu": 48,
       "validation": {
         "frames": 12,
         "cell": [
-          128,
-          128
+          192,
+          160
         ],
         "sheet_px": [
-          1536,
-          128
+          2304,
+          160
         ],
-        "unique_colours": 5,
-        "opaque_px": 703,
-        "semi_alpha_px": 16214,
+        "unique_colours": 6,
+        "opaque_px": 11132,
+        "semi_alpha_px": 45332,
         "alpha_steps": [
-          89,
-          104,
-          119,
-          134,
-          149,
-          164,
-          179,
-          190,
-          194,
-          209,
-          215,
-          224,
-          239,
+          235,
+          240,
+          245,
+          250,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 5,
+        "min_frame_margin_px": 2,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
-        2.667,
-        2.667
+        4.0,
+        3.333
       ],
       "duration_s": 1.2,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_shadow_small",
@@ -1096,13 +1254,25 @@
         ],
         "unique_colours": 1,
         "opaque_px": 0,
-        "semi_alpha_px": 593,
+        "semi_alpha_px": 519,
         "alpha_steps": [
-          115,
-          150
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 7,
+        "min_frame_margin_px": 8,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -1111,7 +1281,7 @@
         0.667
       ],
       "duration_s": 1.0,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_shadow_large",
@@ -1154,13 +1324,23 @@
         ],
         "unique_colours": 1,
         "opaque_px": 0,
-        "semi_alpha_px": 4205,
+        "semi_alpha_px": 3521,
         "alpha_steps": [
-          100,
-          135
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 7,
+        "min_frame_margin_px": 10,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -1169,7 +1349,7 @@
         1.333
       ],
       "duration_s": 1.0,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_cast_shadow_blob",
@@ -1212,13 +1392,21 @@
         ],
         "unique_colours": 1,
         "opaque_px": 0,
-        "semi_alpha_px": 2763,
+        "semi_alpha_px": 2243,
         "alpha_steps": [
-          80,
-          115
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 7,
+        "min_frame_margin_px": 9,
         "loop_first_last_diff_px": null
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
@@ -1227,7 +1415,7 @@
         1.042
       ],
       "duration_s": 1.0,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_dust",
@@ -1268,15 +1456,16 @@
           384,
           64
         ],
-        "unique_colours": 1,
-        "opaque_px": 0,
-        "semi_alpha_px": 240,
+        "unique_colours": 2,
+        "opaque_px": 66,
+        "semi_alpha_px": 528,
         "alpha_steps": [
-          150
+          215,
+          255
         ],
         "empty_frames": [],
         "min_frame_margin_px": 6,
-        "loop_first_last_diff_px": 80
+        "loop_first_last_diff_px": 198
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -1284,7 +1473,7 @@
         1.333
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_leaves",
@@ -1325,16 +1514,15 @@
           384,
           64
         ],
-        "unique_colours": 2,
-        "opaque_px": 264,
-        "semi_alpha_px": 816,
+        "unique_colours": 5,
+        "opaque_px": 3175,
+        "semi_alpha_px": 0,
         "alpha_steps": [
-          225,
           255
         ],
         "empty_frames": [],
         "min_frame_margin_px": 3,
-        "loop_first_last_diff_px": 268
+        "loop_first_last_diff_px": 509
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -1342,7 +1530,7 @@
         1.333
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_steam",
@@ -1383,16 +1571,17 @@
           192,
           96
         ],
-        "unique_colours": 2,
+        "unique_colours": 3,
         "opaque_px": 0,
-        "semi_alpha_px": 4338,
+        "semi_alpha_px": 6163,
         "alpha_steps": [
-          165,
-          185
+          150,
+          170,
+          175
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 7,
-        "loop_first_last_diff_px": 1425
+        "min_frame_margin_px": 3,
+        "loop_first_last_diff_px": 2779
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -1400,7 +1589,7 @@
         2.0
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_hearth",
@@ -1441,17 +1630,17 @@
           192,
           64
         ],
-        "unique_colours": 5,
-        "opaque_px": 1249,
-        "semi_alpha_px": 3006,
+        "unique_colours": 10,
+        "opaque_px": 2175,
+        "semi_alpha_px": 2667,
         "alpha_steps": [
-          34,
-          240,
+          30,
+          245,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 7,
-        "loop_first_last_diff_px": 0
+        "min_frame_margin_px": 4,
+        "loop_first_last_diff_px": 583
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -1459,7 +1648,7 @@
         1.333
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_ford_shimmer",
@@ -1505,7 +1694,7 @@
         "semi_alpha_px": 2148,
         "alpha_steps": [
           160,
-          195
+          225
         ],
         "empty_frames": [],
         "min_frame_margin_px": 4,
@@ -1517,7 +1706,7 @@
         1.0
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_splash",
@@ -1559,11 +1748,12 @@
           48
         ],
         "unique_colours": 2,
-        "opaque_px": 0,
-        "semi_alpha_px": 1266,
+        "opaque_px": 164,
+        "semi_alpha_px": 1567,
         "alpha_steps": [
-          200,
-          225
+          235,
+          245,
+          255
         ],
         "empty_frames": [],
         "min_frame_margin_px": 2,
@@ -1575,7 +1765,7 @@
         1.0
       ],
       "duration_s": 0.333,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_grass_sway",
@@ -1616,16 +1806,17 @@
           256,
           64
         ],
-        "unique_colours": 4,
-        "opaque_px": 1221,
-        "semi_alpha_px": 2064,
+        "unique_colours": 5,
+        "opaque_px": 1375,
+        "semi_alpha_px": 2127,
         "alpha_steps": [
-          225,
+          190,
+          240,
           255
         ],
         "empty_frames": [],
-        "min_frame_margin_px": 5,
-        "loop_first_last_diff_px": 1013
+        "min_frame_margin_px": 2,
+        "loop_first_last_diff_px": 740
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -1633,7 +1824,7 @@
         1.333
       ],
       "duration_s": null,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     },
     {
       "id": "vfx_ambient_night_pool",
@@ -1676,11 +1867,27 @@
         ],
         "unique_colours": 3,
         "opaque_px": 0,
-        "semi_alpha_px": 4205,
+        "semi_alpha_px": 4018,
         "alpha_steps": [
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
           48,
+          54,
+          60,
+          66,
           72,
-          95
+          78,
+          84,
+          90,
+          96,
+          102,
+          108,
+          114
         ],
         "empty_frames": [],
         "min_frame_margin_px": 7,
@@ -1692,7 +1899,7 @@
         1.333
       ],
       "duration_s": 1.0,
-      "status": "production-candidate (QC fix pass applied; not production: needs re-QC + in-engine slice, drawn-vs-true measurement, cast side-by-side, POCO thermal/FPS, Neonyne verdict)"
+      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
     }
   ]
 }

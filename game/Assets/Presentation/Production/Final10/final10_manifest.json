@@ -1,0 +1,166 @@
+{
+  "set": "Eclipsia Ch1 Final 10 (assets/level only, no characters)",
+  "ppu": 48,
+  "assets": [
+    {
+      "id": "01_sanctuary_shrine",
+      "label": "Sanctuary shrine",
+      "size": [
+        192,
+        256
+      ],
+      "ppu": 48,
+      "colours": 34,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "fd2d29f4ee6c1374627bf69691597070"
+    },
+    {
+      "id": "02_marble_gate",
+      "label": "Marble gate",
+      "size": [
+        192,
+        256
+      ],
+      "ppu": 48,
+      "colours": 20,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "90de3668072e479fcd8d3375342bde50"
+    },
+    {
+      "id": "03_navy_banner",
+      "label": "Navy banner (red cross)",
+      "size": [
+        96,
+        192
+      ],
+      "ppu": 48,
+      "colours": 16,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "c4a8f0b434ff61cff888c33c6b2c661a"
+    },
+    {
+      "id": "04_briarford_house",
+      "label": "Briarford house",
+      "size": [
+        192,
+        192
+      ],
+      "ppu": 48,
+      "colours": 18,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "796e09f5df9cfcf5418b92bcbd1562e5"
+    },
+    {
+      "id": "05_marble_column",
+      "label": "Marble column",
+      "size": [
+        96,
+        192
+      ],
+      "ppu": 48,
+      "colours": 12,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "76cb209f4329fa4454253e3c98c4e284"
+    },
+    {
+      "id": "06_tree",
+      "label": "Tree",
+      "size": [
+        128,
+        192
+      ],
+      "ppu": 48,
+      "colours": 8,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "5ab2697eeb1d248fc0f3ea5d8280e36f"
+    },
+    {
+      "id": "07_war_wagon",
+      "label": "War wagon",
+      "size": [
+        192,
+        128
+      ],
+      "ppu": 48,
+      "colours": 10,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "fba46ff0d4bbc12002689ce4eec560c4"
+    },
+    {
+      "id": "08_corruption_pool_thorns",
+      "label": "Corruption pool + thorns",
+      "size": [
+        128,
+        128
+      ],
+      "ppu": 48,
+      "colours": 6,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "ca51f294c661a0aa25fb7493fde01d8e"
+    },
+    {
+      "id": "09_white_crystal_cluster",
+      "label": "White crystal cluster",
+      "size": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "colours": 9,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "2cb9f974aad4c9251318ba47b2e01c0b"
+    },
+    {
+      "id": "10_road_sanctuary_tiles",
+      "label": "Road / sanctuary tile set",
+      "size": [
+        288,
+        144
+      ],
+      "ppu": 48,
+      "colours": 10,
+      "semi_alpha": 0,
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "md5": "a761b1739c3faefff4ff52bcdf7e4ad9"
+    }
+  ]
+}
