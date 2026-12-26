@@ -69,22 +69,22 @@ The repo already has a measured camera and asset system. Keep it; do not create 
 
 | Asset family | Current contract | Production rule |
 |---|---|---|
-| Characters, tiles, UI, VFX, crystal shards | 48 PPU | Standard project pixel grid |
-| Standard ground diamond | 96×48 px, 2×1 world units | Exact 2:1 dimetric geometry |
-| Elyra body | 48×72 px in a 96×128 px cell | Foot-centre pivot; see character spec |
-| Wide hero action poses | 128×160 px cell where required | Preserve foot row and identity |
-| HD detailed props | 128 PPU, declared world height | Explicit prop-only exception; binary alpha, point/no-compression import, 110–240 px/unit effective density, palette and readability gates |
+| All world sprites: characters, tiles, UI, VFX, crystal shards, props, architecture | 256 PPU | **New universal production pixel grid** |
+| Standard ground diamond | 512×256 px, 2×1 world units | Exact 2:1 dimetric geometry at 256 PPU |
+| Elyra body | Preserve existing approved frame/cell proportions in world units; re-author source pixels at 256 PPU | Foot-centre pivot; see character spec; do not blindly upscale old frames |
+| Wide hero action poses | Preserve approved world-space frame/cell proportions, re-author at 256 PPU | Preserve foot row and identity |
+| Existing 48/128 PPU assets | Legacy assets pending controlled re-authoring/migration | Not a new production tier; preserve world dimensions, pivots, silhouettes and status until replacement passes review |
 | Existing HD ground tile family | Existing implementation is documented in `ISO-TILE-SYSTEM.md` | Do not treat this as blanket permission for new 128-PPU tile production until the documented tier conflict is explicitly resolved |
 
 Rules:
 
-- Do not introduce 64×32 as an authoring standard, 64 PPU, or any third density tier.
-- New environment tiles, characters, UI, and VFX use the existing 48 PPU contract.
-- New props default to the 48 PPU family. A 128 PPU prop is an exception that must be registered with a declared world height and pass the HD-specific QC.
+- 256 PPU is the sole new production authoring density. Do not introduce 48, 64, 128, or 264 PPU as new asset tiers.
+- All newly authored production sprites use 256 PPU, including environment tiles, characters, UI, VFX, props, and architecture.
+- No new 48/128 PPU exceptions. Legacy assets remain usable only as explicitly tracked migration items until replaced or formally grandfathered.
 - A texture's pixel dimensions do not determine its world size by themselves. PPU, pivot, and declared world height must be explicit in metadata.
 - Do not resize a sprite per scene or by eye. Correct the source dimensions, declared tier, pivot, or world-height metadata.
 - Do not use fractional scaling or arbitrary bitmap rotation. Keep integer scaling and nearest-neighbour sampling.
-- The known 48-vs-128 effective screen-density mismatch is real. It must be evaluated at the actual camera output, not hidden by enlarging screenshots. Do not solve it by quietly reauthoring Elyra or changing the camera.
+- The 256 PPU standard requires a coordinated camera/screen-density migration. Do not assume the current camera displays one source texel per screen pixel; validate integer scaling, shimmer, readable detail and phone performance at native gameplay size.
 
 ## 5. Composition: make every screen intentional
 
@@ -198,7 +198,7 @@ Use the current frame budgets and exact direction order in `pixel-rig-spec.md`. 
 
 ### Terrain and ground
 
-- Build the ground from the true 2:1 diamond lattice in `ISO-TILE-SYSTEM.md`. The standard art tile is 96×48 px at 48 PPU.
+- Build the ground from the true 2:1 diamond lattice in `ISO-TILE-SYSTEM.md`. The standard art tile is 512×256 px at 256 PPU.
 - A ground tile communicates material and traversal before texture. Use restrained texture frequency; reserve strong cracks, corruption patterns, and bright accents for authored landmarks.
 - Each material family needs a clean interior tile and a deliberate transition system. Test a complete 3×3 repeat and a larger field at gameplay scale.
 - Directional edges, convex/concave corners, junctions, and material borders must use the existing TerrainTransition contract; fringe-ring tiles are not substitutes for directional pieces.
@@ -234,7 +234,7 @@ Use the current frame budgets and exact direction order in `pixel-rig-spec.md`. 
 ## 12. UI and presentation
 
 - UI is a designed 2D pixel-art system, not a miniature world. The UI craft guide and UI systems spec govern interaction.
-- Use the 48 PPU family, point filtering, clear panel edges, consistent icon silhouettes, and a restrained palette.
+- Use 256 PPU source art with point filtering, clear panel edges, consistent icon silhouettes, and a restrained palette. UI layout/scaling remains governed by its independent screen-space rules.
 - Never bake functional text into a background panel or icon. Use runtime text with a tested pixel-compatible font and deliberate line spacing.
 - Touch controls must not obscure the most important combat telegraphs or critical character silhouette.
 - Keep the HUD hierarchy clear: health/state, active form/skills/cooldowns, objective/interact prompt, then secondary information.
