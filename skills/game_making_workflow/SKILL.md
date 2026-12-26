@@ -1,4 +1,4 @@
-# Game Making Workflow (TGMA-adapted for Muse)
+# Game Making Workflow (portable agent workflow)
 
 ## Contract
 
@@ -12,8 +12,7 @@
 
 Adapted in original wording from the workflow ideas in
 Magistairs/The-Game-Making-Agent (Apache-2.0 with Commons Clause).
-This is not that plugin and needs no Claude Code plan: Muse subagents,
-Git/GitHub, and headless build/test/screenshot commands do the same jobs.
+This is a process adaptation, not a dependency on that project or any specific agent runtime. Available subagents or delegated workers, repository tools, and build/test/screenshot commands provide the required capabilities.
 Do not vendor TGMA code. Games, code and assets made with this workflow are ours.
 
 Core idea: **the user designs and decides; agents deliver small, tested,
@@ -23,14 +22,14 @@ playable changes in the background.** Never one giant prompt-to-game build.
 
 ## Fast route
 
-Index: `~/workspace/custom-skills/INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
+Index: `skills/INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
 
 - [0. Skill check before action (process first, user highest)](#0-skill-check-before-action-process-first-user-highest)
 - [1. Onboard once per game (designer + user)](#1-onboard-once-per-game-designer-user)
 - [2. Phases and milestones (designer proposes, user gates)](#2-phases-and-milestones-designer-proposes-user-gates)
 - [3. Tickets: the unit of work](#3-tickets-the-unit-of-work)
-- [4. The seven roles (Muse subagents)](#4-the-seven-roles-muse-subagents)
-- [5. Ticket pipeline (local CI/CD, Muse edition)](#5-ticket-pipeline-local-cicd-muse-edition)
+- [4. The seven roles (available subagents or delegated workers)](#4-the-seven-roles-available-subagents-or-delegated-workers)
+- [5. Ticket pipeline (local CI/CD, portable workflow)](#5-ticket-pipeline-local-cicd-portable-workflow)
 - [6. Present: the user's review point](#6-present-the-users-review-point)
 - [7. Specialist teams](#7-specialist-teams)
 - [8. Release gate](#8-release-gate)
@@ -44,7 +43,7 @@ Index: `~/workspace/custom-skills/INDEX.md`. Dispatch/agents → `agent-orchestr
 
 Adapted in original wording from obra/superpowers `using-superpowers`
 (MIT, Jesse Vincent; see `THIRD_PARTY.md`). No router, plugin, or
-install — Muse's own skill search/reading is the mechanism, and no
+install — the active agent environment's skill discovery and file-reading capabilities are the mechanism, and no
 skill overrides system/developer instructions or safety rules.
 
 - Before responding, asking a clarifying question, exploring files, or
@@ -92,6 +91,10 @@ never embedded in a skill.
 | Installed-app routing | eclipsia_game_dev device-evidence §3 + tools/APPS.md | evidence-names-gate rule |
 | QA method (blind/exploratory/triage) | game_making_workflow | POCO profile, spatial diagnosis |
 | Release channel/secret-licence policy | game_making_workflow | updater mechanics (UNI), manifest (ECL) |
+| Discipline-specific quality evidence | quality-gates.md | domain-specific thresholds and fixtures |
+| Visual regression capture/compare method | visual-regression.md | domain-specific capture fixtures and expected results |
+| Asset lifecycle/status/provenance | asset-lifecycle.md | asset-type technical fields and production rules |
+| Research/decision/evidence language | agent-decision-protocol.md | domain expertise and project authority |
 
 Which QA method when: deterministic rules/fixtures → scripted autotest/tick fixtures; save/parser/state invariants → property/fuzz (eclipsia device-evidence merge); unaided comprehension/first-run → blind playtest (`blind-playtest-merge.md`); new/risky surface hunting → exploratory charter (`final-gap-story-workflow.md`); UI layout/accessibility → visual capture matrix (eclipsia design-specs/ui-systems-specs); visual regression → golden screenshots (`release-qa-merge.md`); perf/thermal verdict → POCO device evidence/soak, never emulator/headless; acceptance vs ticket → independent reviewer. Pick by question asked, not habit; a pass in one method proves nothing about another.
 
@@ -168,7 +171,7 @@ Rules:
 - Small starting context per agent: ticket + relevant files only,
   not the full design archive. Reviewers get read/search tools, not write.
 
-## 4. The seven roles (Muse subagents)
+## 4. The seven roles (available subagents or delegated workers)
 
 Spawn roles as subagents; one agent may hold a role per ticket.
 Keep roles separate where independence matters (implementer ≠ reviewer).
@@ -185,7 +188,7 @@ Keep roles separate where independence matters (implementer ≠ reviewer).
 
 Role briefs: `templates/roles.md`.
 
-## 5. Ticket pipeline (local CI/CD, Muse edition)
+## 5. Ticket pipeline (local CI/CD, portable workflow)
 
 ```
 approved ticket
@@ -246,6 +249,16 @@ approved ticket
   before any fix), and review priority (risk order, severity ×
   confidence, precision over volume). Open it before dispatching
   parallel agents, debugging a defect, or reviewing a change.
+
+
+
+### Quality and evidence routes
+
+- Discipline-specific acceptance: `quality-gates.md` — open when writing ticket acceptance or deciding what evidence a discipline needs.
+- Visual regression: `visual-regression.md` — open for sprite, animation, UI, camera, environment, rendering or composition changes.
+- Asset lifecycle and provenance: `asset-lifecycle.md` — open when creating, integrating, reviewing, promoting or retiring production assets.
+- Agent decision discipline: `agent-decision-protocol.md` — open before research-heavy, ambiguous, cross-discipline or improvement work.
+- These documents define shared process. Domain skills own project-specific thresholds and technical rules; do not duplicate them here.
 
 ### Lifecycle, immutable review, change control
 
@@ -330,9 +343,9 @@ paste-ready briefs: `templates/roles.md`.
 
 ## Available connectors
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- Use `the available connector-discovery mechanism` to find other connectors and `the available skill-discovery mechanism` to find related skills.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with the connector setup documentation available in the current agent environment, or build a custom connector.
 
 ## Alternatives for better results
 
@@ -341,9 +354,9 @@ paste-ready briefs: `templates/roles.md`.
 
 ## Reference
 
-- `templates/ticket.md` in this folder: the ticket form with goal, acceptance checks, scope and risk flags. Open it with `muse.read` when writing a ticket.
-- `templates/milestone.md` in this folder: the milestone form with playable result, gate, tickets and presentation. Open it with `muse.read` when proposing or presenting a milestone.
-- `templates/roles.md` in this folder: briefs for the generic roles plus art/code/level/story/audio/QA/release/improver team roles. Open it with `muse.read` when spawning role subagents.
+- `templates/ticket.md` in this folder: the ticket form with goal, acceptance checks, scope and risk flags. Open it with the available file-reading tool when writing a ticket.
+- `templates/milestone.md` in this folder: the milestone form with playable result, gate, tickets and presentation. Open it with the available file-reading tool when proposing or presenting a milestone.
+- `templates/roles.md` in this folder: briefs for the generic roles plus art/code/level/story/audio/QA/release/improver team roles. Open it with the available file-reading tool when spawning role subagents.
 - `teams.md` / `art-team.md`: specialist team pipelines (§7). Open before dispatching a team ticket.
 - `team-gaps-merge.md`: per-team gap detail (colour script/set dressing/creature, settlement layout, spatial audio/layered SFX/score review, UTF/analyzers, perf-regression/accessibility-audit/lifecycle QA, Ink mechanics, licence map/APK trust/content advisory, improver eval/premortem/post-mortem). Open the owning team's section on team tickets.
 - `templates/review-handoff.md`: frozen-revision handoff to the reviewer. Open it when requesting review.
