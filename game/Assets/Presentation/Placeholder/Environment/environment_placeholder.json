@@ -1,0 +1,401 @@
+{
+  "status": "PLACEHOLDER",
+  "ppu": 48,
+  "sheet": "Resources/Placeholder/environment_placeholder_sheet.png",
+  "sheet_grid": {
+    "cols": 4,
+    "rows": 4,
+    "cell_px": [
+      96,
+      128
+    ],
+    "order": [
+      "tile_stone",
+      "tile_grass",
+      "tile_dirt_path",
+      "tile_sanctuary_floor",
+      "tile_crater",
+      "prop_column",
+      "prop_banner",
+      "prop_wagon",
+      "prop_tree",
+      "prop_bush",
+      "prop_grass_tuft",
+      "prop_rubble",
+      "prop_grave",
+      "prop_sanctuary_shrine",
+      "prop_corruption_pool",
+      "prop_white_crystal_cluster"
+    ]
+  },
+  "assets": [
+    {
+      "id": "tile_stone",
+      "file": "tile_stone.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_grass",
+      "file": "tile_grass.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_dirt_path",
+      "file": "tile_dirt_path.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_sanctuary_floor",
+      "file": "tile_sanctuary_floor.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "tile_crater",
+      "file": "tile_crater.png",
+      "kind": "tile",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "sort": "foot_y",
+      "collision_role": "walkable_slow_or_blocked_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_column",
+      "file": "prop_column.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_footprint_1tile",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_banner",
+      "file": "prop_banner.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_small_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_wagon",
+      "file": "prop_wagon.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_footprint_2tile_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_tree",
+      "file": "prop_tree.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_trunk_only_canopy_occluder",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_bush",
+      "file": "prop_bush.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "soft_blocking_or_decor_authored",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_grass_tuft",
+      "file": "prop_grass_tuft.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "decor_walkthrough",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_rubble",
+      "file": "prop_rubble.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_footprint_1tile",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_grave",
+      "file": "prop_grave.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_small_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_sanctuary_shrine",
+      "file": "prop_sanctuary_shrine.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_landmark_interact",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_corruption_pool",
+      "file": "prop_corruption_pool.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "hazard_zone_authored_not_walkable_default",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    },
+    {
+      "id": "prop_white_crystal_cluster",
+      "file": "prop_white_crystal_cluster.png",
+      "kind": "prop",
+      "status": "PLACEHOLDER",
+      "size_px": [
+        96,
+        128
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        120
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.0625
+      ],
+      "sort": "foot_y",
+      "collision_role": "blocking_small_footprint",
+      "light": "front-left",
+      "outline": "1px dark plum #2B1A2E"
+    }
+  ]
+}

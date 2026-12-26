@@ -7,14 +7,19 @@
 > synced copy of this document — edit the canonical handoff doc first, then
 > sync the copy; on any conflict between the two copies, the handoff doc wins.
 > Canon itself still lives in `~/workspace/ruinlight-design/gdd-canon.md`
-> (Q1–Q200 + World Q1–Q50; §22 = authorised working-canon proposals;
-> §23 lore fix-all + §24 story fix-all 12 are the latest delegated
-> canon/working outline and win on conflict) and
-> wins over this roadmap on story/design conflicts. Live status:
+> and wins over this roadmap on story/design conflicts.
+> **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
+> Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
+> §24 story fix-all 12; §25 story completion (12-chapter working outline,
+> no dialogue drafts for now); **§26 Elyra redesign — Option A porcelain
+> mourner, white crystals — is the latest canon section** and supersedes
+> the old locked Elyra design. Mechanics decisions applied 2026-12-26 to
+> gdd §§3.3/4.3/4.5/5.7/6.1 (see STATE digest); difficulty presets are
+> still open and are not canon. Live status:
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## STATE digest (2026-12-26 — Framework V2 mechanics integrator-proven headless)
+## STATE digest (2026-12-26 — Framework V2 built, next-gate docs cleanup; Gate 1A NOT passed)
 
 Cold-start orientation; this digest supersedes the snapshot below where
 they conflict (snapshot retained as pre-Framework-V2 history). Live
@@ -62,26 +67,78 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   redesign (silver twin-tails, white crystal core/shards; dark red is
   dress lining only) — concept/identity approval before production art.
 - **GitHub:** docs, skills and Framework V2 game code uploaded to
-  `iNeonyne/Eclipsia` (2026-12-26). **No publish, no APK** — publishing
-  or sending any build still needs Neonyne's explicit go for that build.
+  `iNeonyne/Eclipsia` (2026-12-26); coordinator handles uploads
+  (hourly/after milestones, secret-audit first — Neonyne, 2026-12-26).
+  **No publish, no APK release** — publishing or sending any build
+  still needs Neonyne's explicit go for that build.
+- **Building authorisation scope (current, supersedes every
+  "building stopped / remains stopped / held" line below, which are
+  pre-Framework-V2 history):** Framework V2 building is authorised and
+  in progress under coordinator-dispatched tickets in
+  `~/workspace/Eclipsia` (greybox, combat, attack/save/sanctuary/
+  streaming, HUD, enemies, Elyra Option A porcelain-mourner white-crystal
+  placeholder). Still needing Neonyne's explicit go each time:
+  publish/APK release or sending a build, spending, and deletions
+  beyond the already-approved old-asset cleanup. A new "stop" from
+  Neonyne stops building at once, as before.
+- **Gate identity (audit item 4, settled for docs):** the current tree
+  is a greybox/feel-proof state — grey primitives, placeholder Elyra
+  sprites (labelled placeholder, not production), Nia/Maren markers,
+  **no dialogue**. That is **not** Gate 1A passed and cannot pass the
+  Gate 1A acceptance list below as written (production assets,
+  production screenshots, POCO verdict, APK). Placeholder art is
+  allowed only in labelled greybox/feel proof and must not ship in a
+  Gate 1A build; the old placeholder-dialogue demo exception is
+  superseded for Framework V2 — story is the 12-chapter working
+  outline with no dialogue for now.
+- **Packaging proof sequencing (audit item 2):** R0 Android packaging
+  proof has **not** been done in the fresh project and no waiver is
+  recorded `[unproven: no APK built from ~/workspace/Eclipsia]`.
+  Greybox/HUD/combat code landed ahead of it; that deferral is an open
+  risk, not a pass. An installable-APK packaging proof is required
+  before any Gate 1A verdict — do not inherit the v0.1.3
+  packaging-surprise failure mode.
+- **Final Assets Space frozen:** slug `ruinlight-final-assets` is
+  frozen/history until the Framework V2 art pipeline (greybox → style
+  lock → pilot → batch) produces new final/production assets. Old
+  final assets were deleted; do not add placeholders, replaced sets,
+  or source/tool files, and do not treat its old contents/counts below
+  as current.
+- **One roadmap:** sequencing is **C1–C12 chapter gates** (Chapter 1 =
+  Gate 1A slice first). The Phase 2–9 / arc-gate plan further down is
+  demoted to history — its content/acceptance requirements survive as
+  inputs to the chapter gates, but it is not a parallel roadmap and
+  its phase numbers must not be cited as current sequencing.
 - **Binding decisions:** agents-only development; Neonyne directs,
   decides, playtests, publish go/no-go. Canon in `gdd-canon.md` (§25
   story, §26 Elyra) wins on story/design conflict; doc 06 is the only
   roadmap, `roadmap.md` its identical mirror. Mechanics §11 decisions
   applied (repair-energy converter, neutral basic shards, level cap 50,
-  free sanctuary respec, time-only death penalty, ult Ch.8); remaining
-  scope counts stay trimmable proposal. No side camera, Godot
+  free sanctuary respec, time-only death penalty, ult Ch.8);
+  **difficulty presets still open** (not applied, needs Neonyne
+  approval); remaining scope counts stay trimmable/deferred proposal.
+  Canon revision: gdd §26 (Elyra redesign) is latest — see header. No side camera, Godot
   production, gear/parry/stamina/lock-on, placeholder art in gate
   builds, or dialogue drafting for now.
 - **Blockers / open:** Addressables streaming
   loader + persistent base scene; sanctuary respawn-point authoring;
-  Elyra concept/identity sheet; Android packaging proof and POCO
-  Gate 1A verdict still ahead.
-- **Stopped at / next up:** stopped at final docs/GitHub sync after the
-  integrator proof above. Next units when dispatched: R0 packaging
-  proof / greybox-proof tickets, Addressables loader, Elyra identity.
+  Elyra concept/identity sheet; Android packaging proof (not done, no
+  waiver — above) and POCO Gate 1A verdict still ahead; difficulty
+  presets open; movement-tune split to align before any feel verdict
+  (live controller `ElyraMetrics`: walk 3.2 u/s, dash 2.6 u / 0.16 s;
+  combat `DashRules`: dash 3.6 u / 0.32 s, input buffer 200 ms vs
+  controller 120 ms — code discrepancy flagged in mechanics proposal
+  §2, integrator to pick one tune).
+- **Next up:** next-gate tickets under the coordinator (code, art and
+  docs cleanup in parallel, disjoint files). Gate 1A remains **not
+  passed**: no POCO test, no APK, no publish, no production art yet.
 
 ## Current status snapshot (2026-12-26, pre-Framework-V2 — history)
+
+> History only. Everything in this snapshot — old project path, demo
+> versions, production-asset counts, Final Assets Space contents, and
+> "building stopped" — is superseded by the STATE digest above. Do not
+> cite it as current reality.
 
 - **Current gate: Phase 1A** Western Awakening Battlefield slice in Unity
   (`~/workspace/ruinlight-demo`, product “Eclipsia Demo v0.1.3”); isometric
@@ -103,10 +160,11 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   presentation (`~/workspace/your_files/ruinlight-demo/shots-firstarea-final/`).
   **New Android APK not done yet:** Android packaging failed in Gradle
   resolving `com.android.application 9.1.1` (plugin download/cache, not
-  game code); local-cache workaround/rebuild was in progress when **Neonyne stopped building (2026-12-26: "Stop building") — building remains stopped until Neonyne says to resume**, and any partial fix edits from that pass are untested. Not POCO-proven;
+  game code); local-cache workaround/rebuild was in progress when **Neonyne stopped building (2026-12-26: "Stop building") — building remains stopped until Neonyne says to resume** [history: superseded for Framework V2 scope, see STATE authorisation], and any partial fix edits from that pass are untested. Not POCO-proven;
   Gate 1A verdict still needs Neonyne's POCO playtest.
-- **Building stopped; publishing: explicit go only.** Building is
-  stopped until Neonyne says to resume (2026-12-26). Separately, no
+- **Building stopped; publishing: explicit go only.** [history:
+  building authorisation now per STATE digest] Building was
+  stopped until Neonyne said to resume (2026-12-26). Separately, no
   publish and no APK in chat for any build without Neonyne's explicit go
   for that build. Historical builds: v0.1.0 published GitHub
   release (pre-canon, placeholder art); v0.1.1/v0.1.2 local only,
@@ -127,16 +185,18 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   under Aevon in one order centred on Threnos, separate ways after the
   sacrifice, no successor; Protector/Purist are philosophies, not blocs)
   are settled in docs 00/01/02/07 and propagated to docs 03/04/05 and this
-  roadmap. Gate 1A scope is unchanged and building remains stopped.
+  roadmap. Gate 1A scope was unchanged and building remained stopped
+  at that point [history: superseded, see STATE digest].
 
-**Current reality (2026-12-26):** Unity + C# production project
-`~/workspace/ruinlight-demo`, repo `iNeonyne/Eclipsia`. Isometric dimetric
-camera for now; side camera parked as a later authored option outside
-demo/first-area scope. Production first-area assets are **done** (Elyra
-16-direction idle/walk/run/actions/portraits; unified Nia/Maren/enemy/boss;
-environment; VFX; UI kit/logo/app icon; audio 4 loops + 24 SFX). Unity
-integration/demo assembly is in progress and **not yet POCO-proven**.
-Godot material is reference/reusable-assets only.
+**Current reality:** see STATE digest at top — fresh Framework V2
+project `~/workspace/Eclipsia`, greybox + mechanics built and
+integrator-proven headless (954/954 self-tests), Elyra Option A
+porcelain-mourner white-crystal placeholder, old project/assets
+deleted/archived, Gate 1A not passed, no POCO/APK/publish. (The
+pre-V2 "current reality" paragraph that stood here — old
+`ruinlight-demo` project, production assets done — was deleted in the
+2026-12-26 next-gate docs cleanup as stale; it survives only in the
+labelled history snapshot above.)
 
 **Working model:** agents-only development — agents handle code, scenes,
 art/assets, builds, tests, screenshots, docs, and release preparation;
@@ -144,10 +204,11 @@ Neonyne directs, decides, playtests, and gives publish go/no-go. Work
 proceeds in parallel within the approved scope; escalate genuine decisions
 (see `07_DECISIONS_NEEDED.md`), blockers, and publish permission — do not
 stop and wait for approval at every step, and do not expand scope silently.
-Publishing/release requires Neonyne's explicit go for that build. New final
-assets go to the Final Assets Space (slug `ruinlight-final-assets`), kept
-organized; placeholders, old/replaced sets, and source/tool files are
-excluded from it.
+Publishing/release requires Neonyne's explicit go for that build. The
+Final Assets Space (slug `ruinlight-final-assets`) is **frozen/history**
+until Framework V2 produces new final/production assets; when it
+unfreezes, only those new finals go in, kept organized — placeholders,
+old/replaced sets, and source/tool files are excluded.
 
 ## Canon scope and labels
 
@@ -171,7 +232,7 @@ must not be invented as canon (creator is settled: Aevon, finale-only
 reveal; Story Q1–Q34 stand as recorded in doc 07). Assistant-proposed
 §20 ideas are not canon. Demo scope remains only the Western slice.
 
-## Current gate — Phase 1A: Western Awakening Battlefield slice
+## Current gate — Gate 1A (= C1; formerly Phase 1A): Western Awakening Battlefield slice
 
 The playable Unity opening of Chapter 1, *Ashes of the West*, before any
 content scale-up:
@@ -182,11 +243,15 @@ content scale-up:
 - Basic enemy encounters with hit-to-reveal analysis; corrupted battlefield
   remnant boss encounter; Chapter 1 completion state.
 - Bounded exploration/combat only — do not build the full capital or region.
-- Built with the production assets above. Placeholder art is testing-only
-  (layout blockouts) and must not define or ship in the gate build.
-  Dialogue text exception (Neonyne, 2026-12-26): placeholder dialogue
-  beats ship in the demo; final Chapter 1 dialogue is written later and
-  is not a Gate 1A blocker. Label it a known issue in build notes.
+- Built with fresh Framework V2 production assets (greybox → style lock
+  → pilot → batch; old production assets were deleted). Placeholder art
+  — including the current Elyra white-crystal placeholder set — is
+  greybox/testing-only, must be labelled placeholder wherever shown,
+  and must not define or ship in the Gate 1A build.
+  Dialogue: **none for now** (Framework V2 / gdd §25 — 12-chapter
+  working outline, no dialogue drafts). The pre-V2 placeholder-dialogue
+  demo exception is superseded and does not apply to the V2 gate build
+  unless Neonyne re-decides.
 - Touch joystick + buttons (keyboard also supported), safe-area/punch-hole
   correct on the POCO X6 Pro 5G; 120 FPS render + 60 Hz combat simulation
   with interpolation and ~120 ms input buffering; thermal/dynamic-quality
@@ -253,7 +318,7 @@ POCO-proven.
 |---|---|
 | Gameplay | Spec reference, reproducible playthrough/test, input and edge cases (buffering, cancel windows, death loop) |
 | Combat | Telegraph/readability review at phone size, hit/interruption behaviour, cooldown/resource independence verified |
-| Narrative | Canon label and source for each beat, quest-state and re-entry/skip/save-load review, placeholder dialogue labelled; no early creator/trapped-consciousness confirmation, no Exodus history dump, blame myths never presented as truth, gods/church never written as unified blocs |
+| Narrative | Canon label and source for each beat, quest-state and re-entry/skip/save-load review, any dialogue (none for now in V2) labelled by status; no early creator/trapped-consciousness confirmation, no Exodus history dump, blame myths never presented as truth, gods/church never written as unified blocs |
 | Art | In-camera capture (not just the asset file), import settings, per-character and cross-cast consistency, white/light/dark/battlefield presentation, source/licence recorded |
 | Animation/VFX | Timing and readability in motion, sorting/occlusion, reduced shake/flash/VFX settings reviewed |
 | Enemy/boss | State/phase coverage, telegraphs and recovery windows, arena bounds, exploit/soft-lock checks, scaling behaviour |
@@ -319,9 +384,9 @@ progress, no soft-lock — before a build with saving is called done:
 ### Performance and audio acceptance
 
 (Adapted in original wording from `gamedev-skills-review/repo` commit `2edd54a` (Apache-2.0): `performance-optimization`, `audio-design`.)
-Design budgets live in doc 05; this is the evidence bar. Building is
-held, so these are criteria for when work resumes — no result is
-claimed here.
+Design budgets live in doc 05; this is the evidence bar. These are
+criteria — no performance/audio result is claimed here until measured
+on the POCO.
 
 **Performance — measure, fix one bottleneck, re-measure:**
 
@@ -372,7 +437,7 @@ claimed here.
 ### Release checklist (any build leaving the workspace)
 
 - Scope is the approved scope for that build; known issues listed and
-  honestly labelled, including placeholder dialogue and anything not
+  honestly labelled, including any placeholder content and anything not
   POCO-proven; no known blocker shipped silently.
 - **Privacy/permissions:** Android permissions are the minimum the build
   needs, each justified; any data collection or external service is
@@ -401,10 +466,12 @@ claimed here.
 One playable increment per chapter, story order, tracing gdd §23–§24 /
 doc 02 outline; invents no canon. **Chapter count is not a hard limit
 (Neonyne, 2026-12-26)** — 12 chapters / 3 arcs (I 1–4, II 5–8, III 9–12)
-is the current working outline. **Building remains stopped** until
-Neonyne says resume; planning only. Delivery: Ch.1 slice = Phase 1A
-gate; Phases 2–3 foundations before scale-up; Ch.1–4 Phase 4, Ch.5–8
-Phase 5, Ch.9–12 + ending Phase 6. **Route (gdd §24.8):** North Ch.7 →
+is the current working outline. **Delivery is C1–C12 chapter gates**
+(one gate per chapter, in story order; C1 = the Gate 1A Western slice).
+Foundation work (streaming, progression, packaging proof) is ticketed
+inside/before the chapter gate that needs it, not as separate arc
+phases. The old Phase 2–9 arc-gate sequencing is history (see "Later
+phases" below). Building authorisation: see STATE digest. **Route (gdd §24.8):** North Ch.7 →
 Inland Sea Ch.8 → West grave + church lands Ch.9 (church lands on the old
 exodus road between North and East) → East return Ch.10 only when
 Kaizhar's dragon terms reopen the high pass, closed to a god-killer after
@@ -415,28 +482,28 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 
 ### Arc I — Awakening (Chapters 1–4)
 
-#### Chapter 1 — Ashes of the West (West)
+#### C1 — Chapter 1 — Ashes of the West (West)
 
 - **Player goal:** wake, meet Nia/Maren, first sanctuary, Dawnbrand.
 - **Boss:** corrupted battlefield remnant. **Ability:** Dawnbrand Arc.
 - **Story beat:** Nia names her; Alba first meal; recipe want begins.
 - **Acceptance:** greybox-first seamless slice; camera follow/clipping/sorting proven; Nia/Alba/Maren voice cards pass blind test; inherited Gate 1A bar applies.
 
-#### Chapter 2 — The Marble Ruin (West)
+#### C2 — Chapter 2 — The Marble Ruin (West)
 
 - **Player goal:** explore Aldenmere/villages, protect Nia.
 - **Boss:** Gate-Widow of Aldenmere (corrupted gate-warden statue; Cinder shields Nia from falling masonry). **Ability:** Cinder Halo (succeeds).
 - **Story beat:** ordinary life; Nia's Briarford place.
 - **Acceptance:** Cinder shield readable, brief/local limit taught in play; inherited Gate 1A bar applies.
 
-#### Chapter 3 — What the Dead Leave (West)
+#### C3 — Chapter 3 — What the Dead Leave (West)
 
 - **Player goal:** scouts, cleanse sanctuary, survive dragon-like monster.
 - **Boss:** Ashwing, corrupted grave-wyvern (Nia dies shielding Elyra; survives, optional Ch.9-return boss). **Ability:** Corruption Severance (limit shown).
 - **Story beat:** Vey accusation doubted; Maren silent; entity notices.
 - **Acceptance:** Severance limit playable before death; accusation staging never confirms creator; inherited Gate 1A bar applies.
 
-#### Chapter 4 — Kingdom of Dust (South)
+#### C4 — Chapter 4 — Kingdom of Dust (South)
 
 - **Player goal:** cross badlands, beastfolk clans.
 - **Boss:** Thornmother (sever corruption tethers; she lives scarred). **Ability:** Umbral Lance.
@@ -445,28 +512,28 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 
 ### Arc II — Revelation (Chapters 5–8)
 
-#### Chapter 5 — The Ember Remnant (South)
+#### C5 — Chapter 5 — The Ember Remnant (South)
 
 - **Player goal:** Ashkar remnant, stabilise corruption.
 - **Boss:** Ashkar remnant. **Ability:** Aegis Bloom.
 - **Story beat:** made to kill a god; Seraphine clue.
 - **Acceptance:** remnant never Ashkar himself; clue noticeable, deniable; inherited Gate 1A bar applies.
 
-#### Chapter 6 — Fortresses of Stone (East)
+#### C6 — Chapter 6 — Fortresses of Stone (East)
 
 - **Player goal:** fortresses, lifts, dragon sighting.
 - **Boss:** Drowned Counterweight (corrupted lift-engine; hold platform, then rift-wind gallery). **Ability:** Stoneheart Guard + Stormstep.
 - **Story beat:** Selene dead-drop; Maren unsent letter.
 - **Acceptance:** two unlocks spaced by play, not stacked cutscene; inherited Gate 1A bar applies.
 
-#### Chapter 7 — The Frozen Archive (North)
+#### C7 — Chapter 7 — The Frozen Archive (North)
 
 - **Player goal:** archive, thaw routes.
 - **Boss:** corrupted Morvain (killed, mercy). **Ability:** Frostveil.
 - **Story beat:** world reaction to first god death; missing page.
 - **Acceptance:** thaw/world-state change visible; church/elf/god reactions in barks/quests; inherited Gate 1A bar applies.
 
-#### Chapter 8 — The Inland Sea / Eclipse Memory (North shore)
+#### C8 — Chapter 8 — The Inland Sea / Eclipse Memory (North shore)
 
 - **Player goal:** Tide shrine, memory dive.
 - **Boss:** none by design — Echo of Aurelith memory trial. **Ability:** Tidebound Recall + Eclipse Requiem climax.
@@ -475,35 +542,43 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 
 ### Arc III — Truth (Chapters 9–12)
 
-#### Chapter 9 — The Hollow Choir (West grave → church lands)
+#### C9 — Chapter 9 — The Hollow Choir (West grave → church lands)
 
 - **Player goal:** grave choice, church stronghold.
 - **Boss:** Father Corvin (defeated, lives confined to waystation service; Vey refuses hunt order, becomes road-warden). **Ability:** —.
 - **Story beat:** name chosen again; Maren confession; Selene power; Seraphine recognised.
 - **Acceptance:** grave quiet beat separate from boss; Maren cause traceable to Ch.6–7 clues; inherited Gate 1A bar applies.
 
-#### Chapter 10 — The Dragon's Terms (East return)
+#### C10 — Chapter 10 — The Dragon's Terms (East return)
 
 - **Player goal:** reopen pass, defend Emberstep/Karadun.
 - **Boss:** Ashkar (normal god, killed defending people). **Ability:** —.
 - **Story beat:** Nia-shape refused; forges colder, fear.
 - **Acceptance:** Ashkar open challenge, no chosen massacre; cold-forge world state; inherited Gate 1A bar applies.
 
-#### Chapter 11 — Capital of Ruin (Center)
+#### C11 — Chapter 11 — Capital of Ruin (Center)
 
 - **Player goal:** storm-rift gate, ruined capital.
 - **Boss:** corrupted Thalor (killed). **Ability:** —.
 - **Story beat:** Vexara refused; free choice earned.
 - **Acceptance:** free-choice verbs serve-then-open (cook/serve soup, eat, open Threnos gate herself), not cutscene/menu; inherited Gate 1A bar applies.
 
-#### Chapter 12 — Corpse of God / Eclipsia (Center → epilogue)
+#### C12 — Chapter 12 — Corpse of God / Eclipsia (Center → epilogue)
 
 - **Player goal:** refuse mimic, free Aevon, absorb, go home.
 - **Boss:** Aevon's corpse (entity-controlled). **Ability:** — (powers lost).
 - **Story beat:** creator revealed by Aevon; quiet meal/garden.
 - **Acceptance:** finale verbs playable in order; absorption cost visible; no travelling-alone epilogue; inherited Gate 1A bar applies.
 
-## Later phases (after Gate 1A verdict)
+## Later phases (HISTORY — superseded sequencing, requirements retained)
+
+> Demoted 2026-12-26 (next-gate docs cleanup): Phase 2–9 arc gates are
+> **not** the roadmap anymore — C1–C12 chapter gates above are. This
+> section is kept only so its content/acceptance requirements (open
+> world, progression, art/audio completion, release plumbing,
+> post-launch) are not lost; fold each requirement into the chapter
+> gate that needs it. Do not cite phase numbers as current sequencing,
+> and do not run this as a parallel plan.
 
 - **Phase 2 — Open-world foundation:** five-region Exodus-ring
   data/geography (West proven first): ring capitals/settlements as settled
@@ -516,7 +591,7 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
   god-stance data with no Protector/Purist bloc state, blame-myth lore
   flagged believed-but-false, procedural handcrafted-room dungeons,
   optional bosses, enemy ecology/analysis/bestiary/rare variants,
-  world-state save/migration. Addressables only when content packs are real.
+  world-state save/migration. Addressables: superseded by Framework V2 framework (persistent base + Addressables cells; scene loader still pending — see STATE digest).
   **Gate 2:** unaided POCO route discover → cleanse sanctuary → fast travel →
   dungeon → death loses dungeon progress → sanctuary; locked region truly
   unreachable; map/bestiary locations correct; rares ~5% unmarked and absent
@@ -588,7 +663,7 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
 - **Phase 7 — Art/audio/UI completion:** remaining regions/characters/enemies/
   bosses/VFX/audio/UI/accessibility, concept-first per batch, per-character
   and cross-cast consistency, white/light/dark/battlefield QA, Final Assets
-  Space upkeep. Exodus/gods art follows doc 04: shared Threnos root with
+  Space upkeep (Space frozen/history until new V2 finals exist — see STATE digest). Exodus/gods art follows doc 04: shared Threnos root with
   regional divergence, mixed populations in every region, no
   Protector/Purist team colours or bloc iconography, Kharum with no
   permanent-capital architecture. **Gate 7:** phone-size
@@ -613,7 +688,7 @@ chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
   powers never return, no post-credits retcon, entity return remains
   unresolved unless Neonyne decides, side camera only on explicit go.
 
-Each phase inherits the Gate 1A acceptance bar: fresh-save playthrough of
+Each chapter gate (C1–C12) inherits the Gate 1A acceptance bar: fresh-save playthrough of
 its slice, immutable elements, independent resources, clean compile and
 autotest, phone-size screenshots, installable APK, POCO FPS/thermal/touch/
 readability evidence, and documented known issues.
@@ -643,7 +718,9 @@ Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer.
 Cut/park: scatter-as-design, invisible walls, URP/DOTS/DI/NavMesh/FMOD
 (ticket+go), multiplayer/live-ops, Play/press spend until channel chosen,
-optional content cap 1/arc until C8. Building remains stopped; publish/APK
-explicit go each time. Outline decision: selective 1px dark-plum outline
+optional content cap 1/arc until C8. Building authorisation is as in
+the STATE digest (Framework V2 building authorised under coordinator
+tickets; the pre-V2 "building stopped" is superseded history);
+publish/APK explicit go each time. Outline decision: selective 1px dark-plum outline
 wins (2px chunk grid rejected for outline; chunky clusters still allowed).
 No-parry: Stoneheart/Frostveil are modifiers, not parry/perfect-dodge verbs.

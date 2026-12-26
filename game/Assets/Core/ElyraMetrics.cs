@@ -19,14 +19,22 @@ namespace Eclipsia.Core
 
         public const float WalkSpeed = 3.2f;         // units / second
         public const float RunSpeed = 5.2f;
-        public const float DashDistance = 2.6f;
-        public const float DashDuration = 0.16f;
+        // ONE dash tune (mechanics plan, integrator-aligned 2026-12-26):
+        // 3.6 u over 0.32 s, i-frames 0.00-0.26 s, cooldown 0.55 s from
+        // dash start, 200 ms input buffer. Core.Combat.DashRules is the
+        // timing authority; these mirrors exist for movement/streaming
+        // code outside Combat and must never drift from it (asserted in
+        // IntegratorSelfTests). The old 2.6 u / 0.16 s / 120 ms greybox
+        // tune is retired everywhere.
+        public const float DashDistance = 3.6f;
+        public const float DashDuration = 0.32f;
+        public const float DashIFrameEndSeconds = 0.26f;
         public const float DashCooldown = 0.55f;
         public const float InteractRadius = 1.4f;
 
         // Fixed 60 Hz combat/movement simulation, render interpolates.
         public const float SimStep = 1f / 60f;
-        public const float InputBufferSeconds = 0.120f;
+        public const float InputBufferSeconds = 0.200f;
 
         // Height bands: one terrace step lifts the render position this much.
         public const float HeightBandLift = 0.85f;

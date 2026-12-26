@@ -1,0 +1,50 @@
+{
+  "status": "PLACEHOLDER - testing only, not production, not final-assets",
+  "ppu": 48,
+  "outline": "dark plum #2B1830",
+  "palette": {
+    "armour": "#22202A/#16141E/#3A3748",
+    "silver": "#C9CDD6",
+    "dark_red_lining": "#7A1A22",
+    "corruption_purple": "#9640DC",
+    "note": "white crystals reserved for Elyra; enemies use purple corruption only"
+  },
+  "enemy_sheet": {
+    "file": "enemy_placeholder_sheet.png",
+    "cell": [
+      96,
+      128
+    ],
+    "foot_pivot_px_from_top_left": [
+      48,
+      112
+    ],
+    "rows": [
+      "frontline",
+      "rusher",
+      "swarm",
+      "shield"
+    ],
+    "cols": "S,E,N,W x idle0,idle1,attack0_windup,attack1_strike",
+    "frames_per_enemy": 16
+  },
+  "boss_sheet": {
+    "file": "boss_placeholder_sheet.png",
+    "cell": [
+      192,
+      256
+    ],
+    "foot_pivot_px_from_top_left": [
+      96,
+      224
+    ],
+    "cols": [
+      "idle0",
+      "idle1",
+      "attack0",
+      "attack1",
+      "telegraph"
+    ],
+    "facing": "S"
+  }
+}

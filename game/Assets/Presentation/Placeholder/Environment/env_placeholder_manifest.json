@@ -1,0 +1,572 @@
+{
+  "placeholder": true,
+  "label": "PLACEHOLDER environment art - Framework V2 ticket B. NOT production, NOT Final Assets.",
+  "style": "isometric dimetric 2:1, PPU 48, 1px dark-plum outline, light above/front-left, foot-centre pivots, separate contact shadows",
+  "palette": {
+    "outline": "#2A1B2E",
+    "stone_sh": "#8A6A52",
+    "stone": "#B08A64",
+    "stone_lt": "#C9A87C",
+    "stone_hi": "#E0C49A",
+    "crack": "#5E4634",
+    "grass_sh": "#3E6B35",
+    "grass": "#5C9448",
+    "grass_lt": "#7FB85C",
+    "grass_hi": "#A8D97E",
+    "dry": "#C2C46A",
+    "marble_sh": "#B9B4C4",
+    "marble": "#E8E4DC",
+    "marble_lt": "#F7F3EA",
+    "vein": "#9A94AC",
+    "gold_sh": "#9A6E24",
+    "gold": "#D9A441",
+    "gold_hi": "#F2C96B",
+    "crater_sh": "#33262B",
+    "crater": "#4E3A3A",
+    "crater_lt": "#6E5248",
+    "ash": "#8D7B72",
+    "ash_hi": "#B8A79A",
+    "navy_sh": "#16213F",
+    "navy": "#22335E",
+    "navy_lt": "#34497E",
+    "red": "#B03A3A",
+    "red_sh": "#7E2A2E",
+    "wood_sh": "#4A3018",
+    "wood": "#6E4A2F",
+    "wood_lt": "#8A6238",
+    "leaf_sh": "#2F5A2E",
+    "leaf": "#47793C",
+    "leaf_lt": "#66A24E",
+    "leaf_hi": "#93C96A",
+    "corr_deep": "#2E1445",
+    "corr": "#5B2A86",
+    "corr_lt": "#8A4FC0",
+    "corr_hi": "#C08AE8",
+    "shadow": "#1A1020",
+    "shadow_soft": "#1A1020"
+  },
+  "red_ration": "red only in prop_banner_navy cross",
+  "corruption_note": "purple pool, no white - white crystals belong to Elyra",
+  "sprites": [
+    {
+      "name": "tile_cracked_stone_a",
+      "file": "tile_cracked_stone_a.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_cracked_stone_b",
+      "file": "tile_cracked_stone_b.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_grass_a",
+      "file": "tile_grass_a.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_grass_b",
+      "file": "tile_grass_b.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_sanctuary_marble_a",
+      "file": "tile_sanctuary_marble_a.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_sanctuary_marble_b",
+      "file": "tile_sanctuary_marble_b.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_crater_a",
+      "file": "tile_crater_a.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "tile_crater_b",
+      "file": "tile_crater_b.png",
+      "placeholder": true,
+      "kind": "ground_tile",
+      "size_px": [
+        96,
+        48
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "96x48 dimetric diamond; detail kept off edges for seamless tiling"
+    },
+    {
+      "name": "prop_shrine_golden",
+      "file": "prop_shrine_golden.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        192,
+        216
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        96,
+        208
+      ],
+      "pivot": [
+        0.5,
+        0.037
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ],
+      "occluder": true,
+      "blocking": true,
+      "note": "West landmark; gold flame, no white crystal"
+    },
+    {
+      "name": "prop_banner_navy",
+      "file": "prop_banner_navy.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        96,
+        184
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        176
+      ],
+      "pivot": [
+        0.5,
+        0.0435
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": true,
+      "blocking": true,
+      "note": "navy + red cross; red rationed to this banner only"
+    },
+    {
+      "name": "prop_column_marble",
+      "file": "prop_column_marble.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        96,
+        200
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.04
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": true,
+      "blocking": true,
+      "note": "white marble + vines, gold capital trim"
+    },
+    {
+      "name": "prop_column_broken",
+      "file": "prop_column_broken.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        96,
+        120
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.0667
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": true,
+      "blocking": true,
+      "note": "broken variant + fallen chunk"
+    },
+    {
+      "name": "prop_tree",
+      "file": "prop_tree.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        160,
+        216
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        80,
+        208
+      ],
+      "pivot": [
+        0.5,
+        0.037
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": true,
+      "blocking": true,
+      "note": "canopy overhangs footprint; trunk foot box blocks"
+    },
+    {
+      "name": "prop_bush",
+      "file": "prop_bush.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        96,
+        84
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        48,
+        76
+      ],
+      "pivot": [
+        0.5,
+        0.0952
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": true,
+      "note": "low, non-occluder"
+    },
+    {
+      "name": "prop_grass_tuft",
+      "file": "prop_grass_tuft.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        64,
+        56
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        32,
+        48
+      ],
+      "pivot": [
+        0.5,
+        0.1429
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "walk-through decoration"
+    },
+    {
+      "name": "prop_corruption_pool",
+      "file": "prop_corruption_pool.png",
+      "placeholder": true,
+      "kind": "hazard_decal",
+      "size_px": [
+        160,
+        88
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        80,
+        44
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "purple pool, flat decal; distinct from Elyra white crystals"
+    },
+    {
+      "name": "prop_stairs_terrace",
+      "file": "prop_stairs_terrace.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        160,
+        120
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        80,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.0667
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "ascends north; walkable, height is data in level"
+    },
+    {
+      "name": "prop_terrace_edge",
+      "file": "prop_terrace_edge.png",
+      "placeholder": true,
+      "kind": "prop",
+      "size_px": [
+        160,
+        120
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        80,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.0667
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "occluder": true,
+      "blocking": true,
+      "note": "front edge/cliff face, grass top"
+    },
+    {
+      "name": "shadow_contact_small",
+      "file": "shadow_contact_small.png",
+      "placeholder": true,
+      "kind": "contact_shadow",
+      "size_px": [
+        64,
+        32
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        32,
+        16
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "separate, under actor/prop"
+    },
+    {
+      "name": "shadow_contact_large",
+      "file": "shadow_contact_large.png",
+      "placeholder": true,
+      "kind": "contact_shadow",
+      "size_px": [
+        128,
+        64
+      ],
+      "ppu": 48,
+      "pivot_px": [
+        64,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ],
+      "occluder": false,
+      "blocking": false,
+      "note": "separate, under shrine/tree"
+    }
+  ]
+}

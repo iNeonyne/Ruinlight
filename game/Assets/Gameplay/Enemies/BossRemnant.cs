@@ -1,0 +1,265 @@
+// Ch.1 boss: the corrupted battlefield remnant, anchored in the
+// clearing arena (band 2). Pure C# (no UnityEngine); bootstrap spawns
+// it at the remnant_boss prop and draws its telegraphs.
+//
+// Rules honoured: every damaging attack telegraphed (pose/shape/colour/
+// sound are presentation's; shape+windup+damage% are here), a committed
+// telegraph is never shortened - phase changes queue at the next
+// decision boundary, strikes resolve exactly once (dash pass-through
+// consumes), at most 3 live telegraphs, damage authored as % of Elyra
+// max HP inside its tier band, weakness Radiance (Dawnbrand answer).
+//
+// ASSUMPTION tuning (labelled; change here only): anchored/rooted (the
+// greybox prop is its body; movement is a later art ticket), attack
+// set + cadence below, phase thresholds 66%/33%, pool telegraphs in
+// phase 2+, faster cadence + double pools in phase 3, HP via
+// EnemyPricing.RemnantBossMaxHp (60 s realised, first-boss exception).
+using System;
+using System.Collections.Generic;
+using Eclipsia.Core;
+using Eclipsia.Core.Combat;
+using Eclipsia.Gameplay.Combat;
+
+namespace Eclipsia.Gameplay.Enemies
+{
+    public enum BossAttackKind
+    {
+        Sweep = 0, // cone in front of the remnant
+        Slam = 1,  // big circle around the remnant
+        Pool = 2,  // corruption pool circle at Elyra's snapshot position
+    }
+
+    /// <summary>One live boss telegraph + its strike-once volume.</summary>
+    public sealed class BossTelegraph
+    {
+        public BossAttackKind Kind { get; private set; }
+        public TelegraphInstance Telegraph { get; private set; }
+        public Strike Strike { get; private set; }
+        public Vec2 Origin { get; private set; }
+        public Vec2 Direction { get; private set; }
+        public float Radius { get; private set; }      // circle/pool; cone reach
+        public float ArcDegrees { get; private set; }  // cone only
+
+        internal BossTelegraph(BossAttackKind kind, TelegraphSpec spec,
+            Vec2 origin, Vec2 direction, float radius, float arcDegrees)
+        {
+            Kind = kind;
+            Telegraph = new TelegraphInstance(spec);
+            Strike = new Strike();
+            Origin = origin;
+            Direction = direction;
+            Radius = radius;
+            ArcDegrees = arcDegrees;
+        }
+
+        public bool Overlaps(Vec2 playerPosition, float playerRadius)
+        {
+            if (Kind == BossAttackKind.Sweep)
+                return ArcHitTest.IsInArc(Origin, Direction, playerPosition,
+                    playerRadius, Radius, ArcDegrees);
+            return (playerPosition - Origin).Length <= Radius + playerRadius;
+        }
+    }
+
+    public sealed class BossRemnant : IAttackTarget
+    {
+        public const int BossTargetId = 9001;
+        public const float SweepReach = 3.6f;
+        public const float SweepArcDegrees = 130f;
+        public const float SlamRadius = 3.4f;
+        public const float PoolRadius = 1.8f;
+        public const float AggroRange = 10f;
+        public const double Phase2Fraction = 0.66;
+        public const double Phase3Fraction = 0.33;
+
+        private readonly double _elyraMaxHp;
+        private readonly List<BossTelegraph> _live = new List<BossTelegraph>();
+        private int _decisionCooldownTicks;
+        private int _attackRotation;
+        private bool _rewardPaid;
+        private bool _wasEngaged;
+
+        public Vec2 Position { get; private set; }
+        public Rect2 Arena { get; private set; }
+        public EnemyVitals Vitals { get; private set; }
+        public double MaxHp { get; private set; }
+        public int Phase { get; private set; }          // 1, 2, 3
+        public bool Engaged { get; private set; }
+        public bool IsDead { get { return Vitals.IsDead; } }
+        public IReadOnlyList<BossTelegraph> LiveTelegraphs { get { return _live; } }
+        public int LiveTelegraphCount { get { return _live.Count; } }
+        /// <summary>Phase the HP bar has earned; applied at decision boundaries.</summary>
+        public int EarnedPhase
+        {
+            get
+            {
+                if (Vitals.HpFraction <= Phase3Fraction) return 3;
+                if (Vitals.HpFraction <= Phase2Fraction) return 2;
+                return 1;
+            }
+        }
+
+        public int Id { get { return BossTargetId; } }
+        public float Radius { get { return 1.1f; } } // remnant_boss prop is 2x2
+
+        public BossRemnant(Vec2 position, Rect2 arena, int elyraLevel, double elyraMaxHp)
+        {
+            Position = position;
+            Arena = arena;
+            _elyraMaxHp = elyraMaxHp > 0.0 ? elyraMaxHp : ElyraStats.BaseMaxHp;
+            MaxHp = EnemyPricing.RemnantBossMaxHp(elyraLevel);
+            Vitals = NewVitals();
+            Phase = 1;
+        }
+
+        private EnemyVitals NewVitals()
+        {
+            return new EnemyVitals(MaxHp, EnemyTier.Boss,
+                EnemyPricing.RemnantBossAffinities);
+        }
+
+        public void OnHit(HitOutcome outcome, DamageQuote quote)
+        {
+            // No stagger/interrupt: the remnant's reads stay true. Death
+            // retires every live telegraph without striking.
+            if (outcome.Died) RetireAllTelegraphs();
+        }
+
+        /// <summary>
+        /// One 60 Hz tick. onStrike fires once per resolved telegraph;
+        /// the handler consumes telegraph.Strike (overlap/i-frames) and
+        /// applies spec damage on CleanHit. Returns true on the tick
+        /// burn kills the boss (reward claim is the caller's).
+        /// </summary>
+        public bool Tick(Vec2 playerPosition, bool playerInArena, bool playerDead,
+            Action<BossTelegraph> onStrike)
+        {
+            if (IsDead) return false;
+
+            bool burnKilled = false;
+            Vitals.TickStatus();
+            if (Vitals.IsDead)
+            {
+                RetireAllTelegraphs();
+                burnKilled = true;
+                return burnKilled;
+            }
+
+            bool inRange = (playerPosition - Position).Length <= AggroRange;
+            Engaged = playerInArena && inRange && !playerDead;
+            if (!Engaged)
+            {
+                // Left the arena / died: full reset, no chip exploit, no
+                // reward until a real kill. Only after having engaged.
+                if (_wasEngaged) ResetEncounter();
+                _wasEngaged = false;
+                return false;
+            }
+            _wasEngaged = true;
+
+            // Tick live telegraphs; resolve each exactly once at windup end.
+            for (int i = _live.Count - 1; i >= 0; i--)
+            {
+                BossTelegraph t = _live[i];
+                t.Telegraph.Tick();
+                if (t.Telegraph.TryResolve())
+                {
+                    _live.RemoveAt(i);
+                    if (onStrike != null) onStrike(t);
+                }
+            }
+
+            if (_decisionCooldownTicks > 0) _decisionCooldownTicks--;
+            bool mainAttackLive = false;
+            for (int i = 0; i < _live.Count; i++)
+                if (_live[i].Kind != BossAttackKind.Pool) mainAttackLive = true;
+
+            if (!mainAttackLive && _decisionCooldownTicks <= 0)
+                Decide(playerPosition);
+            return false;
+        }
+
+        private void Decide(Vec2 playerPosition)
+        {
+            // Phase changes land only here, at a decision boundary: a
+            // committed telegraph above was never shortened or re-aimed.
+            if (EarnedPhase > Phase) Phase = EarnedPhase;
+
+            float dist = (playerPosition - Position).Length;
+            Vec2 toPlayer = (playerPosition - Position).Normalized;
+            if (toPlayer.LengthSquared < 1e-6f) toPlayer = new Vec2(0f, -1f);
+
+            // Rotation keeps both reads in play; range breaks ties.
+            _attackRotation++;
+            bool slam = dist <= SlamRadius + 0.4f && (_attackRotation % 2 == 0);
+            if (slam)
+                TryBegin(BossAttackKind.Slam, TelegraphTier.Heavy,
+                    TelegraphShape.Circle, 0.95, Position, toPlayer, SlamRadius, 0f);
+            else
+                TryBegin(BossAttackKind.Sweep, TelegraphTier.Heavy,
+                    TelegraphShape.Cone, 0.85, Position, toPlayer,
+                    SweepReach, SweepArcDegrees);
+
+            if (Phase >= 2)
+            {
+                TryBegin(BossAttackKind.Pool, TelegraphTier.Standard,
+                    TelegraphShape.Circle, 1.0, playerPosition, toPlayer,
+                    PoolRadius, 0f);
+                if (Phase >= 3)
+                {
+                    // Second pool offset toward the arena centre: denies
+                    // the straight retreat line, still escapable sideways.
+                    Vec2 offset = (Arena.Center - playerPosition).Normalized * 2.2f;
+                    TryBegin(BossAttackKind.Pool, TelegraphTier.Standard,
+                        TelegraphShape.Circle, 1.15, playerPosition + offset,
+                        toPlayer, PoolRadius, 0f);
+                }
+            }
+
+            // Punish window between decisions; phase 3 presses harder.
+            _decisionCooldownTicks = Phase >= 3 ? 42 : (Phase == 2 ? 54 : 66);
+        }
+
+        /// <summary>Hard cap: never more than 3 live telegraphs, whatever phase asks.</summary>
+        private bool TryBegin(BossAttackKind kind, TelegraphTier tier,
+            TelegraphShape shape, double windupSeconds, Vec2 origin,
+            Vec2 direction, float radius, float arcDegrees)
+        {
+            if (_live.Count >= TelegraphRules.MaxConcurrentTelegraphs) return false;
+            var spec = new TelegraphSpec(tier, shape, windupSeconds,
+                EnemyPricing.StrikeDamagePercent(tier), _elyraMaxHp);
+            string error;
+            if (!spec.ValidateAgainst(_elyraMaxHp, out error)) return false;
+            _live.Add(new BossTelegraph(kind, spec, origin, direction, radius, arcDegrees));
+            return true;
+        }
+
+        private void RetireAllTelegraphs()
+        {
+            for (int i = 0; i < _live.Count; i++) _live[i].Telegraph.Retire();
+            _live.Clear();
+        }
+
+        /// <summary>Death return / arena exit: full restore, phase 1, no telegraphs.</summary>
+        public void ResetEncounter()
+        {
+            if (IsDead) return; // a kill is permanent; reward idempotent
+            RetireAllTelegraphs();
+            Vitals = NewVitals();
+            Phase = 1;
+            Engaged = false;
+            _decisionCooldownTicks = 0;
+            _attackRotation = 0;
+        }
+
+        public bool TryClaimKillReward(out double repair, out double ultimate)
+        {
+            repair = 0.0;
+            ultimate = 0.0;
+            if (!IsDead || _rewardPaid) return false;
+            _rewardPaid = true;
+            EnemyPricing.KillReward(EnemyTier.Boss, out repair, out ultimate);
+            return true;
+        }
+    }
+}

@@ -1,0 +1,631 @@
+#!/usr/bin/env python3
+"""Eclipsia PLACEHOLDER environment set generator (Framework V2 ticket B).
+Placeholder only - not production art, not for Final Assets Space.
+Isometric dimetric, PPU 48, 1px dark-plum outline, foot-centre pivots,
+separate contact shadows. Deterministic (seeded). PIL = packer/generator
+for placeholder shapes; production art route stays LibreSprite/Sculta.
+"""
+import json, math, os, random, uuid
+from PIL import Image, ImageDraw, ImageFont
+
+OUT = os.path.expanduser("~/workspace/Eclipsia/Assets/Presentation/Placeholder/Environment")
+SHEET_DIR = os.path.expanduser("~/workspace/your_files/eclipsia-env-placeholder")
+ELYRA = os.path.expanduser("~/workspace/Eclipsia/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_idle_0.png")
+os.makedirs(OUT, exist_ok=True); os.makedirs(SHEET_DIR, exist_ok=True)
+
+def C(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5)) + (255,)
+PAL = {
+ "outline": C("#2A1B2E"),
+ "stone_sh": C("#8A6A52"), "stone": C("#B08A64"), "stone_lt": C("#C9A87C"),
+ "stone_hi": C("#E0C49A"), "crack": C("#5E4634"),
+ "grass_sh": C("#3E6B35"), "grass": C("#5C9448"), "grass_lt": C("#7FB85C"),
+ "grass_hi": C("#A8D97E"), "dry": C("#C2C46A"),
+ "marble_sh": C("#B9B4C4"), "marble": C("#E8E4DC"), "marble_lt": C("#F7F3EA"),
+ "vein": C("#9A94AC"),
+ "gold_sh": C("#9A6E24"), "gold": C("#D9A441"), "gold_hi": C("#F2C96B"),
+ "crater_sh": C("#33262B"), "crater": C("#4E3A3A"), "crater_lt": C("#6E5248"),
+ "ash": C("#8D7B72"), "ash_hi": C("#B8A79A"),
+ "navy_sh": C("#16213F"), "navy": C("#22335E"), "navy_lt": C("#34497E"),
+ "red": C("#B03A3A"), "red_sh": C("#7E2A2E"),
+ "wood_sh": C("#4A3018"), "wood": C("#6E4A2F"), "wood_lt": C("#8A6238"),
+ "leaf_sh": C("#2F5A2E"), "leaf": C("#47793C"), "leaf_lt": C("#66A24E"),
+ "leaf_hi": C("#93C96A"),
+ "corr_deep": C("#2E1445"), "corr": C("#5B2A86"), "corr_lt": C("#8A4FC0"),
+ "corr_hi": C("#C08AE8"),
+ "shadow": (26, 16, 32, 96), "shadow_soft": (26, 16, 32, 56),
+}
+ENTRIES = []  # manifest rows
+
+def canvas(w, h): return Image.new("RGBA", (w, h), (0, 0, 0, 0))
+
+def outline(im, color=None):
+    """1px plum outline around opaque silhouette (4-neighbour dilation)."""
+    color = color or PAL["outline"]
+    px = im.load(); w, h = im.size; add = []
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] == 0:
+                for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                    nx, ny = x+dx, y+dy
+                    if 0 <= nx < w and 0 <= ny < h and px[nx, ny][3] > 200:
+                        add.append((x, y)); break
+    for x, y in add: px[x, y] = color
+    return im
+
+def speckle(im, mask_fn, colors, n, seed, size=(2,2), region=None):
+    """Seeded 2x2 cluster speckles where mask_fn(x,y) true."""
+    rng = random.Random(seed); px = im.load(); w, h = im.size
+    x0, y0, x1, y1 = region or (0, 0, w, h); placed = tries = 0
+    while placed < n and tries < n * 30:
+        tries += 1
+        x = rng.randint(x0, x1 - size[0]); y = rng.randint(y0, y1 - size[1])
+        if not all(mask_fn(x+dx, y+dy) for dx in range(size[0]) for dy in range(size[1])):
+            continue
+        c = rng.choice(colors)
+        for dx in range(size[0]):
+            for dy in range(size[1]): px[x+dx, y+dy] = c
+        placed += 1
+    return im
+
+def diamond_pts(cx, cy, w, h):
+    return [(cx, cy - h/2), (cx + w/2, cy), (cx, cy + h/2), (cx - w/2, cy)]
+
+def in_diamond(cx, cy, w, h, shrink=0):
+    def f(x, y):
+        return abs(x - cx) / (w/2 - shrink) + abs(y - cy) / (h/2 - shrink) <= 1.0
+    return f
+
+def iso_box(d, cx, top_y, w, face_h, top, left, right):
+    """Dimetric box: top diamond (w x w/2) + left/right faces."""
+    hh = w // 4
+    d.polygon([(cx-w//2, top_y+hh), (cx, top_y+2*hh), (cx, top_y+2*hh+face_h),
+               (cx-w//2, top_y+hh+face_h)], fill=left)
+    d.polygon([(cx+w//2, top_y+hh), (cx, top_y+2*hh), (cx, top_y+2*hh+face_h),
+               (cx+w//2, top_y+hh+face_h)], fill=right)
+    d.polygon(diamond_pts(cx, top_y+hh, w, 2*hh), fill=top)
+    return top_y + 2*hh + face_h  # bottom y
+
+def blob(im, cx, cy, r, ramp, seed, squash=0.82):
+    """Foliage cluster: overlapping discs, light from top-left."""
+    rng = random.Random(seed); d = ImageDraw.Draw(im)
+    discs = [(cx, cy, r)]
+    for _ in range(7):
+        a = rng.uniform(0, 6.283); dist = rng.uniform(0.35, 0.75) * r
+        discs.append((cx + math.cos(a)*dist, cy + math.sin(a)*dist*squash,
+                      r * rng.uniform(0.45, 0.7)))
+    for (x, y, rr) in sorted(discs, key=lambda t: t[1]):
+        tone = ramp[1]
+        if x < cx - r*0.25 and y < cy: tone = ramp[2]
+        if y > cy + r*0.3: tone = ramp[0]
+        d.ellipse([x-rr, y-rr*squash, x+rr, y+rr*squash], fill=tone)
+    # highlight / shadow cluster dabs
+    mask = lambda x, y: im.getpixel((x, y))[3] > 200
+    speckle(im, mask, [ramp[3], ramp[2]], int(r*0.55), seed+1,
+            region=(int(cx-r), int(cy-r), int(cx), int(cy)))
+    speckle(im, mask, [ramp[0]], int(r*0.4), seed+2,
+            region=(int(cx), int(cy), int(cx+r), int(cy+r*squash)))
+    return im
+
+def vine(d, x, y, length, seed, sway=5):
+    rng = random.Random(seed); px_, py_ = x, y
+    for i in range(length):
+        nx = x + int(math.sin(i*0.35 + seed) * sway); ny = y + i
+        d.line([px_, py_, nx, ny], fill=PAL["leaf_sh"], width=2)
+        if i % 6 == 3:
+            d.ellipse([nx-4, ny-2, nx+1, ny+3], fill=PAL["leaf"])
+            d.ellipse([nx, ny-3, nx+5, ny+2], fill=PAL["leaf_lt"])
+        px_, py_ = nx, ny
+
+def save(name, im, footprint, occluder, blocking, kind, pivot_px=None, note=""):
+    w, h = im.size
+    if pivot_px is None: pivot_px = (w//2, h - 8)
+    im.save(os.path.join(OUT, name + ".png"))
+    ENTRIES.append({
+        "name": name, "file": name + ".png", "placeholder": True, "kind": kind,
+        "size_px": [w, h], "ppu": 48,
+        "pivot_px": list(pivot_px),
+        "pivot": [round(pivot_px[0]/w, 4), round(1 - pivot_px[1]/h, 4)],
+        "footprint_tiles": footprint, "occluder": occluder,
+        "blocking": blocking, "note": note})
+    return im
+
+# ---------------- ground tiles 96x48 (1x1 tile, pivot centre) ----------------
+def tile_base(edge, base):
+    im = canvas(96, 48); d = ImageDraw.Draw(im)
+    d.polygon(diamond_pts(48, 24, 96, 48), fill=edge)
+    d.polygon(diamond_pts(48, 24, 88, 44), fill=base)
+    return im, d
+
+def tile_cracked(variant):
+    im, d = tile_base(PAL["stone_sh"], PAL["stone"])
+    inner = in_diamond(48, 24, 96, 48, shrink=7)
+    # slab seams (interior only, so tile edges stay seamless)
+    d.line([24, 18, 48, 30, 72, 18], fill=PAL["crack"], width=2)
+    d.line([48, 30, 48, 40], fill=PAL["crack"], width=2)
+    d.polygon(diamond_pts(48, 24, 64, 32), outline=PAL["stone_lt"], width=2)
+    rng = random.Random(11 + variant)
+    for _ in range(3):  # cracks
+        x, y = rng.randint(28, 62), rng.randint(14, 30); pts = [(x, y)]
+        for _ in range(4):
+            x += rng.randint(-9, 9); y += rng.randint(-3, 5); pts.append((x, y))
+        d.line(pts, fill=PAL["crack"], width=2)
+    speckle(im, inner, [PAL["stone_lt"], PAL["stone_hi"], PAL["stone_sh"]],
+            46, 21 + variant)
+    if variant == 1:  # reclaiming grass in cracks
+        speckle(im, inner, [PAL["grass"], PAL["grass_lt"]], 16, 31)
+    return im
+
+def tile_grass(variant):
+    im, d = tile_base(PAL["grass_sh"], PAL["grass"])
+    inner = in_diamond(48, 24, 96, 48, shrink=6)
+    speckle(im, inner, [PAL["grass_lt"], PAL["grass_sh"], PAL["dry"]],
+            40, 41 + variant)
+    rng = random.Random(51 + variant); px = im.load()
+    for _ in range(46):  # blade strokes
+        x, y = rng.randint(14, 82), rng.randint(10, 38)
+        if inner(x, y):
+            c = rng.choice([PAL["grass_lt"], PAL["grass_hi"], PAL["grass_sh"]])
+            for dy in range(rng.randint(2, 4)):
+                if inner(x, y-dy): px[x, y-dy] = c
+    if variant == 1:
+        speckle(im, inner, [PAL["dry"], PAL["grass_hi"]], 18, 61)
+    return im
+
+def tile_marble(variant):
+    im, d = tile_base(PAL["marble_sh"], PAL["marble"])
+    inner = in_diamond(48, 24, 96, 48, shrink=7)
+    d.polygon(diamond_pts(48, 24, 80, 40), outline=PAL["vein"], width=2)
+    rng = random.Random(71 + variant)
+    for _ in range(4):  # veins
+        x, y = rng.randint(24, 44), rng.randint(12, 24)
+        d.line([x, y, x + rng.randint(14, 30), y + rng.randint(4, 10)],
+               fill=PAL["vein"], width=1)
+    speckle(im, inner, [PAL["marble_lt"], PAL["marble_sh"]], 26, 81 + variant)
+    if variant == 1:  # gold inlay diamond (sanctuary centre marker)
+        d.polygon(diamond_pts(48, 24, 36, 18), outline=PAL["gold"], width=3)
+        d.polygon(diamond_pts(48, 24, 12, 6), fill=PAL["gold_hi"])
+    return im
+
+def tile_crater(variant):
+    im, d = tile_base(PAL["crater_sh"], PAL["crater"])
+    inner = in_diamond(48, 24, 96, 48, shrink=6)
+    speckle(im, inner, [PAL["crater_lt"], PAL["ash"], PAL["crater_sh"]],
+            52, 91 + variant)
+    rng = random.Random(101 + variant)
+    for _ in range(5):  # rubble chunks
+        x, y = rng.randint(24, 68), rng.randint(13, 32); s = rng.randint(4, 8)
+        if inner(x, y):
+            d.polygon([(x-s, y), (x, y-s//2), (x+s, y), (x, y+s//2)],
+                      fill=PAL["ash"])
+            d.polygon([(x-s, y), (x, y-s//2), (x, y)], fill=PAL["ash_hi"])
+    d.line([30, 16, 44, 24, 40, 34], fill=PAL["crater_sh"], width=2)
+    if variant == 1:  # pale ash drift
+        speckle(im, inner, [PAL["ash_hi"], PAL["ash"]], 30, 111)
+    return im
+
+for name, fn in [("tile_cracked_stone", tile_cracked), ("tile_grass", tile_grass),
+                 ("tile_sanctuary_marble", tile_marble), ("tile_crater", tile_crater)]:
+    for v, suf in ((0, "a"), (1, "b")):
+        save(f"{name}_{suf}", fn(v), [1, 1], False, False, "ground_tile",
+             pivot_px=(48, 24), note="96x48 dimetric diamond; detail kept off edges for seamless tiling")
+
+# ---------------- props ----------------
+LEAF = [PAL["leaf_sh"], PAL["leaf"], PAL["leaf_lt"], PAL["leaf_hi"]]
+
+def shrine():
+    im = canvas(192, 216); d = ImageDraw.Draw(im); cx = 96
+    iso_box(d, cx, 168, 168, 16, PAL["marble"], PAL["marble_sh"], PAL["vein"])   # plinth
+    iso_box(d, cx, 148, 136, 14, PAL["marble_lt"], PAL["marble_sh"], PAL["vein"]) # step
+    # back wall + side columns
+    d.rectangle([cx-52, 62, cx+52, 156], fill=PAL["marble"])
+    d.rectangle([cx-52, 62, cx-38, 156], fill=PAL["marble_lt"])
+    d.rectangle([cx+38, 62, cx+52, 156], fill=PAL["marble_sh"])
+    for sx in (cx-62, cx+50):  # columns
+        d.rectangle([sx, 58, sx+12, 158], fill=PAL["marble"])
+        d.rectangle([sx, 58, sx+4, 158], fill=PAL["marble_lt"])
+        d.rectangle([sx+8, 58, sx+12, 158], fill=PAL["marble_sh"])
+        d.rectangle([sx-3, 50, sx+15, 60], fill=PAL["gold"])
+        d.rectangle([sx-3, 156, sx+15, 164], fill=PAL["gold_sh"])
+    # pediment
+    d.polygon([(cx-76, 54), (cx+76, 54), (cx, 14)], fill=PAL["marble"])
+    d.polygon([(cx-76, 54), (cx, 14), (cx, 54)], fill=PAL["marble_lt"])
+    d.line([cx-76, 54, cx, 14, cx+76, 54], fill=PAL["gold"], width=4)
+    d.ellipse([cx-9, 30, cx+9, 48], fill=PAL["gold"])
+    d.ellipse([cx-5, 34, cx+5, 44], fill=PAL["gold_hi"])
+    # golden shrine niche + warm flame (gold, never white crystal)
+    d.polygon([(cx-30, 156), (cx-30, 92), (cx, 70), (cx+30, 92), (cx+30, 156)],
+              fill=PAL["gold_sh"])
+    d.polygon([(cx-24, 156), (cx-24, 96), (cx, 78), (cx+24, 96), (cx+24, 156)],
+              fill=PAL["gold"])
+    d.polygon([(cx-16, 156), (cx-16, 104), (cx, 90), (cx+16, 104), (cx+16, 156)],
+              fill=PAL["crater_sh"])
+    d.polygon([(cx, 104), (cx+9, 128), (cx+5, 146), (cx-5, 146), (cx-9, 128)],
+              fill=PAL["gold_hi"])
+    d.polygon([(cx, 118), (cx+5, 132), (cx, 144), (cx-5, 132)], fill=PAL["gold"])
+    iso_box(d, cx, 156, 56, 8, PAL["gold_hi"], PAL["gold"], PAL["gold_sh"])  # altar
+    vine(d, cx-66, 96, 58, 5); vine(d, cx+64, 84, 44, 9)
+    speckle(im, lambda x, y: im.getpixel((x, y))[3] > 200,
+            [PAL["vein"]], 22, 7, region=(30, 60, 162, 160))
+    return outline(im)
+
+def banner():
+    im = canvas(96, 184); d = ImageDraw.Draw(im); cx = 48
+    d.rectangle([cx-3, 18, cx+3, 176], fill=PAL["wood"])
+    d.rectangle([cx-3, 18, cx-1, 176], fill=PAL["wood_lt"])
+    d.ellipse([cx-6, 4, cx+6, 18], fill=PAL["gold"])          # finial
+    d.ellipse([cx-3, 6, cx+2, 12], fill=PAL["gold_hi"])
+    d.rectangle([cx-30, 22, cx+30, 28], fill=PAL["wood_sh"])  # crossbar
+    d.ellipse([cx-34, 20, cx-26, 30], fill=PAL["gold_sh"])
+    d.ellipse([cx+26, 20, cx+34, 30], fill=PAL["gold_sh"])
+    # navy cloth, swallowtail, fold shading
+    d.polygon([(cx-26, 28), (cx+26, 28), (cx+26, 128), (cx, 108), (cx-26, 128)],
+              fill=PAL["navy"])
+    d.polygon([(cx-26, 28), (cx-10, 28), (cx-10, 116), (cx-26, 128)], fill=PAL["navy_lt"])
+    d.polygon([(cx+12, 28), (cx+26, 28), (cx+26, 128), (cx+12, 117)], fill=PAL["navy_sh"])
+    d.rectangle([cx-26, 28, cx+26, 34], fill=PAL["gold"])     # gold header trim
+    # red cross - rationed accent, only red in the set besides this banner
+    d.rectangle([cx-5, 48, cx+5, 96], fill=PAL["red"])
+    d.rectangle([cx-17, 62, cx+17, 74], fill=PAL["red"])
+    d.rectangle([cx-5, 48, cx-2, 96], fill=PAL["red_sh"])
+    for fx in range(cx-24, cx+25, 8):                          # fringe
+        d.line([fx, 126, fx, 134], fill=PAL["gold"], width=3)
+    iso_box(d, cx, 168, 44, 8, PAL["stone_lt"], PAL["stone"], PAL["stone_sh"])
+    return outline(im)
+
+def column(broken=False):
+    h = 120 if broken else 200
+    im = canvas(96, h); d = ImageDraw.Draw(im); cx = 48
+    iso_box(d, cx, h-34, 72, 12, PAL["marble"], PAL["marble_sh"], PAL["vein"])
+    top = 34 if broken else 26
+    d.rectangle([cx-17, top, cx+17, h-24], fill=PAL["marble"])
+    for i, fx in enumerate(range(cx-17, cx+17, 6)):            # fluting
+        d.rectangle([fx, top, fx+2, h-24],
+                    fill=PAL["marble_lt"] if i < 3 else PAL["marble_sh"])
+    d.rectangle([cx+13, top, cx+17, h-24], fill=PAL["vein"])
+    if broken:  # jagged break + fallen chunk
+        d.polygon([(cx-17, top+8), (cx-6, top-6), (cx+4, top+4), (cx+17, top-2),
+                   (cx+17, top+10), (cx-17, top+10)], fill=PAL["marble_lt"])
+        d.polygon([(cx+18, h-12), (cx+34, h-20), (cx+42, h-8), (cx+26, h-2)],
+                  fill=PAL["marble_sh"])
+        d.polygon([(cx+18, h-12), (cx+34, h-20), (cx+30, h-10)], fill=PAL["marble"])
+    else:
+        d.rectangle([cx-23, 12, cx+23, 26], fill=PAL["marble_lt"])   # capital
+        d.rectangle([cx-23, 22, cx+23, 26], fill=PAL["gold"])
+        iso_box(d, cx, 0, 64, 6, PAL["marble_lt"], PAL["marble"], PAL["marble_sh"])
+    vine(d, cx-19, top+18, min(70, h-top-50), 13)
+    vine(d, cx+20, top+40, min(46, h-top-70), 17)
+    speckle(im, lambda x, y: im.getpixel((x, y))[3] > 200,
+            [PAL["vein"]], 16, 19, region=(cx-17, top, cx+17, h-24))
+    return outline(im)
+
+def tree():
+    im = canvas(160, 216); d = ImageDraw.Draw(im); cx = 80
+    d.polygon([(cx-9, 208), (cx-5, 128), (cx+5, 128), (cx+10, 208)], fill=PAL["wood"])
+    d.polygon([(cx-9, 208), (cx-5, 128), (cx-1, 128), (cx-2, 208)], fill=PAL["wood_lt"])
+    d.line([cx-2, 140, cx-34, 104], fill=PAL["wood"], width=7)   # branches
+    d.line([cx+2, 136, cx+36, 100], fill=PAL["wood"], width=7)
+    d.line([cx, 132, cx+4, 92], fill=PAL["wood_sh"], width=6)
+    for rx in (-16, 14):                                          # roots
+        d.polygon([(cx+rx, 208), (cx+rx//2, 192), (cx+4, 208)], fill=PAL["wood_sh"])
+    blob(im, cx-38, 92, 34, LEAF, 23)
+    blob(im, cx+40, 88, 36, LEAF, 29)
+    blob(im, cx, 58, 44, LEAF, 31)
+    blob(im, cx-14, 104, 30, LEAF, 37)
+    blob(im, cx+22, 108, 28, LEAF, 41)
+    return outline(im)
+
+def bush():
+    im = canvas(96, 84); cx = 48
+    blob(im, cx-24, 52, 24, LEAF, 43)
+    blob(im, cx+24, 52, 24, LEAF, 47)
+    blob(im, cx, 38, 30, LEAF, 53)
+    return outline(im)
+
+def grass_tuft():
+    im = canvas(64, 56); d = ImageDraw.Draw(im); cx, base = 32, 50
+    rng = random.Random(59)
+    for i in range(26):
+        lean = rng.randint(-20, 20); hgt = rng.randint(22, 44)
+        c = [PAL["grass_sh"], PAL["grass"], PAL["grass_lt"], PAL["grass_hi"]][
+            0 if lean > 8 else 3 if lean < -8 else rng.randint(1, 2)]
+        x0 = cx + rng.randint(-10, 10)
+        pts = [(x0 + int(lean * (t/8)**2), base - int(hgt * t/8)) for t in range(9)]
+        d.line(pts, fill=c, width=3)
+    d.ellipse([cx-16, base-4, cx+16, base+4], fill=PAL["grass_sh"])
+    return outline(im)
+
+def corruption_pool():
+    im = canvas(160, 88); d = ImageDraw.Draw(im); cx, cy = 80, 44
+    rng = random.Random(61)
+    # tendrils first (under body)
+    for a_deg in (8, 52, 128, 172, 205, 248, 292, 335):
+        a = math.radians(a_deg); L = rng.randint(58, 74)
+        ex, ey = cx + math.cos(a)*L, cy + math.sin(a)*L*0.42
+        mx, my = cx + math.cos(a)*L*0.55, cy + math.sin(a)*L*0.24
+        d.line([mx, my, ex, ey], fill=PAL["corr"], width=7)
+        d.ellipse([ex-4, ey-3, ex+4, ey+3], fill=PAL["corr_lt"])
+    d.ellipse([cx-62, cy-26, cx+62, cy+26], fill=PAL["corr"])       # body
+    d.ellipse([cx-48, cy-19, cx+48, cy+19], fill=PAL["corr_deep"])  # deep centre
+    d.arc([cx-62, cy-26, cx+62, cy+26], 150, 330, fill=PAL["corr_lt"], width=4)
+    for _ in range(14):  # bubbles - purple highlights, no white (crystals stay Elyra's)
+        x, y = rng.randint(cx-44, cx+44), rng.randint(cy-14, cy+14); r = rng.randint(2, 5)
+        d.ellipse([x-r, y-r//2-1, x+r, y+r//2+1], fill=PAL["corr_lt"])
+        d.ellipse([x-r//2, y-2, x+1, y], fill=PAL["corr_hi"])
+    speckle(im, lambda x, y: im.getpixel((x, y))[3] > 200,
+            [PAL["corr_hi"], PAL["corr_lt"]], 26, 67, region=(cx-56, cy-22, cx+56, cy+22))
+    return outline(im)
+
+def stairs():
+    """Terrace stairs ascending to the back (north). 2x1 footprint."""
+    im = canvas(160, 120); d = ImageDraw.Draw(im); cx = 80
+    steps = 4
+    for i in range(steps):  # back/top step first
+        wdt = 128 - i*0; top_y = 14 + i*20; inset = i*10
+        # tread diamond strip
+        d.polygon([(cx-wdt//2+inset, top_y+16), (cx, top_y), (cx+wdt//2-inset, top_y+16),
+                   (cx+wdt//2-inset, top_y+22), (cx, top_y+38), (cx-wdt//2+inset, top_y+22)],
+                  fill=PAL["marble"] if i % 2 == 0 else PAL["marble_lt"])
+        # riser faces
+        d.polygon([(cx-wdt//2+inset, top_y+22), (cx, top_y+38), (cx, top_y+52),
+                   (cx-wdt//2+inset, top_y+36)], fill=PAL["vein"])
+        d.polygon([(cx+wdt//2-inset, top_y+22), (cx, top_y+38), (cx, top_y+52),
+                   (cx+wdt//2-inset, top_y+36)], fill=PAL["marble_sh"])
+        d.line([cx-wdt//2+inset, top_y+22, cx, top_y+38, cx+wdt//2-inset, top_y+22], fill=PAL["gold_sh"], width=3)
+        vine(d, cx-58, 44, 40, 71); vine(d, cx+56, 60, 30, 73)
+    speckle(im, lambda x, y: im.getpixel((x, y))[3] > 200,
+            [PAL["vein"], PAL["stone_lt"]], 24, 79, region=(20, 16, 140, 104))
+    return outline(im)
+
+def terrace_edge():
+    """Front terrace/cliff edge: grass top, warm stone strata face."""
+    im = canvas(160, 120); d = ImageDraw.Draw(im); cx = 80
+    d.polygon([(8, 34), (cx, 8), (152, 34), (cx, 60)], fill=PAL["grass"])       # top
+    d.polygon([(8, 34), (cx, 8), (cx, 60)], fill=PAL["grass_lt"])
+    d.polygon([(8, 34), (cx, 60), (cx, 112), (8, 86)], fill=PAL["stone"])       # left face
+    d.polygon([(152, 34), (cx, 60), (cx, 112), (152, 86)], fill=PAL["stone_sh"])# right face
+    for i, yy in enumerate(range(52, 104, 13)):                                  # strata
+        d.line([10, yy-14, cx, yy+12], fill=PAL["crack"], width=2)
+        d.line([150, yy-14, cx, yy+12], fill=PAL["crack"], width=2)
+    d.polygon([(8, 78), (cx, 104), (cx, 112), (8, 86)], fill=PAL["crack"])
+    d.polygon([(152, 78), (cx, 104), (cx, 112), (152, 86)], fill=PAL["crater_sh"])
+    speckle(im, lambda x, y: im.getpixel((x, y))[3] > 200,
+            [PAL["stone_hi"], PAL["stone_lt"]], 30, 83, region=(10, 40, 78, 106))
+    speckle(im, lambda x, y: im.getpixel((x, y))[3] > 200,
+            [PAL["grass_hi"], PAL["grass_lt"], PAL["dry"]], 26, 89, region=(16, 12, 144, 52))
+    vine(d, 34, 40, 46, 97); vine(d, 122, 42, 36, 101); vine(d, cx-6, 58, 34, 103)
+    return outline(im)
+
+def contact_shadow(w, h, alpha_key):
+    im = canvas(w, h); d = ImageDraw.Draw(im)
+    d.polygon(diamond_pts(w//2, h//2, w-4, h-4), fill=PAL[alpha_key])
+    d.polygon(diamond_pts(w//2, h//2, w//2, h//2), fill=PAL["shadow"])
+    return im  # no outline: shadow is separate, sorted under body
+
+save("prop_shrine_golden", shrine(), [2, 2], True, True, "prop",
+     note="West landmark; gold flame, no white crystal")
+save("prop_banner_navy", banner(), [1, 1], True, True, "prop",
+     note="navy + red cross; red rationed to this banner only")
+save("prop_column_marble", column(False), [1, 1], True, True, "prop",
+     note="white marble + vines, gold capital trim")
+save("prop_column_broken", column(True), [1, 1], True, True, "prop",
+     note="broken variant + fallen chunk")
+save("prop_tree", tree(), [1, 1], True, True, "prop",
+     note="canopy overhangs footprint; trunk foot box blocks")
+save("prop_bush", bush(), [1, 1], False, True, "prop", note="low, non-occluder")
+save("prop_grass_tuft", grass_tuft(), [1, 1], False, False, "prop",
+     note="walk-through decoration")
+save("prop_corruption_pool", corruption_pool(), [2, 1], False, False, "hazard_decal",
+     pivot_px=(80, 44), note="purple pool, flat decal; distinct from Elyra white crystals")
+save("prop_stairs_terrace", stairs(), [2, 1], False, False, "prop",
+     note="ascends north; walkable, height is data in level")
+save("prop_terrace_edge", terrace_edge(), [2, 1], True, True, "prop",
+     note="front edge/cliff face, grass top")
+save("shadow_contact_small", contact_shadow(64, 32, "shadow_soft"), [1, 1],
+     False, False, "contact_shadow", pivot_px=(32, 16), note="separate, under actor/prop")
+save("shadow_contact_large", contact_shadow(128, 64, "shadow_soft"), [2, 2],
+     False, False, "contact_shadow", pivot_px=(64, 32), note="separate, under shrine/tree")
+
+# ---------------- manifest + Unity .meta ----------------
+manifest = {
+    "placeholder": True,
+    "label": "PLACEHOLDER environment art - Framework V2 ticket B. NOT production, NOT Final Assets.",
+    "style": "isometric dimetric 2:1, PPU 48, 1px dark-plum outline, light above/front-left, foot-centre pivots, separate contact shadows",
+    "palette": {k: "#%02X%02X%02X" % v[:3] for k, v in PAL.items()},
+    "red_ration": "red only in prop_banner_navy cross",
+    "corruption_note": "purple pool, no white - white crystals belong to Elyra",
+    "sprites": ENTRIES,
+}
+with open(os.path.join(OUT, "env_placeholder_manifest.json"), "w") as f:
+    json.dump(manifest, f, indent=2)
+
+META = """fileFormatVersion: 2
+guid: {guid}
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {{}}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 1
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {{x: {px}, y: {py}}}
+  spritePixelsToUnits: 48
+  spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecryption: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {{}}
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+"""
+for e in ENTRIES:
+    with open(os.path.join(OUT, e["file"] + ".meta"), "w") as f:
+        f.write(META.format(guid=uuid.uuid4().hex, px=e["pivot"][0], py=e["pivot"][1]))
+with open(os.path.join(OUT, "env_placeholder_manifest.json.meta"), "w") as f:
+    f.write("fileFormatVersion: 2\nguid: %s\nTextScriptImporter:\n  externalObjects: {}\n"
+            "  userData: \n  assetBundleName: \n  assetBundleVariant: \n" % uuid.uuid4().hex)
+
+# ---------------- contact sheet (for Neonyne verdict) ----------------
+def load(name): return Image.open(os.path.join(OUT, name + ".png")).convert("RGBA")
+def text_layer(txt, scale=2, color=(30, 20, 40, 255)):
+    f = ImageFont.load_default()
+    tmp = Image.new("RGBA", (len(txt)*7+4, 12), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((2, 1), txt, font=f, fill=color)
+    return tmp.resize((tmp.width*scale, tmp.height*scale), Image.NEAREST)
+
+W = 1680
+sheet = Image.new("RGBA", (W, 1640), (246, 242, 236, 255))
+sd = ImageDraw.Draw(sheet)
+sheet.alpha_composite(text_layer("ECLIPSIA - PLACEHOLDER ENVIRONMENT (ticket B) - NOT PRODUCTION ART", 3), (28, 18))
+sheet.alpha_composite(text_layer("dimetric iso - PPU48 - plum outline - red rationed to banner - purple corruption != Elyra white crystals", 2), (28, 62))
+
+# tiles: 4x4 patches proving seams
+y = 104
+sheet.alpha_composite(text_layer("GROUND TILES 96x48 (4x4 patch, variants a/b checker) - seam check", 2), (28, y)); y += 34
+for i, base in enumerate(["tile_cracked_stone", "tile_grass", "tile_sanctuary_marble", "tile_crater"]):
+    x0 = 28 + i * 412
+    for r in range(4):
+        for c in range(4):
+            t = load(base + ("_a" if (r+c) % 2 == 0 else "_b"))
+            sheet.alpha_composite(t, (x0 + 144 + (c-r)*48, y + (c+r)*24))
+    sheet.alpha_composite(text_layer(base, 2), (x0, y + 150))
+y += 196
+
+PROPS = ["prop_shrine_golden", "prop_banner_navy", "prop_column_marble",
+         "prop_column_broken", "prop_tree", "prop_bush", "prop_grass_tuft",
+         "prop_corruption_pool", "prop_stairs_terrace", "prop_terrace_edge"]
+for label, bg in [("PROPS ON WHITE", (255, 255, 255, 255)),
+                  ("PROPS ON DARK", (26, 20, 36, 255)),
+                  ("PROPS ON BATTLEFIELD STONE", PAL["stone"])]:
+    sheet.alpha_composite(text_layer(label, 2), (28, y)); y += 32
+    sd.rectangle([20, y, W-20, y+238], fill=bg)
+    x = 36
+    for p in PROPS:
+        im = load(p)
+        sheet.alpha_composite(load("shadow_contact_large" if im.width > 120 else "shadow_contact_small"),
+                              (x + im.width//2 - (64 if im.width > 120 else 32), y + 238 - 52))
+        sheet.alpha_composite(im, (x, y + 238 - im.height - 6))
+        x += im.width + 14
+    y += 252
+
+# mini scene: crater -> sanctuary -> clearing, Elyra scale reference
+sheet.alpha_composite(text_layer("MINI SCENE (assembled, Elyra placeholder = scale ref 48x72 body)", 2), (28, y)); y += 34
+scene_h = 1640 - y - 20
+sd.rectangle([20, y, W-20, y+scene_h], fill=(58, 46, 52, 255))
+def ground(base, gx, gy, cols, rows):
+    for r in range(rows):
+        for c in range(cols):
+            t = load(base + ("_a" if (r+c) % 2 == 0 else "_b"))
+            sheet.alpha_composite(t, (gx + (c-r)*48, gy + (c+r)*24))
+ground("tile_crater", 190, y+30, 5, 5)
+ground("tile_cracked_stone", 560, y+30, 6, 6)
+ground("tile_sanctuary_marble", 940, y+6, 6, 6)
+ground("tile_grass", 1300, y+30, 5, 5)
+def place(name, px, py):  # py = foot row
+    im = load(name)
+    sheet.alpha_composite(load("shadow_contact_large" if im.width > 120 else "shadow_contact_small"),
+                          (px - (64 if im.width > 120 else 32), py - 18))
+    sheet.alpha_composite(im, (px - im.width//2, py - (im.height - 8)))
+place("prop_corruption_pool", 300, y+150)
+place("prop_column_broken", 470, y+120)
+place("prop_banner_navy", 660, y+150)
+place("prop_stairs_terrace", 800, y+190)
+place("prop_shrine_golden", 1080, y+180)
+place("prop_column_marble", 880, y+130)
+place("prop_banner_navy", 1260, y+150)
+place("prop_tree", 1450, y+170)
+place("prop_bush", 1330, y+210)
+place("prop_grass_tuft", 1520, y+220)
+if os.path.exists(ELYRA):
+    el = Image.open(ELYRA).convert("RGBA")
+    sheet.alpha_composite(el, (980 - 48, y + 230 - 112))
+sheet.convert("RGB").save(os.path.join(SHEET_DIR, "env_placeholder_contact_sheet.png"))
+print("sprites:", len(ENTRIES), "sheet:", sheet.size)
+for e in ENTRIES: print(e["name"], e["size_px"], "pivot", e["pivot"], "fp", e["footprint_tiles"],
+                          "occ", e["occluder"], "block", e["blocking"])

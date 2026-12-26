@@ -27,8 +27,9 @@ namespace Eclipsia.Core.Combat
 
         /// <summary>Input buffering window, widened 120 -> 200 ms (audit:
         /// 120 ms read as dropped inputs); buffer storage is gameplay's.
-        /// NOTE: ElyraMetrics.InputBufferSeconds (outside combat) still
-        /// says 0.120 - integrator to align controller/HUD buffers.</summary>
+        /// Integrator-aligned 2026-12-26: ElyraMetrics, the controller
+        /// and the HUD buffer all carry this same 200 ms / 3.6 u /
+        /// 0.32 s tune - one dash, no forks.</summary>
         public const double InputBufferSeconds = 0.20;
 
         public const double SpeedUnitsPerSecond = DistanceUnits / DurationSeconds; // 11.25 u/s

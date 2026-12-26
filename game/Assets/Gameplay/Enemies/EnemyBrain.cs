@@ -4,6 +4,7 @@
 // Hard rules: sanctuary no-aggro, leash 16u, reset restores a regular enemy
 // (never boss/reward - bosses use their own controller, not this brain),
 // chip-damage exploit closed by full reset, interrupt points not poise.
+// Strike damage is percent-priced (EnemyPricing), never placeholder 1.0.
 using System;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
@@ -44,6 +45,8 @@ namespace Eclipsia.Gameplay.Enemies
         private Vec2 _lastKnownPlayer;
         private TelegraphInstance _telegraph;
         private Strike _strike;
+        private readonly double _elyraMaxHp;
+        private readonly double _strikeDamagePercent;
 
         public int Id { get; private set; }
         public EnemyRole Role { get; private set; }
@@ -59,12 +62,29 @@ namespace Eclipsia.Gameplay.Enemies
         public bool InRecovery { get { return _recoveryTicks > 0; } }
         /// <summary>Set on the tick a strike fires; caller resolves overlap via the Strike (once).</summary>
         public Strike PendingStrike { get { return _strike; } }
+        /// <summary>Telegraph snapshot: where the strike volume sits. Captured
+        /// at telegraph begin so the read the player dodged is the volume
+        /// that resolves (never re-aimed mid-windup).</summary>
+        public Vec2 TelegraphOrigin { get; private set; }
+        public Vec2 TelegraphDirection { get; private set; }
+        public bool HasTelegraphVolume { get { return _telegraph != null; } }
 
-        public EnemyBrain(int id, EnemyRole role, EnemyModifier modifier, Vec2 home, AttackTokenPool pool)
+        /// <param name="elyraMaxHp">Strike damage re-prices from % of this
+        /// (everything scales); defaults to L1 max HP.</param>
+        /// <param name="strikeDamagePercent">Authored % of Elyra max HP;
+        /// 0 = EnemyPricing default for the role's telegraph tier. The old
+        /// placeholder absolute 1.0 is retired.</param>
+        public EnemyBrain(int id, EnemyRole role, EnemyModifier modifier, Vec2 home,
+            AttackTokenPool pool, double elyraMaxHp = 0.0, double strikeDamagePercent = 0.0)
         {
             if (pool == null) throw new ArgumentNullException("pool");
             Id = id; Role = role; Modifier = modifier; Home = home; Position = home;
             _pool = pool; State = EnemyState.Idle; MoveIntent = Vec2.Zero;
+            _elyraMaxHp = elyraMaxHp > 0.0 ? elyraMaxHp : ElyraStats.BaseMaxHp;
+            _strikeDamagePercent = strikeDamagePercent > 0.0
+                ? strikeDamagePercent
+                : EnemyPricing.StrikeDamagePercent(Profile.DefaultTier);
+            TelegraphDirection = new Vec2(0f, -1f);
         }
 
         private float DistanceTo(Vec2 p) { return (p - Position).Length; }
@@ -169,8 +189,9 @@ namespace Eclipsia.Gameplay.Enemies
                 Integrate();
                 return false;
             }
-            TelegraphSpec spec = TelegraphSpec.Proposal(
-                Profile.DefaultTier, Profile.DefaultShape, 1.0); // damage priced by encounter data
+            TelegraphSpec spec = TelegraphSpec.ProposalPercent(
+                Profile.DefaultTier, Profile.DefaultShape,
+                _strikeDamagePercent, _elyraMaxHp);
             string error;
             if (!_pool.TryBeginTelegraph(Id, spec, out error))
             {
@@ -180,6 +201,10 @@ namespace Eclipsia.Gameplay.Enemies
             }
             _telegraph = new TelegraphInstance(spec);
             _strike = new Strike();
+            TelegraphOrigin = Position;
+            Vec2 toPlayer = perception.PlayerPosition - Position;
+            if (toPlayer.LengthSquared > 1e-6f)
+                TelegraphDirection = toPlayer.Normalized;
             _interruptHits = 0;
             Integrate();
             return false;
@@ -233,6 +258,14 @@ namespace Eclipsia.Gameplay.Enemies
             CancelAttack();
             MoveIntent = Vec2.Zero;
             SetState(EnemyState.Dead);
+        }
+
+        /// <summary>Knockback displacement (Cinder Halo). No collision here:
+        /// enemy-vs-prop collision is movement code's, still owed.</summary>
+        public void ApplyDisplacement(Vec2 delta)
+        {
+            if (State == EnemyState.Dead) return;
+            Position = Position + delta;
         }
 
         /// <summary>Leash/search reset: full restore is the caller's HP reset; brain returns home-state.</summary>

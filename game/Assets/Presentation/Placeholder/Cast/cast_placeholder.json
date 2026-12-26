@@ -1,0 +1,43 @@
+{
+  "placeholder": true,
+  "characters": [
+    "nia",
+    "maren"
+  ],
+  "cell": [
+    96,
+    128
+  ],
+  "character": [
+    48,
+    72
+  ],
+  "ppu": 48,
+  "pivot": [
+    0.5,
+    0.125
+  ],
+  "pivot_px": [
+    48,
+    112
+  ],
+  "dirs": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "idle_frames": 2,
+  "walk_frames": 4,
+  "frames_per_character": 48,
+  "sheets": [
+    "nia_placeholder_sheet.png",
+    "maren_placeholder_sheet.png"
+  ],
+  "sheet_layout": "rows=dirs S,SE,E,NE,N,NW,W,SW cols=idle0,idle1,walk0-3",
+  "notes": "Nia brown hair/braid cream/rust dress mustard scarf; Maren Holt dark hair/beard sage healer coat satchel/staff, no corrupted arm Ch.1. Same proportions/outline/light as Elyra A placeholder."
+}
