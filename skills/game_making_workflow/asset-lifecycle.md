@@ -23,7 +23,7 @@ A concept can be rejected without being deleted. Reopening a final asset creates
 
 ## Manifest fields
 
-Use YAML, JSON or CSV consistently within a project. The following fields are required unless explicitly marked optional:
+Use YAML, JSON or CSV consistently within a project. The reusable YAML entry template is `templates/asset-manifest-entry.yaml`. The following fields are required unless explicitly marked optional:
 
 | Field | Meaning |
 |---|---|
