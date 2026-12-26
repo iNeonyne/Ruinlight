@@ -375,3 +375,8 @@ Own wording, gaps only, into `2d-skills-merge.md`. No install/scripts/code/text/
 - Licence unverified, generic ideas only: dodai0419 pixel-normals, icemastert unity-2d-tooling (Sprite Mask), MichalBerlinger ParallaxDemo (no licence — ideas only), with-pebbly tileset, openbixel draw-map, asermax isometric-grid, SpriteForge dual-grid, kyh pixel-look, framesprite blend-tree guide, slicewright.
 - Rejected: URP 2D lighting wholesale, DOTS, Godot/Phaser/RPG-Maker, paid generation/TexturePacker, skeletal/IK, platformer effectors, MCP/editor control, scripts/installs.
 - Final gap audit 2026-12-26: jammyfu/open-game-skills MIT; lx-wnk ui-motion MIT stated; dominicbytes game-accessibility MIT stated; bbjson component-exposure Apache-2.0 frontmatter. Others licence-unverified generic ideas only, own wording, no scripts/text copied. Details in final-gap-*.md headers.
+
+## yuki001 game-dev-skills selective merge 2026-12-26
+Own wording, gaps only, into `yuki001-game-dev-merge.md`. No install/scripts/code/text/art copied.
+- Yuki001/game-dev-skills via SkillMD https://skillmd.com/plugins/yuki001/game-dev-skills (12 skills; upstream licence unverified, no LICENSE detected — treated all-rights-reserved): generic ideas only — paradigm-per-system, generated-image evaluation loop/chroma-key, video-frame extraction, smallest-experiment design review.
+- Rejected: GPT/OpenRouter paid image/video backends, ImageMagick/Lucida/Three.js tool adoption (PIL/oxipng, authored alpha, Sculta-first stand), toon-shader presets, scripts/installs.
