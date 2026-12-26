@@ -81,6 +81,14 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   preview `~/workspace/your_files/west-map/west-map-greybox-preview.png`
   (placeholder, not production/Unity screenshot). Gate 1A scope/verdict
   unchanged; final West map size open (128u ~25s crossing, dense).
+- **Story asset list (Neonyne, 2026-12-26):**
+  `~/workspace/ruinlight-design/story-asset-list.md` — full production
+  manifest needed for the story: cast (29 named + entity, variants),
+  bosses/trials/enemy families, crystal forms/skills/abilities, 5
+  regions/settlements/tiles/props/dungeons, chapter-unique staging,
+  UI/HUD/icons/map/bestiary/skill trees, VFX, music/SFX/ambience,
+  gate order and open items. Planning list, not canon; scope caps bind
+  each chapter ticket; deleted pre-restart assets count as not existing.
 - **Ticket D docs/GitHub prep (2026-12-26):** folder READMEs stale-fixed
   (project README audit items 14–18: layout incl. HUD/Placeholder/Tools
   suite, touch-primary controls, full package pins, gate identity,

@@ -164,3 +164,5 @@ than take the older placeholder-art v0.1.2 APK.
 
 - 2026-12-26 story review fix-all 12 (delegated): gdd §24 recorded; 12-chapter sync in gdd §22.6/doc02/doc06+mirror; Severance limit, unstacking, Nia life, Ashkar challenge, Morvain reaction, Maren reliquary cause, route gating, soup/table want, cast demotions/10 quests/compact voice cards, finale verbs/cost, travelling-alone deleted. No building. Docs/Roadmap Spaces need batch refresh.
 - 2026-12-26 rework applied to roadmap doc06+mirror, handoff 00-07; AGENTS apps pending permission; no building.
+
+- 2026-12-26: Story asset list made at Neonyne's request (`story-asset-list.md`): cast/variants, bosses/enemies, forms/skills, 5 regions/settlements/props/dungeons, chapter staging, UI/VFX/audio, gate order, open items. Planning list not canon; deleted assets counted as not existing; placeholder-only current state stated. Roadmap doc 06 STATE bullet + mirror updated.
