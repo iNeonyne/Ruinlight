@@ -38,8 +38,8 @@ and process assumptions. Do not follow those parts.
   deleted (recoverable trash); current tree is Gate 1A greybox + Elyra
   white-crystal placeholder sprites (placeholder, not production) + touch
   HUD + enemy pack. Attack, save, sanctuary and streaming modules are
-  implemented in code with self-tests — **[unproven: Unity compile +
-  self-test verdict pending integrator]**. Nothing is POCO-proven, no APK,
+  implemented in code — **[integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**
+  (headless only). Nothing is POCO-proven, Gate 1A not passed, no APK,
   no publish without Neonyne's explicit go. Detail: doc 06 STATE digest.
 - **Development model:** agents-only. Agents do all development work — code,
   scenes, art, builds, tests, screenshots, docs, release preparation.

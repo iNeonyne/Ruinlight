@@ -1,6 +1,11 @@
-// Dash: proposal 3.6 u over 0.32 s, i-frames 0.04-0.26 s, cooldown 0.55 s,
-// 1 charge. Direction, collision (through enemies, never walls/boss body)
-// and swept movement belong to gameplay; this file owns timing only.
+// Dash: 3.6 u over 0.32 s, i-frames 0.00-0.26 s, cooldown 0.55 s,
+// 1 charge. I-frames start on the dash-start tick itself (audit fix:
+// the old 0.04 s start quantised to tick 3 at 60 Hz, so a dash pressed
+// on the impact tick still took the hit - "tick late"). There is NO
+// perfect-dodge mechanic (rejected): dashing through a strike simply
+// consumes it (TelegraphRules.Strike). Direction, collision (through
+// enemies, never walls/boss body) and swept movement belong to
+// gameplay; this file owns timing only.
 using System;
 
 namespace Eclipsia.Core.Combat
@@ -9,7 +14,7 @@ namespace Eclipsia.Core.Combat
     {
         public const double DistanceUnits = 3.6;
         public const double DurationSeconds = 0.32;
-        public const double IFrameStartSeconds = 0.04;
+        public const double IFrameStartSeconds = 0.0;
         public const double IFrameEndSeconds = 0.26;
 
         /// <summary>
@@ -20,16 +25,16 @@ namespace Eclipsia.Core.Combat
         public const double CooldownSeconds = 0.55;
         public const int Charges = 1;
 
-        /// <summary>Input buffering window (design specs); buffer storage is gameplay's.</summary>
-        public const double InputBufferSeconds = 0.12;
-
-        /// <summary>Perfect-dodge window: dash started in the last 90 ms before impact.</summary>
-        public const double PerfectDodgeWindowSeconds = 0.09;
+        /// <summary>Input buffering window, widened 120 -> 200 ms (audit:
+        /// 120 ms read as dropped inputs); buffer storage is gameplay's.
+        /// NOTE: ElyraMetrics.InputBufferSeconds (outside combat) still
+        /// says 0.120 - integrator to align controller/HUD buffers.</summary>
+        public const double InputBufferSeconds = 0.20;
 
         public const double SpeedUnitsPerSecond = DistanceUnits / DurationSeconds; // 11.25 u/s
 
         // Tick quantisation at 60 Hz (elapsed = ticks/60, compared in seconds):
-        //   i-frames live on elapsed ticks 3..15  (0.050 s .. 0.250 s)
+        //   i-frames live on elapsed ticks 0..15  (0.000 s .. 0.250 s)
         //   dash movement ends at tick 20         (0.333 s; last move tick 19)
         //   ready again at tick 33                (0.550 s exactly)
         public static bool IsInvulnerableAt(double elapsedSeconds)
@@ -48,11 +53,6 @@ namespace Eclipsia.Core.Combat
             if (elapsedSeconds <= 0.0) return 0.0;
             if (elapsedSeconds >= DurationSeconds) return DistanceUnits;
             return SpeedUnitsPerSecond * elapsedSeconds;
-        }
-
-        public static bool IsPerfectDodgeTiming(double secondsUntilImpact)
-        {
-            return secondsUntilImpact > 0.0 && secondsUntilImpact <= PerfectDodgeWindowSeconds;
         }
     }
 

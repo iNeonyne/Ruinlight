@@ -14,14 +14,14 @@
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
 
-## STATE digest (2026-12-26 — Framework V2 mechanics implemented, compile pending integrator)
+## STATE digest (2026-12-26 — Framework V2 mechanics integrator-proven headless)
 
 Cold-start orientation; this digest supersedes the snapshot below where
 they conflict (snapshot retained as pre-Framework-V2 history). Live
 detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 
 - **Current position: Framework V2 greybox + mechanics code landed
-  (2026-12-26), integration/compile verdict pending.** Fresh Unity
+  and integrator-proven headless (2026-12-26).** Fresh Unity
   6000.3.31f1 project at `~/workspace/Eclipsia` (repo copy: `game/` in
   `iNeonyne/Eclipsia`): Gate 1A greybox (crater → sanctuary terrace →
   causeway → remnant clearing, exact iso footprints, Elyra controller
@@ -30,7 +30,7 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   production art), and the mechanics modules below. Phase 1A Western
   Awakening Battlefield remains the first playable gate; it is **not**
   passed — no POCO verdict, no production art, no APK.
-- **Implemented in code [unproven: Unity compile pending integrator]:**
+- **Implemented in code [integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]:**
   - *Attack* — `Assets/Core/Combat/` (stats, fixed-element skill
     catalog + independent cooldowns, dash, telegraphs, TTK/balance,
     validator) + `AttackChain`/`HitResolution` and
@@ -51,9 +51,9 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
     adapter (`ICellLoader`, fake loader, `StreamingDirector`). No
     Addressables scene loader or scene wiring yet — residency proof
     scaffolding, not production content.
-  Each module carries framework-free self-tests (`RunAll()`); their
-  results and the Unity compile are **pending the integrator** — do
-  not claim compile/test/POCO proof until that verdict lands.
+  Each module carries framework-free self-tests (`RunAll()`).
+  **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
+  Headless proof only — not POCO, APK, production-art or Gate 1A proof.
 - **Old project archived:** the previous Unity project was archived to
   recoverable trash `20261226-053205` (2026-12-26) and production/final
   assets were deleted earlier that day (recoverable trash). Neither is
@@ -73,15 +73,13 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   scope counts stay trimmable proposal. No side camera, Godot
   production, gear/parry/stamina/lock-on, placeholder art in gate
   builds, or dialogue drafting for now.
-- **Blockers / open:** integrator compile + self-test verdict for the
-  attack/save/sanctuary/streaming modules; Addressables streaming
+- **Blockers / open:** Addressables streaming
   loader + persistent base scene; sanctuary respawn-point authoring;
   Elyra concept/identity sheet; Android packaging proof and POCO
   Gate 1A verdict still ahead.
-- **Stopped at / next up:** stopped at docs refresh after the mechanics
-  modules landed. Next unit of work is the integrator pass (compile,
-  self-tests, greybox screenshot) and then the R0 packaging proof /
-  greybox-proof tickets when dispatched.
+- **Stopped at / next up:** stopped at final docs/GitHub sync after the
+  integrator proof above. Next units when dispatched: R0 packaging
+  proof / greybox-proof tickets, Addressables loader, Elyra identity.
 
 ## Current status snapshot (2026-12-26, pre-Framework-V2 — history)
 

@@ -271,8 +271,8 @@ namespace Eclipsia.Presentation.Hud
             Check(failures, "cinder still locked, cooldown untouched",
                 !s.Skill2.Unlocked && s.Skill2.CooldownRemaining == 0f);
             Near(failures, "dawnbrand cooldown total 5s", s.Skill1.CooldownTotal, 5f);
-            Near(failures, "cinder cooldown total 9s", s.Skill2.CooldownTotal, 9f);
-            Near(failures, "umbral cooldown total 13s", s.Skill3.CooldownTotal, 13f);
+            Near(failures, "cinder cooldown total 8s", s.Skill2.CooldownTotal, 8f);
+            Near(failures, "umbral cooldown total 12s", s.Skill3.CooldownTotal, 12f);
         }
 
         // ------------------------------------------------------------ helpers

@@ -11,6 +11,7 @@
 - Balance Review selective merge (2026-12-26, gaps only)
 - Combat gaps selective merge (2026-12-26, gaps only)
 - Balance loops / economy / perceived difficulty (2026-12-26 selective merge)
+- Hit feel / combo / boss telegraph / skill design gaps (2026-12-26)
 
 Own wording, gaps only. Sources/licences: THIRD_PARTY.md. Existing
 rules win: 60 Hz sim/120 FPS render, ≤6 live enemies, ≤3 telegraphs,
@@ -381,3 +382,133 @@ required progression stays deterministic and rare materials optional.
   longest dry stretch for each, not the average; a dry stretch is
   fixed by moving a decision or payoff earlier, never by random
   drops.
+
+## Hit feel / combo / boss telegraph / skill design gaps (2026-12-26)
+
+Gaps only: hitstop/shake tiers, spark variants, telegraph shapes,
+boss selector, combo routes, skill value axis and dominance audit
+already exist above and in design-specs.md / gap-skills-merge.md /
+vfx-deep-merge.md. No style meter, combo counter, block, parry,
+stamina, lock-on, juggle/launcher or motion inputs.
+
+### Hit feel
+
+- Chain escalation, one dimension: successive connected basic/route
+  hits step exactly one channel up a capped ladder — impact pitch
+  (about a semitone per step, cap ~6 steps) or spark count, never
+  hitstop, shake or flash, which stay tier-fixed so fairness and
+  readability never drift mid-chain. Ladder resets on whiff, taking
+  a hit, or route end; random pitch variance (existing) rides on
+  top, it does not replace the ladder. Identical feedback on hit 1
+  and the finisher is the failure this prevents.
+- Directional shake for single heavy hits: trauma offset biased
+  along the impact vector (screen-space, dimetric-projected) rather
+  than omnidirectional, driven by smooth noise, not per-frame
+  random jitter; rotation, if any, capped ~1–3° and first to go
+  under reduce-motion. Existing trauma-squared magnitude, decay,
+  slider and never-HUD rules unchanged; multi-enemy chaos falls
+  back to omnidirectional so direction never lies.
+- Haptic rate limit (tier-1-only rule already held): transient
+  ticks ~10–30 ms, fired on the impact tick within a frame of the
+  visual/SFX onset, engine warmed before expected events; above
+  ~10–12 events/s they blur into buzz, so cascades haptic the
+  first and the biggest step only. Continuous vibration >~300 ms
+  is banned outside boss-death ceremony, and it is skippable.
+
+### Combo: outcome-dependent cancels and advantage
+
+- Cancel legality is a matrix, not a list: rows are Elyra's
+  actions, columns are outcome — connected, whiffed, connected
+  into armour/poise (boss/bruiser, no stagger). Dash-cancel is
+  legal from every outcome (safety is never earned). Skill-cancel
+  from a basic swing is legal only on connect (hit-confirm);
+  a whiff keeps its full recovery, so swinging at air is the
+  punishable commitment and mashing cannot shortcut it. The
+  headless combat-table validator gains this check: no authored
+  cancel may be outcome-blind where the matrix says otherwise.
+- Chain advance rule: the 3-hit chain advances on connect,
+  including armoured connect; a whiff does not advance it and the
+  step resets when the existing route window lapses. If the
+  target dies mid-chain, the next swing retargets by the normal
+  soft-aim rule without resetting the step inside the window —
+  killing an enemy must not punish the chain.
+- Player-side advantage check per link: advantage = enemy stagger
+  remaining when Elyra's recovery ends. A basic-chain link vs a
+  normal enemy must be non-negative (a true chain, not a hope);
+  vs poise enemies it is negative by design and the real opening
+  is the enemy's recovery (existing punish math), so no link may
+  be tuned as if the boss will stagger. Report advantage in ticks
+  in the combat table beside startup/active/recovery.
+- Interruptibility is authored data per enemy attack: none /
+  skill-only / any-hit, with the window ending at the tracking
+  lock tick. Reward for interrupting a windup is poise damage
+  (and the cancelled attack), not a damage multiplier, so basic
+  spam never becomes the universal boss answer; boss moves are
+  none unless a weak-point beat authors otherwise. Distinct from
+  poise-break, which stays the boss interrupt route.
+- No fighting-game damage scaling on the 3-hit chain or routes:
+  the finisher bonus (existing) is the authored shape. Scaling
+  belongs inside multi-hit skills only (below).
+
+### Boss telegraph: debut, exam, tracking cap
+
+- Debut in isolation: a new boss move (and a new archetype) is
+  first shown alone — no adds, no second concurrent telegraph,
+  full punish recovery — then paired with one known pressure,
+  then combined. A phase may change the answer to a familiar
+  tell (existing rule) but the final phase introduces no
+  brand-new required answer; it recombines. First-exposure
+  generosity comes from isolation and recovery, never from a
+  longer windup that later silently shrinks (learned timing is
+  never invalidated).
+- Boss as exam, with a skill ledger: each boss spec lists the
+  answers it requires (dash lane, break line-of-sight, interrupt,
+  spend a named element, punish exposed side) and where the
+  chapter taught each one. A required answer taught nowhere
+  earlier is cut or taught before the boss — never introduced
+  inside the fight that examines it.
+- Tracking is capped, not just cut off: a tracking boss move
+  declares max turn rate (degrees per sim tick) in its move row;
+  the telegraph shape rotates with the boss until the lock tick,
+  then freezes with the existing lock beat. Validator/playtest
+  gate: Elyra dashing perpendicular at the move's authored range
+  band exits the arc after lock — if the cap lets the boss follow
+  her through the dash, it is homing, not tracking, and fails.
+- Recognition probe joins first-time hit rate: freeze a windup
+  frame in playtest and ask which move it is; if players cannot
+  name it from pose/shape/sound before the shape fills, the
+  identity cue is weak — fix the cue, not the damage. Two moves
+  sharing an opening silhouette must diverge before the earliest
+  decision tick, or they are one move with a fake-out (existing
+  distinct-tell rule) and are priced as such.
+
+### Skill design: aim class, commit rule, cast movement
+
+- One declared aim/input class per skill, in its spec: tap-instant
+  soft-aim (default), directional (joystick/facing at press),
+  ground-target drag-aim, or self-centred. Drag-aim is precision,
+  never a requirement: a plain tap always fires at the soft-aim
+  target, the held indicator shows the true area (telegraph truth
+  applies to Elyra's skills too), release casts, and sliding back
+  onto the button cancels with no cooldown. No skill mixes classes
+  by tree node; a node may change shape/range, not the input verb.
+- Cooldown commit rule: a skill's cooldown starts at its commit
+  tick (first active tick / first state change), not at press.
+  Cancelled aim, no legal target, or interruption before commit
+  costs no cooldown; interruption after commit costs the full
+  cooldown. Clauses resolve independently — a missing target drops
+  only the clause that needed it, never fizzles the whole skill —
+  and every sentence of the player-facing skill text gets an
+  outcome test, including the no-target case. Ultimate gauge and
+  repair energy keep their separate rules; this governs cooldowns.
+- Cast movement is declared per skill: move-speed multiplier
+  during startup/active/recovery (rooted / slowed / free), in the
+  spec and the combat table. Rooted startup is a cost priced into
+  the skill's value axis (existing); dash-cancel legality follows
+  the cancel matrix above, so a rooted skill is a commitment the
+  player chose, never a trap discovered mid-cast.
+- Multi-hit skills declare per-hit coefficients that sum to the
+  budgeted total; later hits are never silently full coefficient.
+  Charges are a schema field defaulting to 1: no skill ships with
+  charges (sequential recharge, HUD pips) without a dominance
+  recheck, since charges rewrite its value-per-second.

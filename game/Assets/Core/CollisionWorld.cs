@@ -59,15 +59,39 @@ namespace Eclipsia.Core
             return true;
         }
 
-        /// <summary>Move foot centre by delta, sliding along blockers. Returns new position.</summary>
+        /// <summary>Move foot centre by delta, sliding along blockers. Returns new position.
+        /// Each axis is swept, not just destination-checked: a fast step
+        /// (dash, knockback) cannot tunnel through a thin footprint and land
+        /// free on the far side. A blocked axis is rejected whole, the other
+        /// axis still slides.</summary>
         public Vec2 Move(Vec2 from, Vec2 delta, int band)
         {
             Vec2 pos = from;
             Vec2 tryX = new Vec2(pos.X + delta.X, pos.Y);
-            if (IsFree(tryX, band)) pos = tryX;
+            if (AxisMoveFree(pos, tryX, band)) pos = tryX;
             Vec2 tryY = new Vec2(pos.X, pos.Y + delta.Y);
-            if (IsFree(tryY, band)) pos = tryY;
+            if (AxisMoveFree(pos, tryY, band)) pos = tryY;
             return pos;
+        }
+
+        private bool AxisMoveFree(Vec2 from, Vec2 to, int band)
+        {
+            Rect2 startBox = FootBoxAt(from);
+            Rect2 endBox = FootBoxAt(to);
+            var swept = new Rect2(
+                Math.Min(startBox.X, endBox.X), Math.Min(startBox.Y, endBox.Y),
+                Math.Max(startBox.MaxX, endBox.MaxX) - Math.Min(startBox.X, endBox.X),
+                Math.Max(startBox.MaxY, endBox.MaxY) - Math.Min(startBox.Y, endBox.Y));
+            for (int i = 0; i < _blockers.Count; i++)
+            {
+                Blocker b = _blockers[i];
+                if (!b.BlocksBand(band)) continue;
+                // Already overlapping this blocker (spawned/placed inside):
+                // let the move escape instead of trapping the foot forever.
+                if (startBox.Overlaps(b.Footprint)) continue;
+                if (swept.Overlaps(b.Footprint)) return false;
+            }
+            return true;
         }
     }
 

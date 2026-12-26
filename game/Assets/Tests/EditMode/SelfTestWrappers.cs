@@ -1,0 +1,33 @@
+using System.Collections.Generic;
+using Eclipsia.Core.Combat;
+using Eclipsia.Core.Save;
+using Eclipsia.Core.Streaming;
+using Eclipsia.Gameplay.Combat;
+using Eclipsia.Gameplay.Enemies;
+using Eclipsia.Gameplay.Sanctuary;
+using Eclipsia.Presentation.Hud;
+using NUnit.Framework;
+
+namespace Eclipsia.Tests
+{
+    /// <summary>EditMode wrappers over the framework-free self-test suites.
+    /// Each suite's RunAll() returns failure strings; empty = pass. The same
+    /// suites run headless without Unity via Tools/run_self_tests.sh, so a
+    /// failure here reproduces there (and vice versa).</summary>
+    public sealed class SelfTestWrappers
+    {
+        [Test] public void CombatCore() { AssertPass(CombatSelfTests.RunAll()); }
+        [Test] public void AttackChainAndPricing() { AssertPass(AttackSelfTests.RunAll()); }
+        [Test] public void SaveIntegrity() { AssertPass(SaveSelfTests.RunAll()); }
+        [Test] public void StreamingResidency() { AssertPass(StreamingSelfTests.RunAll()); }
+        [Test] public void AttackVerb() { AssertPass(AttackVerbSelfTests.RunAll()); }
+        [Test] public void Enemies() { AssertPass(EnemySelfTests.RunAll()); }
+        [Test] public void Sanctuary() { AssertPass(SanctuarySelfTests.RunAll()); }
+        [Test] public void Hud() { AssertPass(HudSelfTests.RunAll()); }
+
+        private static void AssertPass(List<string> failures)
+        {
+            Assert.IsEmpty(failures, string.Join("\n", failures.ToArray()));
+        }
+    }
+}

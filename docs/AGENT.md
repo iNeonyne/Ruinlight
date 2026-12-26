@@ -179,11 +179,13 @@ itself to [Confirmed] canon.
 
 ## 7. Art and asset rules
 
-- Production assets, not placeholders. Elyra, Nia, Maren, enemy, boss,
-  environment, VFX, UI, and audio production assets are done; Unity
-  integration and the demo build are in progress and not yet POCO-proven.
-  Placeholders may support internal testing only, must be visibly identified,
-  and must never define or ship in the demo.
+- Production assets, not placeholders. Current state (2026-12-26): the
+  earlier production/final asset sets were deleted (recoverable trash) and
+  are not current; the Framework V2 tree is Gate 1A greybox + Elyra
+  white-crystal placeholder sprites (placeholder, not production). Fresh
+  production assets come only through the Framework V2 pipeline when
+  ticketed. Placeholders may support internal testing only, must be visibly
+  identified, and must never define or ship in the demo.
 - **Per-character consistency (hard rule):** same face, hair, outfit, colours,
   and proportions across directions, expressions, animations, concept, sprite,
   and UI portrait. A character is one construction — reuse parts/cels; never

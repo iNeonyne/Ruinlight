@@ -93,8 +93,9 @@ namespace Eclipsia.Core.Combat
         }
 
         /// <summary>
-        /// Price one skill hit at its fixed element. Eclipse Requiem is a
-        /// buff (ratio 0) and prices to 0 - it is never a damage verb.
+        /// Price a whole skill cast at its fixed element (all hits summed:
+        /// Dawnbrand 220%, Eclipse burst 400%). For per-hit resolution use
+        /// PriceSkillHit so each hit can kill/weakness-flag separately.
         /// </summary>
         public static DamageQuote PriceSkill(
             double attackPower, SkillId skill, AffinityProfile target,
@@ -102,6 +103,16 @@ namespace Eclipsia.Core.Combat
         {
             SkillDefinition def = SkillCatalog.Get(skill);
             return Price(attackPower, skill, def.Element, def.ApRatio,
+                target, eclipseActive, otherMultiplier);
+        }
+
+        /// <summary>Price one hit of a skill (Dawnbrand: 110% per hit, twice).</summary>
+        public static DamageQuote PriceSkillHit(
+            double attackPower, SkillId skill, AffinityProfile target,
+            bool eclipseActive, double otherMultiplier = 1.0)
+        {
+            SkillDefinition def = SkillCatalog.Get(skill);
+            return Price(attackPower, skill, def.Element, def.ApRatioPerHit,
                 target, eclipseActive, otherMultiplier);
         }
 
@@ -250,6 +261,21 @@ namespace Eclipsia.Core.Combat
         /// <summary>0 while alive, 1 after the killing blow. Never more.</summary>
         public int DeathCount { get; private set; }
 
+        // Status payloads (Cinder burn / Umbral mark). The enemy tick loop
+        // calls TickStatus() once per 60 Hz sim tick; the attack verb only
+        // applies/refreshes them on a landed hit.
+        private int _burnTicksLeft;
+        private double _burnDamagePerTick;
+        private int _markTicksLeft;
+
+        public bool IsBurning { get { return _burnTicksLeft > 0 && !IsDead; } }
+        public bool IsMarked { get { return _markTicksLeft > 0 && !IsDead; } }
+        /// <summary>Multiplier Elyra's damage gets against this target (mark).</summary>
+        public double MarkDamageMultiplier
+        {
+            get { return IsMarked ? 1.0 + SkillCatalog.UmbralMarkDamageBonusPercent : 1.0; }
+        }
+
         public EnemyVitals(double maxHp, EnemyTier tier, AffinityProfile affinities)
         {
             MaxHp = maxHp > 0.0 ? maxHp : 1.0;
@@ -274,6 +300,51 @@ namespace Eclipsia.Core.Combat
             if (died) DeathCount++;
             return new HitOutcome(HitOutcomeKind.Applied, dealt,
                 quote.FinalDamage - dealt, before, CurrentHp, died);
+        }
+
+        /// <summary>
+        /// Apply/refresh Cinder burn: totalDamage spread evenly over the
+        /// burn duration. Refresh replaces (never stacks); dead/immune
+        /// handling is the caller's - this refuses corpses.
+        /// </summary>
+        public void ApplyBurn(double totalDamage)
+        {
+            if (IsDead || totalDamage <= 0.0) return;
+            _burnTicksLeft = CombatClock.SecondsToTicksCeil(
+                SkillCatalog.CinderBurnDurationSeconds);
+            _burnDamagePerTick = totalDamage / _burnTicksLeft;
+        }
+
+        /// <summary>Apply/refresh Umbral mark (refresh to full, never stacks).</summary>
+        public void ApplyMark()
+        {
+            if (IsDead) return;
+            _markTicksLeft = CombatClock.SecondsToTicksCeil(
+                SkillCatalog.UmbralMarkDurationSeconds);
+        }
+
+        /// <summary>
+        /// One sim tick of burn + mark countdown. Returns burn damage that
+        /// removed HP this tick (0 = none); a burn kill sets Died via
+        /// DeathCount/IsDead exactly once, like any killing blow - the
+        /// ticking caller frees the encounter slot when it sees the death.
+        /// </summary>
+        public double TickStatus()
+        {
+            if (_markTicksLeft > 0) _markTicksLeft--;
+            if (IsDead || _burnTicksLeft <= 0) return 0.0;
+            _burnTicksLeft--;
+            double dealt = Math.Min(_burnDamagePerTick, CurrentHp);
+            CurrentHp -= dealt;
+            if (CurrentHp <= 0.0) DeathCount++;
+            return dealt;
+        }
+
+        public void ClearStatus()
+        {
+            _burnTicksLeft = 0;
+            _burnDamagePerTick = 0.0;
+            _markTicksLeft = 0;
         }
 
         /// <summary>Support-role healing. Never revives: dead stays dead.</summary>

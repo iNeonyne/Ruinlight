@@ -22,7 +22,7 @@ namespace Eclipsia.Core.Combat
 
         private static void ChainTiming(List<string> failures)
         {
-            // Priced duration: 70 ticks = 1.167 s for 1.62 AP.
+            // Priced duration: 70 ticks = 1.167 s for 3.30 AP.
             Check(failures, "chain total 70 ticks", AttackChainRules.TotalChainTicks == 70);
             Near(failures, "chain seconds match catalog",
                 CombatClock.TicksToSeconds(AttackChainRules.TotalChainTicks),
@@ -63,15 +63,15 @@ namespace Eclipsia.Core.Combat
 
         private static void ChainBufferAndCancels(List<string> failures)
         {
-            // Buffered press inside the 120 ms window chains at recovery
-            // end - never earlier, so mash cannot beat the priced DPS.
+            // Buffered press chains at recovery end - never earlier, so
+            // mash cannot beat the priced DPS. Buffer widened (audit):
+            // 12 ticks in startup/active, held through all of recovery.
             var chain = new AttackChainState();
             chain.Press();
             Tick(chain, 4 + 5); // into recovery of hit 1 (9 ticks)
-            Tick(chain, 2);     // 7 recovery ticks remain = buffer window
-            Check(failures, "press in window buffers",
+            Check(failures, "press at recovery start buffers",
                 chain.Press() == AttackPressResult.Buffered && chain.HasBufferedPress);
-            Tick(chain, 6);
+            Tick(chain, 8);
             Check(failures, "buffer does not shorten recovery",
                 chain.Phase == SwingPhase.Recovery && chain.HitIndex == 0);
             AttackTickEvents events = chain.Tick();
@@ -79,25 +79,37 @@ namespace Eclipsia.Core.Combat
                 chain.HitIndex == 1 && chain.Phase == SwingPhase.Startup
                 && (events & AttackTickEvents.ChainAdvanced) != 0);
 
-            // Press too early expires: timing is the chain's skill.
+            // Press during startup of hit 1 now survives (12-tick buffer
+            // covers 4 startup + 5 active, then recovery holds it).
             var early = new AttackChainState();
             early.Press();
-            early.Press(); // buffered during startup, 18 ticks from chain point
-            bool expired = false;
-            for (int i = 0; i < 18; i++)
-                if ((early.Tick() & AttackTickEvents.BufferedPressExpired) != 0) expired = true;
-            Check(failures, "early press expires", expired);
-            Check(failures, "expired press does not chain", early.Phase == SwingPhase.Idle);
+            early.Press();
+            Tick(early, 18);
+            Check(failures, "early press chains hit 1 -> 2",
+                early.HitIndex == 1 && early.Phase == SwingPhase.Startup);
 
-            // Full chain to finisher, then buffered press restarts at hit 1.
+            // Finisher startup+active is 15 ticks > buffer: a press at
+            // finisher start still expires before recovery.
+            var finisher = new AttackChainState();
+            finisher.Press();
+            ChainNext(failures, finisher, 1);
+            ChainNext(failures, finisher, 2);
+            finisher.Press(); // buffered at finisher startup
+            bool expired = false;
+            for (int i = 0; i < 31; i++)
+                if ((finisher.Tick() & AttackTickEvents.BufferedPressExpired) != 0) expired = true;
+            Check(failures, "finisher-start press expires", expired);
+            Check(failures, "expired press does not chain", finisher.Phase == SwingPhase.Idle);
+
+            // Full chain to finisher, then recovery press restarts at hit 1.
             var full = new AttackChainState();
             full.Press();
             ChainNext(failures, full, 1);
             ChainNext(failures, full, 2);
             Check(failures, "finisher spec", full.CurrentSpec.IsFinisher);
-            Tick(full, 7 + 8 + 9); // finisher recovery has 7 ticks left
+            Tick(full, 7 + 8); // finisher recovery start
             full.Press();
-            Tick(full, 7);
+            Tick(full, 16);
             Check(failures, "buffered finisher restarts chain at hit 1",
                 full.HitIndex == 0 && full.Phase == SwingPhase.Startup);
 
@@ -125,19 +137,18 @@ namespace Eclipsia.Core.Combat
         private static void ChainNext(List<string> failures, AttackChainState chain, int expectHit)
         {
             SwingSpec spec = chain.CurrentSpec;
-            Tick(chain, spec.StartupTicks + spec.ActiveTicks
-                + spec.RecoveryTicks - AttackChainRules.BufferTicks);
-            chain.Press();
-            Tick(chain, AttackChainRules.BufferTicks);
+            Tick(chain, spec.StartupTicks + spec.ActiveTicks);
+            chain.Press(); // recovery press: held to recovery end
+            Tick(chain, spec.RecoveryTicks);
             Check(failures, "chained to hit " + (expectHit + 1), chain.HitIndex == expectHit);
         }
 
         private static void PricingAndWeakness(List<string> failures)
         {
-            // Basic chain at AP 100: 42 + 48 + 72 = 162, always neutral.
-            Near(failures, "basic hit 1", DamagePricing.PriceBasicHit(100, 0, false).FinalDamage, 42.0);
-            Near(failures, "basic hit 2", DamagePricing.PriceBasicHit(100, 1, false).FinalDamage, 48.0);
-            Near(failures, "basic finisher", DamagePricing.PriceBasicHit(100, 2, false).FinalDamage, 72.0);
+            // Basic chain at AP 100: 90 + 100 + 140 = 330, always neutral.
+            Near(failures, "basic hit 1", DamagePricing.PriceBasicHit(100, 0, false).FinalDamage, 90.0);
+            Near(failures, "basic hit 2", DamagePricing.PriceBasicHit(100, 1, false).FinalDamage, 100.0);
+            Near(failures, "basic finisher", DamagePricing.PriceBasicHit(100, 2, false).FinalDamage, 140.0);
             DamageQuote basic = DamagePricing.PriceBasicHit(100, 2, false);
             Check(failures, "basic has no element/weakness",
                 basic.Element == Element.None && basic.Affinity == Affinity.Neutral
@@ -145,33 +156,35 @@ namespace Eclipsia.Core.Combat
             // Even vs a Radiance-weak profile the basic quote stays neutral
             // (PriceBasicHit takes no profile by construction); Eclipse
             // still multiplies it.
-            Near(failures, "basic under Eclipse", DamagePricing.PriceBasicHit(100, 0, true).FinalDamage, 56.7);
+            Near(failures, "basic under Eclipse", DamagePricing.PriceBasicHit(100, 0, true).FinalDamage, 121.5);
 
             // Weakness x1.35 / resistant x0.65 / immune x0, fixed elements.
             var weakRadiance = AffinityProfile.WeakTo(Element.Radiance);
             DamageQuote dawn = DamagePricing.PriceSkill(100, SkillId.Dawnbrand, weakRadiance, false);
-            Near(failures, "Dawnbrand vs weak", dawn.FinalDamage, 216.0);
+            Near(failures, "Dawnbrand cast vs weak (2x110)", dawn.FinalDamage, 297.0);
+            Near(failures, "Dawnbrand per hit vs weak",
+                DamagePricing.PriceSkillHit(100, SkillId.Dawnbrand, weakRadiance, false).FinalDamage, 148.5);
             Check(failures, "weakness flagged", dawn.IsWeakness && dawn.Element == Element.Radiance);
             Near(failures, "Dawnbrand vs neutral profile",
-                DamagePricing.PriceSkill(100, SkillId.Dawnbrand, AffinityProfile.Neutral, false).FinalDamage, 160.0);
+                DamagePricing.PriceSkill(100, SkillId.Dawnbrand, AffinityProfile.Neutral, false).FinalDamage, 220.0);
             var resistEmber = new AffinityProfile(Affinity.Neutral, Affinity.Resistant, Affinity.Immune);
             DamageQuote cinder = DamagePricing.PriceSkill(100, SkillId.CinderHalo, resistEmber, false);
-            Near(failures, "Cinder vs resistant", cinder.FinalDamage, 71.5);
+            Near(failures, "Cinder vs resistant", cinder.FinalDamage, 104.0);
             Check(failures, "resisted flagged", cinder.IsResisted);
             DamageQuote umbral = DamagePricing.PriceSkill(100, SkillId.UmbralLance, resistEmber, false);
             Near(failures, "Umbral vs immune", umbral.FinalDamage, 0.0);
             Check(failures, "immune flagged", umbral.IsImmune && umbral.TotalMultiplier == 0.0);
             // Weakness and Eclipse stack multiplicatively, named in quote.
             DamageQuote stacked = DamagePricing.PriceSkill(100, SkillId.Dawnbrand, weakRadiance, true);
-            Near(failures, "weak + Eclipse stacks", stacked.FinalDamage, 291.6);
+            Near(failures, "weak + Eclipse stacks", stacked.FinalDamage, 400.95);
             Near(failures, "stacked multiplier named", stacked.TotalMultiplier, 1.35 * 1.35);
-            // Eclipse Requiem itself is a buff, never a damage verb.
-            Near(failures, "ultimate prices to zero",
-                DamagePricing.PriceSkill(100, SkillId.EclipseRequiem, weakRadiance, true).FinalDamage, 0.0);
+            // Eclipse Requiem burst is 400%, neutral element (no weakness).
+            Near(failures, "ultimate burst 400%",
+                DamagePricing.PriceSkill(100, SkillId.EclipseRequiem, weakRadiance, false).FinalDamage, 400.0);
             // Scaling: AP at L10 flows through unchanged (everything scales).
             Near(failures, "Dawnbrand weak at L10 AP",
                 DamagePricing.PriceSkill(ElyraStats.AttackPower(10), SkillId.Dawnbrand, weakRadiance, false).FinalDamage,
-                ElyraStats.AttackPower(10) * 1.60 * 1.35);
+                ElyraStats.AttackPower(10) * 2.20 * 1.35);
         }
 
         private static void ArcAndRegistry(List<string> failures)
@@ -214,20 +227,20 @@ namespace Eclipsia.Core.Combat
 
         private static void EnemyHpAndDeath(List<string> failures)
         {
-            // Fodder 300 HP at L1: one full chain (162) + Dawnbrand weak
-            // (216) kills with overkill reported; death fires once.
-            var fodder = new EnemyVitals(300, EnemyTier.Fodder, AffinityProfile.WeakTo(Element.Radiance));
+            // Fodder 600 HP at L1: one full chain (330) + Dawnbrand weak
+            // cast (297) kills with overkill reported; death fires once.
+            var fodder = new EnemyVitals(600, EnemyTier.Fodder, AffinityProfile.WeakTo(Element.Radiance));
             double dealt = 0.0;
             for (int hit = 0; hit < 3; hit++)
                 dealt += fodder.ApplyHit(DamagePricing.PriceBasicHit(100, hit, false)).DamageDealt;
-            Near(failures, "full chain dealt", dealt, 162.0);
-            Near(failures, "fodder HP after chain", fodder.CurrentHp, 138.0);
+            Near(failures, "full chain dealt", dealt, 330.0);
+            Near(failures, "fodder HP after chain", fodder.CurrentHp, 270.0);
             Check(failures, "fodder alive after one chain", !fodder.IsDead && fodder.DeathCount == 0);
             HitOutcome kill = fodder.ApplyHit(
                 DamagePricing.PriceSkill(100, SkillId.Dawnbrand, fodder.Affinities, false));
             Check(failures, "weakness skill kills", kill.Died && fodder.IsDead && fodder.DeathCount == 1);
-            Near(failures, "kill damage clamped", kill.DamageDealt, 138.0);
-            Near(failures, "overkill reported", kill.Overkill, 78.0);
+            Near(failures, "kill damage clamped", kill.DamageDealt, 270.0);
+            Near(failures, "overkill reported", kill.Overkill, 27.0);
             HitOutcome corpse = fodder.ApplyHit(DamagePricing.PriceBasicHit(100, 0, false));
             Check(failures, "corpse takes nothing, death once",
                 corpse.Kind == HitOutcomeKind.AlreadyDead && !corpse.Died && fodder.DeathCount == 1);
@@ -241,15 +254,36 @@ namespace Eclipsia.Core.Combat
                 DamagePricing.PriceSkill(100, SkillId.UmbralLance, immune.Affinities, false));
             Check(failures, "immune outcome",
                 immuneHit.Kind == HitOutcomeKind.Immune && immune.CurrentHp == 500.0);
-            immune.ApplyHit(DamagePricing.PriceBasicHit(100, 2, false)); // -72
-            Near(failures, "heal caps at max", immune.Heal(1000), 72.0);
+            immune.ApplyHit(DamagePricing.PriceBasicHit(100, 2, false)); // -140
+            Near(failures, "heal caps at max", immune.Heal(1000), 140.0);
             Near(failures, "HP fraction full", immune.HpFraction, 1.0);
 
-            // TTK sanity: standard 700 HP is in band at basic DPS and
+            // Burn: 60 total over 3 s, refresh replaces, can kill once.
+            var burning = new EnemyVitals(100, EnemyTier.Fodder, AffinityProfile.Neutral);
+            burning.ApplyBurn(60.0);
+            Check(failures, "burning", burning.IsBurning);
+            double burnDealt = 0.0;
+            for (int i = 0; i < 180; i++) burnDealt += burning.TickStatus();
+            Near(failures, "burn totals 60 over 180 ticks", burnDealt, 60.0, 1e-6);
+            Check(failures, "burn expired", !burning.IsBurning && !burning.IsDead);
+            burning.ApplyBurn(1000.0);
+            for (int i = 0; i < 180 && !burning.IsDead; i++) burning.TickStatus();
+            Check(failures, "burn kills once", burning.IsDead && burning.DeathCount == 1);
+            Near(failures, "corpse burn ticks nothing", burning.TickStatus(), 0.0);
+
+            // Mark: +15% multiplier, expires after 6 s.
+            var marked = new EnemyVitals(1000, EnemyTier.Standard, AffinityProfile.Neutral);
+            Near(failures, "unmarked multiplier", marked.MarkDamageMultiplier, 1.0);
+            marked.ApplyMark();
+            Near(failures, "marked multiplier", marked.MarkDamageMultiplier, 1.15);
+            for (int i = 0; i < 360; i++) marked.TickStatus();
+            Check(failures, "mark expires", !marked.IsMarked);
+
+            // TTK sanity: standard 1400 HP is in band at basic DPS and
             // takes between 4 and 5 full chains of pure basics.
-            Check(failures, "700 HP standard in TTK band",
-                TtkBalance.IsTtkInBand(EnemyTier.Standard, 700, TtkBalance.NominalBasicDps(100)));
-            var standard = new EnemyVitals(700, EnemyTier.Standard, AffinityProfile.Neutral);
+            Check(failures, "1400 HP standard in TTK band",
+                TtkBalance.IsTtkInBand(EnemyTier.Standard, 1400, TtkBalance.NominalBasicDps(100)));
+            var standard = new EnemyVitals(1400, EnemyTier.Standard, AffinityProfile.Neutral);
             int chains = 0;
             while (!standard.IsDead && chains < 10)
             {

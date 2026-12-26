@@ -58,7 +58,7 @@ namespace Eclipsia.Core.Combat
             }
         }
 
-        /// <summary>Sheet basic-chain dps: 1.62 AP per 1.16 s = 1.397 AP/s (139.7 at L1).</summary>
+        /// <summary>Sheet basic-chain dps: 3.30 AP per 1.16 s = 2.845 AP/s (284.5 at L1).</summary>
         public static double NominalBasicDps(double attackPower)
         {
             return attackPower * SkillCatalog.BasicChainTotalApRatio
@@ -67,8 +67,8 @@ namespace Eclipsia.Core.Combat
 
         /// <summary>
         /// One skill's sustained AP/s if cast on cooldown, single target:
-        /// Dawnbrand 0.320, Cinder Halo 0.122 (+shield value, not damage),
-        /// Umbral Lance 0.200. Eclipse is a buff, not a damage line.
+        /// Dawnbrand 0.440, Cinder Halo 0.200 (+burn 0.075, +shield value),
+        /// Umbral Lance 0.250. Eclipse burst is gauge-gated, not a CD line.
         /// </summary>
         public static double SkillApPerSecond(SkillId id)
         {
@@ -80,8 +80,8 @@ namespace Eclipsia.Core.Combat
         /// <summary>
         /// Upper-bound rotation dps: basics + all three skills on cooldown,
         /// single target, neutral affinity, no cast-lock/uptime loss
-        /// (203.9 at L1). Real fights land below this - that gap is the
-        /// realised-DPS discount, not a tuning error.
+        /// (373.5 at L1, burn excluded). Real fights land below this -
+        /// that gap is the realised-DPS discount, not a tuning error.
         /// </summary>
         public static double RotationDpsUpperBound(double attackPower)
         {

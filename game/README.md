@@ -39,8 +39,8 @@ patches against the registry for 6000.3 before locking (Input 1.20.x and
 Tilemap Extras 6.0.x are the 6000.3 lines per project skill notes).
 
 **Status (2026-12-26):** attack/save/sanctuary/streaming implemented with
-framework-free self-tests — **[unproven: Unity compile pending
-integrator]**; do not claim compile/POCO proof until that verdict lands.
+framework-free self-tests — **[integrator proof: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**.
+Headless only: no POCO/APK/production-art/Gate 1A proof yet.
 
 No APK/publish from this ticket. Android packaging proof is a separate
 milestone step requiring Neonyne's go.

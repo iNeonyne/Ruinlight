@@ -26,26 +26,27 @@ namespace Eclipsia.Core.Combat
             Near(failures, "level clamps high", ElyraStats.MaxHp(999), ElyraStats.MaxHp(50));
             Near(failures, "level clamps low", ElyraStats.MaxHp(0), 1000.0);
 
-            // Affinity damage at L1 (AP 100).
-            Near(failures, "Dawnbrand neutral", ElyraStats.Damage(100, 1.60, Affinity.Neutral, false), 160.0);
-            Near(failures, "Dawnbrand weak", ElyraStats.Damage(100, 1.60, Affinity.Weak, false), 216.0);
-            Near(failures, "Dawnbrand resisted x0.65", ElyraStats.Damage(100, 1.60, Affinity.Resistant, false), 104.0);
-            Near(failures, "immune takes nothing", ElyraStats.Damage(100, 2.60, Affinity.Immune, true), 0.0);
-            Near(failures, "Eclipse +35%", ElyraStats.Damage(100, 1.60, Affinity.Neutral, true), 216.0);
+            // Affinity damage at L1 (AP 100), mechanics-plan numbers.
+            Near(failures, "Dawnbrand hit neutral", ElyraStats.Damage(100, 1.10, Affinity.Neutral, false), 110.0);
+            Near(failures, "Dawnbrand hit weak", ElyraStats.Damage(100, 1.10, Affinity.Weak, false), 148.5);
+            Near(failures, "Dawnbrand hit resisted x0.65", ElyraStats.Damage(100, 1.10, Affinity.Resistant, false), 71.5);
+            Near(failures, "immune takes nothing", ElyraStats.Damage(100, 3.00, Affinity.Immune, true), 0.0);
+            Near(failures, "Eclipse +35%", ElyraStats.Damage(100, 1.10, Affinity.Neutral, true), 148.5);
+            Near(failures, "Cinder ally shield 8%", SkillCatalog.CinderShieldAmount(1000), 80.0);
 
             // Ultimate self-damage: 8% of max HP, floor 1, bypasses shield.
             Near(failures, "ult price at full", ElyraStats.UltimateSelfDamage(1000, 1000), 80.0);
             Near(failures, "ult price at 50 HP", ElyraStats.UltimateSelfDamage(50, 1000), 49.0);
             Near(failures, "ult price at 1 HP", ElyraStats.UltimateSelfDamage(1, 1000), 0.0);
             var health = new HealthState(1000);
-            health.AddShield(120);
+            health.AddShield(80);
             health.ApplyUltimateSelfDamage();
             Near(failures, "ult bypasses shield (HP)", health.CurrentHp, 920.0);
-            Near(failures, "ult bypasses shield (shield)", health.ShieldHp, 120.0);
-            Near(failures, "shield absorbs first", health.ApplyDamage(200), 80.0);
-            Near(failures, "HP after shielded hit", health.CurrentHp, 840.0);
+            Near(failures, "ult bypasses shield (shield)", health.ShieldHp, 80.0);
+            Near(failures, "shield absorbs first", health.ApplyDamage(200), 120.0);
+            Near(failures, "HP after shielded hit", health.CurrentHp, 800.0);
             Near(failures, "repair heal amount", ElyraStats.RepairHealAmount(1000), 180.0);
-            Near(failures, "overheal reported", health.Heal(10000), 160.0);
+            Near(failures, "overheal reported", health.Heal(10000), 200.0);
 
             // Cooldown independence: Dawnbrand (5 s = 300 ticks) does not touch Umbral.
             var cooldowns = new SkillCooldowns();
@@ -77,16 +78,43 @@ namespace Eclipsia.Core.Combat
             eclipse.Activate();
             Check(failures, "Eclipse active", eclipse.IsActive);
             Near(failures, "Eclipse multiplier", eclipse.DamageMultiplier, 1.35);
+            Check(failures, "Eclipse cooldown speed 2x", eclipse.CooldownSpeedMultiplier == 2);
             for (int i = 0; i < 720; i++) eclipse.Tick();
             Check(failures, "Eclipse ends after 720 ticks", !eclipse.IsActive);
+            Check(failures, "cooldown speed back to 1x", eclipse.CooldownSpeedMultiplier == 1);
+
+            // Eclipse 2x cooldown speed: Dawnbrand 300 ticks drains in 150.
+            var fastCooldowns = new SkillCooldowns();
+            fastCooldowns.TryCast(SkillId.Dawnbrand);
+            for (int i = 0; i < 149; i++) fastCooldowns.Tick(2);
+            Check(failures, "2x cooldown not ready at 149 ticks",
+                !fastCooldowns.IsReady(SkillId.Dawnbrand));
+            fastCooldowns.Tick(2);
+            Check(failures, "2x cooldown ready at 150 ticks",
+                fastCooldowns.IsReady(SkillId.Dawnbrand));
+
+            // Unlocks: basic only at start, story unlocks one by one.
+            var unlocks = new SkillUnlocks();
+            Check(failures, "basic starts unlocked", unlocks.IsUnlocked(SkillId.BasicChain));
+            Check(failures, "skills start locked",
+                !unlocks.IsUnlocked(SkillId.Dawnbrand)
+                && !unlocks.IsUnlocked(SkillId.EclipseRequiem));
+            unlocks.Unlock(SkillId.Dawnbrand);
+            Check(failures, "Dawnbrand unlocks alone",
+                unlocks.IsUnlocked(SkillId.Dawnbrand)
+                && !unlocks.IsUnlocked(SkillId.CinderHalo));
+            unlocks.UnlockAll();
+            Check(failures, "unlock all", unlocks.IsUnlocked(SkillId.UmbralLance));
+            unlocks.Reset();
+            Check(failures, "reset re-locks to basic",
+                unlocks.IsUnlocked(SkillId.BasicChain)
+                && !unlocks.IsUnlocked(SkillId.Dawnbrand));
 
             // Dash timing and tick quantisation.
             var dash = new DashState();
             Check(failures, "dash starts", dash.TryStart());
-            Check(failures, "no i-frames at tick 0", !dash.IsInvulnerable);
-            dash.Tick(); dash.Tick();
-            Check(failures, "no i-frames at tick 2 (0.033 s)", !dash.IsInvulnerable);
-            dash.Tick();
+            Check(failures, "i-frames on start tick 0 (audit fix)", dash.IsInvulnerable);
+            dash.Tick(); dash.Tick(); dash.Tick();
             Check(failures, "i-frames at tick 3 (0.050 s)", dash.IsInvulnerable);
             for (int i = 0; i < 12; i++) dash.Tick(); // tick 15, 0.250 s
             Check(failures, "i-frames at tick 15 (0.250 s)", dash.IsInvulnerable);
@@ -100,8 +128,19 @@ namespace Eclipsia.Core.Combat
             Check(failures, "dash ready at tick 33", dash.IsReady);
             Near(failures, "dash distance total", DashRules.DistanceAt(1.0), 3.6);
             Near(failures, "dash distance half", DashRules.DistanceAt(0.16), 1.8);
-            Check(failures, "perfect dodge window", DashRules.IsPerfectDodgeTiming(0.09)
-                && !DashRules.IsPerfectDodgeTiming(0.10) && !DashRules.IsPerfectDodgeTiming(0.0));
+            // No perfect-dodge mechanic (rejected): buffer widened instead.
+            Near(failures, "input buffer widened to 200 ms", DashRules.InputBufferSeconds, 0.20);
+            Check(failures, "chain buffer widened to 12 ticks",
+                AttackChainRules.BufferTicks == 12);
+            // Hitstop numbers exist and order finisher/ult above plain hits.
+            Check(failures, "hitstop basic/finisher/skill/ult",
+                HitstopRules.TicksFor(SkillId.BasicChain, 0, false, false) == 2
+                && HitstopRules.TicksFor(SkillId.BasicChain, 2, false, false) == 4
+                && HitstopRules.TicksFor(SkillId.Dawnbrand, 0, false, false) == 3
+                && HitstopRules.TicksFor(SkillId.EclipseRequiem, 0, false, false) == 6);
+            Check(failures, "hitstop weakness+kill capped",
+                HitstopRules.TicksFor(SkillId.EclipseRequiem, 0, true, true)
+                    == HitstopRules.MaxTicks);
 
             // Telegraph: legal windups, never shorten, resolve only after windup.
             Check(failures, "light windup legal", TelegraphRules.IsWindupLegal(TelegraphTier.Light, 0.45));
@@ -111,6 +150,25 @@ namespace Eclipsia.Core.Combat
                 TelegraphSpec.Proposal(TelegraphTier.Signature, TelegraphShape.Ring, 300).Validate(out specError));
             Check(failures, "zero-damage telegraph invalid",
                 !new TelegraphSpec(TelegraphTier.Light, TelegraphShape.Circle, 0.45, 0).Validate(out specError));
+            // Damage % bands: in-band validates, out-of-band and legacy
+            // unpriced specs fail the content gate.
+            Check(failures, "light 6% in band",
+                TelegraphSpec.ProposalPercent(TelegraphTier.Light, TelegraphShape.Circle, 0.06, 1000)
+                    .ValidateAgainst(1000, out specError));
+            Check(failures, "light 20% out of band",
+                !TelegraphSpec.ProposalPercent(TelegraphTier.Light, TelegraphShape.Circle, 0.20, 1000)
+                    .ValidateAgainst(1000, out specError));
+            Check(failures, "signature 30% in band, prices 300 at 1000 HP",
+                TelegraphSpec.ProposalPercent(TelegraphTier.Signature, TelegraphShape.Ring, 0.30, 1000)
+                    .ValidateAgainst(1000, out specError)
+                && Math.Abs(TelegraphSpec.ProposalPercent(
+                    TelegraphTier.Signature, TelegraphShape.Ring, 0.30, 1000).Damage - 300.0) < 1e-9);
+            Check(failures, "legacy unpriced spec fails content gate",
+                !TelegraphSpec.Proposal(TelegraphTier.Light, TelegraphShape.Circle, 10)
+                    .ValidateAgainst(1000, out specError));
+            Near(failures, "telegraph re-prices as HP scales",
+                TelegraphSpec.ProposalPercent(TelegraphTier.Heavy, TelegraphShape.Cone, 0.18, 1000)
+                    .DamageAt(2000), 360.0);
             var telegraph = new TelegraphInstance(
                 TelegraphSpec.Proposal(TelegraphTier.Light, TelegraphShape.Cone, 80));
             Check(failures, "telegraph cannot be shortened", !telegraph.TryShorten(0.10));
@@ -166,16 +224,17 @@ namespace Eclipsia.Core.Combat
             Check(failures, "late 4th token refused", !lateBudget.TryAcquireAttackToken());
 
             // TTK maths at L1.
-            Near(failures, "basic dps L1", TtkBalance.NominalBasicDps(100), 139.655, 0.01);
-            Near(failures, "rotation dps upper L1", TtkBalance.RotationDpsUpperBound(100), 203.879, 0.01);
-            Near(failures, "Dawnbrand AP/s", TtkBalance.SkillApPerSecond(SkillId.Dawnbrand), 0.32);
-            Near(failures, "Umbral AP/s", TtkBalance.SkillApPerSecond(SkillId.UmbralLance), 0.20);
+            Near(failures, "basic dps L1", TtkBalance.NominalBasicDps(100), 284.483, 0.01);
+            Near(failures, "rotation dps upper L1", TtkBalance.RotationDpsUpperBound(100), 373.483, 0.01);
+            Near(failures, "Dawnbrand AP/s", TtkBalance.SkillApPerSecond(SkillId.Dawnbrand), 0.44);
+            Near(failures, "Cinder AP/s", TtkBalance.SkillApPerSecond(SkillId.CinderHalo), 0.20);
+            Near(failures, "Umbral AP/s", TtkBalance.SkillApPerSecond(SkillId.UmbralLance), 0.25);
             double minHp, maxHp;
             TtkBalance.EnemyHpRangeForBand(EnemyTier.Standard, TtkBalance.NominalBasicDps(100), out minHp, out maxHp);
-            Near(failures, "standard HP min (basic dps)", minHp, 558.6, 0.5);
-            Near(failures, "standard HP max (basic dps)", maxHp, 837.9, 0.5);
-            Check(failures, "700 HP standard in band at basic dps",
-                TtkBalance.IsTtkInBand(EnemyTier.Standard, 700, TtkBalance.NominalBasicDps(100)));
+            Near(failures, "standard HP min (basic dps)", minHp, 1137.9, 0.5);
+            Near(failures, "standard HP max (basic dps)", maxHp, 1706.9, 0.5);
+            Check(failures, "1400 HP standard in band at basic dps",
+                TtkBalance.IsTtkInBand(EnemyTier.Standard, 1400, TtkBalance.NominalBasicDps(100)));
             Check(failures, "realised dps discounts",
                 Math.Abs(TtkBalance.RealisedDps(200, 0.9, 0.7, 1.0) - 126.0) < 1e-9);
             Check(failures, "survival failing at margin 1",

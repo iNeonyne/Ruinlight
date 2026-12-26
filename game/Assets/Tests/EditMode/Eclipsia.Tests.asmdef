@@ -9,7 +9,9 @@
   "name": "Eclipsia.Tests",
   "references": [
     "Eclipsia.Core",
-    "Eclipsia.Data"
+    "Eclipsia.Data",
+    "Eclipsia.Gameplay",
+    "Eclipsia.Presentation"
   ],
   "includePlatforms": [
     "Editor"

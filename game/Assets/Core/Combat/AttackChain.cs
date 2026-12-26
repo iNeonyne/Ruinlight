@@ -1,7 +1,7 @@
 // Eclipsia Framework V2 ticket A - the basic attack verb (pure rules,
 // no UnityEngine). Three floating-shard swings, swing-paced: the chain
 // advances only when a swing's recovery ends, so a buffered mash can
-// never beat the priced chain duration (1.62 AP / 1.16 s, SkillCatalog).
+// never beat the priced chain duration (3.30 AP / 1.16 s, SkillCatalog).
 // Dash/skill cancels are the only way to shorten a swing, and only out
 // of recovery (design-specs: "attack recovery -> dash, skill cancels
 // basic recovery, ultimate cancels skill recovery only").
@@ -14,9 +14,13 @@
 // Arc/range: 2.35 u / 120 deg, finisher 2.75 u / 155 deg, point-blank
 // always hits (enforced in HitResolution.ArcHitTest).
 // Hitstop is a local clock: the caller simply does not Tick() this state
-// during hitstop, which also freezes buffer expiry. Input buffering
-// (120 ms) lives here for the attack verb only; dash/skill buffers are
-// the caller's, with priority dash > ultimate > skill > basic.
+// during hitstop, which also freezes buffer expiry. Durations are
+// HitstopRules below (audit: numbers were absent). Input buffering
+// lives here for the attack verb only; dash/skill buffers are the
+// caller's, with priority dash > ultimate > skill > basic. Buffer
+// widened (audit: 120 ms was harsh): 200 ms in startup/active, and a
+// press anywhere in recovery is held to recovery end - chaining is
+// about choosing to continue, not hitting a 7-tick window.
 using System;
 
 namespace Eclipsia.Core.Combat
@@ -83,8 +87,9 @@ namespace Eclipsia.Core.Combat
     public static class AttackChainRules
     {
         public const int HitCount = 3;
-        /// <summary>120 ms input buffer at 60 Hz (nearest tick).</summary>
-        public const int BufferTicks = 7;
+        /// <summary>200 ms input buffer at 60 Hz. In recovery the buffer
+        /// does not age at all (see AttackChainState.Tick).</summary>
+        public const int BufferTicks = 12;
         public const float RangeUnits = 2.35f;
         public const float ArcDegrees = 120f;
         public const float FinisherRangeUnits = 2.75f;
@@ -150,9 +155,11 @@ namespace Eclipsia.Core.Combat
 
         /// <summary>
         /// One attack press. Idle starts hit 1 immediately; mid-swing the
-        /// press is buffered for BufferTicks and consumed at recovery end
-        /// (after the finisher it starts a fresh chain). A press buffered
-        /// too early expires - that is the chain's timing skill.
+        /// press is buffered and consumed at recovery end (after the
+        /// finisher it starts a fresh chain). The buffer ages only in
+        /// startup/active; once recovery begins it is held, so any
+        /// recovery press chains. A press in early finisher startup can
+        /// still expire before recovery - commitment stays readable.
         /// </summary>
         public AttackPressResult Press()
         {
@@ -232,9 +239,10 @@ namespace Eclipsia.Core.Combat
                     break;
             }
 
-            // Buffer ages after the transition check, so a press exactly
-            // BufferTicks before recovery end is still honoured.
-            if (Phase != SwingPhase.Idle && _bufferedTicksLeft > 0)
+            // Buffer ages after the transition check, and never during
+            // recovery: a recovery press is held to recovery end.
+            if ((Phase == SwingPhase.Startup || Phase == SwingPhase.Active)
+                && _bufferedTicksLeft > 0)
             {
                 _bufferedTicksLeft--;
                 if (_bufferedTicksLeft == 0) events |= AttackTickEvents.BufferedPressExpired;
@@ -257,6 +265,45 @@ namespace Eclipsia.Core.Combat
             Phase = SwingPhase.Startup;
             TicksInPhase = 0;
             SwingId++;
+        }
+    }
+
+    /// <summary>
+    /// Hitstop (local-clock freeze) durations in 60 Hz ticks. ASSUMPTION
+    /// tuning - the audit found no numbers at all; these are the starting
+    /// values presentation applies by not ticking chain/cast state (see
+    /// ElyraAttackVerb.TickCooldownsOnly). Whiffs never hitstop.
+    /// </summary>
+    public static class HitstopRules
+    {
+        public const int BasicHitTicks = 2;       // ~33 ms
+        public const int BasicFinisherTicks = 4;  // ~67 ms
+        public const int SkillHitTicks = 3;       // ~50 ms
+        public const int UltimateBurstTicks = 6;  // 100 ms
+        public const int WeaknessBonusTicks = 1;
+        public const int KillBonusTicks = 2;
+        public const int MaxTicks = 8;
+
+        /// <summary>Ticks to freeze for one landed hit; 0 for a whiff/immune tickle.</summary>
+        public static int TicksFor(SkillId skill, int basicHitIndex, bool weakness, bool killed)
+        {
+            int ticks;
+            switch (skill)
+            {
+                case SkillId.BasicChain:
+                    ticks = basicHitIndex >= AttackChainRules.HitCount - 1
+                        ? BasicFinisherTicks : BasicHitTicks;
+                    break;
+                case SkillId.EclipseRequiem:
+                    ticks = UltimateBurstTicks;
+                    break;
+                default:
+                    ticks = SkillHitTicks;
+                    break;
+            }
+            if (weakness) ticks += WeaknessBonusTicks;
+            if (killed) ticks += KillBonusTicks;
+            return ticks > MaxTicks ? MaxTicks : ticks;
         }
     }
 }

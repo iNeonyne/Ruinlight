@@ -8,6 +8,10 @@
 // a telegraph is never shortened (phase changes queue at decision
 // boundaries), no attack resolves during its own telegraph, and a strike
 // resolves exactly once - including dash i-frame pass-through.
+// Damage is authored as a % of Elyra's max HP inside a per-tier band
+// (audit fix: bands were absent, so a light tap could out-damage a
+// signature). ASSUMPTION band values, everything-scales friendly:
+// light 4-8%, standard 8-14%, heavy 14-22%, signature 22-35%.
 using System;
 
 namespace Eclipsia.Core.Combat
@@ -29,7 +33,8 @@ namespace Eclipsia.Core.Combat
         public const int AttackTokensLate = 3;
         public const int LateTokenChapterStart = 9;
 
-        /// <summary>Fairness floor: reaction 0.25 s + dash i-frame startup 0.04 s + latency margin.</summary>
+        /// <summary>Fairness floor: reaction 0.25 s + latency margin (dash
+        /// i-frames now start on the press tick, so no startup term).</summary>
         public const double ReactionSeconds = 0.25;
         public const double AbsoluteMinWindupSeconds = 0.38;
 
@@ -80,6 +85,33 @@ namespace Eclipsia.Core.Combat
             return windupSeconds >= WindupSeconds(tier) - 1e-9
                 && windupSeconds >= AbsoluteMinWindupSeconds;
         }
+
+        /// <summary>Legal damage band for a tier, as a fraction of Elyra's max HP.</summary>
+        public static void DamagePercentBand(TelegraphTier tier, out double min, out double max)
+        {
+            switch (tier)
+            {
+                case TelegraphTier.Light: min = 0.04; max = 0.08; break;
+                case TelegraphTier.Standard: min = 0.08; max = 0.14; break;
+                case TelegraphTier.Heavy: min = 0.14; max = 0.22; break;
+                case TelegraphTier.Signature: min = 0.22; max = 0.35; break;
+                default: min = 0.08; max = 0.14; break;
+            }
+        }
+
+        public static bool IsDamagePercentLegal(TelegraphTier tier, double percentOfMaxHp)
+        {
+            double min, max;
+            DamagePercentBand(tier, out min, out max);
+            return percentOfMaxHp >= min - 1e-9 && percentOfMaxHp <= max + 1e-9;
+        }
+
+        /// <summary>Absolute damage for an authored percent at Elyra's current max HP.</summary>
+        public static double DamageFor(TelegraphTier tier, double percentOfMaxHp, double elyraMaxHp)
+        {
+            return elyraMaxHp <= 0.0 || percentOfMaxHp <= 0.0
+                ? 0.0 : elyraMaxHp * percentOfMaxHp;
+        }
     }
 
     /// <summary>One authored enemy attack's telegraph contract.</summary>
@@ -90,6 +122,10 @@ namespace Eclipsia.Core.Combat
         public readonly double WindupSeconds;
         /// <summary>Damage if it lands clean. Must be &gt; 0: no untelegraphed damage, no fake telegraphs.</summary>
         public readonly double Damage;
+        /// <summary>Authored damage as a fraction of Elyra's max HP; 0 =
+        /// legacy unpriced spec (absolute Damage only, band unchecked).
+        /// New content must author the percent - see ValidateAgainst.</summary>
+        public readonly double DamagePercentOfMaxHp;
 
         public TelegraphSpec(TelegraphTier tier, TelegraphShape shape, double windupSeconds, double damage)
         {
@@ -97,11 +133,38 @@ namespace Eclipsia.Core.Combat
             Shape = shape;
             WindupSeconds = windupSeconds;
             Damage = damage;
+            DamagePercentOfMaxHp = 0.0;
+        }
+
+        /// <summary>Preferred authoring: damage as % of max HP, priced at strike time.</summary>
+        public TelegraphSpec(TelegraphTier tier, TelegraphShape shape, double windupSeconds,
+            double damagePercentOfMaxHp, double elyraMaxHp)
+        {
+            Tier = tier;
+            Shape = shape;
+            WindupSeconds = windupSeconds;
+            DamagePercentOfMaxHp = damagePercentOfMaxHp;
+            Damage = TelegraphRules.DamageFor(tier, damagePercentOfMaxHp, elyraMaxHp);
         }
 
         public static TelegraphSpec Proposal(TelegraphTier tier, TelegraphShape shape, double damage)
         {
             return new TelegraphSpec(tier, shape, TelegraphRules.WindupSeconds(tier), damage);
+        }
+
+        public static TelegraphSpec ProposalPercent(TelegraphTier tier, TelegraphShape shape,
+            double damagePercentOfMaxHp, double elyraMaxHp)
+        {
+            return new TelegraphSpec(tier, shape, TelegraphRules.WindupSeconds(tier),
+                damagePercentOfMaxHp, elyraMaxHp);
+        }
+
+        /// <summary>Re-price at a new max HP (everything scales); percent is the authored truth.</summary>
+        public double DamageAt(double elyraMaxHp)
+        {
+            return DamagePercentOfMaxHp > 0.0
+                ? TelegraphRules.DamageFor(Tier, DamagePercentOfMaxHp, elyraMaxHp)
+                : Damage;
         }
 
         public bool Validate(out string error)
@@ -114,6 +177,38 @@ namespace Eclipsia.Core.Combat
                 error = "windup " + WindupSeconds + "s below legal minimum for " + Tier;
                 return false;
             }
+            // Priced specs must sit in their tier's damage band. Legacy
+            // unpriced specs (percent 0) pass here so existing greybox
+            // callers keep working; ValidateAgainst refuses them.
+            if (DamagePercentOfMaxHp > 0.0
+                && !TelegraphRules.IsDamagePercentLegal(Tier, DamagePercentOfMaxHp))
+            {
+                double min, max;
+                TelegraphRules.DamagePercentBand(Tier, out min, out max);
+                error = "damage " + (DamagePercentOfMaxHp * 100.0) + "% of max HP outside "
+                    + Tier + " band " + (min * 100.0) + "-" + (max * 100.0) + "%";
+                return false;
+            }
+            error = null;
+            return true;
+        }
+
+        /// <summary>
+        /// Content gate: like Validate, but the spec must be percent-priced
+        /// and in-band at this max HP. Authored attacks use this; only
+        /// legacy greybox placeholders may skip it.
+        /// </summary>
+        public bool ValidateAgainst(double elyraMaxHp, out string error)
+        {
+            if (elyraMaxHp <= 0.0) { error = "max HP must be positive"; return false; }
+            if (DamagePercentOfMaxHp <= 0.0)
+            {
+                error = "telegraph damage must be authored as % of max HP";
+                return false;
+            }
+            // Band + windup via Validate; strike damage re-prices with
+            // DamageAt(elyraMaxHp), so scaling never breaks the band.
+            if (!Validate(out error)) return false;
             error = null;
             return true;
         }

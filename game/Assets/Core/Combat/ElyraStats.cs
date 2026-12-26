@@ -215,7 +215,8 @@ namespace Eclipsia.Core.Combat
 
     /// <summary>
     /// Ultimate gauge: its own pool. Fill rates are authored by gameplay
-    /// (hits / perfect dodge; skilled fill ~45-75 s per design specs) -
+    /// (landed hits; skilled fill ~45-75 s per design specs - there is
+    /// no perfect-dodge mechanic) -
     /// this class only owns cap, full-check and consume-all semantics.
     /// ASSUMPTION: cap 100.
     /// </summary>

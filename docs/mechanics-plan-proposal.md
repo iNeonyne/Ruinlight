@@ -1,13 +1,13 @@
 # Eclipsia — Game Mechanics Plan (Proposal)
 
-Status: recommended §11 decisions APPLIED 2026-12-26 (Framework V2 ticket C) to gdd-canon §§3.3/4.3/4.5/5.7/6.1 and handoff doc 03; enemy roles/telegraph/tokens implemented in ~/workspace/Eclipsia/Assets/Gameplay/Enemies/; attack/save/sanctuary/streaming modules implemented 2026-12-26 (see Implementation status below) — [unproven: Unity compile + self-test verdict pending integrator]. Remaining scope counts (§11.7) stay trimmable proposal. Numbers are tuning data.
+Status: recommended §11 decisions APPLIED 2026-12-26 (Framework V2 ticket C) to gdd-canon §§3.3/4.3/4.5/5.7/6.1 and handoff doc 03; enemy roles/telegraph/tokens implemented in ~/workspace/Eclipsia/Assets/Gameplay/Enemies/; attack/save/sanctuary/streaming modules implemented 2026-12-26 (see Implementation status below) — [integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0; headless only, no POCO/APK claim]. Remaining scope counts (§11.7) stay trimmable proposal. Numbers are tuning data.
 Skills used: eclipsia_game_dev (combat/balance/VFX/story), level_design (open world), game_making_workflow (planning/roadmap). Coordinator + 4 parallel planners.
 
 ## Implementation status (2026-12-26)
 
 Implemented in `~/workspace/Eclipsia` (repo `game/`), each with
-framework-free self-tests; **[unproven: Unity compile pending
-integrator]** for all four — no compile/POCO claim yet:
+framework-free self-tests; **[integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**
+for all four — headless only, no POCO/APK/Gate 1A claim:
 
 - **Attack** (§§2–3,5): `Assets/Core/Combat/` rules + `AttackChain`/
   `HitResolution`, `Assets/Gameplay/Combat/ElyraAttackVerb.cs`,
