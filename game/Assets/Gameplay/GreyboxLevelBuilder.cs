@@ -89,6 +89,12 @@ namespace Eclipsia.Gameplay
             return go.AddComponent<MeshRenderer>();
         }
 
+        /// <summary>Resident boss prop renderer (HD remnant), set on
+        /// cell build so the bootstrap can animate/hide it on death.
+        /// May be a destroyed Unity object after cell unload - check
+        /// with == null (fake-null) before use.</summary>
+        public static SpriteRenderer BossRenderer;
+
         private static Sprite _unitSprite;
 
         public static Sprite UnitSprite
@@ -419,7 +425,11 @@ namespace Eclipsia.Gameplay
                     zones, prop.Footprint.Center);
                 Sprite sprite = PropSpriteFor(
                     PlaceholderVisualMap.PropKeyFor(prop, zoneId));
-                if (sprite != null) return 2 + WallSegmentCount(prop);
+                if (sprite != null)
+                {
+                    float len = Mathf.Max(prop.Footprint.W, prop.Footprint.H);
+                    return 2 + Mathf.Max(1, Mathf.CeilToInt(len / 1.2f));
+                }
             }
             return 5; // shadows + body/face/top worst case
         }
@@ -493,11 +503,8 @@ namespace Eclipsia.Gameplay
                 // zone tint (corruption dark/purple, graves pale,
                 // settlements warm). Hash of tile coords only - stable
                 // across cells/reloads/seams.
-                int hash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
-                float v = 0.88f + ((hash & 0xff) / 255f) * 0.16f;
-                Color tint = ZoneTint(zoneId);
                 ground.AddSprite(sprite, centre, gx, gy,
-                    new Color(v * tint.r, v * tint.g, v * tint.b), -1000);
+                    GroundTint(zoneId, gx, gy, 0f), -1000);
             }
         }
 
@@ -519,6 +526,27 @@ namespace Eclipsia.Gameplay
                 case "crater": return new Color(0.94f, 0.9f, 0.88f);
                 default: return Color.white;
             }
+        }
+
+        /// <summary>Rolling-light ground tint (depth pass): smooth
+        /// 7-tile patch noise gives broad light/shade undulation
+        /// (warm crests, cool hollows) instead of per-tile hash
+        /// speckle; tiny hash detail keeps tiles from banding.
+        /// Raised bands read lighter. Deterministic in world
+        /// coords, so seams agree.</summary>
+        private static Color GroundTint(string zoneId, float gx,
+                                        float gy, float band)
+        {
+            float n = PlaceholderVisualMap.PatchNoise(gx, gy, 7f, 47);
+            int hash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
+            float detail = 0.98f + ((hash & 0xff) / 255f) * 0.04f;
+            float v = (0.68f + n * 0.34f) * detail
+                * (1f + band * 0.05f);
+            Color tint = ZoneTint(zoneId);
+            float warm = (n - 0.5f) * 0.08f;
+            return new Color(v * tint.r * (1f + warm),
+                             v * tint.g,
+                             v * tint.b * (1f - warm));
         }
 
 
@@ -559,20 +587,9 @@ namespace Eclipsia.Gameplay
             // No placeholder fallback for final keys (Neonyne scope).
             if (ProductionArt.IsProductionEnvironmentKey(key))
                 return ProductionArt.Environment(key);
-            switch (key)
-            {
-                case "tile_stone": return PlaceholderArt.EnvironmentTile(PlaceholderArt.TileStone);
-                case "tile_grass": return PlaceholderArt.EnvironmentTile(PlaceholderArt.TileGrass);
-                case "tile_dirt_path": return PlaceholderArt.EnvironmentTile(PlaceholderArt.TileDirt);
-                case "tile_sanctuary_floor": return PlaceholderArt.EnvironmentTile(PlaceholderArt.TileSanctuary);
-                case "tile_crater": return PlaceholderArt.EnvironmentTile(PlaceholderArt.TileCrater);
-                case "tile_field": return PlaceholderArt.WestTile(PlaceholderArt.WestTileField);
-                case "tile_corruption_ground": return PlaceholderArt.WestTile(PlaceholderArt.WestTileCorruption);
-                case "tile_village_plaza": return PlaceholderArt.WestTile(PlaceholderArt.WestTilePlaza);
-                case "tile_graves_ground": return PlaceholderArt.WestTile(PlaceholderArt.WestTileGraves);
-                case "tile_road": return PlaceholderArt.WestTile(PlaceholderArt.WestTileRoad);
-                default: return null;
-            }
+            // NO placeholder fallback (Neonyne final-only): unknown
+            // tile key fails loudly upstream as magenta.
+            return null;
         }
 
         private static void BuildTerraceHead(Terrace t, Transform parent,
@@ -588,13 +605,26 @@ namespace Eclipsia.Gameplay
                 Vec2 sw = new Vec2(t.Rect.X, t.Rect.Y);
                 Vec2 se = new Vec2(t.Rect.MaxX, t.Rect.Y);
                 Vec2 nw = new Vec2(t.Rect.X, t.Rect.MaxY);
+                // Warm rock strata, hard value split between faces
+                // (front-left light): SE face in shade, NW face lit.
                 CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_se",
-                    sw, se, t.Band, new Color(0.20f, 0.19f, 0.23f), order - 2, -1f, job);
+                    sw, se, t.Band, new Color(0.58f, 0.50f, 0.48f), order - 2, -1f, job);
                 CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_nw",
-                    nw, sw, t.Band, new Color(0.27f, 0.26f, 0.30f), order - 2, -1f, job);
+                    nw, sw, t.Band, new Color(0.95f, 0.86f, 0.76f), order - 2, -1f, job);
+                // Base contact AO: dark ground strip where the cliff
+                // meets the lower ground, so the terrace sits IN the
+                // world instead of floating over it.
+                Diamond(parent, "terrace_" + t.Id + "_base_ao_se",
+                    new Rect2(t.Rect.X, t.Rect.Y - 0.55f,
+                              t.Rect.W, 0.55f),
+                    0f, new Color(0f, 0f, 0f, 0.32f), -998, job);
+                Diamond(parent, "terrace_" + t.Id + "_base_ao_nw",
+                    new Rect2(t.Rect.X - 0.55f, t.Rect.Y,
+                              0.55f, t.Rect.H),
+                    0f, new Color(0f, 0f, 0f, 0.24f), -998, job);
             }
             Diamond(parent, "terrace_" + t.Id, t.Rect, t.Band,
-                    new Color(0.30f, 0.29f, 0.33f), order, job);
+                    new Color(1.05f, 1.02f, 1.10f), order, job, true);
         }
 
         private static void BuildTerraceTileColumns(Terrace t, GroundMerger ground,
@@ -615,7 +645,7 @@ namespace Eclipsia.Gameplay
                 Vec2 centre = IsoMath.GroundToRender(
                     new Vec2(gx + 0.5f, gy + 0.5f), t.Band);
                 ground.AddSprite(sprite, centre, gx, gy,
-                    new Color(1.06f, 1.04f, 1.0f), order + 1); // raised = lighter
+                    GroundTint(zoneId, gx, gy, t.Band), order + 1);
             }
         }
 
@@ -631,9 +661,9 @@ namespace Eclipsia.Gameplay
                     : new Rect2(s.Rect.X, s.Rect.Y + s.Rect.H * t0, s.Rect.W, s.Rect.H * (t1 - t0));
                 float height = s.FromBand + (s.ToBand - s.FromBand) * t0;
                 int order = IsoMath.SortingOrder(slice.Center, height) - 400;
-                float v = 0.34f + 0.05f * i;
+                float v = 0.85f + 0.06f * i;
                 Diamond(parent, "stair_" + s.Id, slice, height,
-                        new Color(v, v, v + 0.03f), order, job);
+                        new Color(v, v, v + 0.05f), order, job, true);
                 // Riser: dark vertical face under the tread's front
                 // edge so steps read as steps, not a ramp decal.
                 float rise = Mathf.Abs(s.ToBand - s.FromBand) / steps;
@@ -644,7 +674,7 @@ namespace Eclipsia.Gameplay
                         ? new Vec2(slice.X, slice.MaxY)
                         : new Vec2(slice.MaxX, slice.Y);
                     CliffFace(parent, "stair_" + s.Id + "_riser_" + i,
-                        a, b, height, new Color(0.16f, 0.15f, 0.19f),
+                        a, b, height, new Color(0.62f, 0.60f, 0.72f),
                         order - 1, rise, job);
                 }
             }
@@ -655,8 +685,16 @@ namespace Eclipsia.Gameplay
                                       CellVisualBuildJob job)
         {
             Vec2 centre = prop.Footprint.Center;
-            Vec2 frontCorner = new Vec2(prop.Footprint.X, prop.Footprint.Y); // min x+y = front
-            int order = IsoMath.SortingOrder(frontCorner, prop.Band);
+            // Sort by footprint CENTRE (the sprite card's foot point),
+            // not the front (min x+y) corner: front-corner sorting
+            // gave the prop the largest order of any nearby actor, so
+            // Elyra standing against a house/shrine/stall front face
+            // drew BEHIND it until ~half the footprint width away
+            // (level walk-test 2026-12-26: every tall kind failed the
+            // SE/SW face probe). Centre sorting: actor against either
+            // front face (SE/SW) draws in front, against either back
+            // face (NE/NW) behind - the foot-Y rule at the card anchor.
+            int order = IsoMath.SortingOrder(centre, prop.Band);
 
             if (prop.Kind == "pool")
             {
@@ -666,7 +704,7 @@ namespace Eclipsia.Gameplay
                 // placeholder pool.
                 Diamond(parent, prop.Id, prop.Footprint, prop.Band,
                         new Color(0.35f, 0.10f, 0.55f, 0.85f), order - 300, job);
-                Sprite pool = ProductionArt.Environment("prop_corruption_pool");
+                Sprite pool = ProductionArt.HdProp("prop_corruption_pool");
                 if (pool == null)
                     Debug.LogError("[CANDIDATE] prop_corruption_pool missing");
                 else
@@ -675,7 +713,17 @@ namespace Eclipsia.Gameplay
                         parent, prop.Id + "_final", job);
                     Vec2 pc = IsoMath.GroundToRender(centre, prop.Band);
                     poolSr.transform.position = new Vector3(pc.X, pc.Y, 0f);
-                    poolSr.transform.localScale = Vector3.one;
+                    // HD pool decal footprint-fit: sprite content
+                    // 383px wide at declared 1.9u height; scale so the
+                    // pool spans the authored footprint width (hazard
+                    // diamond underneath remains drawn == footprint).
+                    float poolScale = prop.Footprint.W
+                        / (383f / 128f
+                           * (ProductionArt.HdPropWorldHeight(
+                               "prop_corruption_pool")
+                              / (376f / 128f)));
+                    poolSr.transform.localScale =
+                        new Vector3(poolScale, poolScale, 1f);
                     poolSr.sprite = pool;
                     poolSr.sortingOrder = order - 299;
                 }
@@ -693,9 +741,9 @@ namespace Eclipsia.Gameplay
                 prop.Footprint.W + castLen * 0.5f,
                 prop.Footprint.H + castLen * 0.5f);
             Diamond(parent, prop.Id + "_cast_shadow", castRect, prop.Band,
-                    new Color(0f, 0f, 0f, 0.20f), order - 2, job);
+                    new Color(0.05f, 0.04f, 0.10f, 0.30f), order - 2, job);
             Diamond(parent, prop.Id + "_shadow", prop.Footprint, prop.Band,
-                    new Color(0f, 0f, 0f, 0.38f), order - 1, job);
+                    new Color(0.03f, 0.02f, 0.08f, 0.48f), order - 1, job);
 
             // PLACEHOLDER sprite by zone/kind/id (PlaceholderVisualMap);
             // grey volume only if the sheet/key is missing.
@@ -706,10 +754,11 @@ namespace Eclipsia.Gameplay
             int idHash = 0;
             for (int i = 0; i < prop.Id.Length; i++)
                 idHash = idHash * 31 + prop.Id[i];
-            if (key == "prop_banner" && (idHash & 3) == 0)
-                key = "prop_banner_torn";
-            else if (key == "prop_column" && idHash % 3 == 0)
-                key = "prop_column_broken";
+            // Torn-banner / broken-column hash variants disabled
+            // 2026-12-26: those variants are still PPU48 flat art and
+            // would mix style families beside the HD banner/column.
+            // Re-enable when HD torn/broken variants pass QC.
+            _ = idHash;
             Sprite placeholder = PropSpriteFor(key);
 
             // Long walls/fences repeat their segment sprite along the
@@ -719,24 +768,28 @@ namespace Eclipsia.Gameplay
             // card. Footprint/collision are authored and unchanged.
             if (placeholder != null && prop.Kind == "wall")
             {
-                // Candidate _ne variant for Y-axis (NE-running) walls/fences:
-                // authored variant, never a rotated/stretched bitmap.
+                // HD wall/fence segments; _ne = mirrored segment for
+                // NE-running runs. Segment step = sprite content width
+                // at declared HD height so runs join without gaps.
                 bool alongY = prop.Footprint.H > prop.Footprint.W;
-                Sprite wallSprite = placeholder;
-                if (alongY && ProductionArt.IsProductionEnvironmentKey(key + "_ne"))
+                string segKey = alongY ? key + "_ne" : key;
+                Sprite wallSprite = PropSpriteFor(segKey);
+                if (wallSprite == null)
                 {
-                    Sprite ne = PropSpriteFor(key + "_ne");
-                    if (ne != null) wallSprite = ne;
-                    else Debug.LogError("[CANDIDATE] wall _ne missing: " + key);
+                    Debug.LogError("[CANDIDATE] wall segment missing: "
+                        + segKey);
+                    return;
                 }
+                float segScale = ProductionArt.HdPropScale(segKey).x;
+                float step = Mathf.Max(0.5f,
+                    wallSprite.rect.width / 128f * segScale * 0.58f);
                 BuildWallSegments(prop, parent, wallSprite, job,
-                    ProductionArt.IsProductionEnvironmentKey(
-                        alongY ? key + "_ne" : key));
+                    segScale, step);
                 return;
             }
 
             SpriteRenderer sr = CreateSpriteNode(
-                parent, prop.Id + "_placeholder", job);
+                parent, prop.Id + "_hd", job);
             GameObject go = sr.gameObject;
             Vec2 footRender = IsoMath.GroundToRender(centre, prop.Band);
             go.transform.position = new Vector3(footRender.X, footRender.Y, 0f);
@@ -745,7 +798,11 @@ namespace Eclipsia.Gameplay
             if (placeholder != null)
             {
                 sr.sprite = placeholder;
-                sr.color = PropTint(prop);
+                sr.color = key == "prop_column"
+                    || key == "prop_grave" || key == "prop_gate_marble"
+                    || key == "prop_wall_marble"
+                    || key == "prop_wall_marble_ne"
+                    ? new Color(0.90f, 0.88f, 0.84f) : Color.white;
                 // SCALE AUTHORITY: Candidate env/shrine sprites are authored
                 // at world size PPU48 -> scale 1. PropScale is retired
                 // for final keys (kept only for out-of-scope character
@@ -780,13 +837,25 @@ namespace Eclipsia.Gameplay
                     go.transform.localScale =
                         ProductionArt.HdPropScale(key);
                 }
+                else if (ProductionArt.IsCharacterKey(key))
+                {
+                    go.transform.localScale =
+                        ProductionArt.CharacterScale(key);
+                    if (key == "boss_remnant") BossRenderer = sr;
+                    else if (Application.isPlaying)
+                    {
+                        var idle = go.AddComponent<CastIdleView>();
+                        idle.CharacterKey = key;
+                    }
+                }
                 else if (ProductionArt.IsProductionEnvironmentKey(key))
                     go.transform.localScale = Vector3.one;
                 else
-                    go.transform.localScale = PropScale(prop);
+                    go.transform.localScale = Vector3.one;
             }
             else if (ProductionArt.IsProductionEnvironmentKey(key)
                      || ProductionArt.IsHdPropKey(key)
+                     || ProductionArt.IsCharacterKey(key)
                      || key == "prop_sanctuary_shrine")
             {
                 // Candidate-only: missing candidate prop fails loudly (magenta
@@ -799,32 +868,13 @@ namespace Eclipsia.Gameplay
             }
             else
             {
-                // Grey volume (out-of-scope character placeholders only),
-                // not a flat card: two front faces
-                // (left lighter, right darker - locked front-left
-                // light) meeting at a centre edge, plus a top cap
-                // diamond at full height. Footprint/collision unchanged.
-                float bodyWidth = Mathf.Max(0.35f,
-                    (prop.Footprint.W + prop.Footprint.H) * 0.62f);
-                Color baseColour = ColourFor(prop.Kind);
-                go.transform.localScale =
-                    new Vector3(bodyWidth * 0.5f, prop.HeightUnits, 1f);
-                go.transform.position = new Vector3(
-                    footRender.X - bodyWidth * 0.25f, footRender.Y, 0f);
+                // NO grey-volume/placeholder fallback: unknown kind
+                // fails loudly (magenta) so it can never ship silently.
+                Debug.LogError("[CANDIDATE] prop kind has no HD sprite: "
+                    + prop.Kind + " (" + prop.Id + ", key=" + key + ")");
                 sr.sprite = UnitSprite;
-                sr.color = baseColour;
-                SpriteRenderer rightSr = CreateSpriteNode(
-                    parent, prop.Id + "_face_r", job);
-                rightSr.transform.position = new Vector3(
-                    footRender.X + bodyWidth * 0.25f, footRender.Y, 0f);
-                rightSr.transform.localScale =
-                    new Vector3(bodyWidth * 0.5f, prop.HeightUnits, 1f);
-                rightSr.sprite = UnitSprite;
-                rightSr.color = baseColour * 0.62f;
-                rightSr.sortingOrder = order;
-                Diamond(parent, prop.Id + "_top", prop.Footprint,
-                    prop.Band + prop.HeightUnits / ElyraMetrics.HeightBandLift,
-                    baseColour * 1.25f, order + 1, job);
+                sr.color = new Color(1f, 0f, 1f);
+                go.transform.localScale = new Vector3(0.5f, 1f, 1f);
             }
         }
 
@@ -833,25 +883,14 @@ namespace Eclipsia.Gameplay
         /// Segments overlap ~half a sprite width so the boundary is
         /// continuous; each sorts by its own foot point (front segments
         /// draw in front), matching the foot-Y rule for tall props.</summary>
-        private static int WallSegmentCount(PropDef prop)
-        {
-            bool alongX = prop.Footprint.W >= prop.Footprint.H;
-            float length = alongX ? prop.Footprint.W : prop.Footprint.H;
-            // Candidate wall/fence segment is authored 96px = 2u wide at
-            // PPU48, scale 1: one segment per 2u of footprint.
-            float step = 2f;
-            return Mathf.Max(1, Mathf.CeilToInt(length / step));
-        }
-
         private static void BuildWallSegments(PropDef prop, Transform parent,
                                               Sprite sprite,
                                               CellVisualBuildJob job,
-                                              bool finalSprite = true)
+                                              float scale, float step)
         {
             bool alongX = prop.Footprint.W >= prop.Footprint.H;
-            float scale = finalSprite ? 1f
-                : Mathf.Clamp(prop.HeightUnits / 2.667f, 0.5f, 1.6f);
-            int count = WallSegmentCount(prop);
+            float length = alongX ? prop.Footprint.W : prop.Footprint.H;
+            int count = Mathf.Max(1, Mathf.CeilToInt(length / step));
             for (int i = 0; i < count; i++)
             {
                 float t = count == 1 ? 0.5f : (i + 0.5f) / count;
@@ -861,64 +900,26 @@ namespace Eclipsia.Gameplay
                     : new Vec2(prop.Footprint.Center.X,
                                prop.Footprint.Y + prop.Footprint.H * t);
                 SpriteRenderer sr = CreateSpriteNode(
-                    parent, prop.Id + "_placeholder_seg" + i, job);
+                    parent, prop.Id + "_hd_seg" + i, job);
                 Vec2 foot = IsoMath.GroundToRender(ground, prop.Band);
                 sr.transform.position = new Vector3(foot.X, foot.Y, 0f);
                 sr.transform.localScale = new Vector3(scale, scale, 1f);
                 sr.sprite = sprite;
-                sr.sortingOrder = IsoMath.SortingOrder(
-                    new Vec2(ground.X - prop.Footprint.W * 0.5f / count,
-                             ground.Y - prop.Footprint.H * 0.5f / count),
-                    prop.Band);
+                int segHash = (int)(ground.X * 73856093f)
+                    ^ (int)(ground.Y * 19349663f);
+                float segV = (0.86f + ((segHash & 0xff) / 255f) * 0.14f)
+                    * (alongX ? 1f : 0.82f);
+                sr.color = new Color(segV, segV * 0.985f, segV * 0.95f);
+                // Segment centre, same centre-sort rule as BuildProp:
+                // actor against the segment's front face draws in
+                // front of it, behind the back face draws behind.
+                sr.sortingOrder = IsoMath.SortingOrder(ground, prop.Band);
             }
         }
 
-        /// <summary>Placeholder sprite scale from authored height, with
-        /// per-kind readability: houses/gates size from footprint length
-        /// (their sprites are drawn wide), landmark columns stretch
-        /// vertically toward their authored spire height without
-        /// ballooning sideways, markers stay character-sized.</summary>
-        private static Vector3 PropScale(PropDef prop)
-        {
-            float scale = Mathf.Clamp(prop.HeightUnits / 2.667f, 0.55f, 1.5f);
-            switch (prop.Kind)
-            {
-                case "boss": return new Vector3(1.25f, 1.25f, 1f);
-                case "marker":
-                    float m = prop.Id.IndexOf("secret",
-                        System.StringComparison.Ordinal) >= 0 ? 0.55f : 1f;
-                    return new Vector3(m, m, 1f);
-                case "house":
-                    float house = Mathf.Clamp(
-                        Mathf.Max(prop.Footprint.W, prop.Footprint.H) / 2.8f,
-                        1.1f, 1.9f);
-                    return new Vector3(house, house, 1f);
-                case "gate":
-                    float gate = Mathf.Clamp(
-                        Mathf.Max(prop.Footprint.W, prop.Footprint.H) / 3.2f,
-                        0.9f, 2.2f);
-                    return new Vector3(gate, gate, 1f);
-                case "column":
-                    float tall = Mathf.Clamp(prop.HeightUnits / 2.667f,
-                        0.55f, 2.4f);
-                    return new Vector3(Mathf.Min(tall, 1.35f), tall, 1f);
-                case "grave":
-                    return new Vector3(0.6f, 0.6f, 1f);
-                default:
-                    return new Vector3(scale, scale, 1f);
-            }
-        }
 
-        /// <summary>Marker identity tint only (generic villager sprite;
-        /// Alba warm, Vey navy, Tomas green-brown). No character art is
-        /// claimed for these stand-ins.</summary>
-        private static Color PropTint(PropDef prop)
-        {
-            if (prop.Id == "marker_alba") return new Color(1.05f, 0.98f, 0.88f);
-            if (prop.Id == "marker_vey") return new Color(0.82f, 0.88f, 1.1f);
-            if (prop.Id == "marker_tomas") return new Color(0.92f, 1.02f, 0.85f);
-            return Color.white;
-        }
+
+
 
         private static Sprite PropSpriteForUncached(string key)
         {
@@ -934,59 +935,17 @@ namespace Eclipsia.Gameplay
             // the HD table, so they keep existing sprites.
             if (ProductionArt.IsHdPropKey(key))
                 return ProductionArt.HdProp(key);
+            if (key == "prop_sanctuary_shrine")
+                return ProductionArt.SanctuaryShrine();
+            if (ProductionArt.IsCharacterKey(key))
+                return ProductionArt.Character(key, 0);
             if (ProductionArt.IsProductionEnvironmentKey(key))
                 return ProductionArt.Environment(key);
-            switch (key)
-            {
-                case "prop_column": return PlaceholderArt.Environment(PlaceholderArt.PropColumn);
-                case "prop_banner": return PlaceholderArt.Environment(PlaceholderArt.PropBanner);
-                case "prop_tree": return PlaceholderArt.Environment(PlaceholderArt.PropTree);
-                case "prop_rubble": return PlaceholderArt.Environment(PlaceholderArt.PropRubble);
-                case "prop_grave": return PlaceholderArt.Environment(PlaceholderArt.PropGrave);
-                case "prop_sanctuary_shrine":
-                    // Candidate shrine HD (354x512 @ PPU128). No placeholder
-                    // fallback (Neonyne final-only scope).
-                    return ProductionArt.SanctuaryShrine();
-                case "prop_corruption_pool": return PlaceholderArt.Environment(PlaceholderArt.PropPool);
-                case "prop_white_crystal_cluster": return PlaceholderArt.Environment(PlaceholderArt.PropWhiteCrystal);
-                case "prop_house_briarford": return PlaceholderArt.West(PlaceholderArt.WestHouseBriarford);
-                case "prop_house_millow": return PlaceholderArt.West(PlaceholderArt.WestHouseMillow);
-                case "prop_house_veywatch": return PlaceholderArt.West(PlaceholderArt.WestHouseVeywatch);
-                case "prop_signpost": return PlaceholderArt.West(PlaceholderArt.WestSignpost);
-                case "prop_gate_marble": return PlaceholderArt.West(PlaceholderArt.WestGate);
-                case "prop_wall_marble": return PlaceholderArt.West(PlaceholderArt.WestWall);
-                case "prop_fence_wood": return PlaceholderArt.West(PlaceholderArt.WestFence);
-                case "prop_marker_villager": return PlaceholderArt.West(PlaceholderArt.WestMarker);
-                case "prop_tree_dead": return PlaceholderArt.West(PlaceholderArt.WestTreeDead);
-                case "prop_stall_market": return PlaceholderArt.West(PlaceholderArt.WestStall);
-                case "prop_crystal_corruption": return PlaceholderArt.West(PlaceholderArt.WestCrystalCorruption);
-                case "cast_nia": return PlaceholderArt.Cast("nia", 0, 0);
-                case "cast_maren": return PlaceholderArt.Cast("maren", 0, 0);
-                case "boss_remnant": return PlaceholderArt.Boss(0);
-                default: return null;
-            }
+            // NO placeholder fallback (Neonyne final-only).
+            return null;
         }
 
-        private static Color ColourFor(string kind)
-        {
-            switch (kind)
-            {
-                case "shrine": return new Color(0.85f, 0.64f, 0.25f);   // landmark gold
-                case "gate": return new Color(0.95f, 0.45f, 0.20f);     // signal: go/interact
-                case "boss": return new Color(0.45f, 0.12f, 0.60f);     // corruption
-                case "crystal": return new Color(0.55f, 0.35f, 0.80f);
-                case "banner": return new Color(0.15f, 0.20f, 0.45f);   // navy banner
-                case "marker": return new Color(0.80f, 0.80f, 0.85f);
-                case "column": return new Color(0.62f, 0.60f, 0.58f);
-                case "rubble": return new Color(0.45f, 0.43f, 0.42f);
-                case "house": return new Color(0.72f, 0.58f, 0.42f);
-                case "stall": return new Color(0.65f, 0.45f, 0.30f);
-                case "tree": return new Color(0.30f, 0.52f, 0.28f);
-                case "grave": return new Color(0.66f, 0.66f, 0.62f);
-                case "signpost": return new Color(0.55f, 0.40f, 0.24f);
-                default: return new Color(0.52f, 0.50f, 0.52f);         // wall grey
-            }
-        }
+
 
         // Cliff/riser meshes are cached by exact geometry+colour
         // (bounded): previously every face created a new Mesh that
@@ -1062,7 +1021,16 @@ namespace Eclipsia.Gameplay
                 new Vector3(topB.X, topB.Y, 0f),
                 new Vector3(topA.X, topA.Y, 0f),
             };
-            mesh.colors = new[] { colour * 0.8f, colour * 0.8f, colour, colour };
+            mesh.colors = new[] { colour * 0.52f, colour * 0.52f, colour, colour };
+            float edgeLen = Mathf.Sqrt((b.X - a.X) * (b.X - a.X)
+                + (b.Y - a.Y) * (b.Y - a.Y));
+            float u = Mathf.Max(0.25f, edgeLen * 0.5f);
+            float v = Mathf.Max(0.25f, drop * 0.8f);
+            mesh.uv = new[]
+            {
+                new Vector2(0f, 0f), new Vector2(u, 0f),
+                new Vector2(u, v), new Vector2(0f, v),
+            };
             mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
             mesh.RecalculateBounds();
             if (CliffMeshes.Count < MaxCachedMeshes)
@@ -1090,11 +1058,27 @@ namespace Eclipsia.Gameplay
             filter.sharedMesh = mesh;
             if (Application.isPlaying && !cached)
                 renderer.gameObject.AddComponent<MergedGroundMeshOwner>().Mesh = mesh;
-            renderer.sharedMaterial = DiamondMaterial;
+            renderer.sharedMaterial = CliffMaterial;
             renderer.sortingOrder = sortingOrder;
             renderer.shadowCastingMode =
                 UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+        }
+
+        private static Material _cliffMaterial;
+        private static Material CliffMaterial
+        {
+            get
+            {
+                if (_cliffMaterial == null)
+                {
+                    _cliffMaterial = new Material(
+                        Shader.Find("Sprites/Default"));
+                    _cliffMaterial.mainTexture =
+                        ProductionArt.CliffTexture();
+                }
+                return _cliffMaterial;
+            }
         }
 
         // Shared flat-colour material + per-size mesh cache for diamonds.
@@ -1128,7 +1112,8 @@ namespace Eclipsia.Gameplay
         /// </summary>
         private static void Diamond(Transform parent, string name, Rect2 groundRect,
                                     float height, Color colour, int sortingOrder,
-                                    CellVisualBuildJob job)
+                                    CellVisualBuildJob job,
+                                    bool textured = false)
         {
             MeshFilter filter;
             MeshRenderer renderer = CreateMeshNode(parent, name, job, out filter);
@@ -1144,7 +1129,7 @@ namespace Eclipsia.Gameplay
                 if (Application.isPlaying)
                     renderer.gameObject.AddComponent<MergedGroundMeshOwner>().Mesh = mesh;
             }
-            renderer.sharedMaterial = DiamondMaterial;
+            renderer.sharedMaterial = textured ? CliffMaterial : DiamondMaterial;
             renderer.sortingOrder = sortingOrder;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
@@ -1377,6 +1362,11 @@ namespace Eclipsia.Gameplay
             mesh = new Mesh { name = "iso_diamond_" + w + "x" + h };
             mesh.vertices = vertices;
             mesh.colors = colours;
+            mesh.uv = new[]
+            {
+                new Vector2(0f, 0f), new Vector2(w * 0.5f, 0f),
+                new Vector2(w * 0.5f, h * 0.5f), new Vector2(0f, h * 0.5f),
+            };
             mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
             mesh.RecalculateBounds();
             // Bounded cache (was unbounded, colour in the key):

@@ -646,16 +646,17 @@ to verify, whether it blocks):
 
 ## Production assets and integration state
 
-Production assets are done (Elyra 16-direction idle/walk/run/actions and
-portraits; unified Nia/Maren/enemy/boss; environment; VFX; UI kit/logo/app
-icon; audio 4 loops + 24 SFX — see `04_ART_ASSET_BIBLE.md`). The current
-work is **Unity integration and demo assembly**, which is in progress and
-**not yet POCO-proven**: import settings, sorting, animation timing,
-readability, touch layout, FPS, and thermals all still require on-device
-evidence. Placeholder art is allowed only in 1A-Greybox (labelled,
-inventoried) and must not ship in the 1A-Production build. New final assets are added to the Final Assets Space (slug
-`ruinlight-final-assets`), kept organized, with placeholders/old sets/source
-files excluded.
+Asset status is honest-candidate, not done-final: **strictly-final = 0**,
+Gate 1A not passed, not yet POCO-proven (import settings, sorting,
+animation timing, readability, touch layout, FPS, thermals all still
+require on-device evidence). Elyra v3 base, HD props/shrine, HD
+environment/cast, UI, and audio are candidates pending verdict/device
+gates; all VFX sets FAIL final grading. Single status snapshot:
+`04_ART_ASSET_BIBLE.md` §9 (live detail in PROGRESS/QC docs). No new
+placeholders except authorised greybox/form tests (labelled,
+inventoried); placeholders must not ship in 1A-Production. Only
+strictly-final assets enter the Final Assets Space (slug
+`ruinlight-final-assets`); placeholders/old sets/source files excluded.
 
 ## Working model
 

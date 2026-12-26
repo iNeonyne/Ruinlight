@@ -408,8 +408,8 @@ namespace Eclipsia.Data
             Prop(level, "shrine_graves", 5.2f, -33f, 1.6f, 1.2f, 0, true, true, 3f, "shrine");
             Prop(level, "crystal_graves_secret", 13.65f, -36.65f, 0.4f, 0.4f, 0, true, false, 0.7f, "crystal"); // secret glint: small crystal key 0.7u, not the 2.4u landmark cluster
             Prop(level, "marker_graves_secret", 6f, -35.8f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker"); // secret glint marker, same small 0.7u crystal
-            Prop(level, "tree_graves_a", -4f, -31f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
-            Prop(level, "tree_graves_b", 16f, -44.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_graves_a", -4f, -31f, 0.8f, 0.8f, 0, true, true, 3.6f, "tree");
+            Prop(level, "tree_graves_b", 16f, -44.5f, 0.8f, 0.8f, 0, true, true, 3.6f, "tree");
             Prop(level, "signpost_graves_w", -8f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "signpost_graves_e", 20f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             // War wagon HD landmark: abandoned supply wagon in the
@@ -445,8 +445,8 @@ namespace Eclipsia.Data
             Prop(level, "column_corruption_spire", -44.7f, 48f, 1.4f, 1.4f, 0, true, true, 7f, "column");
             Prop(level, "rubble_corruption_a", -48f, 33f, 2.5f, 1.2f, 0, true, false, 0.9f, "rubble");
             Prop(level, "rubble_corruption_b", -36f, 42f, 1.2f, 2.5f, 0, true, false, 0.9f, "rubble");
-            Prop(level, "tree_corruption_a", -53f, 41f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
-            Prop(level, "tree_corruption_b", -35f, 50f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+            Prop(level, "tree_corruption_a", -53f, 41f, 0.8f, 0.8f, 0, true, true, 3.6f, "tree");
+            Prop(level, "tree_corruption_b", -35f, 50f, 0.8f, 0.8f, 0, true, true, 3.6f, "tree");
             Prop(level, "signpost_corruption", -38f, 33.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
 
             // ---- Aldenmere approach (N/NE): north road from corruption
