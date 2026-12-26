@@ -106,9 +106,9 @@ else:
 
 if os.path.isfile(PRODUCTION_CODE):
     code = read(PRODUCTION_CODE)
-    check(re.search(r'Resources\\.Load<Texture2D>\\(\\s*"Production/sanctuary_shrine_hd"\\s*\\)',
-                    code) is not None,
-          "runtime loads the HD shrine resource")
+    compact = re.sub(r"\\s+", "", code)
+    check('Resources.Load<Texture2D>("Production/sanctuary_shrine_hd")'
+          in compact, "runtime loads the HD shrine resource")
     check("SanctuaryShrine(string state, int frame)" not in code,
           "runtime has no misleading state/frame overload")
 else:
