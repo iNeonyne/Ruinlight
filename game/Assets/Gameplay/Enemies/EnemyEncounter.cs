@@ -88,6 +88,20 @@ namespace Eclipsia.Gameplay.Enemies
         public void Tick(EnemyPerception perception, Action<EnemyBrain> onStrike,
             Action<EnemyActor> onDeath)
         {
+            Tick(brain => perception, onStrike, onDeath);
+        }
+
+        /// <summary>
+        /// Per-brain perception: line of sight differs per enemy (one
+        /// behind a wall must not aggro because a packmate can see
+        /// Elyra), so the integrator resolves perception per brain -
+        /// PlayerVisible = LOS clear from that brain's position. The
+        /// shared-perception overload above stays for fixtures.
+        /// </summary>
+        public void Tick(Func<EnemyBrain, EnemyPerception> perceptionFor,
+            Action<EnemyBrain> onStrike, Action<EnemyActor> onDeath)
+        {
+            if (perceptionFor == null) throw new ArgumentNullException("perceptionFor");
             for (int i = 0; i < _actors.Count; i++)
             {
                 if (_actors[i].TickStatus() && onDeath != null)
@@ -96,7 +110,7 @@ namespace Eclipsia.Gameplay.Enemies
             for (int i = 0; i < _enemies.Count; i++)
             {
                 bool wasDead = _actors[i].IsDead;
-                if (_enemies[i].Tick(perception) && onStrike != null)
+                if (_enemies[i].Tick(perceptionFor(_enemies[i])) && onStrike != null)
                     onStrike(_enemies[i]);
                 _actors[i].AfterBrainTick();
                 if (!wasDead && _actors[i].IsDead && onDeath != null)

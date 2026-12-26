@@ -123,8 +123,10 @@ namespace Eclipsia.Gameplay.Enemies
     /// from the role's preferred range so the volume the player read is
     /// the volume that resolves: circle r = range+0.6, cone 120 deg at
     /// range+0.6, line length range+1.2 / half-width 0.7, ring safe
-    /// inside 1.2 (step in) and live to range+0.6. Wall clipping is not
-    /// modelled yet (Strike WallStopped stays unused in greybox).
+    /// inside 1.2 (step in) and live to range+0.6. This is overlap only:
+    /// wall clipping is resolved by the caller against
+    /// LevelLineOfSight.StrikeLine (StrikeOutcome.WallStopped), so cover
+    /// between the telegraph origin and Elyra stops the strike.
     /// </summary>
     public static class EnemyStrikeVolume
     {

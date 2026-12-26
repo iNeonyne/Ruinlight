@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Save;
 using Eclipsia.Data;
 using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Combat;
@@ -23,10 +26,27 @@ namespace Eclipsia.Presentation
     /// clearing arena band 2) -> HUD (HP/repair/ult, cooldowns + locked
     /// icons, boss bar, objective). Placeholder art is testing-only.
     ///
-    /// Honest greybox limits: no line-of-sight model (brains enforce
-    /// aggro range, sanctuary no-aggro, leash, Ch.1 single token), no
-    /// enemy-vs-prop collision, strike volumes are not wall-clipped,
-    /// no enemy projectiles for Cinder to clear yet.
+    /// Save wiring (ticket A): GameSaveSession loads the newest valid
+    /// autosave/manual save before the loop is built (level, unlocks,
+    /// sanctuary, resonance/gate, safe position, boss-cleared all
+    /// restore), and autosaves only at safe boundaries - sanctuary
+    /// rest, shrine resonance, death respawn, boss clear, pause/quit
+    /// while safe. A newer-schema or all-corrupt save blocks writes
+    /// and applies nothing until a menu can offer update/new-game;
+    /// editor edit-mode (screenshot tool) never touches saves.
+    ///
+    /// Line of sight (ticket A): per-enemy eye-line perception (a
+    /// packmate behind a wall does not aggro), enemy/boss strikes
+    /// wall-clipped at resolve (WallStopped, telegraph drawn shortened
+    /// to the blocking wall). Boss pools are exempt - the hazard is
+    /// placed at Elyra's snapshot position; leaving it is the answer.
+    ///
+    /// Honest greybox limits: no enemy-vs-prop collision (brains can
+    /// be shoved into props; LOS endpoint-inside exemption covers
+    /// their strikes), Elyra's own attacks are not wall-clipped yet
+    /// (enemy/boss only, per ticket), the boss still decides attacks
+    /// without LOS (pools keep pressure behind pillars), no enemy
+    /// projectiles for Cinder to clear yet.
     /// </summary>
     public sealed class GreyboxBootstrap : MonoBehaviour
     {
@@ -42,6 +62,13 @@ namespace Eclipsia.Presentation
         private SanctuaryService _sanctuary;
         private LevelDef _level;
         private HeightField _heightField;
+        private CollisionWorld _collision;
+        private LineOfSightWorld _los;
+        private GameSaveSession _save;
+        private Func<EnemyBrain, EnemyPerception> _perceptionFor;
+        private float _playtimeSeconds;
+        private bool _bossClearAutosaved;
+        private bool _saveBlockedLogged;
         private IElyraInputSource _input;
         private readonly List<EnemyView> _enemyViews = new List<EnemyView>();
         private readonly List<IAttackTarget> _targets = new List<IAttackTarget>();
@@ -78,23 +105,40 @@ namespace Eclipsia.Presentation
             GreyboxLevelBuilder.BuiltLevel built =
                 GreyboxLevelBuilder.Build(_level, worldRoot.transform);
             _heightField = built.HeightField;
+            _collision = built.Collision;
+            _los = LevelLineOfSight.Build(_level);
 
-            _loop = new CombatLoop(ElyraLevel);
+            // Save first: level/unlocks/sanctuary/restore all read it.
+            _save = LoadSaveSession();
+            int elyraLevel = _save.HasLoadedSave
+                ? ElyraStats.ClampLevel(_save.Data.PlayerLevel)
+                : ElyraLevel;
+            _loop = new CombatLoop(elyraLevel);
+            _save.ApplyUnlocks(_loop);
             _sanctuary = new SanctuaryService();
             _sanctuary.Register(new SanctuaryDef(
                 SanctuaryService.Gate1ASanctuaryId, "western_battlefield",
                 new Vec2(16f, 11f)) { Radius = 3f });
+            if (_save.HasLoadedSave) _sanctuary.LoadFromSave(_save.Data);
 
             _elyra = BuildElyraPlaceholder();
             _elyra.Initialise(_level, built.Collision, built.HeightField);
             _elyra.DrivenExternally = true;
             _elyra.ResonanceGranted += OnResonanceGranted;
+            ApplyLoadedSave();
+            _perceptionFor = PerceptionFor;
 
             _hud = new GameObject("TouchHud").AddComponent<TouchHud>();
             _input = new CompositeInputSource(_hud, new InputSystemAdapter());
 
             BuildEnemyPack();
             BuildBoss();
+            if (_save.IsBossCleared)
+            {
+                _boss.MarkClearedFromSave();
+                _bossClearAutosaved = true; // already persisted; no boot write
+                Debug.Log("[Gate1A] Save restore: remnant already broken.");
+            }
             PushHudState();
             Debug.Log("[Gate1A] Combat wired: basic chain + dash i-frames live, "
                       + "Dawnbrand locked until shrine resonance, "
@@ -115,7 +159,141 @@ namespace Eclipsia.Presentation
         private void OnResonanceGranted()
         {
             _loop.Unlock(SkillId.Dawnbrand);
+            // Gate opens for movement and sight together, always.
+            _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
             Debug.Log("[Gate1A] Dawnbrand Arc unlocked by shrine resonance.");
+            AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "shrine resonance");
+        }
+
+        private GameSaveSession LoadSaveSession()
+        {
+            if (Application.isEditor && !Application.isPlaying)
+                return GameSaveSession.Disabled(
+                    "editor edit-mode: save load/write disabled");
+            var store = new SaveStore(
+                Path.Combine(Application.persistentDataPath, "saves"));
+            GameSaveSession session = GameSaveSession.Load(store);
+            string line = "[Gate1A] Save: " + session.State
+                + " (" + session.Detail + ").";
+            if (session.WritesBlocked) Debug.LogError(line
+                + " Progress this session will NOT be saved.");
+            else if (session.State == SaveSessionState.LoadedFromBackup)
+                Debug.LogWarning(line
+                    + " Primary save was unusable; backup restored.");
+            else Debug.Log(line);
+            return session;
+        }
+
+        /// <summary>Apply loaded progress that lives outside the pure
+        /// systems: resonance flag + gate (collision and LOS), and the
+        /// safe-boundary position. A stored position that is outside
+        /// the level or inside a blocker falls back to the sanctuary
+        /// respawn, then to level spawn - never a stuck restore.</summary>
+        private void ApplyLoadedSave()
+        {
+            if (!_save.HasLoadedSave) return;
+            if (_save.HasStoryFlag(Gate1ALevel.ResonanceFlag)
+                || _loop.IsUnlocked(SkillId.Dawnbrand))
+            {
+                _elyra.Flags.Add(Gate1ALevel.ResonanceFlag);
+                _loop.Unlock(SkillId.Dawnbrand);
+                Blocker gate = _collision.Find(Gate1ALevel.ResonanceGateId);
+                if (gate != null) gate.Enabled = false;
+                _los.SetEnabled(Gate1ALevel.ResonanceGateId, false);
+            }
+
+            Vec2 restore = _level.Spawn;
+            bool haveRestore = false;
+            if (_save.Data.CurrentRegionId == _level.Id)
+            {
+                var stored = new Vec2((float)_save.Data.PositionX,
+                                      (float)_save.Data.PositionY);
+                if (_level.GroundBounds.Contains(stored)
+                    && _collision.IsFree(stored, _heightField.BandAt(stored)))
+                {
+                    restore = stored;
+                    haveRestore = true;
+                }
+            }
+            SanctuaryDef sanctuary;
+            if (!haveRestore
+                && _sanctuary.TryGet(_save.Data.LastSanctuaryId, out sanctuary))
+            {
+                restore = sanctuary.RespawnPoint;
+                haveRestore = true;
+            }
+            if (haveRestore)
+            {
+                _elyra.Teleport(restore);
+                Debug.Log("[Gate1A] Save restore: Elyra at " + restore
+                    + ", deaths " + _sanctuary.Deaths + ".");
+            }
+        }
+
+        /// <summary>Capture + autosave at a moment the caller has
+        /// established is safe (rest/resonance/respawn/boss clear).
+        /// Never mid-combat: restore teleports Elyra to this position.</summary>
+        private void AutosaveAtSafeBoundary(Vec2 safePosition, bool force, string why)
+        {
+            if (_save == null || _elyra == null || _loop == null) return;
+            _save.CaptureSafeBoundary(_level.Id, safePosition, _sanctuary,
+                _loop, _elyra.Flags,
+                _boss != null ? _boss.IsDead : _save.IsBossCleared,
+                (long)_playtimeSeconds);
+            string detail;
+            SaveWriteResult result = _save.Autosave(force, out detail);
+            if (result == SaveWriteResult.Written)
+                Debug.Log("[Gate1A] Autosave (" + why + "): " + detail + ".");
+            else if (result == SaveWriteResult.Failed)
+                Debug.LogError("[Gate1A] Autosave (" + why + "): " + detail);
+            else if (result == SaveWriteResult.Blocked && !_saveBlockedLogged)
+            {
+                _saveBlockedLogged = true;
+                Debug.LogError("[Gate1A] Autosave blocked (" + why + "): "
+                    + detail);
+            }
+            // Throttled is silent: the next boundary writes newer data.
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) AutosaveIfSafe("pause");
+        }
+
+        private void OnApplicationQuit()
+        {
+            AutosaveIfSafe("quit");
+        }
+
+        /// <summary>Backgrounding must not invent a safe boundary:
+        /// pause/quit autosaves only from sanctuary or a cleared
+        /// arena. Mid-field progress since the last boundary is lost
+        /// if the process dies - the same contract as death return.</summary>
+        private void AutosaveIfSafe(string why)
+        {
+            if (_elyra == null || _loop == null || _loop.IsDead) return;
+            bool safe = _elyra.CurrentZoneId == "sanctuary"
+                || (_boss != null && _boss.IsDead
+                    && _elyra.CurrentZoneId == "clearing");
+            if (safe) AutosaveAtSafeBoundary(_elyra.GroundPosition, true, why);
+            else Debug.Log("[Gate1A] " + why
+                + " outside a safe boundary; no autosave.");
+        }
+
+        /// <summary>Per-enemy perception: PlayerVisible is that brain's
+        /// own eye-line to Elyra, so cover breaks aggro/search honestly
+        /// per packmate. Range, sanctuary and leash stay the brain's.</summary>
+        private EnemyPerception PerceptionFor(EnemyBrain brain)
+        {
+            return new EnemyPerception
+            {
+                PlayerPosition = _elyra.GroundPosition,
+                PlayerVisible = LevelLineOfSight.Sight(
+                    _los, _heightField, brain.Position,
+                    _elyra.GroundPosition).Clear,
+                PlayerInSanctuary = _elyra.CurrentZoneId == "sanctuary",
+                PlayerDead = _loop.IsDead,
+            };
         }
 
         /// <summary>
@@ -138,7 +316,7 @@ namespace Eclipsia.Presentation
             };
             string error;
             if (!_encounter.TrySpawnPack(roles, null, homes, false,
-                    ElyraLevel, _loop.Health.MaxHp, out error))
+                    _loop.Level, _loop.Health.MaxHp, out error))
             {
                 Debug.LogError("[Gate1A] Enemy pack refused: " + error);
                 return;
@@ -204,7 +382,7 @@ namespace Eclipsia.Presentation
                 if (_level.Zones[i].Id == "clearing")
                     arena = _level.Zones[i].Rect;
 
-            _boss = new BossRemnant(bossPos, arena, ElyraLevel, _loop.Health.MaxHp);
+            _boss = new BossRemnant(bossPos, arena, _loop.Level, _loop.Health.MaxHp);
             var root = new GameObject("BossTelegraphs");
             for (int i = 0; i < TelegraphRules.MaxConcurrentTelegraphs; i++)
             {
@@ -264,6 +442,7 @@ namespace Eclipsia.Presentation
 
         private void TickSim(ElyraInput input)
         {
+            _playtimeSeconds += ElyraMetrics.SimStep;
             if (_deathTicksLeft > 0)
             {
                 _deathTicksLeft--;
@@ -290,14 +469,7 @@ namespace Eclipsia.Presentation
             _elyra.SimulateTick(input, _loop.MoveSpeedScale, _loop.Dash.IsDashing);
             UpdateSanctuary();
 
-            var perception = new EnemyPerception
-            {
-                PlayerPosition = _elyra.GroundPosition,
-                PlayerVisible = true, // greybox: no LOS model yet
-                PlayerInSanctuary = _elyra.CurrentZoneId == "sanctuary",
-                PlayerDead = _loop.IsDead,
-            };
-            _encounter.Tick(perception, OnEnemyStrike, OnEnemyDeath);
+            _encounter.Tick(_perceptionFor, OnEnemyStrike, OnEnemyDeath);
 
             bool bossBurnKilled = _boss.Tick(
                 _elyra.GroundPosition,
@@ -305,6 +477,14 @@ namespace Eclipsia.Presentation
                 _loop.IsDead,
                 OnBossStrike);
             if (bossBurnKilled) ClaimBossReward();
+            if (_boss.IsDead && !_bossClearAutosaved)
+            {
+                // However the remnant died (basic/cast/burn), the clear
+                // is a safe boundary and must persist exactly once.
+                _bossClearAutosaved = true;
+                ClaimBossReward();
+                AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "boss clear");
+            }
 
             if (_loop.IsDead && _deathTicksLeft == 0)
             {
@@ -330,8 +510,15 @@ namespace Eclipsia.Presentation
                     SanctuaryService.Gate1ASanctuaryId, _loop.Health);
                 _loop.ResetForSanctuary();
                 if (rest != null)
+                {
                     Debug.Log("[Gate1A] Sanctuary rest: healed "
                               + (int)rest.HealedAmount + ", respawn set.");
+                    SanctuaryDef def;
+                    Vec2 safe = _sanctuary.TryGet(
+                        SanctuaryService.Gate1ASanctuaryId, out def)
+                        ? def.RespawnPoint : _elyra.GroundPosition;
+                    AutosaveAtSafeBoundary(safe, true, "sanctuary rest");
+                }
             }
             _inSanctuary = inSanctuary;
         }
@@ -348,15 +535,21 @@ namespace Eclipsia.Presentation
             Debug.Log("[Gate1A] Respawn at "
                       + (plan.UsedFallbackSpawn ? "level spawn" : plan.SanctuaryId)
                       + " (deaths " + plan.Deaths + ").");
+            if (plan.AutosaveRequested)
+                AutosaveAtSafeBoundary(plan.Position, true, "death respawn");
         }
 
         private void OnEnemyStrike(EnemyBrain brain)
         {
             bool overlaps = EnemyStrikeVolume.Overlaps(
                 brain, _elyra.GroundPosition, PlayerRadius);
+            LineOfSightResult line = LevelLineOfSight.StrikeLine(
+                _los, _heightField, brain.TelegraphOrigin,
+                _elyra.GroundPosition);
             StrikeOutcome outcome = brain.PendingStrike != null
-                ? brain.PendingStrike.TryConsume(
-                    overlaps, _loop.Dash.IsInvulnerable, false)
+                ? LevelLineOfSight.ResolveWallClippedStrike(
+                    brain.PendingStrike, overlaps,
+                    _loop.Dash.IsInvulnerable, line.Clear)
                 : StrikeOutcome.AlreadyConsumed;
             if (outcome == StrikeOutcome.CleanHit)
             {
@@ -369,15 +562,25 @@ namespace Eclipsia.Presentation
             else
             {
                 Debug.Log("[Gate1A] Enemy strike " + brain.Role + " #" + brain.Id
-                          + ": " + outcome + ".");
+                          + ": " + outcome
+                          + (outcome == StrikeOutcome.WallStopped
+                              ? " (cover: " + line.BlockerId + ")" : "")
+                          + ".");
             }
         }
 
         private void OnBossStrike(BossTelegraph telegraph)
         {
             bool overlaps = telegraph.Overlaps(_elyra.GroundPosition, PlayerRadius);
-            StrikeOutcome outcome = telegraph.Strike.TryConsume(
-                overlaps, _loop.Dash.IsInvulnerable, false);
+            // Sweep/Slam travel from the remnant and stop on cover;
+            // Pool is placed at Elyra's snapshot and is exempt.
+            LineOfSightResult line = BossTelegraph.IsWallClippable(telegraph.Kind)
+                ? LevelLineOfSight.StrikeLine(_los, _heightField,
+                      telegraph.Origin, _elyra.GroundPosition)
+                : new LineOfSightResult { Blocked = false, ClipFraction = 1f };
+            StrikeOutcome outcome = LevelLineOfSight.ResolveWallClippedStrike(
+                telegraph.Strike, overlaps, _loop.Dash.IsInvulnerable,
+                line.Clear);
             if (outcome == StrikeOutcome.CleanHit)
             {
                 double damage = telegraph.Telegraph.Spec.DamageAt(_loop.Health.MaxHp);
@@ -388,7 +591,10 @@ namespace Eclipsia.Presentation
             }
             else
             {
-                Debug.Log("[Gate1A] Boss " + telegraph.Kind + ": " + outcome + ".");
+                Debug.Log("[Gate1A] Boss " + telegraph.Kind + ": " + outcome
+                          + (outcome == StrikeOutcome.WallStopped
+                              ? " (cover: " + line.BlockerId + ")" : "")
+                          + ".");
             }
         }
 
@@ -471,14 +677,22 @@ namespace Eclipsia.Presentation
                 if (telegraphing)
                 {
                     Vec2 origin = brain.TelegraphOrigin;
+                    float reach = brain.Profile.PreferredRange + 0.6f;
+                    // Wall-clipped read: the diamond shortens to the
+                    // cover that will stop the strike, so standing
+                    // behind the wall visibly leaves the telegraph.
+                    Vec2 centre;
+                    float clippedReach;
+                    ClipTelegraph(origin, brain.TelegraphDirection, reach,
+                        out centre, out clippedReach);
                     float originHeight = _heightField != null
-                        ? _heightField.HeightAt(origin) : 0f;
-                    Vec2 originRender = IsoMath.GroundToRender(origin, originHeight);
+                        ? _heightField.HeightAt(centre) : 0f;
+                    Vec2 originRender = IsoMath.GroundToRender(centre, originHeight);
                     view.TelegraphRoot.position =
                         new Vector3(originRender.X, originRender.Y - 0.04f, 0f);
-                    float reach = brain.Profile.PreferredRange + 0.6f;
                     float progress = (float)brain.ActiveTelegraph.Progress;
-                    float width = reach * 2f * (0.4f + 0.6f * progress);
+                    float width = (reach + clippedReach)
+                        * (0.4f + 0.6f * progress);
                     view.TelegraphRoot.localScale = new Vector3(width, width, 1f);
                     view.Telegraph.sortingOrder =
                         IsoMath.SortingOrder(origin, originHeight) + 1;
@@ -499,14 +713,29 @@ namespace Eclipsia.Presentation
                     continue;
                 }
                 BossTelegraph t = _boss.LiveTelegraphs[i];
-                Vec2 centre = t.Kind == BossAttackKind.Sweep
-                    ? t.Origin + t.Direction * (t.Radius * 0.5f)
-                    : t.Origin;
+                Vec2 centre;
+                float clippedReach = t.Radius;
+                if (BossTelegraph.IsWallClippable(t.Kind))
+                {
+                    // Sweep clips along its cone direction; Slam clips
+                    // toward Elyra (the lane the strike must travel).
+                    // Pool is exempt and always draws in full.
+                    Vec2 clipDir = t.Kind == BossAttackKind.Sweep
+                        ? t.Direction
+                        : (_elyra.GroundPosition - t.Origin).Normalized;
+                    if (clipDir.LengthSquared < 1e-6f) clipDir = t.Direction;
+                    ClipTelegraph(t.Origin, clipDir, t.Radius,
+                        out centre, out clippedReach);
+                    if (t.Kind == BossAttackKind.Sweep)
+                        centre = centre + t.Direction * (t.Radius * 0.5f);
+                }
+                else centre = t.Origin;
                 float height = _heightField != null ? _heightField.HeightAt(centre) : 2f;
                 Vec2 render = IsoMath.GroundToRender(centre, height);
                 sr.transform.position = new Vector3(render.X, render.Y - 0.04f, 0f);
                 float progress = (float)t.Telegraph.Progress;
-                float width = t.Radius * 2f * (0.4f + 0.6f * progress);
+                float width = (t.Radius + clippedReach)
+                    * (0.4f + 0.6f * progress);
                 sr.transform.localScale = new Vector3(width, width, 1f);
                 sr.sortingOrder = IsoMath.SortingOrder(centre, height) + 1;
                 Color colour = t.Kind == BossAttackKind.Pool
@@ -518,6 +747,28 @@ namespace Eclipsia.Presentation
                 sr.color = colour;
                 sr.enabled = true;
             }
+        }
+
+        /// <summary>
+        /// Shorten a telegraph diamond to the first occluder along its
+        /// strike lane: centre shifts back toward the origin and the
+        /// forward reach becomes the clip distance. Unclipped, centre
+        /// is the origin and reach is whole (the previous drawing).
+        /// Greybox approximation of the clipped volume - the strike
+        /// itself resolves on the exact origin->Elyra line.
+        /// </summary>
+        private void ClipTelegraph(Vec2 origin, Vec2 direction, float reach,
+            out Vec2 centre, out float clippedReach)
+        {
+            centre = origin;
+            clippedReach = reach;
+            if (_los == null || direction.LengthSquared < 1e-6f) return;
+            Vec2 dir = direction.Normalized;
+            LineOfSightResult line = LevelLineOfSight.StrikeLine(
+                _los, _heightField, origin, origin + dir * reach);
+            if (line.Clear) return;
+            clippedReach = reach * line.ClipFraction;
+            centre = origin + dir * ((clippedReach - reach) * 0.5f);
         }
 
         private static ElyraController BuildElyraPlaceholder()
@@ -560,6 +811,7 @@ namespace Eclipsia.Presentation
                 + " | boss: " + (_boss.IsDead ? "dead"
                     : (int)_boss.Vitals.CurrentHp + "hp p" + _boss.Phase)
                 + " | flags: " + flags
+                + " | save: " + (_save != null ? _save.State.ToString() : "-")
                 + " | WASD move, Shift run, Space dash, J attack, 1/2/3 skills, Q ult, R repair");
         }
     }

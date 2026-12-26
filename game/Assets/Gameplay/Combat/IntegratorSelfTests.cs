@@ -56,6 +56,7 @@ namespace Eclipsia.Gameplay.Combat
             EnemyLoop(failures);
             BossLoop(failures);
             StrikeVolumes(failures);
+            failures.AddRange(SaveLosSelfTests.RunAll()); // ticket A: LOS + save wiring
             return failures;
         }
 

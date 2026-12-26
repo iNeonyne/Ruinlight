@@ -59,6 +59,19 @@ namespace Eclipsia.Gameplay.Enemies
                     playerRadius, Radius, ArcDegrees);
             return (playerPosition - Origin).Length <= Radius + playerRadius;
         }
+
+        /// <summary>
+        /// Wall-clipping applies to strikes that travel from the remnant
+        /// (Sweep cone, Slam circle): cover between boss and Elyra stops
+        /// them. Pool is exempt: its origin is Elyra's snapshot position,
+        /// the hazard is already placed and telegraphed there, so a wall
+        /// behind her must not silently cancel a pool she is standing in
+        /// (the telegraph read would lie). Leaving the pool is the answer.
+        /// </summary>
+        public static bool IsWallClippable(BossAttackKind kind)
+        {
+            return kind != BossAttackKind.Pool;
+        }
     }
 
     public sealed class BossRemnant : IAttackTarget
@@ -250,6 +263,23 @@ namespace Eclipsia.Gameplay.Enemies
             Engaged = false;
             _decisionCooldownTicks = 0;
             _attackRotation = 0;
+        }
+
+        /// <summary>
+        /// Save restore: the remnant was already broken in a previous
+        /// session (GameSaveSession cleared-encounter id). Starts dead,
+        /// telegraphs retired, reward already paid so it can never be
+        /// farmed across reloads; ResetEncounter will not revive it.
+        /// </summary>
+        public void MarkClearedFromSave()
+        {
+            if (IsDead) { _rewardPaid = true; return; }
+            RetireAllTelegraphs();
+            Vitals.ApplyHit(new DamageQuote(SkillId.Dawnbrand, Element.Radiance,
+                Affinity.Weak, 1.0, MaxHp, MaxHp));
+            _rewardPaid = true;
+            Engaged = false;
+            _wasEngaged = false;
         }
 
         public bool TryClaimKillReward(out double repair, out double ultimate)
