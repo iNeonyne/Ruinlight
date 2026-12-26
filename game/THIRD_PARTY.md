@@ -3,7 +3,8 @@
 Free packages only (Neonyne rule). Pin versions; upgrade one at a time
 with compile/autotest/screenshot regression. Asset Store restricted
 files never enter the public repo — record source here and gitignore
-the files instead.
+the files instead. Pending Asset Store list:
+`Docs/THIRD_PARTY.md`.
 
 ## Imported 2026-12-26 (Neonyne: "Get them")
 
@@ -39,9 +40,10 @@ the files instead.
   Dissolve, Shine, Blink, Hue Shift; Built-in RP compatible,
   Unity 6000.3. Also a free sampler on the publisher's itch.io page
   under CC BY 4.0 (credit required).
-- Blocker: both routes are account/browser downloads (Asset Store
-  add-to-account, itch download button); no public git/UPM source.
-  Needs a browser session signed in to download, then import the
+- Status 2026-12-26: added to the Unity account's My Assets (with
+  the other 9 requested free assets); download/import via Unity
+  Package Manager > My Assets still pending. No public git/UPM
+  source. Then import the
   `.unitypackage` and gitignore the raw shader files if taken from
   the Asset Store (standard EULA bars redistributing raw files in
   this public repo), or credit heyheythere if taken from itch CC BY.

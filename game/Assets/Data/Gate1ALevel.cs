@@ -64,7 +64,7 @@ namespace Eclipsia.Data
             Prop(level, "crater_rim_w", -8f, -8f, 1f, 14f, 0, true, false, 2.2f, "wall");
             Prop(level, "crater_rim_nw", -8f, 5f, 10f, 1f, 0, true, false, 2.2f, "wall");
             Prop(level, "crater_rim_e", 7f, -8f, 1f, 10f, 0, true, false, 2.2f, "wall");
-            Prop(level, "crater_heart", -0.6f, -0.6f, 1.2f, 1.2f, 0, true, true, 2.6f, "crystal");
+            Prop(level, "crater_heart", -0.6f, -0.6f, 1.2f, 1.2f, 0, true, true, 2.4f, "crystal"); // landmark cluster, declared 2.4u
             Prop(level, "crater_column_a", -5f, 2f, 0.8f, 0.8f, 0, true, true, 3.0f, "column");
             Prop(level, "crater_column_b", 3f, -5f, 0.8f, 0.8f, 0, true, true, 2.2f, "column");
             Prop(level, "crater_banner_a", 1.6f, 4.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");

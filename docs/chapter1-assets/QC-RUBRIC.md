@@ -7,6 +7,15 @@ Sources: `eclipsia_game_dev` skill + `custom-skills/INDEX.md` routing
 does not overturn Neonyne-approved identity designs. No art was made for
 this document — existing sheets were inspected visually and measured.
 
+**HD-tier amendment (Neonyne approved, 2026-12-26):** the approved HD
+detailed-pixel look is kept. For HD props only (PPU 128, §2.1) the
+colour-count cap and no-gradients rule no longer hard-fail an asset;
+they are replaced by the measured checks in §2.1/§6/§7/§9.3. Palette
+semantics (§3) stay hard for every tier. This amendment does **not**
+make any asset final: the 10 HD props listed in §12 still owe re-QC
+under this rubric, Neonyne's verdict, and device/playtest gates.
+**Strictly-final assets = 0** until re-QC + verdict pass.
+
 Inspected 2026-12-26:
 
 - Production candidate: `your_files/elyra-uploaded-improved/`
@@ -53,11 +62,14 @@ enlarged) and check:
       foot row agree across the cast within ±2 px at the same class.
 - [ ] Same outline language (§6), same face/eye language, same locked
       light (above / front-left) that never flips on mirror.
-- [ ] Same rendering language: 3–4-value hue-shifted ramps per material,
-      clustered pixels, no gradients, blur, pillow shading or internal
-      anti-aliasing. Colour-count sanity: a character/enemy set should
-      sit in the tens of colours (roughly ≤32), a large prop roughly
-      ≤64. Thousands of colours = a downscaled painting, not a sprite.
+- [ ] Same rendering language **within tier**: PPU-48 tier
+      (characters/tiles/UI/VFX) = 3–4-value hue-shifted ramps per
+      material, clustered pixels, no gradients, blur, pillow shading or
+      internal anti-aliasing; colour-count sanity roughly ≤32 colours
+      for a character/enemy set and ≤64 for a large PPU-48 prop —
+      thousands of colours there = a downscaled painting, not a sprite.
+      HD tier (PPU 128 props) = §2.1 exception below; colour count is
+      reported for information only and is **not** a hard fail.
 - [ ] Backgrounds/tiles narrower in value and saturation than
       characters; props have 3D-like volume inside the isometric sprite
       (not flat cut-outs, not real 3D in game).
@@ -71,6 +83,48 @@ enlarged) and check:
       allowed-variation lists. Cardinal turnaround (S/E/N/W) approved
       before diagonals; back view has no face.
 
+### 2.1 HD-tier exception (Neonyne approved, 2026-12-26)
+
+Applies **only** to declared HD detailed-pixel props at PPU 128
+(foot pivot 0.5/0.02). It does not extend to characters, tiles, UI,
+VFX, or any undeclared/third density.
+
+- Painterly detailed-pixel rendering is allowed: gradients, many
+  colours (the current 10 HD props measure roughly 15k–45k unique
+  colours), soft material transitions and fine detail inside the
+  silhouette. No colour-count cap, no 3–4-value-ramp requirement.
+- The colour-count/gradient hard fail is replaced by **all** of:
+  1. **Clean alpha:** semi-transparent pixel count = 0 (binary alpha,
+     no AA fringe/halo) — measured, not eyeballed.
+  2. **Import:** point (nearest-neighbour) filter, compression None,
+     1× PNG, no JPEG/bilinear/arbitrary bitmap rotation.
+  3. **Declared world height:** one declared world height (units) per
+     prop kind in metadata; scale = declared ÷ (pxAbovePivot ÷ 128);
+     never per-instance scaling.
+  4. **Effective density in band:** effective density =
+     pxAbovePivot ÷ declaredWorldHeight must lie in
+     **110–240 px/unit** (see justification below), recorded in the
+     QC report for every HD asset.
+  5. All other gates still apply unchanged: §3 palette semantics
+     (hard), §4 readability at game size, §5 white/dark backgrounds,
+     §7 pivot/sorting/footprint, locked light above/front-left,
+     strong contrast / no blending, cast/prop side-by-side.
+- **Density band justification:** the 10 current HD props measure an
+  effective-density spread of 124–232 px/unit. The 110–240 band
+  contains that approved-look spread with modest headroom (≈11% below
+  the measured minimum, ≈3% above the measured maximum) so the
+  amendment does not retro-fail the approved set on density alone,
+  while still excluding the PPU-48 tier (≈48 px/unit, a different
+  style family) and unbounded upscaling. It is a declared band, not
+  per-asset freedom: density is computed from the declared height,
+  recorded, and compared side by side (§2); variants of one kind
+  share the declared height, and a density outlier within a kind is a
+  Consistency send-back even inside the band. Tightening the band is
+  a future decision once more HD kinds exist — do not silently narrow
+  or widen it in a ticket.
+- Detail that only reads zoomed is still noise (§4): gradients do not
+  excuse sub-pixel filigree shimmering at POCO size.
+
 ## 3. Palette semantics (hard rules)
 
 Colour meaning is gameplay information. No new colour for one pose,
@@ -83,15 +137,55 @@ must not blend together.
 |---|---|---|
 | **White** (with pale lavender/grey shade steps) | **All crystals**: Elyra's core, floating shards, crystal weapons/effects, sanctuary crystal, crystal clusters. White is the *only* crystal colour. | Red/coral/purple crystals anywhere, including enemy chest diamonds that read as crystals. |
 | **Purple** | (a) **Corruption**: violet-magenta with near-black core, cracks, pools, glow — visibly *wrong*, never cloth-flat. (b) **Elyra's dress lining only**: flat, deep, matte cloth inside the skirt/dress, no glow, no cracks. | Purple crystals, purple telegraphs, purple as a general accent/curtain/cape colour (reads as corruption), lining so large it becomes the garment's main colour or a back emblem. |
-| **Red** | Elyra's **eyes and gems** (forehead, chest); **enemy telegraphs** (fill + edge, §8); the approved heraldic red cross on navy banners. | Red crystals/cores (superseded design), red lining on Elyra, red capes/cloth as decoration (dilutes telegraph meaning), red UI danger signals that clash with telegraph red without shape difference. |
+| **Red** | Elyra's **eyes and gems** (forehead, chest); **enemy telegraphs** (fill + edge, §8); the approved heraldic red cross on navy banners. Muted brick/terracotta **roof material only**, within the §3.1 limits. | Red crystals/cores (superseded design), red lining on Elyra, red capes/cloth/walls as decoration (dilutes telegraph meaning), saturated/coral red masses, red UI danger signals that clash with telegraph red without shape difference. |
 | **Gold** | Elyra's halo circlet, ear units, trim; sanctuary/shrine fittings. Trim and fittings, not a substitute outline. | Gold outline replacing the dark-plum outline (§6); gold crystal shards (shards are white; a thin gold *edge* on a shard is tolerable only if the shard still reads white on both backgrounds). |
 | **Black / dark plum** | Elyra's segmented armour dress, outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies must keep a rim/value step, §5). |
-| **Navy** | Banners with red cross (approved style reference). | Blue/teal on Elyra herself. |
+| **Navy** | Banners with red cross (approved style reference) and route/church signage, within the §3.1 area limits. | Blue/teal on Elyra herself; navy roofs, awnings, walls or other decorative masses that spend the guidance signal. |
 
 Corruption is not an element and must stay visually distinct from both
 white crystals and Void. Enemy "cores" are corruption, not crystals:
 give them a non-crystal silhouette (cracked, organic, black-violet)
 so the white-crystal rule is never ambiguous.
+
+### 3.1 Quantified palette limits for HD props (hard, measured)
+
+Percentages are of the sprite's **opaque** pixels; hue/saturation/value
+are HSV. Thresholds are calibrated to *signal* colours (2026-12-26
+re-QC measurement): brown wood, terracotta and blue-grey stone shading
+must not count as red/navy signal, so each definition requires the
+saturation/value a player would actually read as that signal. QC
+reports the measured percentages; visual read (§4/§5) still applies —
+passing a percentage does not pass a confusing shape.
+
+- **Crystals — white only:** any shape that reads as a crystal is
+  white/pale grey-lavender shaded; saturated coloured crystal pixels
+  = 0. No red/coral/purple/gold crystal masses.
+- **Purple — corruption or Elyra lining only:** HD props contain no
+  Elyra lining, so vivid purple (hue 255–330°, saturation ≥45%,
+  value >25%) is allowed **only** as corruption (near-black core,
+  cracks/pool/glow, visibly wrong) and is otherwise **≤0.1%**
+  (antialiasing residue) — purple curtains, cloth, roofs or
+  decoration fail and are recoloured (e.g. black/gold-trim).
+  Desaturated plum shadow is shading, not purple signal, and must
+  not form a purple-reading mass.
+- **Red — eyes/gems/telegraph/heraldic only, plus muted roofs:**
+  bright saturated red (hue 345–12°, saturation >55%, value >40% —
+  telegraph/heraldic read; brown wood excluded by value/hue) on an
+  HD prop is allowed only as the heraldic cross on a navy banner
+  (small food/produce accents count against the same budget),
+  ≤2% of opaque pixels; any other bright-red mass fails. Muted
+  brick/terracotta roof material (hue 8–28°, saturation ≤50%, never
+  coral/telegraph red) is allowed on the roof plane only, ≤35% of
+  opaque pixels; red walls, doors, awnings or cloth fail.
+- **Navy — banners/signage only:** vivid navy (hue 210–255°,
+  saturation ≥45%, value ≤55%; blue-grey stone shading excluded by
+  saturation) ≤10% of opaque pixels per HD prop, only as a
+  banner (with red cross) or route/church sign; ≤1 navy banner per
+  village prop (scene rule: one navy banner max in Briarford,
+  SPEC E-09/E-10). A navy roof/awning/wall mass, or any single
+  contiguous navy region >5% that is not a banner/sign, fails.
+- Gold, black/dark-plum and background-value rules in the table above
+  are unchanged for HD props.
 
 ## 4. Silhouette and readability at game size
 
@@ -132,8 +226,13 @@ enlarged, on: white, light marble, dark, and the battlefield.
 ## 6. Outline and pixel craft
 
 - [ ] Selective **1 px dark-plum outline** on the outer silhouette and
-      key internal separations (hair/face, arm/torso, leg/leg).
-      Coloured trim (gold) may sit *inside* the outline, never replace it.
+      key internal separations (hair/face, arm/torso, leg/leg) at
+      PPU 48. HD props (§2.1) instead need a deliberate dark edge /
+      value separation that holds the silhouette on white, light,
+      dark and battlefield (§5) — a literal 1 px outline is not
+      required at PPU 128, but a vanishing edge still fails.
+      Coloured trim (gold) may sit *inside* the outline/edge, never
+      replace it.
 - [ ] No anti-aliased or semi-transparent edge pixels in body/prop
       sprites (VFX and shadow layers excepted). Measured check:
       semi-alpha pixel count = 0.
@@ -141,7 +240,11 @@ enlarged, on: white, light marble, dark, and the battlefield.
       bilinear, no arbitrary bitmap rotation, no JPEG.
 - [ ] Clean clusters: no single stray pixels, no dither used to fake a
       gradient, no pillow shading. Ramps hue-shift (shadow cooler/
-      deeper, highlight warmer/paler), 3–4 values per material.
+      deeper, highlight warmer/paler), 3–4 values per material at
+      PPU 48. HD props (§2.1) may use painterly gradients/many colours
+      inside the silhouette instead of ramps/clusters; locked light,
+      form readability and binary alpha (0 semi-transparent pixels)
+      still apply, and blur/AA fringe still fails.
 - [ ] Flat single-value fills across a whole garment/body = unfinished,
       even if the palette is correct. Form needs its value steps.
 
@@ -167,8 +270,10 @@ enlarged, on: white, light marble, dark, and the battlefield.
 - [ ] Naming + metadata JSON per set: `char_elyra_walk_se_03_*.png`
       style names; cell, PPU, pivot, palette, direction/mirror policy,
       parts, layer order, sockets, timings, identity version.
-- [ ] Declared PPU tier: 48 (characters/tiles/UI/VFX, 72 px = 1.5 u) or 128 (HD props, declared world height), centralised pixel import
-      policy (point filter, no compression).
+- [ ] Declared PPU tier: 48 (characters/tiles/UI/VFX, 72 px = 1.5 u) or 128 (HD props, one declared world height per kind, effective
+      density 110–240 px/unit per §2.1), centralised pixel import
+      policy (point filter, no compression). HD metadata records
+      declared height, pxAbovePivot, computed density and scale.
 
 ## 8. Animation consistency
 
@@ -201,8 +306,12 @@ enlarged, on: white, light marble, dark, and the battlefield.
 1. Wrong crystal colour, or a non-white shape that reads as a crystal.
 2. Purple used outside corruption / Elyra lining; red used outside
    eyes/gems/telegraph/heraldic cross.
-3. Pixel-density break: third/undeclared density, per-instance scaling, downscaled
-   painting (thousands of colours, gradients, AA edges, semi-alpha).
+3. Pixel-density break: third/undeclared density or per-instance
+   scaling. At PPU 48: downscaled painting (thousands of colours,
+   gradients, AA edges, semi-alpha). At HD PPU 128 (§2.1): colour
+   count/gradients alone never fail, but any of semi-alpha >0,
+   non-point/compressed import, missing declared world height, or
+   effective density outside 110–240 px/unit fails.
 4. Missing/non-dark-plum outline where the silhouette needs it;
    white-on-white or black-on-black disappearance (§5).
 5. Identity drift within a set or against the approved design;
@@ -319,6 +428,13 @@ agreed footprint) with a limited palette, dark-plum outline, ramped
 stone/gold, simplified vines/candles, curtains recoloured; keep v2 as
 the concept reference only. Do not add v2 to Final Assets as production.
 
+*Amendment note (2026-12-26, §2.1):* the colour-count/gradient and
+PPU-density fails above are superseded **only** for a declared HD
+(PPU 128) shrine judged under §2.1/§3.1/§9.3. The purple-curtain
+fail (§3.1: 0% non-corruption saturated purple on HD props), detail-
+noise/readability checks, and verdict/device gates are **not**
+superseded. This note does not pass the shrine; re-QC is owed (§12).
+
 ### 10.3 Placeholder cast sheet (Nia + Maren) — **PASS (placeholder)**
 
 Readable roles and silhouettes on split white/dark cells, correct
@@ -357,8 +473,11 @@ be re-authored against the approved style reference, not this sheet.
 
 1. State claimed class (concept / placeholder / production) and ticket.
 2. Identity sheet + palette hexes present? (§2)
-3. Measure: cell, bbox/foot row per frame, colour count, semi-alpha
-   count, PPU/pivot metadata. (§6–§7)
+3. Measure: cell, bbox/foot row per frame, colour count (hard cap at
+   PPU 48; informational only for HD §2.1), semi-alpha count (= 0),
+   PPU/pivot metadata; for HD also declared world height,
+   pxAbovePivot, effective density vs 110–240 px/unit, import
+   filter/compression, and §3.1 palette percentages. (§2.1, §3.1, §6–§7)
 4. View at actual size + enlarged on white, light marble, dark,
    battlefield; silhouette, grayscale, 50%/25% shrink, 0.7 s glance. (§4–§5)
 5. Palette-semantics scan (§3) — crystals white, purple contained,
@@ -369,3 +488,46 @@ be re-authored against the approved style reference, not this sheet.
 8. Record verdict + reasons + rework list; placeholders enter the
    placeholder inventory, production enters Final Assets, fails enter
    neither.
+
+## 12. HD re-QC fix list (decision record, 2026-12-26)
+
+Decision: Neonyne approved (2026-12-26) amending this rubric for the
+HD tier and keeping the approved HD detailed-pixel look, rather than
+re-authoring the HD props down to the PPU-48 colour/gradient caps.
+§2.1, §3.1, §6, §7, §9.3 and §11 above are that amendment.
+
+Assets in scope (all remain **candidates, not final**):
+`ancient_tree`, `briar_bush`, `briarford_house`,
+`briarford_market_stall`, `briarford_signpost`, `briarford_well`,
+`dead_tree_grave`, `sanctuary_shrine`, `war_wagon`,
+`white_crystal_cluster`. They previously failed QC solely/mostly on
+the old §2/§9.3 colour/gradient caps (measured ≈15k–45k colours,
+effective density 124–232 px/unit); that reason is removed by §2.1,
+which is not itself a pass.
+
+Fix / re-QC list — every item owed before any of the 10 is final:
+
+1. Re-QC each asset from §2 under the amended rubric (independent QC,
+   maker ≠ checker, `game_making_workflow` §7): record semi-alpha
+   count (= 0), import filter/compression (point / None), declared
+   world height per kind, pxAbovePivot, effective density
+   (110–240 px/unit), colour count (informational), §3.1 palette
+   percentages.
+2. Fix any §3.1 palette breach found — in particular verify and, if
+   present, recolour: purple curtains/cloth on `sanctuary_shrine`
+   (→ black/gold-trim; 0% non-corruption saturated purple), any
+   saturated-red or over-limit red roof/wall mass on
+   `briarford_house`/`briarford_market_stall` (muted roof ≤35%,
+   saturated red heraldic-only ≤2%), any navy awning/roof/wall mass
+   on `briarford_market_stall`/`briarford_house` (navy banner/sign
+   only, ≤10%, contiguous non-banner navy ≤5%), and confirm
+   `white_crystal_cluster` crystals are white only. Do not assume a
+   breach or a pass without the measured percentages.
+3. Consistency side-by-side of the 10 at declared world scale on
+   white/light/dark/battlefield, actual size + enlarged (§2/§5),
+   including the open Elyra PPU-48 vs HD density gap.
+4. Integrator + Playtest gates (sorting/occlusion/clipping walk-test,
+   phone-size readability) and Neonyne's verdict on the set.
+5. Only after 1–4 pass may an asset enter the Final Assets Space as
+   final. Until then **strictly-final = 0**, however good an asset
+   looks alone.

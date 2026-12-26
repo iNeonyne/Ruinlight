@@ -13,7 +13,7 @@ namespace Eclipsia.Data
         public bool Blocking;
         public bool Tall;
         public float HeightUnits;   // visual height of the grey primitive
-        public string Kind;         // wall|column|shrine|banner|pool|rubble|crystal|marker|boss|gate|house|tree|grave|signpost|wagon|bush|well
+        public string Kind;         // wall|column|shrine|banner|pool|rubble|crystal|marker|boss|gate|house|tree|grave|signpost|wagon|bush|well|stall
 
         public PropDef(string id, Rect2 footprint, int band, bool blocking, bool tall,
                        float heightUnits, string kind)

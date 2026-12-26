@@ -980,6 +980,7 @@ namespace Eclipsia.Gameplay
                 case "column": return new Color(0.62f, 0.60f, 0.58f);
                 case "rubble": return new Color(0.45f, 0.43f, 0.42f);
                 case "house": return new Color(0.72f, 0.58f, 0.42f);
+                case "stall": return new Color(0.65f, 0.45f, 0.30f);
                 case "tree": return new Color(0.30f, 0.52f, 0.28f);
                 case "grave": return new Color(0.66f, 0.66f, 0.62f);
                 case "signpost": return new Color(0.55f, 0.40f, 0.24f);

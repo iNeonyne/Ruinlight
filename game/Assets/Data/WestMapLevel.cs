@@ -212,7 +212,7 @@ namespace Eclipsia.Data
             // the west mouth + north mate for the causeway banner, so
             // sanctuary->causeway->boss and the post-boss return both
             // read as a banner pair, not a single flag.
-            Prop(level, "signpost_sanct_west", 11.2f, 13.6f, 0.3f, 0.3f, 1, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_sanct_west", 11.2f, 13.6f, 0.3f, 0.3f, 1, true, true, 1.9f, "signpost");
             Prop(level, "cause_banner_north", 7.5f, 17.2f, 0.3f, 0.3f, 1, true, true, 2.8f, "banner");
 
             // ---- Exit 2: clearing north gap (one-way band-2 drop) ----
@@ -220,16 +220,16 @@ namespace Eclipsia.Data
             Prop(level, "clear_wall_n_east", 2f, 34f, 6f, 0.6f, 0, true, true, 1.6f, "wall");
             Prop(level, "banner_clear_north_a", -3.2f, 35.6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_clear_north_b", 2.9f, 35.6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_clear_north", 4f, 36.2f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_clear_north", 4f, 36.2f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             // Arena reads from inside (QC-04): signpost west of the
             // north gap telegraphs the one-way drop before commitment;
             // banner pair flanking the stair crest + SE signpost mark
             // the south return (post-boss route to sanctuary/Briarford)
             // so the drop is not the only legible exit.
-            Prop(level, "signpost_clear_north_inside", -3.2f, 32.8f, 0.3f, 0.3f, 2, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_clear_north_inside", -3.2f, 32.8f, 0.3f, 0.3f, 2, true, true, 1.9f, "signpost");
             Prop(level, "banner_clear_south_a", -1.8f, 23.2f, 0.3f, 0.3f, 2, true, true, 2.8f, "banner");
             Prop(level, "banner_clear_south_b", 3.8f, 23.2f, 0.3f, 0.3f, 2, true, true, 2.8f, "banner");
-            Prop(level, "signpost_clear_south", 6.2f, 23f, 0.3f, 0.3f, 2, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_clear_south", 6.2f, 23f, 0.3f, 0.3f, 2, true, true, 1.9f, "signpost");
 
             // ---- Exit 3: crater SW rim breach -> Millow road ----
             Prop(level, "crater_rim_s_east", -3f, -8f, 11f, 1f, 0, true, false, 2.2f, "wall");
@@ -238,7 +238,7 @@ namespace Eclipsia.Data
             Prop(level, "rubble_crater_sw_b", -9.6f, -3.6f, 1f, 1.8f, 0, true, false, 0.9f, "rubble");
             Prop(level, "banner_crater_sw_a", -6.2f, -11f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_crater_sw_b", -11f, -6.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_crater_sw", -12.5f, -9.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_crater_sw", -12.5f, -9.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
 
             // ---- Banner road: east-west leg (y=13) to the north-south
             // spine (x=42, Briarford <-> Veywatch), banner pairs + rubble
@@ -248,10 +248,10 @@ namespace Eclipsia.Data
             Prop(level, "banner_road_e_d", 37f, 15.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "rubble_road_e_a", 34f, 16.6f, 2f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "rubble_road_e_b", 34f, 9.4f, 2f, 1f, 0, true, false, 0.9f, "rubble");
-            Prop(level, "signpost_banner_fork", 39.2f, 16.4f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_banner_fork", 39.2f, 16.4f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "tree_road_e_a", 29f, 18.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_road_e_b", 36f, 7.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
-            Prop(level, "bush_banner_road", 33.5f, 18.8f, 1.2f, 0.8f, 0, true, false, 1.6f, "bush");
+            Prop(level, "bush_banner_road", 33.65f, 18.9f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
             Prop(level, "banner_spine_n_a", 39f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_n_b", 45f, 18f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_spine_mid_a", 39f, 6f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
@@ -271,7 +271,7 @@ namespace Eclipsia.Data
             Prop(level, "column_shrine_road_b", 35.5f, -9.2f, 0.7f, 0.7f, 0, true, true, 3f, "column");
             Prop(level, "banner_shrine_road_a", 38.6f, -9.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_shrine_road_b", 38.6f, -3.2f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_shrine_road", 44.6f, -8.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_shrine_road", 44.6f, -8.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             // Shortcut desire line shrine -> sanctuary east stairs
             // (QC-03 runback legibility): banner pair at its midpoint.
             // The banner-road ambush pocket guards this line by design.
@@ -286,25 +286,25 @@ namespace Eclipsia.Data
             Prop(level, "briar_fence_w_s", 32.5f, -44f, 0.5f, 4f, 0, true, false, 1.1f, "wall");
             Prop(level, "briar_fence_e", 53f, -44f, 0.5f, 21.5f, 0, true, false, 1.1f, "wall");
             Prop(level, "briar_fence_s", 33f, -44.5f, 20f, 0.5f, 0, true, false, 1.1f, "wall");
-            Prop(level, "house_briar_a", 34f, -35f, 4.5f, 3f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_briar_b", 34f, -29f, 4f, 3f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_briar_c", 47f, -36f, 5f, 3.5f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_briar_d", 47f, -29f, 4.5f, 3f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_briar_e", 36f, -43f, 5f, 2.8f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_briar_f", 45f, -43f, 5f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_briar_a", 34.75f, -34.35f, 3f, 1.7f, 0, true, true, 4f, "house"); // HD house visual base ~3.7u wide; footprint shrunk centre-preserved (was 4.5x3, bumping into air)
+            Prop(level, "house_briar_b", 34.5f, -28.35f, 3f, 1.7f, 0, true, true, 4f, "house");
+            Prop(level, "house_briar_c", 48f, -35.1f, 3f, 1.7f, 0, true, true, 4f, "house");
+            Prop(level, "house_briar_d", 47.75f, -28.35f, 3f, 1.7f, 0, true, true, 4f, "house");
+            Prop(level, "house_briar_e", 37f, -42.45f, 3f, 1.7f, 0, true, true, 4f, "house");
+            Prop(level, "house_briar_f", 46f, -42.45f, 3f, 1.7f, 0, true, true, 4f, "house");
             Prop(level, "column_briar_tower", 37f, -25f, 1f, 1f, 0, true, true, 6f, "column");
             Prop(level, "marker_alba", 44.5f, -27.5f, 0.5f, 0.5f, 0, false, false, 1.3f, "marker");
-            Prop(level, "signpost_briarford", 39.2f, -24f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
-            Prop(level, "rubble_briar_stall_a", 45.5f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
-            Prop(level, "rubble_briar_stall_b", 39f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "signpost_briarford", 39.2f, -24f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
+            Prop(level, "rubble_briar_stall_a", 45.2f, -33.6f, 2.2f, 1.2f, 0, true, true, 3.2f, "stall"); // id kept stable; kind stall (HD 3.2u, visual base ~2.7u wide)
+            Prop(level, "rubble_briar_stall_b", 38.7f, -33.6f, 2.2f, 1.2f, 0, true, true, 3.2f, "stall");
             Prop(level, "tree_briar_a", 50f, -25f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_briar_b", 35f, -41.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             // Ch1 HD PASS props (declared scale table in
             // ProductionArt; Elyra 1.5u): village well on the plaza
             // street centre (bypass both sides), briar bush by the
             // gate signpost. Footprints are their collision.
-            Prop(level, "well_briarford", 38.6f, -30.8f, 1.8f, 1.8f, 0, true, true, 2.8f, "well");
-            Prop(level, "bush_briarford_gate", 36.2f, -23.8f, 1.2f, 0.8f, 0, true, false, 1.6f, "bush");
+            Prop(level, "well_briarford", 38.7f, -30.5f, 1.6f, 1.2f, 0, true, true, 2.8f, "well"); // HD well visual ~2.1u wide; centre-preserved shrink (was 1.8x1.8)
+            Prop(level, "bush_briarford_gate", 36.35f, -23.7f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // bush declared 1.15u (below Elyra 1.5u), visual ~1.1u wide
             Prop(level, "banner_briar_gate_a", 39.4f, -21f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_briar_gate_b", 44.4f, -21f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
 
@@ -316,15 +316,15 @@ namespace Eclipsia.Data
             Prop(level, "vey_fence_w_n", 35.5f, 36f, 0.5f, 5f, 0, true, false, 1.1f, "wall");
             Prop(level, "vey_fence_n", 36f, 41f, 16f, 0.5f, 0, true, false, 1.1f, "wall");
             Prop(level, "vey_fence_e", 52f, 24f, 0.5f, 17f, 0, true, false, 1.1f, "wall");
-            Prop(level, "house_vey_a", 48f, 25.5f, 3.5f, 4f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_vey_b", 38f, 37f, 5f, 3f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_vey_c", 45f, 37.5f, 5f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_vey_a", 48.9f, 26f, 1.7f, 3f, 0, true, true, 3.2f, "house"); // env house visual ~3.2u wide; centre-preserved shrink, authored orientation kept
+            Prop(level, "house_vey_b", 39.2f, 37.75f, 2.6f, 1.5f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_vey_c", 46.2f, 38.15f, 2.6f, 1.5f, 0, true, true, 3.2f, "house");
             Prop(level, "shrine_veywatch", 46.5f, 32.5f, 2f, 1.4f, 0, true, true, 3.5f, "shrine");
             Prop(level, "column_veywatch_tower", 49.5f, 35.5f, 1.2f, 1.2f, 0, true, true, 6.5f, "column");
             Prop(level, "marker_vey", 44.8f, 28.5f, 0.5f, 0.5f, 0, false, false, 1.5f, "marker");
             Prop(level, "banner_vey_gate_a", 39.4f, 22.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_vey_gate_b", 44.4f, 22.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_veywatch", 39f, 27f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_veywatch", 39f, 27f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "tree_vey_a", 37f, 26f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_vey_b", 50f, 30.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "rubble_vey_a", 41f, 33f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
@@ -333,7 +333,7 @@ namespace Eclipsia.Data
             Prop(level, "banner_vey_road_b", 29f, 38.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_vey_road_c", 23f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_vey_road_d", 21f, 45.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_vey_road", 27f, 35.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_vey_road", 27f, 35.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "rubble_vey_road", 25f, 37f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "tree_vey_road", 33f, 42f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
 
@@ -344,7 +344,7 @@ namespace Eclipsia.Data
             Prop(level, "banner_millow_road_d", -25f, -19.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_millow_road_e", -29f, -20.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_millow_road_f", -29f, -27.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_millow_road", -21f, -20.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_millow_road", -21f, -20.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "rubble_millow_road_a", -18f, -11f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "rubble_millow_road_b", -27f, -16f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "tree_millow_road_a", -13f, -18f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
@@ -360,15 +360,15 @@ namespace Eclipsia.Data
             Prop(level, "millow_fence_e_s", -30.5f, -41f, 0.5f, 1f, 0, true, false, 1.1f, "wall");
             Prop(level, "millow_fence_e_mid", -30.5f, -36f, 0.5f, 10f, 0, true, false, 1.1f, "wall");
             Prop(level, "millow_fence_e_n", -30.5f, -22f, 0.5f, 3f, 0, true, false, 1.1f, "wall");
-            Prop(level, "house_millow_a", -51f, -36f, 4.5f, 3.5f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_millow_b", -51f, -29f, 4f, 3.5f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_millow_c", -51f, -24f, 4.5f, 3f, 0, true, true, 3.2f, "house");
-            Prop(level, "house_millow_d", -37f, -23f, 4f, 2.8f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_millow_a", -50.25f, -35.1f, 3f, 1.7f, 0, true, true, 3.2f, "house"); // env house visual ~3.8u wide; centre-preserved shrink
+            Prop(level, "house_millow_b", -50.5f, -28.1f, 3f, 1.7f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_millow_c", -50.25f, -23.35f, 3f, 1.7f, 0, true, true, 3.2f, "house");
+            Prop(level, "house_millow_d", -36.5f, -22.45f, 3f, 1.7f, 0, true, true, 3.2f, "house");
             Prop(level, "column_millow_tower", -47f, -22.5f, 1.2f, 1.2f, 0, true, true, 6.5f, "column");
             Prop(level, "marker_tomas", -39.5f, -28.5f, 0.5f, 0.5f, 0, false, false, 1.4f, "marker");
-            Prop(level, "signpost_millow", -33f, -27.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
-            Prop(level, "rubble_millow_stall_a", -44f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
-            Prop(level, "rubble_millow_stall_b", -38f, -33.5f, 1.6f, 1f, 0, true, false, 0.9f, "rubble");
+            Prop(level, "signpost_millow", -33f, -27.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
+            Prop(level, "rubble_millow_stall_a", -44.3f, -33.6f, 2.2f, 1.2f, 0, true, true, 3.2f, "stall");
+            Prop(level, "rubble_millow_stall_b", -38.3f, -33.6f, 2.2f, 1.2f, 0, true, true, 3.2f, "stall");
             Prop(level, "tree_millow_a", -34f, -39f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_millow_b", -49f, -20.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "banner_millow_gate_a", -44.6f, -17.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
@@ -381,10 +381,10 @@ namespace Eclipsia.Data
             Prop(level, "banner_south_road_d", -12f, -41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_south_road_e", 24f, -35f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_south_road_f", 24f, -41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_south_road", -17f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_south_road", -17f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "tree_south_road_a", -28f, -33f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_south_road_b", 28f, -42.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
-            Prop(level, "bush_south_road", 20f, -34.5f, 1.2f, 0.8f, 0, true, false, 1.6f, "bush");
+            Prop(level, "bush_south_road", 20.15f, -34.4f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
 
             // ---- Battlefield graves (S, optional secret). Landmark:
             // graves shrine; secret glint crystal east of the road.
@@ -406,16 +406,16 @@ namespace Eclipsia.Data
             Prop(level, "grave_j", 12f, -44f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
             Prop(level, "grave_k", 2f, -41.5f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
             Prop(level, "shrine_graves", 5.2f, -33f, 1.6f, 1.2f, 0, true, true, 3f, "shrine");
-            Prop(level, "crystal_graves_secret", 13.5f, -36.8f, 0.7f, 0.7f, 0, true, true, 1.8f, "crystal");
-            Prop(level, "marker_graves_secret", 6f, -35.8f, 0.5f, 0.5f, 0, false, false, 1f, "marker");
+            Prop(level, "crystal_graves_secret", 13.65f, -36.65f, 0.4f, 0.4f, 0, true, false, 0.7f, "crystal"); // secret glint: small crystal key 0.7u, not the 2.4u landmark cluster
+            Prop(level, "marker_graves_secret", 6f, -35.8f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker"); // secret glint marker, same small 0.7u crystal
             Prop(level, "tree_graves_a", -4f, -31f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_graves_b", 16f, -44.5f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
-            Prop(level, "signpost_graves_w", -8f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
-            Prop(level, "signpost_graves_e", 20f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_graves_w", -8f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
+            Prop(level, "signpost_graves_e", 20f, -34.8f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             // War wagon HD landmark: abandoned supply wagon in the
             // open south-centre of the graves field (off the road
             // line, clear of grave rows/shrine/secret crystal).
-            Prop(level, "wagon_graves", 8f, -41.8f, 3f, 1.8f, 0, true, true, 3.2f, "wagon");
+            Prop(level, "wagon_graves", 8.3f, -41.55f, 2.4f, 1.3f, 0, true, true, 3.2f, "wagon"); // HD wagon visual ~3.1u wide; centre-preserved shrink (was 3x1.8)
 
             // ---- North road (Millow -> corruption front, x=-42) ----
             Prop(level, "banner_north_road_a", -45.5f, -8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
@@ -426,7 +426,7 @@ namespace Eclipsia.Data
             Prop(level, "banner_north_road_f", -38.8f, 16f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_north_road_g", -45.5f, 28f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_north_road_h", -38.8f, 28f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_north_road", -38.5f, -13f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_north_road", -38.5f, -13f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "rubble_north_road_a", -46f, 10f, 1f, 2f, 0, true, false, 0.9f, "rubble");
             Prop(level, "rubble_north_road_b", -37.5f, 22f, 1f, 2f, 0, true, false, 0.9f, "rubble");
             Prop(level, "tree_north_road_a", -48f, -2f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
@@ -447,7 +447,7 @@ namespace Eclipsia.Data
             Prop(level, "rubble_corruption_b", -36f, 42f, 1.2f, 2.5f, 0, true, false, 0.9f, "rubble");
             Prop(level, "tree_corruption_a", -53f, 41f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_corruption_b", -35f, 50f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
-            Prop(level, "signpost_corruption", -38f, 33.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_corruption", -38f, 33.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
 
             // ---- Aldenmere approach (N/NE): north road from corruption
             // front + clearing drop, locked gate vista (approach only,
@@ -458,7 +458,7 @@ namespace Eclipsia.Data
             Prop(level, "banner_alden_road_d", -20f, 47f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_alden_road_e", -10f, 41f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_alden_road_f", -10f, 47f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_alden_road_w", -17f, 48.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_alden_road_w", -17f, 48.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "rubble_alden_road_a", -25f, 48f, 2f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "rubble_alden_road_b", -14f, 39.5f, 2f, 1f, 0, true, false, 0.9f, "rubble");
             Prop(level, "tree_alden_road_a", -24f, 52f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
@@ -467,7 +467,7 @@ namespace Eclipsia.Data
             Prop(level, "banner_clear_road_b", 2.7f, 40f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_vista_road_a", 7f, 45.5f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
             Prop(level, "banner_vista_road_b", 13f, 45.8f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
-            Prop(level, "signpost_alden_vista", 12f, 47.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_alden_vista", 12f, 47.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "column_alden_ruin_a", 5f, 52f, 0.9f, 0.9f, 0, true, true, 4.5f, "column");
             Prop(level, "column_alden_ruin_b", 24f, 50f, 0.9f, 0.9f, 0, true, true, 5f, "column");
             // Vista precinct cordon (see header exit 4): marble walls
@@ -500,7 +500,7 @@ namespace Eclipsia.Data
             Prop(level, "column_wilds_ruin_c", -30f, 16f, 0.8f, 0.8f, 0, true, true, 2.4f, "column");
             Prop(level, "rubble_wilds_ruin_a", -34f, 13f, 2f, 1.2f, 0, true, false, 0.9f, "rubble");
             Prop(level, "rubble_wilds_ruin_b", -27f, 6f, 1.8f, 1f, 0, true, false, 0.9f, "rubble");
-            Prop(level, "signpost_wilds_spire", -28.5f, 10.5f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "signpost_wilds_spire", -28.5f, 10.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
             Prop(level, "tree_wilds_a", -20f, 28f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_wilds_b", -23f, 24f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
             Prop(level, "tree_wilds_c", -17f, 22f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
@@ -526,8 +526,8 @@ namespace Eclipsia.Data
             Prop(level, "pool_wilds_c", -34f, -52f, 3f, 2f, 0, false, false, 0.05f, "pool");
             Prop(level, "column_wilds_east_ruin", 55f, 44f, 1f, 1f, 0, true, true, 5f, "column");
             Prop(level, "column_wilds_south_ruin", 12f, -55f, 0.9f, 0.9f, 0, true, true, 4f, "column");
-            Prop(level, "crystal_wilds_a", -55f, -44f, 0.8f, 0.8f, 0, true, true, 2.2f, "crystal");
-            Prop(level, "signpost_wilds_east", 50f, -2f, 0.3f, 0.3f, 0, true, true, 1.7f, "signpost");
+            Prop(level, "crystal_wilds_a", -55f, -44f, 0.8f, 0.8f, 0, true, true, 2.4f, "crystal"); // landmark cluster, declared 2.4u
+            Prop(level, "signpost_wilds_east", 50f, -2f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
 
             return level;
         }

@@ -103,7 +103,7 @@ namespace Eclipsia.Gameplay
         // (graves/corruption) keeps its own sprite. The replaced
         // 128x192 prop_tree set is retained as replaced set.
         // Footprint/collision unchanged (0.8x0.8u authored).
-        public const float TreeHeightAbovePivotUnits = 496f / 128f;
+        public const float TreeHeightAbovePivotUnits = 498f / 128f;
 
         private static Sprite _tree;
         private static bool _treeTried;
@@ -145,19 +145,23 @@ namespace Eclipsia.Gameplay
         // (content height above the foot pivot, QC scale table);
         // HdPropScale = declared / (heightAbovePivotPx / 128), so
         // pixel density is uniform per prop and never per-instance.
-        // Footprint/collision/sorting are authored data, UNCHANGED
-        // for existing props; new wagon/bush/well props declare
-        // theirs in WestMapLevel (wagon 3.0x1.8 blocking/tall,
-        // bush 1.2x0.8 blocking, well 1.8x1.8 blocking/tall).
+        // Footprint/collision/sorting are authored data in
+        // WestMapLevel/Gate1ALevel, shrunk centre-preserved to the
+        // measured visual base (alpha content width at declared
+        // height: house ~3.7u, wagon ~3.1u, stall ~2.7u, well
+        // ~2.1u, bush ~1.1u wide at 1.15u tall) so Elyra no longer bumps
+        // into air beside them. Elyra is 1.5u: bush 1.15u sits below
+        // her, signpost 1.9u is a readable post, not a monument.
         //   key                          file                        px      heightAbovePivot  worldH  footprint/collision (authored)
-        //   prop_wagon                   war_wagon_hd                488x512 496px=3.88u       3.2u    3.0x1.8 (new)
-        //   prop_white_crystal_cluster   white_crystal_cluster_hd    395x512 496px=3.88u       2.4u    0.7-1.2 sq (unchanged)
+        //   prop_wagon                   war_wagon_hd                488x512 496px=3.88u       3.2u    2.4x1.3 blocking/tall
+        //   prop_white_crystal_cluster   white_crystal_cluster_hd    395x512 496px=3.88u       2.4u    0.8-1.2 sq landmark
+        //   prop_white_crystal_secret    white_crystal_cluster_hd    (same file)               0.7u    0.4x0.4 secret glint
         //   prop_tree_dead               dead_tree_grave_hd          437x512 499px=3.90u       3.6u    0.8x0.8 (unchanged)
-        //   prop_signpost                briarford_signpost_hd       214x448 435px=3.40u       2.2u    0.3x0.3 (unchanged)
-        //   prop_stall_market            briarford_market_stall_hd   435x512 498px=3.89u       3.2u    1.6x1.0 (unchanged)
-        //   prop_bush                    briar_bush_hd               370x384 372px=2.91u       1.6u    1.2x0.8 (new)
-        //   prop_well                    briarford_well_hd           377x512 498px=3.89u       2.8u    1.8x1.8 (new)
-        //   prop_house_briarford         briarford_house_hd          472x512 496px=3.88u       4.0u    4-5x2.8-3.5 (unchanged)
+        //   prop_signpost                briarford_signpost_hd       214x448 435px=3.40u       1.9u    0.3x0.3 (unchanged)
+        //   prop_stall_market            briarford_market_stall_hd   435x512 498px=3.89u       3.2u    2.2x1.2 blocking/tall, kind stall
+        //   prop_bush                    briar_bush_hd               370x384 372px=2.91u       1.1u    0.9x0.6 blocking
+        //   prop_well                    briarford_well_hd           377x512 498px=3.89u       2.8u    1.6x1.2 blocking/tall
+        //   prop_house_briarford         briarford_house_hd          472x512 496px=3.88u       4.0u    3.0x1.7 blocking/tall
         // Reference heights already in game: shrine 4.0u main
         // (3.0-3.5 variants), living tree 3.0u authored.
         // Millow/Veywatch houses, single prop_grave, purple
@@ -180,17 +184,23 @@ namespace Eclipsia.Gameplay
             { "prop_white_crystal_cluster", new HdPropSpec {
                 File = "white_crystal_cluster_hd",
                 HeightAbovePivotPx = 496f, WorldHeightUnits = 2.4f } },
+            // Secret glint: same cluster file at its own declared
+            // small height (one height per key, never per-instance
+            // scaling); landmark clusters keep 2.4u above.
+            { "prop_white_crystal_secret", new HdPropSpec {
+                File = "white_crystal_cluster_hd",
+                HeightAbovePivotPx = 496f, WorldHeightUnits = 0.7f } },
             { "prop_tree_dead", new HdPropSpec {
                 File = "dead_tree_grave_hd",
                 HeightAbovePivotPx = 499f, WorldHeightUnits = 3.6f } },
             { "prop_signpost", new HdPropSpec {
                 File = "briarford_signpost_hd",
-                HeightAbovePivotPx = 435f, WorldHeightUnits = 2.2f } },
+                HeightAbovePivotPx = 435f, WorldHeightUnits = 1.9f } },
             { "prop_stall_market", new HdPropSpec {
                 File = "briarford_market_stall_hd",
                 HeightAbovePivotPx = 498f, WorldHeightUnits = 3.2f } },
             { "prop_bush", new HdPropSpec { File = "briar_bush_hd",
-                HeightAbovePivotPx = 372f, WorldHeightUnits = 1.6f } },
+                HeightAbovePivotPx = 266f, WorldHeightUnits = 1.15f } },
             { "prop_well", new HdPropSpec { File = "briarford_well_hd",
                 HeightAbovePivotPx = 498f, WorldHeightUnits = 2.8f } },
             { "prop_house_briarford", new HdPropSpec {

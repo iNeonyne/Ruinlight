@@ -7,12 +7,15 @@ fresh clone must re-obtain them through the Unity account (My Assets).
 Embedded in a built game is allowed under the standard Asset Store EULA;
 check each listing's extra terms before shipping anything from it.
 
-## Requested 2026-12-26 (Neonyne: "Get them") — pending download
+## Requested 2026-12-26 (Neonyne: "Get them") — in My Assets, download pending
 
-Asset Store download requires a logged-in Unity account; no account
-session exists on this machine and the Unity CLI has no store-download
-command (`unity assets` only inspect/export/import of a local
-`.unitypackage`). Status for all 7: **NOT downloaded/imported yet**.
+All 10 requested free assets (these 7 plus EditorAttributes, In-game
+Debug Console, Sprite FX Free) were added to the Unity account's
+My Assets on 2026-12-26 (verified "1 - 10 of 10 items"). The web
+store offers no direct `.unitypackage` download — download/import
+happens in Unity (Package Manager > My Assets), still pending.
+Status for these 7: **in account, NOT downloaded/imported yet**.
+See also `../THIRD_PARTY.md` (imported packages).
 Once the `.unitypackage` files are in `~/workspace/Eclipsia/AssetStorePackages/`
 (gitignored), run `Tools/import-asset-store-packages.sh`.
 

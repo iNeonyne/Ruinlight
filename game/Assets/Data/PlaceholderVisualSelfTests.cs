@@ -55,8 +55,12 @@ namespace Eclipsia.Data
                 "prop_crystal_corruption");
             ExpectProp(failures, west, "crater_heart",
                 "prop_white_crystal_cluster");
+            // Secret glints are the small 0.7u crystal, not the
+            // 2.4u landmark cluster (crater_heart above).
             ExpectProp(failures, west, "crystal_graves_secret",
-                "prop_white_crystal_cluster");
+                "prop_white_crystal_secret");
+            ExpectProp(failures, west, "marker_graves_secret",
+                "prop_white_crystal_secret");
 
             // New West kinds + id-refined variants.
             ExpectProp(failures, west, "grave_a", "prop_grave");
@@ -66,8 +70,14 @@ namespace Eclipsia.Data
                 "prop_gate_marble");
             ExpectProp(failures, west, "briar_fence_n_w", "prop_fence_wood");
             ExpectProp(failures, west, "west_edge_n_0", "prop_wall_marble");
+            // Stalls are their own kind now (ids kept stable);
+            // plain rubble stays rubble.
             ExpectProp(failures, west, "rubble_briar_stall_a",
                 "prop_stall_market");
+            ExpectProp(failures, west, "rubble_millow_stall_b",
+                "prop_stall_market");
+            ExpectProp(failures, west, "rubble_road_e_a",
+                "prop_rubble");
             // Ch1 HD PASS prop kinds.
             ExpectProp(failures, west, "wagon_graves", "prop_wagon");
             ExpectProp(failures, west, "well_briarford", "prop_well");

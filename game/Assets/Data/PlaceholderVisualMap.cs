@@ -17,8 +17,10 @@ namespace Eclipsia.Data
     /// replacing the old hard-coded Gate 1A rects. Prop choice is by kind,
     /// refined by zone/id where the West needs variants: houses differ per
     /// settlement, trees are dead in graves/corruption, corruption
-    /// crystals are PURPLE (white crystals are Elyra's alone), stalls and
-    /// fences are recognised by id. Collision, footprints, bands and
+    /// crystals are PURPLE (white crystals are Elyra's alone), stalls are
+    /// their own blocking kind, fences are recognised by id. Secret
+    /// crystal glints use the small prop_white_crystal_secret key (0.7u);
+    /// landmark white clusters stay prop_white_crystal_cluster (2.4u). Collision, footprints, bands and
     /// foot-Y sorting are authored data and are never touched here.
     /// </summary>
     public static class PlaceholderVisualMap
@@ -165,6 +167,7 @@ namespace Eclipsia.Data
                 case "wagon": return "prop_wagon";
                 case "bush": return "prop_bush";
                 case "well": return "prop_well";
+                case "stall": return "prop_stall_market";
                 case "gate": return "prop_gate_marble";
                 case "tree":
                     return zoneId == "graves" || zoneId == "corruption_front"
@@ -181,9 +184,10 @@ namespace Eclipsia.Data
                     return id.IndexOf("fence", StringComparison.Ordinal) >= 0
                         ? "prop_fence_wood" : "prop_wall_marble";
                 case "rubble":
-                    return id.IndexOf("_stall_", StringComparison.Ordinal) >= 0
-                        ? "prop_stall_market" : "prop_rubble";
+                    return "prop_rubble";
                 case "crystal":
+                    if (id.IndexOf("secret", StringComparison.Ordinal) >= 0)
+                        return "prop_white_crystal_secret";
                     return zoneId == "corruption_front"
                         || id.IndexOf("corruption", StringComparison.Ordinal) >= 0
                         ? "prop_crystal_corruption"
@@ -192,7 +196,7 @@ namespace Eclipsia.Data
                     if (id == "marker_nia") return "cast_nia";
                     if (id == "marker_maren") return "cast_maren";
                     if (id.IndexOf("secret", StringComparison.Ordinal) >= 0)
-                        return "prop_white_crystal_cluster";
+                        return "prop_white_crystal_secret";
                     return "prop_marker_villager";
                 default:
                     return null;
