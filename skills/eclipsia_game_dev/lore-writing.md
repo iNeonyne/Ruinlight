@@ -495,7 +495,7 @@ or harden it into an explainable boss species.
   ignoring obvious evidence. The unreliable witness is used for
   blame myths and records, not to cheat the critical path.
 - Visual language stays Eclipsia's: purple corruption distinct
-  from Elyra's red/coral core, wrong geometry and scale cues in
+  from Elyra's white crystals, wrong geometry and scale cues in
   the Center (distances, shadows, repeated architecture), no
   borrowed tentacle/abyss iconography, no sanity/madness meter.
 
@@ -708,6 +708,50 @@ prescribing scenes — the fix differs per failure.
 - Not every character needs a full arc: one-scene local functions
   and demoted cast stay functions. Diagnose only arcs the story
   promises; inventing arcs to fill the cast bloats scope.
+
+## Narrative production packet (2026-12-26 selective merge)
+
+Adapted in own wording from revfactory `game-narrative`
+(Apache-2.0, revfactory/harness-100 via SkillMD; see THIRD_PARTY.md).
+Only the staging discipline is taken — no agent-team harness, no
+branching, and **no dialogue drafting until Neonyne says so**; canon
+and the sections above govern all content.
+
+- **Input packet first:** before a chapter/region narrative ticket,
+  freeze one packet: scope (chapter/region/quest), locked canon
+  inputs with stable IDs, tone contract, cast present, knowledge
+  tiers, open decisions, and what is explicitly out of scope.
+  Existing canon/docs are inputs, never re-derived or overwritten
+  by a later stage; a stage with a locked input is skipped, not
+  redone in parallel.
+- **Dependency order, parallel only where independent:**
+  world/faction facts → quest/beat structure → environmental
+  storytelling/barks/codex (and dialogue, when authorised) →
+  independent narrative review. Quest structure may not invent
+  factions to suit itself; dialogue/barks may not invent quest
+  facts. Two stages run in parallel only if neither consumes the
+  other's output (e.g. environmental beats and side-quest hooks
+  from the same frozen packet).
+- **Handoffs name what the next stage needs:** factions/characters/
+  locations with IDs, per-quest beat list, who knows what, and
+  flagged contradictions — not a prose dump. File-based deliverables
+  in the working docs; chat is for verdicts, not the record.
+- **Consistency matrix at review:** rows = characters, factions,
+  places, items, promises/foreshadowing; columns = where each is
+  introduced, changed, paid off, and who knows it when. Empty
+  payoff cells and knowledge-tier violations are findings, not
+  flavour. Reviewer is not the author of the stage reviewed.
+- **Severity loop with a cap:** blocker (canon/knowledge/soft-lock
+  contradiction) must be fixed and re-reviewed; at most two
+  fix/re-verify rounds per ticket, then escalate to coordinator/
+  Neonyne with the exact conflict instead of looping. Minor notes
+  may ship recorded. A failed/omitted stage is declared in the
+  report with what it blocks — never silently dropped or implied
+  done.
+- **Scale modes:** full chapter packet only for chapter/region
+  debuts; single-quest or single-character tickets reuse the frozen
+  packet and run only their stage + review. Do not spin up the
+  full pipeline for a bark, item text, or one-scene local.
 
 ## Rejected from sources
 

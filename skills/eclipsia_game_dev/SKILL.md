@@ -255,12 +255,8 @@ package owns canon, combat timing, save format or gates.
   `~/workspace/tools/APPS.md`): LibreSprite sprites, Sculta-first props
   (Blender fallback), Tiled maps (LDtk cut), Inkscape icons, LMMS music,
   Audacity clean, ffmpeg capture, PIL validator/packer, oxipng PNG shrink,
-  Git LFS large binaries. New apps wired in 2026-12-26 (Neonyne): inklecate
-  Ink compile gate (no dialogue drafting until Neonyne says), gitleaks
-  secret audit before every GitHub push, scrcpy POCO playtest recording
-  (separate from FPS/thermal verdict runs), spright QA/web atlases only,
-  astcenc non-pixel ASTC only, jsfxr deterministic SFX (seed recorded),
-  uv/uvx agent Python on demand. Routing detail:
+  Git LFS large binaries. New-app routing (inklecate/gitleaks/scrcpy/
+  spright/astcenc/jsfxr/uv) is canonical in
   `device-evidence-and-property-testing-merge.md` §3; ticket evidence
   names the app gate run or why it was skipped.
 - Roadmap order after the current Phase 1A gate and its POCO verdict:
@@ -335,11 +331,12 @@ package owns canon, combat timing, save format or gates.
 - `performance-and-packages.md` in this folder: 120 FPS budgets, thermal gate, updater rules, approved free Unity package layer, sustained-vs-cold budget, bound-matched ladder, effective-format import audit (pixel whitelist), ANR/backgrounding, startup budget, reproducible release/keystore, 6000.3.31f1 version checks, Built-in RP quality trap (URP advice excluded), batch-5 battery/refresh, compress-once-at-atlas and packing-risk gaps. Open it with `muse.read` before optimization, profiling, build, updater or package tickets.
 - `atmosphere-input-audio-merge.md` in this folder: touch gestures, advanced pathfinding, weather, day/night, water, lighting/post, cutscene staging, camera cinematics, music composition, sound synthesis — open before input, AI-navigation, atmosphere, cutscene or audio tickets. `soundtrack-deep-merge.md`: cue sheet, leitmotif registry/transformations, region/god/boss themes, adaptive structure choice, fatigue/frequency space, mobile mix/master, LMMS plan→render→measure workflow, stem delivery + QA — open before soundtrack/music tickets. `cutscene-merge.md`: deeper cutscene gaps (Timeline/Cinemachine decision gate — Timeline not installed, needs ticket+go; blocking marks, dialogue blocking without drafting, sprite acting, hold-to-skip/seek-end, letterbox, iso shot cameras, audio-sync clock, captions, QA fixtures) — open with it before any cutscene ticket.
 - `unity-6000.3-notes.md` in this folder: Unity 6000.3 C#/.meta/GUID, Input System at 120 render/60 sim, 2D collision/layers/dash, sprite Animator, data assets, isometric Tilemap, BuildReport/Addressables, physics-tuning discipline and multiplayer/leaderboard/seasonal/live-ops out-of-scope guardrails. Open it with `muse.read` before Unity code, input, physics, animation, data, tilemap or build tickets.
+- `batch1-tech-merge.md` in this folder: shaders/VFX timing/telemetry/crash/cloud-save/achievements/gamepad — open before those tickets.
 
 
 ## Spec templates (2026-12-26 selective kit merge)
 
-For substantial content only, use `templates/` beside this skill: character, encounter, skill, quest, asset and feature specs plus `level-beat-map.md` (corrected Western beats, draft labels). Process/review discipline lives in `game_making_workflow` (review freeze, UNVERIFIABLE, lifecycle, decision/tool templates). Framework V2 building is authorised (Neonyne, 2026-12-26) until Neonyne stops it; publishing/sending an APK still needs explicit go each time.
+For substantial content only, use `templates/` beside this skill (index: `templates/README.md`): character, encounter, skill, quest, asset and feature specs, `level-beat-map.md`, `playtest-probes.md`, `prototype-brief.md`. Process/review discipline lives in `game_making_workflow` (review freeze, UNVERIFIABLE, lifecycle, decision/tool templates). Framework V2 building is authorised (Neonyne, 2026-12-26) until Neonyne stops it; publishing/sending an APK still needs explicit go each time.
 
 ## 3D reference only (2026-12-26 merge graft E)
 
@@ -523,6 +520,11 @@ derived from locked canon, shared Threnos root with regional
 drift, pronounceable, collision + cast-distribution audits,
 grounded invented meanings). Reject Lovecraft imitation, Zalgo.
 Sources/licences in THIRD_PARTY.md.
+Narrative production packet (2026-12-26, same file): frozen input
+packet, dependency order (world→quest→environment/barks→review;
+dialogue only when Neonyne authorises), ID/knowledge handoffs,
+consistency matrix, blocker fix/re-verify cap of two rounds,
+scale modes. No agent-team harness, no branching.
 
 ## Gap-skills merge
 Read `gap-skills-merge.md` for boss selector/cast-log/dodge gates, combat generosity/latency/channel stagger, POCO app-playtest method, probe/situations/journeys, narrative voice/function craft. No lock-on/parry/branching/adviser/editor-control without Neonyne.

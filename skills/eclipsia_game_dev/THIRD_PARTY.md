@@ -399,3 +399,8 @@ Own wording, gaps only, into `device-evidence-and-property-testing-merge.md`. No
 Own wording, gaps only, into `unity-plugin-gaps-merge.md`. No install/plugin/scripts/code/text copied.
 - tjboudreaux/cc-plugin-unity-gamedev via SkillMD https://skillmd.com/plugins/tjboudreaux-cc-plugin-unity-gamedev/cc-plugin-unity-gamedev (21 skills, MIT per repo/catalogue listings checked 2026-12-26): object pooling, profiling markers/frame timing, uGUI optimisation ideas only.
 - Rejected: duplicate topics already merged; unapproved/paid packages (Wwise, Sentry, UniTask, Animancer, FlowCanvas, MemoryPack, PrimeTween, VContainer, Behavior Designer, GAS) — tool-evaluation + Neonyne go required, free-only rule.
+
+## Game narrative pipeline selective merge 2026-12-26
+Own wording, gaps only, into `lore-writing.md` (Narrative production packet). No install/harness/scripts/code/text copied.
+- revfactory/harness-100 `game-narrative` via SkillMD https://skillmd.com/skills/revfactory/game-narrative (repo Apache-2.0 per GitHub/catalogue listings checked 2026-12-26; commit adcb0270f7 on SkillMD page): staged dependency order, input packet/reuse-existing-inputs, handoff contents, consistency-matrix review, severity fix/re-verify cap, scale modes — ideas only.
+- Rejected: 5-agent team/SendMessage/TaskCreate harness and `_workspace/` machinery (Muse subagents + working docs stand), branch-architect/branching/endings/flags (fixed authored story), dialogue-writer stage until Neonyne authorises dialogue, quest reward tables/DRIP, choice psychology, VOICE/bark systems already covered, test-scenario examples.
