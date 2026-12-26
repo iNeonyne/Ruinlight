@@ -69,7 +69,8 @@ The repo already has a measured camera and asset system. Keep it; do not create 
 
 | Asset family | Current contract | Production rule |
 |---|---|---|
-| All world sprites: characters, tiles, UI, VFX, crystal shards, props, architecture | 256 PPU | **New universal production pixel grid** |
+| All new world-space sprites: characters, terrain, architecture, props, vegetation, enemies, crystal shards, VFX | 256 PPU | **New universal production pixel grid** |
+| UI / HUD / screen-space graphics | Independent screen-space reference resolution and canvas scaling | Not governed by world-space PPU |
 | Standard ground diamond | 512×256 px, 2×1 world units | Exact 2:1 dimetric geometry at 256 PPU |
 | Elyra body | Preserve existing approved frame/cell proportions in world units; re-author source pixels at 256 PPU | Foot-centre pivot; see character spec; do not blindly upscale old frames |
 | Wide hero action poses | Preserve approved world-space frame/cell proportions, re-author at 256 PPU | Preserve foot row and identity |
@@ -79,7 +80,7 @@ The repo already has a measured camera and asset system. Keep it; do not create 
 Rules:
 
 - 256 PPU is the sole new production authoring density. Do not introduce 48, 64, 128, or 264 PPU as new asset tiers.
-- All newly authored production sprites use 256 PPU, including environment tiles, characters, UI, VFX, props, and architecture.
+- All newly authored world-space production sprites use 256 PPU, including environment tiles, characters, VFX, props, and architecture. UI/HUD layout and scaling remain screen-space concerns.
 - No new 48/128 PPU exceptions. Legacy assets remain usable only as explicitly tracked migration items until replaced or formally grandfathered.
 - A texture's pixel dimensions do not determine its world size by themselves. PPU, pivot, and declared world height must be explicit in metadata.
 - Do not resize a sprite per scene or by eye. Correct the source dimensions, declared tier, pivot, or world-height metadata.
