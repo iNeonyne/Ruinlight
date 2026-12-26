@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "memories_unlocks.json",
+  "purpose": "Memories and unlock timeline. Major memories unlock abilities; minor memories reveal lore/personality.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "resource_separation": {
+    "skill_cooldowns": "Individual per skill; no shared energy pool.",
+    "crystal_repair": "Dedicated repair-energy resource.",
+    "ultimate_gauge": "Separate gauge; LOCKED in Arc I (Eclipse Requiem unlocks Ch.9). Do not teach or display as usable in Arc I."
+  },
+  "unlocks": [
+    {
+      "id": "unlock_crystal_shard_melee",
+      "name": "Crystal Shard Melee",
+      "kind": "basic_attack",
+      "chapter": 1,
+      "element": null,
+      "form": "Floating crystal shards (part of her body), telekinetically controlled; split/recombine",
+      "notes": "Basic combo; soft auto-aim; no manual weapon switching ever."
+    },
+    {
+      "id": "unlock_dash",
+      "name": "Dash",
+      "kind": "mobility",
+      "chapter": 1,
+      "element": null,
+      "form": "Shard-assisted dash",
+      "notes": "Extra dash charge arrives with Stormstep (Ch.5)."
+    },
+    {
+      "id": "unlock_dawnbrand_arc",
+      "name": "Dawnbrand Arc",
+      "kind": "normal_skill_1",
+      "chapter": 1,
+      "element": "radiance",
+      "form": "Crystal greatblade",
+      "role": "Fast close/mid arcs; combo starter; analysis builds fastest on Radiance hits.",
+      "fixed_element": true,
+      "cooldown": "individual (placeholder tuning)"
+    },
+    {
+      "id": "unlock_cinder_halo",
+      "name": "Cinder Halo",
+      "kind": "normal_skill_2",
+      "chapter": 2,
+      "element": "ember",
+      "form": "Orbiting shard ring / shield-burst",
+      "role": "Defensive AoE, knockback, interrupts; protects others, not only herself. Unlock beat: protecting Nia.",
+      "fixed_element": true,
+      "cooldown": "individual (placeholder tuning)"
+    },
+    {
+      "id": "unlock_corruption_severance",
+      "name": "Corruption Severance",
+      "kind": "major_ability",
+      "chapter": 3,
+      "element": null,
+      "form": "Crystal absorption/severing",
+      "role": "Absorb/sever early corruption, cleanse corrupted sanctuaries at terrible cost, break corruption shields. Never reverses full corruption. Corruption is not an element.",
+      "memory_id": "memory_ch3_severance"
+    },
+    {
+      "id": "unlock_umbral_lance",
+      "name": "Umbral Lance",
+      "kind": "normal_skill_3",
+      "chapter": 4,
+      "element": "void",
+      "form": "Crystal spear/bow",
+      "role": "Piercing line shot; long range; marks targets for combo finishers. Source: divine relic.",
+      "fixed_element": true,
+      "cooldown": "individual (placeholder tuning)"
+    },
+    {
+      "id": "unlock_stormstep",
+      "name": "Stormstep",
+      "kind": "major_ability",
+      "chapter": 5,
+      "element": "storm",
+      "form": "Lightning dash-strike",
+      "role": "Extra dash charge; dashing through a marked enemy triggers a Storm echo.",
+      "memory_id": "memory_ch5_ember_judgement"
+    },
+    {
+      "id": "unlock_eclipse_requiem_LOCKED",
+      "name": "Eclipse Requiem",
+      "kind": "ultimate_LOCKED_IN_ARC1",
+      "chapter": 9,
+      "element": "radiance+void (eclipse)",
+      "form": "All crystal forms enhanced; shard wings; original divine weapon design visible",
+      "role": "Transformation ultimate. NOT in Arc I — listed only so Arc I data never grants it early. Self-damage when it arrives is balanced/never punishing/never lethal (canon §3.4)."
+    }
+  ],
+  "combo_routes_proposal": [
+    {
+      "id": "combo_burning_arc",
+      "sequence": [
+        "unlock_cinder_halo",
+        "unlock_dawnbrand_arc"
+      ],
+      "name": "Burning Arc",
+      "available_from_chapter": 2
+    },
+    {
+      "id": "combo_marked_finisher",
+      "sequence": [
+        "unlock_dawnbrand_arc",
+        "unlock_umbral_lance"
+      ],
+      "name": "Marked-Target Finisher",
+      "available_from_chapter": 4
+    },
+    {
+      "id": "combo_storm_echo",
+      "sequence": [
+        "unlock_umbral_lance",
+        "unlock_stormstep"
+      ],
+      "name": "Storm Echo (dash through marked enemy)",
+      "available_from_chapter": 5
+    }
+  ],
+  "memories": [
+    {
+      "id": "memory_ch1_battlefield_fragment",
+      "kind": "minor",
+      "chapter": 1,
+      "source": "boss_ch1_battlefield_remnant",
+      "reveals": "A different battlefield, a sky wrong in a way she cannot name. No creator/purpose/history answers."
+    },
+    {
+      "id": "memory_ch2_name",
+      "kind": "minor_personality",
+      "chapter": 2,
+      "source": "story",
+      "reveals": "Nia saying 'Elyra' — stored with a weight Elyra does not understand until after Ch.2."
+    },
+    {
+      "id": "memory_ch3_severance",
+      "kind": "major",
+      "chapter": 3,
+      "source": "corrupted sanctuary shrine",
+      "reveals": "How her crystals sever corruption, and that it costs her. Unlocks Corruption Severance.",
+      "unlock_id": "unlock_corruption_severance"
+    },
+    {
+      "id": "memory_ch4_relic_silence",
+      "kind": "major",
+      "chapter": 4,
+      "source": "divine relic ruin",
+      "reveals": "Void as divine absence/endings (Vexara's domain, unnamed or barely named); unlocks Umbral Lance.",
+      "unlock_id": "unlock_umbral_lance"
+    },
+    {
+      "id": "memory_ch5_ember_judgement",
+      "kind": "major",
+      "chapter": 5,
+      "source": "boss_ch5_ember_remnant",
+      "reveals": "Judgement remembered from inside the remnant; unlocks Stormstep; supports Ch.5 revelation 'made to kill a god' without naming Aevon or her creator.",
+      "unlock_id": "unlock_stormstep"
+    }
+  ],
+  "skill_trees": {
+    "categories": [
+      "offensive",
+      "defensive",
+      "mobility"
+    ],
+    "note": "Linear + optional branching; resets only at sanctuaries. Node-level tree is separate data, not authored in this pack."
+  }
+}

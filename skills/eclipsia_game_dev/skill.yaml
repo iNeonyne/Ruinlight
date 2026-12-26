@@ -1,0 +1,8 @@
+name: "eclipsia_game_dev"
+title: "Eclipsia Game Development"
+description: "Always use for ANY Eclipsia (formerly Ruinlight) work — design, lore/story/dialogue, characters, pixel art/sprites, levels/maps, combat/skills/balance, Unity C# code, shaders/VFX, UI, audio, cutscenes, weather/atmosphere, telemetry/crash reporting, cloud save/achievements, controller/gamepad, builds, testing or release — even when the request only mentions Elyra, Nia, Maren, a god/region, crystal shards, sanctuaries or the Western Awakening Battlefield without naming Eclipsia. Covers canon guardrails, per-character and cast-wide pixel-art consistency, combat and skill specs, and 120 FPS Android budgets; read the current canon docs named in the skill before acting. Not for other games/projects, generic Unity/Godot help with no Eclipsia content, or Genshin Impact/Silver Palace news. Use alongside (not instead of) game_making_workflow for tickets/gates and unity_android_game_builds for Android packaging."
+category: "Creation"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

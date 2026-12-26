@@ -1,0 +1,145 @@
+# Eclipsia — Changelog
+
+- 2026-12-26 story completion (delegated, gdd §25): **story done as authored outline, no dialogue drafts (Neonyne). Bosses Ch.2 Gate-Widow, Ch.4 Thornmother (lives scarred), Ch.6 Drowned Counterweight, Ch.8 no boss/Echo trial; Corvin lives confined, Vey lives road-warden; naming staging Ch.1; Ashwing grave-wyvern killer, optional Ch.9 return; Ch.11 verbs serve-then-open; staging slots closed; blind voice test 26/34 (76.5%, gods 16/16, watch Pip/Sol/Jun, retest with functions before dialogue). Remaining: deliberate mysteries (entity origin/return, Seraphine form/motive) + production detail. Roadmap doc06+mirror synced. No building.**
+
+- 2026-12-26 doc sync pointer: **latest delegated canon/working outline is `gdd-canon.md` §23 (lore fix-all) + §24 (story fix-all 12) — 12-chapter outline Arcs I 1–4 / II 5–8 / III 9–12, finale Ch.12; they supersede conflicting earlier entries below (history not rewritten).** Roadmap doc06 Phase 4/5/6 = Ch.1–4/5–8/9–12, mirror synced; skill/guardrails/DECISIONS synced. No building.
+
+- 2026-12-26 systems skills selective merge (Neonyne approved): **awesome-gamedev unity-tilemap-2d/animation/input/physics/build-pipeline + performance/save/dialogue/input-systems/physics-tuning/procedural/audio/game-ai distilled own wording (Apache-2.0, commit 2edd54a), gaps only into eclipsia_game_dev skill (design-specs Systems batch, unity-6000.3-notes + performance residuals, SKILL summary, THIRD_PARTY credit). No router/gear/permadeath/branching/Yarn/FMOD/NavMesh-BT/3D/6.7 material. No game building, Docs Space not refreshed.**
+
+- 2026-12-26 Exodus + gods-scattered Chapter 1 flags: **draft v2 flagged only (stays draft, placeholder dialogue stays in demo, no dialogue rewrite/integration): Exodus/gods-scattering hints and contradictory blame myths only, no early Aevon/entity/creator reveal; ruined capital = Aldenmere (West post-exodus), not Threnos/Center; concentrations never exclusive; gods under Aevon then separate ways, individual stances, pantheon church never monolithic; sanctuary waystation hint; Dawnbrand sanctuary/relic/remnant resonance; respawn lines cut. Q1–Q34 kept.** No building, docs Space not refreshed.
+- 2026-12-26 delegated exodus small details (canon §7.2.1): **shared mixed Threnos/Center life; exodus in waves along four old shared roads; why humans/beastfolk/dwarves/dragons/elves mostly chose West/South/East/North, artificial beings scattered, mixed families left everywhere and in the Center; Aldenmere/Kharum/Karadun/Lirathen founding; war causes over land/water/tolls/relics/blame/gods; contradictory blame myths (none true, no early Elyra/Aevon reveal); church's practical pantheon exodus role; mixed-crew roads/bridges; ending return as memorial/garden + repaired road/bridge, not empire.** Exact routes/sites/dates open. No building.
+- 2026-12-26 story decision (Neonyne): **the races originally lived together in the Center, in and around Threnos, the original mixed capital. After Aevon's sacrifice and death they fled outward and built the post-exodus regional capitals Aldenmere (West), Kharum (South), Karadun (East), and Lirathen (North), then fought wars over land, resources, blame, and the gods. Present species concentrations are a result of the exodus/resettlement, not primordial exclusive homelands; minorities remain in every region and mixed survivors remain in the Center. Ring map: Threnos/Center in the middle, four regions/post-exodus capitals around it; exact sites/routes/borders open.** No building.
+- 2026-12-26 story improvements approved (Neonyne, small-detail canon): **Nia ordinary life/meals/jokes/naming/first food before death; Elyra re-chooses name after Nia dies; Maren guilt/corrupted-arm price; Ashkar kill costs Ember warmth/protection, people fear Elyra; Seraphine secret-help clues player sees first; entity mimics Nia voice/shape wrongly; regions change after god deaths/cleansing; ending quiet life echoes Sister Alba first meal.** No building, Docs Space not refreshed.
+- 2026-12-26 delegated Q34 (Muse decision): **normal god Elyra kills is Ashkar (Ember) — hunts her as abomination, refuses to stop, she kills him in defence of people; world reacts with fear. Corrupted gods plural separate.** No building.
+- 2026-12-26 story decision Q31 (Neonyne): **Seraphine protects Elyra secretly — not openly.** Exact form, motive, and reveal timing remain open; No building.
+- 2026-12-26 story decision Q33 (Neonyne): **Elyra kills corrupted gods and one normal (uncorrupted) god in the story, plus Aevon's corpse in the finale. Which normal god settled in delegated Q34: Ashkar.** No building.
+- 2026-12-26 delegated Q32 (Neonyne: "You decide the gods"): **God stances (Q31+delegated Q32, 2026-12-26): Seraphine secretly protects; Sylune neutral-life, helps if Elyra protects living; Lirien sympathetic grief/memory ally; Bramok tests worth/respects endurance; Ashkar hunts as abomination; Thalor opportunistic weapon vs entity; Morvain freeze/seal containment; Vexara use against entity then discard. Individual, not factions.** No building.
+
+- 2026-12-26 story decision Q30 (delegated, Muse decision): **church split three ways over Elyra — protect (Selene), hunt (scouts/Captain Vey following orders), use her (Father Corvin's loyalists, secret divine-power/human-control agenda). Official doctrine remains pantheon worship of all gods; Corvin's agenda is secret/personal, not doctrine; church never monolithic.** No building.
+
+- 2026-12-26 story decision Q29 (Neonyne): **gods split individually regarding Elyra, not as Protector/Purist blocs; Protector/Purist labels may remain as philosophies, but each god has their own stance toward her.** Individual stances specified in Q31/Q32. No building.
+
+- 2026-12-26 story decision Story Q27 (Neonyne): **artificial beings were built by ancient humans, now free people/families; distinct from Elyra's Aevon creation, not her siblings/predecessors.** Culture/civilisation still open. No building.
+- 2026-12-26 story decision Q25 (Neonyne, A+C): **entity hunts Elyra because she can kill gods/free Aevon AND she is a person, not prey — her personhood offends the predator.** Absorbing corruption not chosen as primary offence. No building.
+- 2026-12-26 story decision Q23 (Neonyne): **Nia dies shielding Elyra from a strong corrupted dragon-like monster — not necessarily a true dragon; exact species/name/staging open — because Elyra has not regained all her power yet.** No building.
+- 2026-12-26 story decision Q24 (Neonyne): **the outside entity first notices Elyra when Nia dies at the end of Chapter 3 and Elyra's crystals destabilise.** Why it hunts her since settled Q25 A+C (god-killing/freeing Aevon + person not prey). No building.
+
+- 2026-12-26 story decision Q22 (Neonyne): **Maren's suspicion becomes confirmation when church scouts (Captain Vey, Ch.3 working outline) name Elyra as the Supreme God's weapon.** Before that he only suspects from forbidden texts, is not certain, and does not lie. No building.
+
+- 2026-12-26 workflow merge (Neonyne approved selective merge of eclipsia-development-kit v1.3): **grafted review-freeze/UNVERIFIABLE lifecycle+change control, quality/accessibility/narrative checklists, level collision/sorting/scene-hygiene/validator guidance, and spec templates into handoff docs/AGENT and game_making_workflow + eclipsia_game_dev skills, adapted in own wording. Kit canon, hybrid-3D, Phase 0 restart, approval bottleneck and second docs tree NOT imported; kit archived as reference at ~/workspace/eclipsia-kit-review/. Building remains stopped.**
+
+- 2026-12-26 delegated surprise cast (Neonyne: "You make all the character spice me"): **South Runa/Old Fen/Pip; East Branka/Kaizhar/Master Odo; North Letha/Soren/Mother Yara; Center Jun/Sol/Warden Asha; successor Selene, previous leader Father Corvin, entity unnamed. Total named ≈30.** No building/art.
+
+- 2026-12-26 delegated decision (Neonyne: "You decide for me"): **cast expansion target 25–35 named characters; West cast added — Tomas Reed (scavenger merchant), Sister Alba (Seraphine priestess, Elyra's first meal), Captain Vey (church scout who later doubts).** No building/art.
+
+- 2026-12-26 story decision (Neonyne): **no 15-chapter hard limit — Muse is free to change chapter count/structure as the story needs; 15 chapters/3 arcs is a working outline, not locked.** Stale handoff README/AGENT creator/Maren lines corrected to current canon. No game building.
+
+- 2026-12-26 story decision (Neonyne): **after the ending, Elyra lives a quiet life helping people; her powers/crystals are gone and she keeps the name Elyra.** No building.
+
+- 2026-12-26 story decision (Neonyne): **Maren's permanent cost = corrupted arm/hand AND he cannot use healing magic anymore; he starts learning healing via plants/herbal medicine.** He lives, present in epilogue; future post-corruption sprite variant flagged, no art/build now.
+
+- 2026-12-26 story decision (Neonyne): **names Nia, Maren Holt, and Aevon (Supreme God) confirmed canon** — keep all three; no longer working-name proposals. No building.
+
+- 2026-12-26 story decision (Neonyne): **outside entity wants to consume/overwrite the world and make it part of itself** — an intelligent predator, not merely ruling or feeding. Why Elyra offends it unresolved; notice timing since settled Q24 (first notices her when Nia dies end of Ch.3 and her crystals destabilise). No building.
+
+- 2026-12-26 story decision (Neonyne): **Nia dies at the end of Chapter 3 shielding Elyra from a strong corrupted monster, because Elyra has not regained all her power yet.** Exact monster identity/staging open. No building.
+
+- 2026-12-26 story decision (Neonyne): **Elyra can eat/drink/rest and learns to enjoy food/rest as part of becoming a person** — not merely optional functions or bodily needs.
+- 2026-12-26 story decision (Neonyne): **church successor is a warm older-sister ally** — genuinely protective of Elyra as a person, not merely political/useful. Differentiate from Maren (intimate, fallible, guilty); successor is warm, steady, protective without using her. Her name remains unresolved.
+- 2026-12-26 story decision (Neonyne): **Maren only suspects Elyra's identity from forbidden texts** — not certain, no lie; confirmation timing unresolved.
+- 2026-12-26 correction (Neonyne): **Maren is a man (he/him)**. Existing Maren sprite/portrait assets may need a visual redo to read male — flagged only, not regenerated (building stopped).
+- 2026-12-26 story decision (delegated by Neonyne — “You decide for me”): **species concentrations are real but never exclusive** — North elves, South beastfolk, East dwarves, West humans, Center mixed; minorities/dissenting communities everywhere; first encounter ≠ homeland; dragons' Eastern mountain concentration is the confirmed exception.
+
+- 2026-12-26 story decision (Neonyne): **Maren lives with a permanent visible cost from partial corruption and is present in the epilogue**; exact cost since settled 2026-12-26 (corrupted arm/hand + lost healing magic, learning plant/herbal healing — see above), must never read as a cure/loophole.
+- 2026-12-26 story decision (Neonyne): **Elyra learns the Supreme God created her only in the finale (Ch.14–15), told by the Supreme God themselves; earlier hints are allowed, but no confirmation before then (Neonyne, 2026-12-26)**.
+- 2026-12-26 story decision (Neonyne): **the Supreme God created Elyra to protect the world from the outside entity** — a contingency weapon able to kill gods, free the trapped Supreme God, and absorb corruption. Reveal timing then unresolved, since settled finale-only Ch.14–15 (see above); concealment logic unresolved.
+- 2026-12-26 story decision (Neonyne): **death→sanctuary respawn is gameplay only, no in-story explanation** — story/dialogue/characters must not reference respawning/death-return; sanctuary heal/repair/save/rest remain in-world; Chapter 1 draft return-from-death lines flagged non-canon to cut.
+- 2026-12-26 story decision (Neonyne): **church worships all gods (pantheon)** — not Supreme-God-only, and humanity replacing the gods is not official doctrine. Previous leader's human-control agenda is secret/personal; internal factions since settled by delegated Story Q30 (protect/hunt/use split; pantheon doctrine official).
+- 2026-12-26 story decision (Neonyne): **outside entity is an intelligent predator**, not mindless — it hunts, learns, and can notice Elyra. Goal since settled 2026-12-26: consume/overwrite the world and make it part of itself (see above); why it hunts her since settled Q25 A+C; notice timing since settled Q24 (first notices her when Nia dies end of Ch.3 and her crystals destabilise).
+- 2026-12-26 story decision (Neonyne): **Supreme God is dead, consciousness trapped in the entity-controlled corpse**; Elyra's kill frees them/removes the entity's anchor, then she absorbs corruption with remaining crystal power, and only then loses powers/crystals. Story Q28 (Neonyne A+B, 2026-12-26): Aevon offered/sacrificed their body as a trap/anchor for the outside entity; the entity killed Aevon's body taking the bait, and Aevon's consciousness remained trapped in the corpse, anchoring the entity there. Concealment/creation timing unresolved. Canon ending order fixed.
+- 2026-12-26 story decision (Neonyne): **artificial beings are free people Elyra meets**, living ordinary lives — showing her androids can have lives of their own. Not her siblings/predecessors; distinct from her Supreme-God creation.
+- 2026-12-26 story decision: Radiance goddess renamed **Seraphine** (former working name Ilyra) to avoid Elyra collision.
+
+Dated milestones, newest first. Detail in `roadmap.md`.
+
+## 2026-12-26
+
+- **Story decision (Neonyne): Dawnbrand unlock changed** so it does not
+  repeat Cinder Halo's protecting-Nia beat: Dawnbrand wakes via
+  sanctuary/relic/remnant resonance in Ch.1; Cinder Halo Ch.2 is the
+  first protection choice for Nia. Chapter 1 draft Scene 6 flagged
+  for rewrite; exact resonance source/staging/tutorial still open.
+
+- **Story decision (delegated by Neonyne — "You decide for me"; Muse
+  decided): Nia dies at the end of Chapter 3**, superseding the Chapter 2
+  working outline. Rationale: Ch.1 naming/ordinary life, Ch.2 Cinder Halo
+  protection succeeds, Ch.3 church scouts/Maren recognition pressure and
+  more shared life before the loss. Mechanism later settled 2026-12-26
+  (Neonyne): Nia shields Elyra from a strong corrupted monster because
+  Elyra has not regained all her power yet.
+- **Story decision (Neonyne): the Supreme God created Elyra**, superseding
+  unknown-creator / Supreme-God-not-creator canon. Unresolved: why make
+  a god-killer meant to kill themselves, reveal timing, concealment.
+  Building stopped by Neonyne; no rebuild/publish.
+
+- **Roadmap replaced with handoff roadmap (Neonyne):**
+  `Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md` is now the
+  canonical roadmap; `ruinlight-design/roadmap.md` is its synced copy
+  (edit handoff first). Current Phase 1A status, placeholder-dialogue
+  decision, demo build status, and publish-on-explicit-go preserved in
+  its status snapshot. Canon GDD still wins on story/design conflicts.
+- **Dialogue decision (Neonyne):** keep placeholder dialogue beats for the
+  demo. Chapter 1 draft v2 stays a draft — lore may change, not locked
+  canon/final dialogue; do not integrate its dialogue into the demo yet.
+- **Renamed Ruinlight → Eclipsia** (Neonyne). Docs, skill, title logo, UI,
+  asset Space renamed; GitHub repo renamed to `iNeonyne/Eclipsia`
+  (public, v0.1.0 carried over, old URL redirects). Folder paths unchanged.
+- **Engine: stayed with Unity + C#.** Brief Godot switch stopped by Neonyne
+  after Reddit Unity-vs-Godot research; Godot project/fork research is
+  stopped/reference/reusable-assets only.
+- **Production first-area assets completed** (not placeholders): Elyra,
+  environment, Nia/Maren, enemy/boss, VFX — supporting cast redone in Elyra's
+  sprite style after Neonyne flagged the style mismatch; white/light
+  presentation QA done.
+- **UI kit completed**: HUD, buttons/icons, boss bar, dialogue, title logo,
+  app icon. **Audio completed**: 4 loops + 24 SFX, original synthesis.
+- **Eclipsia Final Assets Space**: created, dark theme, organized with counted
+  categories and playable animation/audio previews (826 assets).
+- **Free Unity packages imported**: 2D Animation/Aseprite/Pixel Perfect/PSD/
+  Sprite/Tilemap/Extras, Input System, Cinemachine, Addressables, Ink (UPM).
+  **DOTween 1.3.045** imported verbatim from Demigiant (gitignored,
+  presentation-only). Virtual Joystick/PixelBattleText blocked on Asset Store
+  account download; Better Rule Tiles paid/skipped; URP VFX deferred.
+- Decisions locked: isometric dimetric for now (side camera parked);
+  120 FPS render + 60 Hz combat; agents-only development;
+  Elyra (original Aurelith); first-area style reference approved.
+- Unity first-area integration started; compile clean; demo not ready yet.
+
+## 2026-12-25
+
+- Botobia scrapped; new story action RPG started (working name Ruinlight).
+- Canon GDD supplied by Neonyne (Q1–Q200 + World Q1–Q50); working-canon
+  proposals authorised (names, gods, elements, skills, chapter beats);
+  Q200 rare-variant unique materials: yes. Everything scales;
+  death → last sanctuary; appearance goes with the locked image.
+- Main character design locked: short white bob, halo visor, black/purple/gold
+  robot armour-cloth, red core/eyes, floating crystal shards, no blue/teal.
+- Demo v0.1.0 built and published to GitHub at Neonyne's request
+  (placeholder art); v0.1.1/v0.1.2 built locally, not published.
+- Framework/roadmap/research playbooks and Eclipsia skill created;
+  Git + GitHub + LFS chosen.
+
+- 2026-12-26: awesome-gamedev-agent-skills selective merge done (~750 distilled lines + 183-line 3D reference-only appendix, Apache-2.0 credit, 3 audit scripts fixture-tested/vendored). No router/install/game-loop/gear; building HELD.
+
+- 2026-12-26 delegated Q26: god names Sylune, Lirien, Bramok, Ashkar, Thalor, Morvain, Vexara confirmed canon.
+
+- 2026-12-26 delegated region improvements recorded (summary in SKILL.md/canon-guardrails.md/DECISIONS_NEEDED.md): West coast/plains/Seraphine/home, South badlands-warm forest/Sylune+Ashkar/survival, East mountains-fortresses/Bramok+Thalor/endurance, North forest-snow/Morvain+Lirien/memory, Center ruined divine capital/Aevon+Vexara/truth — each with distinct biome/palette/culture/food/corruption/god/gameplay/theme and visible post-god-death/cleansing change. Concentrations real but never exclusive; minorities everywhere; cast unchanged. No Docs refresh; building still held.
+- 2026-12-26 delegated capitals/settlements recorded: West Aldenmere/Briarford/Millow/Veywatch Post, South Kharum Gathering/Thornpaw Camp/Slowriver Hollow/Dustmarket, East Karadun/Emberstep/Liftgate/Goldspine Roost, North Lirathen/Palewood/Exile's Rest/Tidewatch Shore, Center Threnos/Garden Rows/Asha's Sanctuary/Crater Market. Exact map positions open; Docs Space not refreshed (batched).
+
+
+**Gods under Aevon, then separate ways (Neonyne, 2026-12-26):** The eight lesser gods once worked under Supreme God Aevon in one divine order centred on Threnos/Center, each with a domain/responsibility. After Aevon's sacrifice/death (body offered as trap, entity killed it, consciousness trapped anchoring entity), no successor held them together: they went their separate ways into regions, peoples and philosophies. Protector/Purist labels are post-Aevon philosophies, not unified blocs or chains of command; each god's stance toward Elyra is individual (Q29/Q31/Q32). Their separation parallels the mortal exodus from Center, regional capitals and wars: gods, peoples and blame myths diverged together, but associations are never exclusive ownership of a species/region. Church reconciliation: the church worships the whole pantheon because it preserves the old shared order and exodus sanctuary network, not because the gods still act as one; its protect/hunt/use split over Elyra (Q30) mirrors the gods' own fragmentation. Exact duties under Aevon, order/timing of each god's departure, and whether any tried to succeed Aevon remain open; do not early-confirm Aevon's trapped consciousness or Elyra's creator.
+
+- 2026-12-26 lore fix-all: accusation-not-confirmation, Selene/Corvin bounded, Morvain/Ashkar/Thalor placed, Aevon timing + corruption limits, entity beats/unstacking, voice/quest/environment files, 12-chapter working outline.
+
+- 2026-12-26 story review fix-all 12 (delegated): gdd §24 recorded; 12-chapter sync in gdd §22.6/doc02/doc06+mirror; Severance limit, unstacking, Nia life, Ashkar challenge, Morvain reaction, Maren reliquary cause, route gating, soup/table want, cast demotions/10 quests/compact voice cards, finale verbs/cost, travelling-alone deleted. No building. Docs/Roadmap Spaces need batch refresh.
+- 2026-12-26 rework proposal approved and applied to docs; mirror synced.

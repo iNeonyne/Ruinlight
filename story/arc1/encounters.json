@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "encounters.json",
+  "purpose": "Authored encounter groups. Counts are placeholders; scaling/rare rules are canon.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "encounters": [
+    {
+      "id": "enc_ch1_battlefield_tutorial",
+      "area_id": "area_west_battlefield",
+      "chapter_first": 1,
+      "composition": [
+        {
+          "enemy_id": "enemy_hollow_soldier",
+          "placeholder_count": 3
+        }
+      ],
+      "trigger": "scripted_tutorial",
+      "respawn": "one_time_story",
+      "rare_variant_roll_eligible": false,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": "Shard melee + dash tutorial; no rare roll in scripted tutorial."
+    },
+    {
+      "id": "enc_west_battlefield_edge_pack",
+      "area_id": "area_west_battlefield_edge",
+      "chapter_first": 1,
+      "composition": [
+        {
+          "enemy_id": "enemy_hollow_soldier",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_ash_hound",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_west_village_ambush",
+      "area_id": "area_west_village_ruins",
+      "chapter_first": 1,
+      "composition": [
+        {
+          "enemy_id": "enemy_ash_hound",
+          "placeholder_count": 3
+        },
+        {
+          "enemy_id": "enemy_plaza_wraith",
+          "placeholder_count": 1
+        }
+      ],
+      "trigger": "scripted_defend_nia",
+      "respawn": "one_time_story",
+      "rare_variant_roll_eligible": false,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": "Dawnbrand unlock fight."
+    },
+    {
+      "id": "enc_west_village_roam",
+      "area_id": "area_west_village_ruins",
+      "chapter_first": 1,
+      "composition": [
+        {
+          "enemy_id": "enemy_hollow_soldier",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_plaza_wraith",
+          "placeholder_count": 1
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_west_capital_plaza_pocket",
+      "area_id": "area_west_marble_capital",
+      "chapter_first": 2,
+      "composition": [
+        {
+          "enemy_id": "enemy_marble_sentinel",
+          "placeholder_count": 1
+        },
+        {
+          "enemy_id": "enemy_plaza_wraith",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "dangerous_pocket_proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": "Capital is mostly peaceful — pockets only, not blanket spawns."
+    },
+    {
+      "id": "enc_ch2_cinder_ambush",
+      "area_id": "area_west_marble_capital",
+      "chapter_first": 2,
+      "composition": [
+        {
+          "enemy_id": "enemy_ash_hound",
+          "placeholder_count": 4
+        }
+      ],
+      "trigger": "scripted_defend_nia",
+      "respawn": "one_time_story",
+      "rare_variant_roll_eligible": false,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": "Cinder Halo unlock: ring protects Nia too."
+    },
+    {
+      "id": "enc_west_vaults_lurkers",
+      "area_id": "area_west_capital_vaults",
+      "chapter_first": 2,
+      "composition": [
+        {
+          "enemy_id": "enemy_vault_lurker",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_marble_sentinel",
+          "placeholder_count": 1
+        }
+      ],
+      "trigger": "ambush",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_west_coast_plains_roam",
+      "area_id": "area_west_coast_plains",
+      "chapter_first": 3,
+      "composition": [
+        {
+          "enemy_id": "enemy_ash_hound",
+          "placeholder_count": 3
+        },
+        {
+          "enemy_id": "enemy_shrine_acolyte_husk",
+          "placeholder_count": 1
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_west_shrine_hollow",
+      "area_id": "area_west_corrupted_shrine",
+      "chapter_first": 3,
+      "composition": [
+        {
+          "enemy_id": "enemy_corruption_bloom",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_shrine_acolyte_husk",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "until_sanctuary_cleansed_then_reduced",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": "Corruption-shielded blooms teach Corruption Severance."
+    },
+    {
+      "id": "enc_south_badlands_roam",
+      "area_id": "area_south_badlands",
+      "chapter_first": 4,
+      "composition": [
+        {
+          "enemy_id": "enemy_dust_raider",
+          "placeholder_count": 3
+        },
+        {
+          "enemy_id": "enemy_ash_hound",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_south_forest_thornbacks",
+      "area_id": "area_south_warm_forest",
+      "chapter_first": 4,
+      "composition": [
+        {
+          "enemy_id": "enemy_thornback",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_corruption_bloom",
+          "placeholder_count": 1
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_south_relic_wardens",
+      "area_id": "area_south_relic_ruin",
+      "chapter_first": 4,
+      "composition": [
+        {
+          "enemy_id": "enemy_relic_warden",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_south_kingdom_acolytes",
+      "area_id": "area_south_abandoned_kingdom",
+      "chapter_first": 5,
+      "composition": [
+        {
+          "enemy_id": "enemy_ember_acolyte",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_dust_raider",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_south_ember_shrine_approach",
+      "area_id": "area_south_ember_shrine",
+      "chapter_first": 5,
+      "composition": [
+        {
+          "enemy_id": "enemy_ember_acolyte",
+          "placeholder_count": 3
+        },
+        {
+          "enemy_id": "enemy_relic_warden",
+          "placeholder_count": 1
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_south_storm_pass_kites",
+      "area_id": "area_south_storm_pass",
+      "chapter_first": 5,
+      "composition": [
+        {
+          "enemy_id": "enemy_storm_kite",
+          "placeholder_count": 3
+        }
+      ],
+      "trigger": "proximity",
+      "respawn": "rest_respawn_antifarm_gated",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": ""
+    },
+    {
+      "id": "enc_dungeon_deep_rare_eligible",
+      "area_id": "area_west_coast_plains",
+      "chapter_first": 3,
+      "composition": [
+        {
+          "enemy_id": "enemy_vault_lurker",
+          "placeholder_count": 2
+        },
+        {
+          "enemy_id": "enemy_plaza_wraith",
+          "placeholder_count": 2
+        }
+      ],
+      "trigger": "dungeon_depth_band",
+      "respawn": "dungeon_run_only",
+      "rare_variant_roll_eligible": true,
+      "scaling": "Each enemy scales to Elyra's level clamped to regional band; level displayed above enemy.",
+      "notes": "Placeholder for dungeon-profile spawns: rare variants ONLY at/after the profile's deeper-level threshold, stronger with depth. Full dungeon profiles are separate data (canon §18.2), not authored here."
+    }
+  ],
+  "global_rules": [
+    "No spawns inside sanctuary safe radius / player sight / on player.",
+    "Rest-respawn anti-farm gating (see sanctuaries.json / scaling_tuning.json).",
+    "Grave Hill has no combat spawns.",
+    "Scripted story encounters do not roll rare variants and do not rest-respawn."
+  ]
+}

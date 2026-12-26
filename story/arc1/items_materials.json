@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "items_materials.json",
+  "purpose": "Materials only. No conventional weapons/armour/gear exists as loot or rewards.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "materials": [
+    {
+      "id": "mat_crystal_shard_common",
+      "name": "Crystal Shard (common)",
+      "name_status": "content_proposal",
+      "category": "crystal_progression",
+      "notes": "Ordinary crystal upgrade material."
+    },
+    {
+      "id": "mat_crystal_shard_refined",
+      "name": "Crystal Shard (refined)",
+      "name_status": "content_proposal",
+      "category": "crystal_progression",
+      "notes": "Better upgrade material; rare variants and bosses."
+    },
+    {
+      "id": "mat_repair_energy_cell",
+      "name": "Crystal Repair Energy Cell",
+      "name_status": "content_proposal",
+      "category": "repair_resource",
+      "notes": "Refills the dedicated crystal-repair resource. NOT skill cooldowns, NOT ultimate gauge."
+    },
+    {
+      "id": "mat_ancient_alloy",
+      "name": "Ancient Alloy",
+      "name_status": "content_proposal",
+      "category": "upgrade_material",
+      "notes": "Construct salvage."
+    },
+    {
+      "id": "mat_marble_relic_fragment",
+      "name": "Marble Relic Fragment",
+      "name_status": "content_proposal",
+      "category": "lore_trade",
+      "notes": "Scavenger trade / lore; no conventional gear is ever a reward."
+    },
+    {
+      "id": "mat_ember_glass",
+      "name": "Ember Glass",
+      "name_status": "content_proposal",
+      "category": "upgrade_material",
+      "notes": "Southern kingdom salvage."
+    },
+    {
+      "id": "mat_storm_glass",
+      "name": "Storm Glass",
+      "name_status": "content_proposal",
+      "category": "upgrade_material",
+      "notes": "Storm Pass salvage."
+    },
+    {
+      "id": "mat_unique_soldiers_oath_shard",
+      "name": "Soldier's Oath Shard",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Hollow Soldier rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_ash_hound_fang",
+      "name": "Ash Hound Fang",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Ash Hound rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_sentinel_heartgear",
+      "name": "Sentinel Heartgear",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Marble Sentinel rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_wraith_veil_thread",
+      "name": "Wraith Veil Thread",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Plaza Wraith rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_bloom_black_petal",
+      "name": "Black Petal",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Corruption Bloom rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_husk_prayer_bead",
+      "name": "Husk Prayer Bead",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Shrine Husk rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_raider_dust_charm",
+      "name": "Dust Charm",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Dust Raider rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_thornback_thorn",
+      "name": "Thornback Thorn",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Thornback rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_warden_sigil_plate",
+      "name": "Warden Sigil Plate",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Relic Warden rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_acolyte_cinder_seal",
+      "name": "Cinder Seal",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Ember Acolyte rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_kite_storm_quill",
+      "name": "Storm Quill",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Storm Kite rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    },
+    {
+      "id": "mat_unique_lurker_glass_eye",
+      "name": "Lurker Glass Eye",
+      "name_status": "content_proposal",
+      "category": "rare_variant_unique_material",
+      "source": "Vault Lurker rare variant",
+      "drop_rule": "Low-chance drop from that rare variant only (Q200 yes); found nowhere else; never required for progression; used for optional crystal upgrades/cosmetic-adjacent crystal variants (proposal)."
+    }
+  ],
+  "progression_note": "Levels (health/attack/energy/mobility) + crystal progression. XP from combat, exploration, quests, dungeon completion."
+}

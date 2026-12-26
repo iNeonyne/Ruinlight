@@ -1,0 +1,545 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "enemies_bestiary.json",
+  "purpose": "Enemy types, hit-to-reveal analysis, bestiary record shape, rare variants.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "element_roster": [
+    "radiance",
+    "verdance",
+    "tide",
+    "stone",
+    "ember",
+    "storm",
+    "frost",
+    "void"
+  ],
+  "element_note": "8 elements (Protector: Radiance/Verdance/Tide/Stone; Purist: Ember/Storm/Frost/Void). Corruption/the Outside is NOT an element. In Arc I Elyra can deal Radiance (Ch.1), Ember (Ch.2), Void (Ch.4), Storm via Stormstep (Ch.5); every Arc I enemy is weak to at least one element obtainable by the chapter it is met in — verified in validation.",
+  "analysis_rules": {
+    "hit_to_reveal": "Attacking an enemy automatically analyses it; analysis progress reveals resistances then weaknesses (thresholds in scaling_tuning.json). Radiance hits build analysis fastest.",
+    "fully_analysed": "Weaknesses highlighted directly on the enemy; weaknesses/resistances permanently recorded in bestiary.",
+    "bestiary_access": "Outside combat ONLY.",
+    "bestiary_fields": [
+      "elemental_weaknesses",
+      "elemental_resistances",
+      "basic_stats",
+      "locations (region + named spawn areas + spawn conditions)"
+    ],
+    "bestiary_never": [
+      "defeat counts",
+      "guaranteed pinpoint spawn points (especially rare variants, which are random replacements)"
+    ],
+    "enemy_level_display": "Enemy level always displayed above the enemy; enemies scale with Elyra within regional bands."
+  },
+  "rare_variant_rules": {
+    "spawn_chance_placeholder": 0.05,
+    "mechanism": "Randomly replaces a normal spawn in its region; stronger stats; more XP and better upgrade materials.",
+    "unique_material": "Low-chance unique material found nowhere else (Q200 decided yes); pleasant surprise, never a farm gate — no progression step requires it.",
+    "appearance": "Subtle but readable at phone size: distinct glow and/or colour shift with shape/glow redundancy, not colour alone.",
+    "no_marker": "NO icon, nameplate change, outline, or sound sting. Identified by appearance only.",
+    "dungeons": "Deeper levels only; stronger as dungeon depth increases."
+  },
+  "enemies": [
+    {
+      "id": "enemy_hollow_soldier",
+      "name": "Hollow Soldier",
+      "name_status": "content_proposal",
+      "role": "Slow melee remnant of the battlefield dead; tutorial enemy.",
+      "weaknesses": [
+        "radiance",
+        "ember"
+      ],
+      "resistances": [
+        "void"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_battlefield",
+          "area_west_battlefield_edge",
+          "area_west_village_ruins"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_hollow_soldier_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_soldiers_oath_shard",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_ash_hound",
+      "name": "Ash Hound",
+      "name_status": "content_proposal",
+      "role": "Fast lunging pack beast, corruption-touched.",
+      "weaknesses": [
+        "tide",
+        "frost",
+        "radiance"
+      ],
+      "resistances": [
+        "ember"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_battlefield_edge",
+          "area_west_coast_plains",
+          "area_south_badlands"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_ash_hound_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_ash_hound_fang",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_marble_sentinel",
+      "name": "Marble Sentinel",
+      "name_status": "content_proposal",
+      "role": "Ancient capital guardian construct; armoured frontal arc, flank it.",
+      "weaknesses": [
+        "void",
+        "stone",
+        "ember"
+      ],
+      "resistances": [
+        "radiance"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_marble_capital",
+          "area_west_capital_vaults"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_marble_sentinel_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_sentinel_heartgear",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_plaza_wraith",
+      "name": "Plaza Wraith",
+      "name_status": "content_proposal",
+      "role": "Drifting ranged harasser in dangerous pockets.",
+      "weaknesses": [
+        "radiance"
+      ],
+      "resistances": [
+        "void",
+        "frost"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_marble_capital",
+          "area_west_village_ruins"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_plaza_wraith_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_wraith_veil_thread",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_corruption_bloom",
+      "name": "Corruption Bloom",
+      "name_status": "content_proposal",
+      "role": "Stationary corruption growth; spawns tendrils. Corruption is NOT an element — this is an Outside manifestation, typed by what harms it.",
+      "weaknesses": [
+        "ember",
+        "radiance"
+      ],
+      "resistances": [
+        "verdance"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_corrupted_shrine",
+          "area_west_marble_capital",
+          "area_south_warm_forest"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_corruption_bloom_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_bloom_black_petal",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_shrine_acolyte_husk",
+      "name": "Shrine Husk",
+      "name_status": "content_proposal",
+      "role": "Fully corrupted former shrine keeper; irreversible, monstrous, no intelligence remains.",
+      "weaknesses": [
+        "ember",
+        "void"
+      ],
+      "resistances": [
+        "radiance"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_corrupted_shrine",
+          "area_west_coast_plains"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_shrine_acolyte_husk_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_husk_prayer_bead",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_dust_raider",
+      "name": "Dust Raider (corruption-touched beastfolk husk)",
+      "name_status": "content_proposal",
+      "role": "Fast skirmisher; NOT a depiction of living beastfolk — a fully corrupted husk.",
+      "weaknesses": [
+        "ember",
+        "storm"
+      ],
+      "resistances": [
+        "stone"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "south",
+        "named_spawn_areas": [
+          "area_south_badlands",
+          "area_south_abandoned_kingdom"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_dust_raider_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_raider_dust_charm",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_thornback",
+      "name": "Thornback",
+      "name_status": "content_proposal",
+      "role": "Armoured forest beast; charge attack, weak flank.",
+      "weaknesses": [
+        "ember",
+        "frost"
+      ],
+      "resistances": [
+        "verdance",
+        "stone"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "south",
+        "named_spawn_areas": [
+          "area_south_warm_forest"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_thornback_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_thornback_thorn",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_relic_warden",
+      "name": "Relic Warden",
+      "name_status": "content_proposal",
+      "role": "Divine-technology guardian construct.",
+      "weaknesses": [
+        "void",
+        "radiance"
+      ],
+      "resistances": [
+        "ember",
+        "storm"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "south",
+        "named_spawn_areas": [
+          "area_south_relic_ruin",
+          "area_south_abandoned_kingdom"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_relic_warden_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_warden_sigil_plate",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_ember_acolyte",
+      "name": "Ember Acolyte Remnant",
+      "name_status": "content_proposal",
+      "role": "Ashkar shrine remnant; ranged ember volleys.",
+      "weaknesses": [
+        "void",
+        "tide",
+        "frost"
+      ],
+      "resistances": [
+        "ember",
+        "radiance"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "south",
+        "named_spawn_areas": [
+          "area_south_abandoned_kingdom",
+          "area_south_ember_shrine"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_ember_acolyte_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_acolyte_cinder_seal",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_storm_kite",
+      "name": "Storm Kite",
+      "name_status": "content_proposal",
+      "role": "Diving aerial harasser; teaches Stormstep timing after Ch.5, dodgeable before.",
+      "weaknesses": [
+        "stone",
+        "void"
+      ],
+      "resistances": [
+        "storm"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "south",
+        "named_spawn_areas": [
+          "area_south_storm_pass",
+          "area_south_badlands"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_storm_kite_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_kite_storm_quill",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    },
+    {
+      "id": "enemy_vault_lurker",
+      "name": "Vault Lurker",
+      "name_status": "content_proposal",
+      "role": "Ambush predator in capital vaults / deeper dungeon levels.",
+      "weaknesses": [
+        "radiance",
+        "ember"
+      ],
+      "resistances": [
+        "void"
+      ],
+      "basic_stats_placeholder": {
+        "health_scale": "by_level_band",
+        "attack_scale": "by_level_band",
+        "mobility_class": "data_per_type"
+      },
+      "bestiary_location": {
+        "region": "west",
+        "named_spawn_areas": [
+          "area_west_capital_vaults"
+        ],
+        "spawn_conditions": "Normal regional spawns after first chapter appearance; rest-respawn subject to sanctuary anti-farm gating. Not a guaranteed pinpoint."
+      },
+      "rare_variant": {
+        "id": "enemy_vault_lurker_rare",
+        "spawn_chance_placeholder": 0.05,
+        "stat_multiplier_placeholder": 1.6,
+        "appearance": "Distinct glow + palette shift + silhouette accent (readable, redundant cues); no marker of any kind.",
+        "rewards": {
+          "xp_multiplier_placeholder": 2.5,
+          "better_materials": [
+            "mat_crystal_shard_refined"
+          ],
+          "unique_material_id": "mat_unique_lurker_glass_eye",
+          "unique_material_drop_chance_placeholder": 0.08,
+          "progression_gate": false
+        }
+      }
+    }
+  ]
+}

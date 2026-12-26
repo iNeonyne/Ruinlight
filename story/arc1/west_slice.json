@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "west_slice.json",
+  "purpose": "Bounded Western demo/small-build slice of Chapter 1. GDD scope does not inflate the demo; demo scope does not shrink the GDD.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "slice": {
+    "id": "west_slice_ch1",
+    "source_chapter": "chapter_1_ashes_of_the_west",
+    "areas": [
+      "area_west_battlefield",
+      "area_west_battlefield_edge",
+      "area_west_village_ruins"
+    ],
+    "sanctuaries": [
+      "sanct_west_battlefield_edge"
+    ],
+    "boss_id": "boss_ch1_battlefield_remnant",
+    "quests": [
+      "quest_ch1_01_awakening",
+      "quest_ch1_02_a_name",
+      "quest_ch1_03_dawnbrand",
+      "quest_ch1_04_remnant_of_the_field"
+    ],
+    "encounters": [
+      "enc_ch1_battlefield_tutorial",
+      "enc_west_battlefield_edge_pack",
+      "enc_west_village_ambush"
+    ],
+    "enemies": [
+      "enemy_hollow_soldier",
+      "enemy_ash_hound",
+      "enemy_plaza_wraith"
+    ],
+    "characters": [
+      "npc_mira",
+      "npc_nia",
+      "npc_maren_holt"
+    ],
+    "unlocks": [
+      "unlock_crystal_shard_melee",
+      "unlock_dash",
+      "unlock_dawnbrand_arc"
+    ],
+    "systems_in_slice": [
+      "movement + dash",
+      "crystal shard melee (soft auto-aim)",
+      "Dawnbrand Arc fixed Radiance greatblade, own cooldown",
+      "crystal repair energy (separate resource)",
+      "one sanctuary: heal/repair/save/skill management",
+      "hit-to-reveal analysis + bestiary outside combat",
+      "enemy level display + scaling within West band",
+      "death -> last sanctuary",
+      "rare variants ~5% on non-scripted spawns, no marker, unique material chance"
+    ],
+    "explicitly_out_of_slice": [
+      "Cinder Halo/Umbral Lance/Stormstep/Severance",
+      "Eclipse Requiem ultimate (Ch.9)",
+      "marble capital interior, South, dungeons, optional bosses",
+      "fast travel network (only one sanctuary discovered)",
+      "Nia's death (Ch.2) — slice ends before it"
+    ],
+    "acceptance_criteria": [
+      "Playable start-to-boss without soft-lock; boss scales and stays defeated after death/rest.",
+      "Bestiary inaccessible in combat, accessible outside; analysis reveals by hitting.",
+      "No rare-variant marker anywhere; rare variant readable by glow/shape at phone size.",
+      "Death returns to sanct_west_battlefield_edge keeping story/crystal/bestiary progress.",
+      "No gear drops; rewards are XP/crystal/repair materials only."
+    ]
+  }
+}

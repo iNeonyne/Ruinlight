@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "manifest.json",
+  "purpose": "Index, invariants and consumption rules for the Arc I pack.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "arc": {
+    "id": "arc_1_awakening",
+    "name": "Awakening",
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "regions": [
+      "west",
+      "south"
+    ],
+    "region_unlock_order_note": "West Ch.1-3 -> South Ch.4-5 (then East Ch.6, outside this pack).",
+    "structure": "Fixed authored main story; no player-choice branching."
+  },
+  "files": [
+    {
+      "file": "chapters.json",
+      "contents": "Chapter beats, entry/exit conditions, unlocks, withheld reveals"
+    },
+    {
+      "file": "quests.json",
+      "contents": "Main + side quests, objectives, prerequisites, rewards (no conventional gear)"
+    },
+    {
+      "file": "regions_areas.json",
+      "contents": "West/South areas, POIs, map fragments, travel gates"
+    },
+    {
+      "file": "characters.json",
+      "contents": "Elyra/Nia/Maren Holt + proposal NPCs, per-chapter states"
+    },
+    {
+      "file": "encounters.json",
+      "contents": "Authored encounter groups, triggers, respawn/rare-roll eligibility"
+    },
+    {
+      "file": "enemies_bestiary.json",
+      "contents": "Enemy types, hit-to-reveal analysis, bestiary fields, rare variants"
+    },
+    {
+      "file": "sanctuaries.json",
+      "contents": "Sanctuaries, functions, corruption/cleansing, death/respawn rules"
+    },
+    {
+      "file": "bosses.json",
+      "contents": "Main + optional bosses, phases, scaling offsets, rewards"
+    },
+    {
+      "file": "memories_unlocks.json",
+      "contents": "Memories and the skill/major-ability unlock timeline"
+    },
+    {
+      "file": "items_materials.json",
+      "contents": "Crystal/repair/upgrade materials incl. rare-variant unique materials"
+    },
+    {
+      "file": "scaling_tuning.json",
+      "contents": "Everything-scales bands, rare-variant, analysis, sanctuary anti-farm tuning placeholders"
+    },
+    {
+      "file": "west_slice.json",
+      "contents": "Bounded Western demo/small-build slice drawn from Chapter 1"
+    }
+  ],
+  "id_conventions": {
+    "prefixes": {
+      "chapter_": "chapters",
+      "quest_": "quests",
+      "area_": "areas",
+      "sanct_": "sanctuaries",
+      "enemy_": "enemy types",
+      "boss_": "bosses",
+      "memory_": "memories",
+      "unlock_": "skills/abilities",
+      "mat_": "materials",
+      "npc_": "characters",
+      "enc_": "encounters"
+    },
+    "rule": "IDs are stable references; display names may be revised without breaking saves/data. Never reuse a retired ID."
+  },
+  "canon_invariants_enforced": [
+    "Elyra is the kept name given by Nia; original name Aurelith is withheld from the player until Ch.9 (outside Arc I) — do not surface it in Arc I UI/dialogue.",
+    "Nia dies early in Ch.2 sacrificing herself to save Elyra; grave established; Elyra's crystals destabilise; Maren Holt helps carry her body.",
+    "Maren Holt is the travelling healer who recognises the crystal system from forbidden texts.",
+    "Supreme God Aevon is NOT Elyra's creator (creator unknown); Arc I must not state or imply otherwise. Aevon is barely named, if at all, in Arc I.",
+    "Crystal shards are part of Elyra's body, telekinetically controlled; melee shard combos are the basic attack; each skill auto-forms its own weapon form; NO manual weapon switching, NO fourth skill button, NO element swapping — skill elements are permanently fixed.",
+    "Skills: Dawnbrand Arc/Radiance greatblade (Ch.1), Cinder Halo/Ember shard-ring (Ch.2), Umbral Lance/Void spear-bow (Ch.4). Major abilities: Corruption Severance (Ch.3), Stormstep/Storm (Ch.5). Ultimate Eclipse Requiem is LOCKED until the Ch.9 major memory — not usable, not taught in Arc I.",
+    "Three separate resources: per-skill cooldowns (no shared pool), crystal-repair energy, ultimate gauge (locked in Arc I). Never merge them.",
+    "Corruption/the Outside is NOT an element. Void (divine absence/endings) is distinct from corruption. Full corruption is irreversible; early-stage corruption can only be slowed/stabilised, never reversed (Ch.4 beat).",
+    "Sanctuaries: heal, repair, save, skill management, skill-tree reset, fast travel between discovered sanctuaries. Corrupted sanctuaries must be cleansed (first: Ch.3).",
+    "Death always returns Elyra to the last sanctuary, everywhere including dungeons; dungeon progress lost, story/crystal/bestiary progress kept, defeated bosses stay defeated.",
+    "Everything scales with Elyra's level within regional bands, including all bosses and optional bosses; danger via level offset/mechanics/environment/warnings, never fixed-level walls. Enemy levels are displayed above enemies.",
+    "Bestiary: hit-to-reveal analysis (attacking reveals weaknesses/resistances), fully-analysed weaknesses highlighted on the enemy, bestiary accessible ONLY outside combat, locations = region + named spawn areas + spawn conditions (never guaranteed pinpoints), NO defeat counts.",
+    "Rare variants: ~5% random replacement of normal spawns, stronger, subtle-but-readable glow/shape difference, NO marker/icon/nameplate/outline/sound sting; dungeons: deeper levels only, stronger with depth; extra XP + better materials + low-chance unique material (Q200 yes); no progression step may require farming them.",
+    "No conventional weapons/armour/gear rewards anywhere; progression is levels + crystal progression.",
+    "Neither divine faction (Protectors/Purists) is purely good or evil; do not reveal major mysteries early (creator, full purpose, battlefield history, Divine War, outside entity). Ch.5 revelation is only 'made to kill a god'.",
+    "West awakening: ancient battlefield near an abandoned kingdom wiped out by corruption centuries ago, nature-reclaimed, one enormous ruined marble capital + abandoned villages, scavengers/explorers in parts of the capital."
+  ],
+  "consumption_rules": [
+    "Treat every *_id / id field as a foreign key into the named file; validate references at load (see README validation).",
+    "Fields named placeholder_* / tuning are data to tune, not code constants.",
+    "content_proposal names need Neonyne approval before player-facing lock; IDs do not."
+  ]
+}

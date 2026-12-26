@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "sanctuaries.json",
+  "purpose": "Sanctuaries, functions, death and respawn rules.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "global_rules": {
+    "functions": [
+      "healing",
+      "crystal_repair",
+      "saving",
+      "skill_management",
+      "skill_tree_reset",
+      "fast_travel_between_discovered_sanctuaries"
+    ],
+    "skill_tree_reset_only_at_sanctuaries": true,
+    "corrupted_sanctuaries": "Must be cleansed; cleansing permanently restores safe zone and all functions. First in Arc I: sanct_west_corrupted_shrine (Ch.3).",
+    "resting": "Respawns regular enemies; does NOT respawn defeated bosses.",
+    "respawn_anti_farm": "Enemies never respawn inside safe radius, in player sight, or on top of player. Re-resting re-triggers respawn only after minimum time and/or leaving radius + travelling minimum distance (tuning in scaling_tuning.json). Rare-variant rolls happen at spawn generation under same gating, not per rest press.",
+    "death": "Death always returns Elyra to the last sanctuary — open world and dungeons alike. Dungeon progress (rooms/depth/run state) lost; story progress, crystal progress (unlocks/upgrades/major abilities) and bestiary/analysis progress kept; defeated bosses stay defeated.",
+    "story_threats": "Story events can threaten sanctuaries (none permanently lost in Arc I)."
+  },
+  "sanctuaries": [
+    {
+      "id": "sanct_west_battlefield_edge",
+      "name": "Battlefield Edge Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_west_battlefield_edge",
+      "introduced_chapter": 1,
+      "initial_state": "active",
+      "notes": "First sanctuary; tutorialises heal/repair/save/skill management/fast-travel (none discovered yet). Demo-slice sanctuary.",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    },
+    {
+      "id": "sanct_west_village",
+      "name": "Village Ruins Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_west_village_ruins",
+      "introduced_chapter": 1,
+      "initial_state": "active",
+      "notes": "Scavenger-adjacent rest point.",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    },
+    {
+      "id": "sanct_west_marble_capital",
+      "name": "Grand Plaza Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_west_marble_capital",
+      "introduced_chapter": 2,
+      "initial_state": "active",
+      "notes": "Capital hub sanctuary.",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    },
+    {
+      "id": "sanct_west_corrupted_shrine",
+      "name": "Shrine Hollow Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_west_corrupted_shrine",
+      "introduced_chapter": 3,
+      "initial_state": "corrupted_until_cleansed_ch3",
+      "notes": "First corrupted sanctuary; cleansing permanently restores all functions (Corruption Severance beat).",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    },
+    {
+      "id": "sanct_south_badlands",
+      "name": "Badlands Waystone Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_south_badlands",
+      "introduced_chapter": 4,
+      "initial_state": "active",
+      "notes": "Road sanctuary entering the South.",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    },
+    {
+      "id": "sanct_south_warm_forest",
+      "name": "Warm Forest Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_south_warm_forest",
+      "introduced_chapter": 4,
+      "initial_state": "active",
+      "notes": "Beastfolk-tended sanctuary.",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    },
+    {
+      "id": "sanct_south_ember_approach",
+      "name": "Ember Approach Sanctuary",
+      "name_status": "content_proposal",
+      "area_id": "area_south_abandoned_kingdom",
+      "introduced_chapter": 5,
+      "initial_state": "active",
+      "notes": "Pre-boss sanctuary for the Ember Remnant.",
+      "functions": [
+        "healing",
+        "crystal_repair",
+        "saving",
+        "skill_management",
+        "skill_tree_reset",
+        "fast_travel"
+      ],
+      "placeholder_safe_radius_m": 18
+    }
+  ]
+}

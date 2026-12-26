@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "scaling_tuning.json",
+  "purpose": "Placeholder tuning data implementing canon scaling rules. Tune freely; do not change the rules.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "rules": {
+    "everything_scales": true,
+    "enemy_level_displayed": true,
+    "scaling_formula_shape": "enemy_level = clamp(player_level + level_offset, region_min, region_max); bosses use their level_offset; optional bosses larger offset.",
+    "regional_bands_placeholder": {
+      "west": {
+        "min": 1,
+        "max": 15
+      },
+      "south": {
+        "min": 10,
+        "max": 24
+      }
+    },
+    "expected_player_level_by_chapter_placeholder": {
+      "ch1": 1,
+      "ch2": 5,
+      "ch3": 9,
+      "ch4": 13,
+      "ch5": 18
+    }
+  },
+  "rare_variants": {
+    "spawn_chance": 0.05,
+    "dungeon_min_depth_band": "deeper_levels_only (exact band is dungeon-profile data)",
+    "stat_multiplier": 1.6,
+    "xp_multiplier": 2.5,
+    "unique_material_drop_chance": 0.08,
+    "marker": null
+  },
+  "analysis": {
+    "thresholds_placeholder": {
+      "resistances_revealed_at": 0.35,
+      "weaknesses_revealed_at": 0.7,
+      "fully_analysed_at": 1.0
+    },
+    "analysis_per_hit_placeholder": {
+      "radiance": 1.5,
+      "other_elements": 1.0,
+      "basic_shard_melee": 0.8
+    },
+    "note": "Hit-to-reveal; bestiary outside combat only; no defeat counts."
+  },
+  "sanctuary_respawn_antifarm_placeholder": {
+    "safe_radius_m": 18,
+    "min_seconds_between_rest_respawns": 120,
+    "min_distance_travelled_m_after_leaving_radius": 60,
+    "rare_roll_at": "spawn_generation_under_same_gating"
+  },
+  "death": {
+    "respawn_at": "last_sanctuary",
+    "kept": [
+      "story_progress",
+      "crystal_progress",
+      "bestiary_analysis"
+    ],
+    "lost": [
+      "dungeon_progress"
+    ],
+    "bosses_stay_defeated": true
+  },
+  "combat_tick_note": "Canon direction: 120 Hz combat tick (memory/canon direction); content data must not assume frame-rate-dependent timings — express durations in seconds."
+}

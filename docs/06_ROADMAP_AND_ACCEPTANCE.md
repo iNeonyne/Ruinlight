@@ -1,0 +1,582 @@
+# Eclipsia — Development Roadmap & Acceptance Criteria
+
+> **Canonical roadmap (Neonyne, 2026-12-26):** this handoff roadmap replaces
+> the previous roadmap. Canonical source:
+> `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`
+> (working docs used onward). `~/workspace/ruinlight-design/roadmap.md` is a
+> synced copy of this document — edit the canonical handoff doc first, then
+> sync the copy; on any conflict between the two copies, the handoff doc wins.
+> Canon itself still lives in `~/workspace/ruinlight-design/gdd-canon.md`
+> (Q1–Q200 + World Q1–Q50; §22 = authorised working-canon proposals;
+> §23 lore fix-all + §24 story fix-all 12 are the latest delegated
+> canon/working outline and win on conflict) and
+> wins over this roadmap on story/design conflicts. Live status:
+> `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
+> open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
+
+## Current status snapshot (2026-12-26)
+
+- **Current gate: Phase 1A** Western Awakening Battlefield slice in Unity
+  (`~/workspace/ruinlight-demo`, product “Eclipsia Demo v0.1.3”); isometric
+  dimetric for now, side camera parked; 120 FPS render + 60 Hz combat.
+- Production assets integrated: Elyra, environment, unified Nia/Maren/
+  enemy/boss, VFX, UI kit/ECLIPSIA logo/app icon, audio (4 loops + 24 SFX);
+  742 final-art PNGs imported; Final Assets Space (slug
+  `ruinlight-final-assets`) organized, 826 assets incl. audio previews.
+- **Dialogue:** placeholder beats ship in the demo (Neonyne decision
+  2026-12-26 — Nia/Maren awakening, sanctuary intro, Dawnbrand unlock);
+  final Chapter 1 dialogue later, not a Gate 1A blocker, labelled known
+  issue. Chapter 1 draft v2
+  (`~/workspace/ruinlight-design/content/chapter1-ashes-of-the-west-draft.md`)
+  stays a draft — lore may change, not locked canon, not integrated yet.
+- **Demo build status:** compile clean; Linux autotest PASS (QaChecks
+  0 failures; first area/sanctuary/dialogue/Dawnbrand/boss telegraph/final
+  art); screenshot set captured incl. title, awakening, sanctuary,
+  dialogue, Dawnbrand, boss arena, white/light/dark/battlefield
+  presentation (`~/workspace/your_files/ruinlight-demo/shots-firstarea-final/`).
+  **New Android APK not done yet:** Android packaging failed in Gradle
+  resolving `com.android.application 9.1.1` (plugin download/cache, not
+  game code); local-cache workaround/rebuild was in progress when **Neonyne stopped building (2026-12-26: "Stop building") — building remains stopped until Neonyne says to resume**, and any partial fix edits from that pass are untested. Not POCO-proven;
+  Gate 1A verdict still needs Neonyne's POCO playtest.
+- **Building stopped; publishing: explicit go only.** Building is
+  stopped until Neonyne says to resume (2026-12-26). Separately, no
+  publish and no APK in chat for any build without Neonyne's explicit go
+  for that build. Historical builds: v0.1.0 published GitHub
+  release (pre-canon, placeholder art); v0.1.1/v0.1.2 local only,
+  unpublished; source not pushed. Repo `iNeonyne/Eclipsia` (renamed from
+  Ruinlight 2026-12-26, old URL redirects).
+- Packages: free Unity layer pinned (2D tools, Input System, Cinemachine,
+  Addressables, Ink) + DOTween 1.3.045 verbatim/gitignored,
+  presentation-only. Blocked: Virtual Joystick Pack + PixelBattleText
+  (Asset Store account download); Better Rule Tiles paid/skipped; URP
+  Flipbook VFX Lite deferred (Built-in RP). Packages never skip Gate 1A.
+- Godot project/fork research: stopped/reference/reusable-assets only
+  (Neonyne stayed with Unity 2026-12-26).
+- **Canon rework recorded (2026-12-26), no scope change:** the Exodus from
+  Threnos (races once together in the Center, fled outward after Aevon's
+  sacrifice, built the ring capitals Aldenmere / Kharum Gathering /
+  Karadun / Lirathen around ruined Threnos, warred over land, resources,
+  blame, and the gods) and the gods scattered (eight lesser gods once
+  under Aevon in one order centred on Threnos, separate ways after the
+  sacrifice, no successor; Protector/Purist are philosophies, not blocs)
+  are settled in docs 00/01/02/07 and propagated to docs 03/04/05 and this
+  roadmap. Gate 1A scope is unchanged and building remains stopped.
+
+**Current reality (2026-12-26):** Unity + C# production project
+`~/workspace/ruinlight-demo`, repo `iNeonyne/Eclipsia`. Isometric dimetric
+camera for now; side camera parked as a later authored option outside
+demo/first-area scope. Production first-area assets are **done** (Elyra
+16-direction idle/walk/run/actions/portraits; unified Nia/Maren/enemy/boss;
+environment; VFX; UI kit/logo/app icon; audio 4 loops + 24 SFX). Unity
+integration/demo assembly is in progress and **not yet POCO-proven**.
+Godot material is reference/reusable-assets only.
+
+**Working model:** agents-only development — agents handle code, scenes,
+art/assets, builds, tests, screenshots, docs, and release preparation;
+Neonyne directs, decides, playtests, and gives publish go/no-go. Work
+proceeds in parallel within the approved scope; escalate genuine decisions
+(see `07_DECISIONS_NEEDED.md`), blockers, and publish permission — do not
+stop and wait for approval at every step, and do not expand scope silently.
+Publishing/release requires Neonyne's explicit go for that build. New final
+assets go to the Final Assets Space (slug `ruinlight-final-assets`), kept
+organized; placeholders, old/replaced sets, and source/tool files are
+excluded from it.
+
+## Canon scope and labels
+
+Full-game canon is a fixed authored story (no branching), five regions,
+sanctuaries, optional bosses/dungeons, crystal progression, and no
+conventional gear. Settled canon now includes the Exodus ring and the
+scattered gods (above; docs 00/01/02, doc 07 Settled): concentrations are
+Exodus settlement patterns, real but never exclusive and never original
+homelands; blame myths are believed, never true, never species traits;
+the church's pantheon worship preserves the old shared order and Exodus
+sanctuary network without the gods acting as one, and its protect/hunt/use
+split (Q30) mirrors their fragmentation. **Working-canon proposals (§22)**
+— 8 elements, exact kit/abilities, chapter beats/route, god domains — are
+buildable replaceable data, not original Q answers; god names are
+confirmed (delegated Q26) and capital/settlement names are settled
+delegated small-detail canon. **Unresolved** — exact map positions/route
+layouts, Exodus dates/leaders/route order, named post-Exodus wars, gods'
+exact duties under Aevon / departure order and timing / any succession
+attempt, formulas, rosters, sanctuary count/locations, entity origin —
+must not be invented as canon (creator is settled: Aevon, finale-only
+reveal; Story Q1–Q34 stand as recorded in doc 07). Assistant-proposed
+§20 ideas are not canon. Demo scope remains only the Western slice.
+
+## Current gate — Phase 1A: Western Awakening Battlefield slice
+
+The playable Unity opening of Chapter 1, *Ashes of the West*, before any
+content scale-up:
+
+- Elyra awakens among soldier remains near the abandoned Western kingdom.
+- Meets Nia and travelling healer Maren; first sanctuary established.
+- Crystal system damaged/partly locked; **Dawnbrand Arc** unlocks.
+- Basic enemy encounters with hit-to-reveal analysis; corrupted battlefield
+  remnant boss encounter; Chapter 1 completion state.
+- Bounded exploration/combat only — do not build the full capital or region.
+- Built with the production assets above. Placeholder art is testing-only
+  (layout blockouts) and must not define or ship in the gate build.
+  Dialogue text exception (Neonyne, 2026-12-26): placeholder dialogue
+  beats ship in the demo; final Chapter 1 dialogue is written later and
+  is not a Gate 1A blocker. Label it a known issue in build notes.
+- Touch joystick + buttons (keyboard also supported), safe-area/punch-hole
+  correct on the POCO X6 Pro 5G; 120 FPS render + 60 Hz combat simulation
+  with interpolation and ~120 ms input buffering; thermal/dynamic-quality
+  ladder active.
+
+Exact opening, naming dialogue, sanctuary flow, boss phases, Dawnbrand
+unlock presentation, and layout/pacing are the open decisions in
+`07_DECISIONS_NEEDED.md` — build around them without inventing canon, and
+judge them from play at the gate.
+
+### Gate 1A acceptance
+
+All of the following, with evidence attached to the build:
+
+- **Fresh-save playthrough** start → sanctuary → boss → sanctuary/completion
+  with no soft-locks, no blocking bugs, and death returning Elyra to the
+  last sanctuary.
+- **Skill elements immutable at runtime**: Dawnbrand Arc is always Radiance;
+  no manual weapon switching, no element swapping, no fourth skill slot.
+- **Independent resources**: individual skill cooldowns, crystal repair
+  energy, and ultimate gauge operate and display separately; ultimate
+  self-damage never drops Elyra below 1 HP; bestiary is closed during
+  combat; rare variants (if present) are unmarked with no sound sting.
+- **Compile + autotest**: clean Unity compile; automated tests pass,
+  including cooldown independence, resource separation, analysis, save/load,
+  and sanctuary behaviour; same input script at 30/60/120 render FPS gives
+  the same combat outcomes.
+- **Screenshots**: in-game captures at phone size showing production assets,
+  HUD, dialogue, and touch controls inside the safe area, clear of the
+  punch-hole.
+- **APK**: installable Android build (ARM64/IL2CPP) with version/build
+  identity recorded; published vs local labelled honestly; no publish
+  without explicit go.
+- **POCO proof**: on the POCO X6 Pro 5G, after a 15–20 minute thermal soak
+  in representative combat — sustained 120 FPS render target (median/p95/
+  worst frame reported), 60 Hz tick within budget, quality-ladder steps and
+  render scale logged, temperature/battery drain recorded. A sustained miss
+  after the ladder is a gate failure to fix, not a silent retarget.
+- **Touch**: joystick walk/run bands, dash/attack/skill/ultimate buttons,
+  and interact all reachable and responsive with buffering; touch zones
+  never hide telegraphs; left-handed mirror works.
+- **Readability**: Elyra/Nia/Maren/enemy/boss identities consistent
+  per-character and cross-character; white/light/dark/battlefield
+  presentation checks pass; contact shadows ground every actor; binary
+  alpha edges; telegraphs readable at phone size in bright and low light.
+- **Known issues** documented with the build, honestly labelled (including
+  anything not yet POCO-proven), with no claim presented as verified that
+  was only checked in the Editor.
+
+Gate verdict (fluidity, controls, 120 FPS thermals, sanctuary/bestiary/death
+loop) comes from Neonyne's playtest of this slice before content scale-up.
+
+## Cross-discipline acceptance and evidence matrix
+
+A gate or phase does not pass because the project compiles, an autotest is
+green, or a screenshot looks right in isolation. Each area below needs its
+own evidence attached to the build/report; evidence states what was
+actually checked, on what build, and where (Editor, Linux autotest, or
+POCO). A check that was **skipped is not a pass** — record it as skipped
+or blocked, with the reason, and never present Editor-only results as
+POCO-proven.
+
+| Area | Minimum evidence before calling it done |
+|---|---|
+| Gameplay | Spec reference, reproducible playthrough/test, input and edge cases (buffering, cancel windows, death loop) |
+| Combat | Telegraph/readability review at phone size, hit/interruption behaviour, cooldown/resource independence verified |
+| Narrative | Canon label and source for each beat, quest-state and re-entry/skip/save-load review, placeholder dialogue labelled; no early creator/trapped-consciousness confirmation, no Exodus history dump, blame myths never presented as truth, gods/church never written as unified blocs |
+| Art | In-camera capture (not just the asset file), import settings, per-character and cross-cast consistency, white/light/dark/battlefield presentation, source/licence recorded |
+| Animation/VFX | Timing and readability in motion, sorting/occlusion, reduced shake/flash/VFX settings reviewed |
+| Enemy/boss | State/phase coverage, telegraphs and recovery windows, arena bounds, exploit/soft-lock checks, scaling behaviour |
+| Level | Navigation/collision/sorting checks plus a full traversal/encounter playthrough; a validator reports only what it actually checks — passing missing-reference checks does not make a scene "valid" |
+| UI | Resolution/safe-area/punch-hole, touch and keyboard routes, accessibility checklist (Gameplay Spec), empty/error states |
+| Save | The save acceptance tests below, all passing or explicitly waived |
+| Architecture | Dependencies, lifecycle, and ownership reviewed (design detail lives in doc 05; acceptance here is that the review happened and findings are resolved or waived) |
+| Build | Reproducible build from a clean state, version/build identity recorded, smoke test on target |
+| Release | The release checklist below, including Neonyne's explicit publish/APK go for that build |
+
+### Test separation — use the lightest test that proves the claim
+
+- **Static/editor checks:** clean compile, missing scripts/references,
+  duplicate or invalid stable IDs, invalid content data, scene/prefab
+  validation, import warnings/broken assets. Proves structure only.
+- **EditMode tests:** pure rules — skill/cooldown/resource maths,
+  progression prerequisites, quest-state transitions, save
+  serialization/migration logic, content validators. Proves logic, not
+  feel or presentation.
+- **PlayMode tests:** movement/collision, combat and damage, skill
+  activation, enemy state transitions, dialogue/quest progression, scene
+  transitions and persistence, UI/input switching, same input script at
+  30/60/120 render FPS giving the same combat outcomes.
+- **Manual/visual review:** readability at phone size, pixel stability,
+  sorting/occlusion, VFX clarity, animation timing, accessibility,
+  moment-to-moment comprehension. A green suite never substitutes for
+  looking at and playing the game.
+- **Target-device (POCO X6 Pro 5G):** installable APK, touch controls,
+  safe area, sustained 120 FPS render / 60 Hz simulation with median/p95/
+  worst frame, thermal soak, battery/temperature, load times. Gate
+  verdicts that depend on feel, thermals, or touch come from Neonyne's
+  POCO playtest, not from Editor or autotest results.
+
+Record with every result: build/version, commit or source state, test
+environment, pass/fail/**skipped** counts, failure reproduction steps, and
+screenshots/video where the claim is visual. Skipped or blocked tests are
+listed with reasons and counted as not proven.
+
+### Save acceptance tests (criteria; implementation design is doc 05)
+
+All of the following must behave safely — no crash, no silent wipe of
+progress, no soft-lock — before a build with saving is called done:
+
+- **Fresh:** first launch with no save creates a clean profile and starts
+  the opening correctly.
+- **Overwrite:** starting over / overwriting an existing save asks first
+  and replaces exactly what it says it replaces.
+- **Interrupted:** killing the app mid-save (and mid-load) leaves either
+  the old or the new save intact and loadable, never a half-written one.
+- **Missing:** a deleted/missing save file (or missing slot) is treated
+  as "no save", not an error state.
+- **Old schema:** a save from an older version migrates forward, or is
+  refused with a clear player-facing message — never silently corrupted
+  or partially applied.
+- **Unknown IDs:** quest/item/skill/enemy IDs the current build does not
+  know are preserved or safely set aside, not a crash and not a reason to
+  discard the whole save.
+- **Corrupt:** a damaged/truncated save is detected, the player is told,
+  and any backup/recovery path offered actually restores a playable
+  state; story/crystal/bestiary progress rules (kept through death) still
+  hold after recovery.
+
+### Performance and audio acceptance
+
+(Adapted in original wording from `gamedev-skills-review/repo` commit `2edd54a` (Apache-2.0): `performance-optimization`, `audio-design`.)
+Design budgets live in doc 05; this is the evidence bar. Building is
+held, so these are criteria for when work resumes — no result is
+claimed here.
+
+**Performance — measure, fix one bottleneck, re-measure:**
+
+- Repeatable worst-case route saved (fixed seed/input script:
+  sanctuary → exploration → multi-enemy combat → combo/ultimate →
+  boss), profiled in a release-like build on the POCO X6 Pro 5G, not
+  the Editor. Report frame time in ms (median/p95/worst), not FPS
+  alone — a fixed FPS reading hides both improvement and regression.
+- CPU-vs-GPU triage recorded before fixing: main/render thread vs GPU
+  time decides whether the fix is simulation/AI/allocations/draw
+  submission or overdraw/shader/render-scale. Fixing the non-limiting
+  side is not progress; a change smaller than run-to-run spread
+  (≥3 runs, same route/device) is noise, kept or reverted on numbers.
+- Budgets enforced, not aspirational: 120 FPS render (8.33 ms) with
+  60 Hz sim, tick/draw-call/particle/allocation budgets from doc 05,
+  ~0 B/frame steady-state GC in combat, 20–30% thermal headroom.
+  First-use hitches (shader/VFX/enemy first appearance) checked on a
+  cold run, not only after caches warm.
+- Sustained, not cold: 15–20 minute thermal soak, first vs last
+  minute compared, quality-ladder steps/render scale/temperature/
+  battery logged. A sustained miss after the ladder is a gate
+  failure, never a silent retarget to 90/60 or an "Ultra"-style
+  quality tier that bypasses the ladder.
+- Headless/autotest frame checks may gate regressions in script/sim
+  cost only; they cannot establish GPU time, thermals, touch, or
+  pacing — those claims need the POCO run, labelled as such.
+
+**Audio — routed, measured, listened to:**
+
+- Inventory evidence: every AudioSource routes to a named mixer group
+  (Master/Music/MusicDuck/SFX/Ambience/UI/Voice); none bypasses
+  sliders. Slider→dB mapping and mute-at-zero verified per slider;
+  ducking never overwrites the player's Music setting and does not
+  pump after dialogue lines.
+- Loudness measured over a captured representative session against
+  the target Neonyne approves in doc 07 item 9 (proposal ≈−18 LUFS
+  integrated, true peak ≤ −1 dBTP); no clipping at the busiest
+  moment, quiet transitions still audible, loop seams click-free.
+- Repeated SFX vary (take pool/no immediate repeat/pitch-volume
+  jitter) with capped polyphony; rare variants have no sound sting;
+  telegraph cues audible at default sliders with visual counterparts.
+- Adaptive music (to the scope doc 07 approves): intensity layers
+  don't oscillate at thresholds, segment switches land on bar/phrase
+  boundaries, stingers don't break the loop. Listened to on POCO
+  speaker and headphones; anything not heard/tested is reported as
+  such. No FMOD/Wwise — Unity built-in mixer only.
+
+### Release checklist (any build leaving the workspace)
+
+- Scope is the approved scope for that build; known issues listed and
+  honestly labelled, including placeholder dialogue and anything not
+  POCO-proven; no known blocker shipped silently.
+- **Privacy/permissions:** Android permissions are the minimum the build
+  needs, each justified; any data collection or external service is
+  disclosed and approved before release, not after.
+- **Localization/accessibility:** shipped strings checked (fallback
+  behaviour included), accessibility defaults as decided in doc 07
+  verified on device.
+- **Attribution/licences:** credits complete; licences/provenance recorded
+  for code, packages, fonts, art, and audio; Asset Store restricted files
+  stay out of the public repo; no secrets in repo or artifact.
+- **Artifact identity:** version, build target, and **checksum** recorded
+  so the exact file Neonyne approved is the exact file released.
+- **Rollback:** a documented rollback/fix-forward path exists before
+  publishing (previous good build identified, save compatibility with it
+  stated).
+- **Owner sign-off and publish go:** Neonyne's explicit go for *that*
+  build is required to publish or send an APK — sign-off on scope or a
+  previous build's go does not carry over.
+- **Waivers:** Neonyne may waive a non-critical checklist item only
+  explicitly, with the reason and the risk accepted recorded next to the
+  build. A waiver never covers the publish/APK go itself, canon
+  guardrails, or describing untested/skipped work as tested.
+
+## Chapter-by-chapter roadmap (12-chapter working outline, fix-all 2026-12-26)
+
+One playable increment per chapter, story order, tracing gdd §23–§24 /
+doc 02 outline; invents no canon. **Chapter count is not a hard limit
+(Neonyne, 2026-12-26)** — 12 chapters / 3 arcs (I 1–4, II 5–8, III 9–12)
+is the current working outline. **Building remains stopped** until
+Neonyne says resume; planning only. Delivery: Ch.1 slice = Phase 1A
+gate; Phases 2–3 foundations before scale-up; Ch.1–4 Phase 4, Ch.5–8
+Phase 5, Ch.9–12 + ending Phase 6. **Route (gdd §24.8):** North Ch.7 →
+Inland Sea Ch.8 → West grave + church lands Ch.9 (church lands on the old
+exodus road between North and East) → East return Ch.10 only when
+Kaizhar's dragon terms reopen the high pass, closed to a god-killer after
+Morvain (visible, explained, reopened by story — never an invisible wall)
+→ Center Ch.11–12. Every chapter inherits the Gate 1A
+acceptance bar/evidence matrix above; Acceptance below is the
+chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
+
+### Arc I — Awakening (Chapters 1–4)
+
+#### Chapter 1 — Ashes of the West (West)
+
+- **Player goal:** wake, meet Nia/Maren, first sanctuary, Dawnbrand.
+- **Boss:** corrupted battlefield remnant. **Ability:** Dawnbrand Arc.
+- **Story beat:** Nia names her; Alba first meal; recipe want begins.
+- **Acceptance:** greybox-first seamless slice; camera follow/clipping/sorting proven; Nia/Alba/Maren voice cards pass blind test; inherited Gate 1A bar applies.
+
+#### Chapter 2 — The Marble Ruin (West)
+
+- **Player goal:** explore Aldenmere/villages, protect Nia.
+- **Boss:** Gate-Widow of Aldenmere (corrupted gate-warden statue; Cinder shields Nia from falling masonry). **Ability:** Cinder Halo (succeeds).
+- **Story beat:** ordinary life; Nia's Briarford place.
+- **Acceptance:** Cinder shield readable, brief/local limit taught in play; inherited Gate 1A bar applies.
+
+#### Chapter 3 — What the Dead Leave (West)
+
+- **Player goal:** scouts, cleanse sanctuary, survive dragon-like monster.
+- **Boss:** Ashwing, corrupted grave-wyvern (Nia dies shielding Elyra; survives, optional Ch.9-return boss). **Ability:** Corruption Severance (limit shown).
+- **Story beat:** Vey accusation doubted; Maren silent; entity notices.
+- **Acceptance:** Severance limit playable before death; accusation staging never confirms creator; inherited Gate 1A bar applies.
+
+#### Chapter 4 — Kingdom of Dust (South)
+
+- **Player goal:** cross badlands, beastfolk clans.
+- **Boss:** Thornmother (sever corruption tethers; she lives scarred). **Ability:** Umbral Lance.
+- **Story beat:** Pip refusal; Maren leaves; soup attempt.
+- **Acceptance:** South side quests 2 only; Pip not Nia replacement in voice/art; inherited Gate 1A bar applies.
+
+### Arc II — Revelation (Chapters 5–8)
+
+#### Chapter 5 — The Ember Remnant (South)
+
+- **Player goal:** Ashkar remnant, stabilise corruption.
+- **Boss:** Ashkar remnant. **Ability:** Aegis Bloom.
+- **Story beat:** made to kill a god; Seraphine clue.
+- **Acceptance:** remnant never Ashkar himself; clue noticeable, deniable; inherited Gate 1A bar applies.
+
+#### Chapter 6 — Fortresses of Stone (East)
+
+- **Player goal:** fortresses, lifts, dragon sighting.
+- **Boss:** Drowned Counterweight (corrupted lift-engine; hold platform, then rift-wind gallery). **Ability:** Stoneheart Guard + Stormstep.
+- **Story beat:** Selene dead-drop; Maren unsent letter.
+- **Acceptance:** two unlocks spaced by play, not stacked cutscene; inherited Gate 1A bar applies.
+
+#### Chapter 7 — The Frozen Archive (North)
+
+- **Player goal:** archive, thaw routes.
+- **Boss:** corrupted Morvain (killed, mercy). **Ability:** Frostveil.
+- **Story beat:** world reaction to first god death; missing page.
+- **Acceptance:** thaw/world-state change visible; church/elf/god reactions in barks/quests; inherited Gate 1A bar applies.
+
+#### Chapter 8 — The Inland Sea / Eclipse Memory (North shore)
+
+- **Player goal:** Tide shrine, memory dive.
+- **Boss:** none by design — Echo of Aurelith memory trial. **Ability:** Tidebound Recall + Eclipse Requiem climax.
+- **Story beat:** Aurelith fragment; Nia-voice mimicry refused.
+- **Acceptance:** Eclipse alone as climax; mimicry wrong in voice-card terms; inherited Gate 1A bar applies.
+
+### Arc III — Truth (Chapters 9–12)
+
+#### Chapter 9 — The Hollow Choir (West grave → church lands)
+
+- **Player goal:** grave choice, church stronghold.
+- **Boss:** Father Corvin (defeated, lives confined to waystation service; Vey refuses hunt order, becomes road-warden). **Ability:** —.
+- **Story beat:** name chosen again; Maren confession; Selene power; Seraphine recognised.
+- **Acceptance:** grave quiet beat separate from boss; Maren cause traceable to Ch.6–7 clues; inherited Gate 1A bar applies.
+
+#### Chapter 10 — The Dragon's Terms (East return)
+
+- **Player goal:** reopen pass, defend Emberstep/Karadun.
+- **Boss:** Ashkar (normal god, killed defending people). **Ability:** —.
+- **Story beat:** Nia-shape refused; forges colder, fear.
+- **Acceptance:** Ashkar open challenge, no chosen massacre; cold-forge world state; inherited Gate 1A bar applies.
+
+#### Chapter 11 — Capital of Ruin (Center)
+
+- **Player goal:** storm-rift gate, ruined capital.
+- **Boss:** corrupted Thalor (killed). **Ability:** —.
+- **Story beat:** Vexara refused; free choice earned.
+- **Acceptance:** free-choice verbs serve-then-open (cook/serve soup, eat, open Threnos gate herself), not cutscene/menu; inherited Gate 1A bar applies.
+
+#### Chapter 12 — Corpse of God / Eclipsia (Center → epilogue)
+
+- **Player goal:** refuse mimic, free Aevon, absorb, go home.
+- **Boss:** Aevon's corpse (entity-controlled). **Ability:** — (powers lost).
+- **Story beat:** creator revealed by Aevon; quiet meal/garden.
+- **Acceptance:** finale verbs playable in order; absorption cost visible; no travelling-alone epilogue; inherited Gate 1A bar applies.
+
+## Later phases (after Gate 1A verdict)
+
+- **Phase 2 — Open-world foundation:** five-region Exodus-ring
+  data/geography (West proven first): ring capitals/settlements as settled
+  data (Kharum Gathering a seasonal capital-equivalent, never a permanent
+  capital; Threnos unclaimed), four spoke roads + ring road with authored
+  broken/corrupted/tolled/guarded stretches, shortcuts/dangerous routes,
+  story region unlocks, fragment map, species/settlement data as
+  concentrations with rooted minorities and no exclusive territories,
+  church sanctuary network/corrupted cleansing/fast travel, individual
+  god-stance data with no Protector/Purist bloc state, blame-myth lore
+  flagged believed-but-false, procedural handcrafted-room dungeons,
+  optional bosses, enemy ecology/analysis/bestiary/rare variants,
+  world-state save/migration. Addressables only when content packs are real.
+  **Gate 2:** unaided POCO route discover → cleanse sanctuary → fast travel →
+  dungeon → death loses dungeon progress → sanctuary; locked region truly
+  unreachable; map/bestiary locations correct; rares ~5% unmarked and absent
+  from shallow dungeon levels; optional-boss warning/scaling; streaming
+  FPS/thermal soak; no soft-locks or respawn violations; data validation
+  rejects exclusive territories, bloc state, Kharum-as-permanent-capital,
+  and myth-as-trait encodings. Phase 2
+  acceptance additions (adapted in original wording from
+  `gamedev-skills-review/repo` commit `2edd54a`, Apache-2.0:
+  `game-ai`, `save-systems`, `performance-optimization`): enemy AI
+  layer split proven in the open world — perception blackboard,
+  last-known/search (no through-wall omniscience), stuck test passing
+  in every region/dungeon profile (progress-or-repath, never stuck
+  forever), transition-flicker log clean, pathing respects the same
+  footprints as the player with no corner-cutting; world-state save
+  corpus loads through the migration chain (one real save per shipped
+  version, unknown IDs preserved, autosave never clobbering manual
+  saves); streaming route profiled CPU-vs-GPU with the performance
+  acceptance above at region scale, not only in the first area.
+- **Phase 3 — Progression:** levels/XP sources, Offensive/Defensive/Mobility
+  trees with combo links and sanctuary-only resets, crystal upgrades/
+  materials, memories/major abilities, ultimate separate upgrades, visible
+  crystal/body damage and repair loop, tutorials/challenges for combos,
+  analysis, rares, dodge/counter, sanctuaries. **Gate 3:** full sanctuary →
+  explore/dungeon → rewards → progression → sanctuary loop on POCO; adding a
+  skill/element/combo/ability is data-only; fixed elements/reset restriction
+  cannot be bypassed.
+- **Phase 4 — Arc I Awakening (Ch.1–4):** fixed story content from
+  gdd §23–§24 / §22.6 outline beats, West expansion around ruined
+  Aldenmere and its settlements (Briarford/Millow/Veywatch Post), South
+  Ch.4 (Pip refusal, Maren leaves), girl/healer canon beats, corrupted
+  sanctuary, enemy/boss families, fixed skill/memory grants, optional
+  dungeons/bosses without main-story gating. The Exodus is revealed
+  progressively (ring-peoples battlefield, church waystations), never as
+  an early dump and never confirming Elyra's creator; Ch.3 Vey is an
+  accusation Elyra can doubt, not confirmation (§23.1). **Gate 4:**
+  Ch.1–4 end-to-end POCO playthrough, pacing/balance verdict, no
+  branching/invented lore/soft-locks.
+- **Phase 5 — Arc II Revelation (Ch.5–8):** divine history investigation
+  around the ring (South Ch.5 Ember Remnant/Aegis, East Ch.6 fortresses/
+  Stoneheart/Stormstep/Selene dead-drop, North Ch.7 Frozen Archive/
+  corrupted Morvain killed, Inland Sea Ch.8 Tidebound + Eclipse climax
+  alone), Exodus songs, guild memory, archive records, further
+  story-unlocked regions, remnants/relics/memories, deeper optional
+  content, mid-game balance. Selene/Corvin knowledge stays bounded
+  (§23.2); no church-leader boss or successor-ally payoff in this phase
+  (that is Ch.9, Phase 6). Gods are met as
+  scattered individuals with their own stances (Q29/Q31/Q32) and the
+  church's protect/hunt/use split mirrors their fragmentation;
+  Protector/Purist philosophies are never simplified to good vs evil or
+  written as unified blocs, and regions visibly change after cleansing
+  and god deaths (e.g. colder forges after Ashkar, Q33/Q34).
+  **Gate 5:** Ch.1–8 continuity save end-to-end, revelation/pacing verdict,
+  FPS/thermal soak at mid-game density.
+- **Phase 6 — Arc III Truth (Ch.9–12) and ending:** West grave + church
+  lands Ch.9 (name chosen again, Maren confession, Corvin boss, Selene
+  power, Seraphine recognised by Elyra alone), East return Ch.10 via the
+  dragon-terms-reopened high pass (route: gdd §24.8; Ashkar open
+  challenge, killed defending people, no chosen massacre), Center/
+  divine capital Ch.11–12 (corrupted Thalor Ch.11, free choice),
+  final memories/elements, hardest optional content, entity-controlled
+  Supreme God corpse final boss, choice to kill to protect the world (never
+  obedience; Aevon-as-creator revealed only in the finale, by Aevon), corruption absorbed/destroyed, entity
+  pushed back, powers/crystals lost, quiet epilogue keeping Elyra's name, no
+  post-credits. The return to Threnos is a memorial and garden — mixed
+  families in the ruins, roads/bridges repaired, ring capitals remaining,
+  no single race claiming the Center and no empire restored. **Gate 6:** Ch.9–12 + ending from carried save,
+  full-story completion (working outline Ch.9–12; chapter count is not a hard limit — Neonyne, 2026-12-26), canon checklist sign-off.
+- **Phase 7 — Art/audio/UI completion:** remaining regions/characters/enemies/
+  bosses/VFX/audio/UI/accessibility, concept-first per batch, per-character
+  and cross-cast consistency, white/light/dark/battlefield QA, Final Assets
+  Space upkeep. Exodus/gods art follows doc 04: shared Threnos root with
+  regional divergence, mixed populations in every region, no
+  Protector/Purist team colours or bloc iconography, Kharum with no
+  permanent-capital architecture. **Gate 7:** phone-size
+  readability/silhouette/telegraph and performance evidence across
+  representative content. Phase 7
+  acceptance additions (adapted in original wording from
+  `gamedev-skills-review/repo` commit `2edd54a`, Apache-2.0:
+  `create-game-assets`, `audio-design`, `input-systems`): every
+  production asset has a complete manifest record (identity/technical/
+  visual locks/source-licence-provenance/verification fields, doc 04)
+  with measured QA (size/alpha/colour checks + contact sheet beside
+  native-size capture) — no manifest, no production status; audio
+  passes the audio acceptance above across representative regions/
+  bosses, not only the first area; accessibility verified on POCO
+  including ≥4.5:1 text contrast (doc 03), binding audit clean
+  (doc 05), and the defaults Neonyne decided in doc 07 item 9.
+- **Phase 8 — Release plumbing:** versioning, save migration, small pack/
+  delta updater with exact sizes and consent, licence/secret audit, rollback/
+  fix-forward, store/release preparation. **Gate 8:** updater proven end to
+  end on POCO without routine whole-APK download; publish only on explicit go.
+- **Phase 9 — Post-launch:** fixes/approved additions only after Gate 8;
+  powers never return, no post-credits retcon, entity return remains
+  unresolved unless Neonyne decides, side camera only on explicit go.
+
+Each phase inherits the Gate 1A acceptance bar: fresh-save playthrough of
+its slice, immutable elements, independent resources, clean compile and
+autotest, phone-size screenshots, installable APK, POCO FPS/thermal/touch/
+readability evidence, and documented known issues.
+
+## Scope discipline
+
+The full game spans five regions. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.** The current demo gate
+is only the small Western slice. Do not expand demo scope to all regions or
+chapters, do not confuse full-game GDD scope with current-gate scope, and do
+not build side-camera content. Free assets/packages only, with licence and
+provenance recorded; Asset Store restricted files stay out of the repo;
+approved packages/DOTween are presentation/implementation help only and own
+no gameplay rules.
+
+## Rework applied (Neonyne approved 2026-12-26)
+
+Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
+applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
+R0 resume audit -> R1 Gate 1A -> R2 thin streaming slice -> C1-C12 chapter
+gates (not arc gates), region packs just-in-time, dialogue one arc ahead
+(undrafted until Neonyne says), APK proof every gate, greybox/camera/
+collision/sorting contracts before art, validators before APK. Framework:
+3 layers (pure-C# rules/presentation/validated data), persistent base +
+Addressables cells cut from authored greybox, dedicated camera rig,
+foot-box collision + foot-Y sorting. Apps one-per-job: LibreSprite sprites,
+Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer.
+Cut/park: scatter-as-design, invisible walls, URP/DOTS/DI/NavMesh/FMOD
+(ticket+go), multiplayer/live-ops, Play/press spend until channel chosen,
+optional content cap 1/arc until C8. Building remains stopped; publish/APK
+explicit go each time. Outline decision: selective 1px dark-plum outline
+wins (2px chunk grid rejected for outline; chunky clusters still allowed).
+No-parry: Stoneheart/Frostveil are modifiers, not parry/perfect-dodge verbs.

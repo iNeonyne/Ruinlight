@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "regions_areas.json",
+  "purpose": "West (Ch.1-3) and South (Ch.4-5) areas. Place names are content proposals.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "regions": [
+    {
+      "id": "region_west",
+      "name": "Western Region",
+      "canon": "Coastlines, open plains, ancient settlements; awakening battlefield near abandoned kingdom (World Q13/Q15).",
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "placeholder_level_band": {
+        "min": 1,
+        "max": 15
+      }
+    },
+    {
+      "id": "region_south",
+      "name": "Southern Region",
+      "canon": "Dry badlands, warm forests, abandoned kingdoms (World Q11).",
+      "chapters": [
+        4,
+        5
+      ],
+      "placeholder_level_band": {
+        "min": 10,
+        "max": 24
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area_west_battlefield",
+      "name": "The Ashen Field (awakening battlefield)",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 1,
+      "description": "Ancient battlefield near the abandoned kingdom; remains of thousands of soldiers. True history unknown in Arc I.",
+      "tags": [
+        "awakening",
+        "tutorial",
+        "demo_slice"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [
+        "enemy_hollow_soldier"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_battlefield",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_battlefield_edge",
+      "name": "Battlefield Edge / Broken Causeway",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 1,
+      "description": "Shattered road out of the field; first free combat and first sanctuary approach.",
+      "tags": [
+        "road",
+        "demo_slice"
+      ],
+      "sanctuary_ids": [
+        "sanct_west_battlefield_edge"
+      ],
+      "enemy_ids": [
+        "enemy_hollow_soldier",
+        "enemy_ash_hound"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_battlefield_edge",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_village_ruins",
+      "name": "Reclaimed Village Ruins",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 1,
+      "description": "Abandoned village reclaimed by nature; scavenger camp edge.",
+      "tags": [
+        "village",
+        "scavengers"
+      ],
+      "sanctuary_ids": [
+        "sanct_west_village"
+      ],
+      "enemy_ids": [
+        "enemy_hollow_soldier",
+        "enemy_plaza_wraith"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_village_ruins",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_marble_capital",
+      "name": "The Marble Capital (ruined)",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 2,
+      "description": "Enormous ruined capital of the abandoned Western kingdom: elegant castles, marble buildings, grand plazas. Mostly peaceful, dangerous pockets hidden throughout.",
+      "tags": [
+        "capital",
+        "scavengers",
+        "exploration"
+      ],
+      "sanctuary_ids": [
+        "sanct_west_marble_capital"
+      ],
+      "enemy_ids": [
+        "enemy_marble_sentinel",
+        "enemy_plaza_wraith",
+        "enemy_corruption_bloom"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_marble_capital",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_capital_vaults",
+      "name": "Capital Vaults (dangerous pocket)",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 2,
+      "description": "Sealed under-plaza vaults; optional-boss pocket.",
+      "tags": [
+        "dungeon_pocket",
+        "optional"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [
+        "enemy_marble_sentinel",
+        "enemy_vault_lurker"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_capital_vaults",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_coast_plains",
+      "name": "Coast Plains and Old Road",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 3,
+      "description": "Open plains toward the coast; ancient road south.",
+      "tags": [
+        "plains",
+        "road"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [
+        "enemy_ash_hound",
+        "enemy_shrine_acolyte_husk"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_coast_plains",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_corrupted_shrine",
+      "name": "Corrupted Shrine Hollow",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 3,
+      "description": "First corrupted sanctuary site; cleansed in Chapter 3.",
+      "tags": [
+        "sanctuary",
+        "corruption"
+      ],
+      "sanctuary_ids": [
+        "sanct_west_corrupted_shrine"
+      ],
+      "enemy_ids": [
+        "enemy_corruption_bloom",
+        "enemy_shrine_acolyte_husk"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_west_corrupted_shrine",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_west_grave_hill",
+      "name": "Grave Hill",
+      "name_status": "content_proposal",
+      "region": "west",
+      "first_chapter": 2,
+      "description": "Where Nia is buried; revisitable, quiet, no combat spawns.",
+      "tags": [
+        "grave",
+        "story",
+        "safe"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [],
+      "map_fragment": {
+        "id": "mapfrag_west_grave_hill",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_south_badlands",
+      "name": "Kingdom of Dust — Badlands Approach",
+      "name_status": "content_proposal",
+      "region": "south",
+      "first_chapter": 4,
+      "description": "Dry badlands on the West→South ancient road.",
+      "tags": [
+        "badlands",
+        "road"
+      ],
+      "sanctuary_ids": [
+        "sanct_south_badlands"
+      ],
+      "enemy_ids": [
+        "enemy_ash_hound",
+        "enemy_dust_raider",
+        "enemy_storm_kite"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_south_badlands",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_south_warm_forest",
+      "name": "Warm Forest Fringe",
+      "name_status": "content_proposal",
+      "region": "south",
+      "first_chapter": 4,
+      "description": "Warm forest; beastfolk communities; early-stage corruption.",
+      "tags": [
+        "forest",
+        "beastfolk"
+      ],
+      "sanctuary_ids": [
+        "sanct_south_warm_forest"
+      ],
+      "enemy_ids": [
+        "enemy_corruption_bloom",
+        "enemy_thornback"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_south_warm_forest",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_south_relic_ruin",
+      "name": "Divine Relic Ruin",
+      "name_status": "content_proposal",
+      "region": "south",
+      "first_chapter": 4,
+      "description": "Ruin holding the relic that unlocks Umbral Lance.",
+      "tags": [
+        "relic",
+        "ruin"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [
+        "enemy_relic_warden"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_south_relic_ruin",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_south_abandoned_kingdom",
+      "name": "Abandoned Southern Kingdom",
+      "name_status": "content_proposal",
+      "region": "south",
+      "first_chapter": 5,
+      "description": "Ruined southern kingdom; Ashkar remnant territory.",
+      "tags": [
+        "kingdom",
+        "ember"
+      ],
+      "sanctuary_ids": [
+        "sanct_south_ember_approach"
+      ],
+      "enemy_ids": [
+        "enemy_dust_raider",
+        "enemy_relic_warden",
+        "enemy_ember_acolyte"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_south_abandoned_kingdom",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_south_ember_shrine",
+      "name": "Ember Shrine of Ashkar (ruined)",
+      "name_status": "content_proposal",
+      "region": "south",
+      "first_chapter": 5,
+      "description": "Judgement shrine turned remnant lair; Chapter 5 boss arena.",
+      "tags": [
+        "boss_arena",
+        "ember"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [
+        "enemy_ember_acolyte"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_south_ember_shrine",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    },
+    {
+      "id": "area_south_storm_pass",
+      "name": "Storm Pass (south exit)",
+      "name_status": "content_proposal",
+      "region": "south",
+      "first_chapter": 5,
+      "description": "Wind-scoured pass onward toward the East (locked until Chapter 6).",
+      "tags": [
+        "road",
+        "gate"
+      ],
+      "sanctuary_ids": [],
+      "enemy_ids": [
+        "enemy_storm_kite"
+      ],
+      "map_fragment": {
+        "id": "mapfrag_south_storm_pass",
+        "reveal": "Illustrated fantasy map: rough outline before exploration; landmarks/details on discovery or from NPC/explorer fragments. Elyra reconstructs the map from fragments."
+      },
+      "travel": {
+        "physical_routes": "Ancient roads / natural routes; dangerous shortcuts may exist as proposal POIs.",
+        "fast_travel": "Only between discovered sanctuaries."
+      }
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate_west_to_south",
+      "from_region": "west",
+      "to_region": "south",
+      "opens": "chapter_3_complete",
+      "route": "area_west_coast_plains -> area_south_badlands"
+    },
+    {
+      "id": "gate_south_to_east",
+      "from_region": "south",
+      "to_region": "east",
+      "opens": "chapter_6 (outside this pack)",
+      "route": "area_south_storm_pass"
+    }
+  ]
+}

@@ -1,0 +1,921 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "quests.json",
+  "purpose": "Main and side quests. Rewards are XP/crystal/repair materials only — never conventional gear.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "quests": [
+    {
+      "id": "quest_ch1_01_awakening",
+      "title": "Awakening",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 1,
+      "area_id": "area_west_battlefield",
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "survive_tutorial",
+          "description": "Wake; shard-melee and dash tutorial vs Hollow Soldiers",
+          "target_id": "enemy_hollow_soldier",
+          "count": 3
+        },
+        {
+          "id": "o2",
+          "type": "reach",
+          "description": "Reach the battlefield edge",
+          "target_id": "area_west_battlefield_edge"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 100
+        }
+      ],
+      "summary": "Elyra wakes among the dead; crystal system damaged/locked.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch1_02_a_name",
+      "title": "A Name",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 1,
+      "area_id": "area_west_battlefield_edge",
+      "prerequisites": [
+        "quest_ch1_01_awakening"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "cutscene",
+          "description": "Meet Nia and Maren Holt; receive the name Elyra",
+          "target_id": "npc_nia"
+        },
+        {
+          "id": "o2",
+          "type": "interact",
+          "description": "Use the first sanctuary (heal/repair/save)",
+          "target_id": "sanct_west_battlefield_edge"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 100
+        },
+        {
+          "type": "material",
+          "material_id": "mat_repair_energy_cell",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Named by Nia; first sanctuary.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch1_03_dawnbrand",
+      "title": "Dawnbrand",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 1,
+      "area_id": "area_west_village_ruins",
+      "prerequisites": [
+        "quest_ch1_02_a_name"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "defend",
+          "description": "Protect Nia in the village ruins",
+          "target_id": "npc_nia"
+        },
+        {
+          "id": "o2",
+          "type": "unlock",
+          "description": "Unlock Dawnbrand Arc",
+          "target_id": "unlock_dawnbrand_arc"
+        },
+        {
+          "id": "o3",
+          "type": "analyse",
+          "description": "Analyse an enemy by hitting it; open bestiary outside combat",
+          "target_id": "enemy_ash_hound"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 200
+        }
+      ],
+      "summary": "Radiance greatblade skill + analysis/bestiary tutorial.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch1_04_remnant_of_the_field",
+      "title": "Remnant of the Field",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 1,
+      "area_id": "area_west_battlefield",
+      "prerequisites": [
+        "quest_ch1_03_dawnbrand"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "boss",
+          "description": "Defeat the corrupted battlefield remnant",
+          "target_id": "boss_ch1_battlefield_remnant"
+        },
+        {
+          "id": "o2",
+          "type": "memory",
+          "description": "Witness the minor memory fragment",
+          "target_id": "memory_ch1_battlefield_fragment"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 400
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 1
+        }
+      ],
+      "summary": "Chapter 1 boss.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch2_01_marble_ruin",
+      "title": "The Marble Ruin",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 2,
+      "area_id": "area_west_marble_capital",
+      "prerequisites": [
+        "quest_ch1_04_remnant_of_the_field"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "reach",
+          "description": "Enter the ruined marble capital",
+          "target_id": "area_west_marble_capital"
+        },
+        {
+          "id": "o2",
+          "type": "talk",
+          "description": "Meet the scavenger camp; receive a map fragment",
+          "target_id": "npc_scavenger_lead"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 300
+        }
+      ],
+      "summary": "Capital hub; kingdom fell to corruption centuries ago.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch2_02_shield_of_embers",
+      "title": "Shield of Embers",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 2,
+      "area_id": "area_west_marble_capital",
+      "prerequisites": [
+        "quest_ch2_01_marble_ruin"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "defend",
+          "description": "Protect Nia from a dangerous-pocket ambush",
+          "target_id": "npc_nia"
+        },
+        {
+          "id": "o2",
+          "type": "unlock",
+          "description": "Unlock Cinder Halo",
+          "target_id": "unlock_cinder_halo"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 300
+        }
+      ],
+      "summary": "Ember shard-ring defensive skill.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch2_03_beneath_the_plaza",
+      "title": "Beneath the Plaza",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 2,
+      "area_id": "area_west_capital_vaults",
+      "prerequisites": [
+        "quest_ch2_02_shield_of_embers"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "explore",
+          "description": "Descend into the capital vaults",
+          "target_id": "area_west_capital_vaults"
+        },
+        {
+          "id": "o2",
+          "type": "boss",
+          "description": "Defeat the Capital Warden",
+          "target_id": "boss_ch2_capital_warden"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 600
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Vault dangerous pocket + boss.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch2_04_what_she_gave",
+      "title": "What She Gave",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 2,
+      "area_id": "area_west_grave_hill",
+      "prerequisites": [
+        "quest_ch2_03_beneath_the_plaza"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "cutscene",
+          "description": "Nia sacrifices herself to save Elyra (authored, unavoidable)",
+          "target_id": "npc_nia"
+        },
+        {
+          "id": "o2",
+          "type": "cutscene",
+          "description": "Carry her body with Maren; bury her at Grave Hill",
+          "target_id": "area_west_grave_hill"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 200
+        }
+      ],
+      "summary": "Nia's death and grave. No fail state, no branch.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch3_01_what_the_dead_leave",
+      "title": "What the Dead Leave",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 3,
+      "area_id": "area_west_marble_capital",
+      "prerequisites": [
+        "quest_ch2_04_what_she_gave"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "visit",
+          "description": "Revisit Nia's grave",
+          "target_id": "area_west_grave_hill"
+        },
+        {
+          "id": "o2",
+          "type": "talk",
+          "description": "Maren reveals the forbidden texts: ultimate divine weapon",
+          "target_id": "npc_maren_holt"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 300
+        }
+      ],
+      "summary": "Grief beat + revelation (purpose still withheld).",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch3_02_shrine_hollow",
+      "title": "Shrine Hollow",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 3,
+      "area_id": "area_west_corrupted_shrine",
+      "prerequisites": [
+        "quest_ch3_01_what_the_dead_leave"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "reach",
+          "description": "Find the corrupted sanctuary",
+          "target_id": "sanct_west_corrupted_shrine"
+        },
+        {
+          "id": "o2",
+          "type": "memory_unlock",
+          "description": "Major memory: Corruption Severance",
+          "target_id": "unlock_corruption_severance"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 400
+        }
+      ],
+      "summary": "First corrupted sanctuary; severance memory.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch3_03_severance",
+      "title": "Severance",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 3,
+      "area_id": "area_west_corrupted_shrine",
+      "prerequisites": [
+        "quest_ch3_02_shrine_hollow"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "boss",
+          "description": "Defeat the Shrine Warden and cleanse the sanctuary",
+          "target_id": "boss_ch3_shrine_warden"
+        },
+        {
+          "id": "o2",
+          "type": "cutscene",
+          "description": "Church scouts sighted on the coast plains",
+          "target_id": "npc_church_scouts"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 700
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Sanctuary cleansed permanently; road south opens.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch4_01_road_south",
+      "title": "The Road South",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 4,
+      "area_id": "area_south_badlands",
+      "prerequisites": [
+        "quest_ch3_03_severance"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "travel",
+          "description": "Travel the ancient road into the South",
+          "target_id": "area_south_badlands"
+        },
+        {
+          "id": "o2",
+          "type": "interact",
+          "description": "Discover the badlands sanctuary",
+          "target_id": "sanct_south_badlands"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 400
+        }
+      ],
+      "summary": "Region unlock: South.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch4_02_warm_forest",
+      "title": "The Warm Forest",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 4,
+      "area_id": "area_south_warm_forest",
+      "prerequisites": [
+        "quest_ch4_01_road_south"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "talk",
+          "description": "Meet the beastfolk community",
+          "target_id": "npc_beastfolk_elder"
+        },
+        {
+          "id": "o2",
+          "type": "stabilise",
+          "description": "Slow/stabilise early-stage corruption — it cannot be reversed",
+          "target_id": "npc_beastfolk_elder"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 500
+        },
+        {
+          "type": "material",
+          "material_id": "mat_repair_energy_cell",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Mercy with limits.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch4_03_relic_of_silence",
+      "title": "Relic of Silence",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 4,
+      "area_id": "area_south_relic_ruin",
+      "prerequisites": [
+        "quest_ch4_02_warm_forest"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "explore",
+          "description": "Enter the divine relic ruin",
+          "target_id": "area_south_relic_ruin"
+        },
+        {
+          "id": "o2",
+          "type": "unlock",
+          "description": "Unlock Umbral Lance from the relic",
+          "target_id": "unlock_umbral_lance"
+        },
+        {
+          "id": "o3",
+          "type": "boss",
+          "description": "Defeat the Relic Guardian",
+          "target_id": "boss_ch4_relic_guardian"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 800
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 3
+        }
+      ],
+      "summary": "Void spear/bow; third skill.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch4_04_parting",
+      "title": "Parting",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 4,
+      "area_id": "area_south_warm_forest",
+      "prerequisites": [
+        "quest_ch4_03_relic_of_silence"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "cutscene",
+          "description": "Maren leaves to investigate divine ruins",
+          "target_id": "npc_maren_holt"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 200
+        }
+      ],
+      "summary": "Maren departs.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch5_01_ember_kingdom",
+      "title": "The Ember Kingdom",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 5,
+      "area_id": "area_south_abandoned_kingdom",
+      "prerequisites": [
+        "quest_ch4_04_parting"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "explore",
+          "description": "Explore the abandoned southern kingdom",
+          "target_id": "area_south_abandoned_kingdom"
+        },
+        {
+          "id": "o2",
+          "type": "lore",
+          "description": "Read Ashkar's judgement inscriptions",
+          "target_id": "area_south_ember_shrine"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 500
+        }
+      ],
+      "summary": "Purist case in its own sincere words.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch5_02_ember_remnant",
+      "title": "The Ember Remnant",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 5,
+      "area_id": "area_south_ember_shrine",
+      "prerequisites": [
+        "quest_ch5_01_ember_kingdom"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "boss",
+          "description": "Defeat the divine remnant of Ashkar",
+          "target_id": "boss_ch5_ember_remnant"
+        },
+        {
+          "id": "o2",
+          "type": "memory_unlock",
+          "description": "Major memory: Stormstep",
+          "target_id": "unlock_stormstep"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 1200
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 4
+        },
+        {
+          "type": "material",
+          "material_id": "mat_ember_glass",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Arc I climax boss + Storm major ability.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_ch5_03_word_from_the_church",
+      "title": "Word from the Church",
+      "title_status": "content_proposal",
+      "kind": "main",
+      "chapter": 5,
+      "area_id": "area_south_storm_pass",
+      "prerequisites": [
+        "quest_ch5_02_ember_remnant"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "cutscene",
+          "description": "Word arrives: Maren has joined the religious organisation",
+          "target_id": "npc_maren_holt"
+        },
+        {
+          "id": "o2",
+          "type": "revelation",
+          "description": "Revelation: she was made to kill a god (no more than that)",
+          "target_id": "npc_mira"
+        },
+        {
+          "id": "o3",
+          "type": "reach",
+          "description": "Reach the Storm Pass gate to the East (locked until Ch.6)",
+          "target_id": "area_south_storm_pass"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 400
+        }
+      ],
+      "summary": "Arc I close.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_west_scavenger_relics",
+      "title": "Relics for the Camp",
+      "title_status": "content_proposal",
+      "kind": "side",
+      "chapter": 2,
+      "area_id": "area_west_marble_capital",
+      "prerequisites": [
+        "quest_ch2_01_marble_ruin"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "collect",
+          "description": "Recover marble relic fragments from dangerous pockets",
+          "target_id": "mat_marble_relic_fragment",
+          "count": 3
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 250
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_common",
+          "placeholder_count": 3
+        }
+      ],
+      "summary": "Scavenger exploration loop; no gear rewards.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_west_vault_optional",
+      "title": "The Sealed Vault",
+      "title_status": "content_proposal",
+      "kind": "side_optional_boss",
+      "chapter": 2,
+      "area_id": "area_west_capital_vaults",
+      "prerequisites": [
+        "quest_ch2_03_beneath_the_plaza"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "boss",
+          "description": "Defeat the optional Vault Keeper (environmental warnings precede it)",
+          "target_id": "boss_optional_vault_keeper"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 900
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 3
+        }
+      ],
+      "summary": "Optional boss; scales with level offset; combo-finisher variant reward slot.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_west_first_depths",
+      "title": "First Depths",
+      "title_status": "content_proposal",
+      "kind": "side_dungeon",
+      "chapter": 3,
+      "area_id": "area_west_coast_plains",
+      "prerequisites": [
+        "quest_ch3_01_what_the_dead_leave"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "dungeon",
+          "description": "Clear the first optional dungeon's deepest room",
+          "target_id": "boss_optional_dungeon_warden"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 600
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Procedural dungeon intro; rare variants deeper levels only; death -> last sanctuary, dungeon progress lost.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_west_grave_flowers",
+      "title": "Flowers, Probably",
+      "title_status": "content_proposal",
+      "kind": "side",
+      "chapter": 3,
+      "area_id": "area_west_grave_hill",
+      "prerequisites": [
+        "quest_ch2_04_what_she_gave"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "collect",
+          "description": "Gather coast-plains flowers",
+          "target_id": "area_west_coast_plains"
+        },
+        {
+          "id": "o2",
+          "type": "visit",
+          "description": "Leave them at Nia's grave",
+          "target_id": "area_west_grave_hill"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 150
+        }
+      ],
+      "summary": "Quiet grief side beat; repeatable visit, one-time quest.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_south_thornback_trouble",
+      "title": "Thornback Trouble",
+      "title_status": "content_proposal",
+      "kind": "side",
+      "chapter": 4,
+      "area_id": "area_south_warm_forest",
+      "prerequisites": [
+        "quest_ch4_02_warm_forest"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "defeat",
+          "description": "Drive off Thornbacks threatening the forest paths",
+          "target_id": "enemy_thornback",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 400
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_common",
+          "placeholder_count": 4
+        }
+      ],
+      "summary": "Beastfolk community help.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_south_badlands_caravan",
+      "title": "Dust Caravan",
+      "title_status": "content_proposal",
+      "kind": "side",
+      "chapter": 4,
+      "area_id": "area_south_badlands",
+      "prerequisites": [
+        "quest_ch4_01_road_south"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "escort_defend",
+          "description": "Defend travellers on the badlands road",
+          "target_id": "enemy_dust_raider",
+          "count": 5
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 450
+        },
+        {
+          "type": "material",
+          "material_id": "mat_repair_energy_cell",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Road-danger side quest; map fragment reward.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_south_ember_shrine_echoes",
+      "title": "Shrine Echoes",
+      "title_status": "content_proposal",
+      "kind": "side",
+      "chapter": 5,
+      "area_id": "area_south_abandoned_kingdom",
+      "prerequisites": [
+        "quest_ch5_01_ember_kingdom"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "analyse",
+          "description": "Fully analyse Ember Acolyte Remnants by fighting them",
+          "target_id": "enemy_ember_acolyte"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 500
+        },
+        {
+          "type": "material",
+          "material_id": "mat_ember_glass",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Bestiary/analysis side objective (outside-combat check).",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    },
+    {
+      "id": "quest_side_south_storm_kites",
+      "title": "Kites Over the Pass",
+      "title_status": "content_proposal",
+      "kind": "side",
+      "chapter": 5,
+      "area_id": "area_south_storm_pass",
+      "prerequisites": [
+        "quest_ch5_02_ember_remnant"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "type": "defeat",
+          "description": "Clear Storm Kites from the pass approach using Stormstep",
+          "target_id": "enemy_storm_kite",
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 550
+        },
+        {
+          "type": "material",
+          "material_id": "mat_storm_glass",
+          "placeholder_count": 2
+        }
+      ],
+      "summary": "Stormstep practice after unlock.",
+      "branching": "none — fixed authored story (side quests are optional content, not story branches)"
+    }
+  ],
+  "counts": {
+    "main": 18,
+    "side_or_optional": 8
+  }
+}

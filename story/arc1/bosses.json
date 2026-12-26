@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "bosses.json",
+  "purpose": "Main and optional bosses for Arc I.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "bosses": [
+    {
+      "id": "boss_ch1_battlefield_remnant",
+      "name": "Remnant of the Field",
+      "name_status": "content_proposal",
+      "kind": "main",
+      "chapter": 1,
+      "area_id": "area_west_battlefield",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 2,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "radiance",
+        "ember"
+      ],
+      "resistances": [
+        "void"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Slow sweeping shard-era weapon arcs; summons Hollow Soldiers at thresholds."
+        },
+        {
+          "phase": 2,
+          "behaviour": "Faster combos; corruption tendril slam (telegraphed)."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 400
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 1
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "Demo-slice boss. Corrupted remnant, not a named historical figure — battlefield history stays unknown.",
+      "memory_id": "memory_ch1_battlefield_fragment"
+    },
+    {
+      "id": "boss_ch2_capital_warden",
+      "name": "Capital Warden",
+      "name_status": "content_proposal",
+      "kind": "main",
+      "chapter": 2,
+      "area_id": "area_west_capital_vaults",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 2,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "void",
+        "ember"
+      ],
+      "resistances": [
+        "radiance"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Marble sentinel major: frontal armour, plaza-pillar charges."
+        },
+        {
+          "phase": 2,
+          "behaviour": "Vault collapse hazards; Cinder Halo interrupts its channel."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 600
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 2
+        },
+        {
+          "type": "material",
+          "material_id": "mat_ancient_alloy",
+          "placeholder_count": 2
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "Boss defeat leads into Nia's sacrifice cutscene — the sacrifice is caused by the collapse/surge, never by player failure."
+    },
+    {
+      "id": "boss_ch3_shrine_warden",
+      "name": "Shrine Warden",
+      "name_status": "content_proposal",
+      "kind": "main",
+      "chapter": 3,
+      "area_id": "area_west_corrupted_shrine",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 3,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "ember",
+        "radiance"
+      ],
+      "resistances": [
+        "verdance"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Corruption-shielded; shield breaks only via Corruption Severance."
+        },
+        {
+          "phase": 2,
+          "behaviour": "Bloom spawns; sanctuary cleansing channel defended between phases."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 700
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 2
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "Cleansing permanently restores sanct_west_corrupted_shrine.",
+      "memory_id": "memory_ch3_severance"
+    },
+    {
+      "id": "boss_ch4_relic_guardian",
+      "name": "Relic Guardian",
+      "name_status": "content_proposal",
+      "kind": "main",
+      "chapter": 4,
+      "area_id": "area_south_relic_ruin",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 3,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "void",
+        "radiance"
+      ],
+      "resistances": [
+        "ember",
+        "storm"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Void-lance mirror duelist; marks Elyra, punishes standing still."
+        },
+        {
+          "phase": 2,
+          "behaviour": "Split-shard volleys; marked-target combo window after its lunge."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 800
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 3
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "Teaches Umbral Lance mark + Dawnbrand finisher route.",
+      "memory_id": "memory_ch4_relic_silence"
+    },
+    {
+      "id": "boss_ch5_ember_remnant",
+      "name": "The Ember Remnant (divine remnant of Ashkar)",
+      "name_status": "content_proposal",
+      "kind": "main",
+      "chapter": 5,
+      "area_id": "area_south_ember_shrine",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 4,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "void",
+        "tide",
+        "frost"
+      ],
+      "resistances": [
+        "ember",
+        "radiance"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Judgement volleys, ember ground denial."
+        },
+        {
+          "phase": 2,
+          "behaviour": "Shrine braziers ignite in sequence; interrupt channels with Cinder Halo."
+        },
+        {
+          "phase": 3,
+          "behaviour": "Remnant destabilises; Stormstep memory flashes mid-fight, full unlock on defeat."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 1200
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 4
+        },
+        {
+          "type": "material",
+          "material_id": "mat_ember_glass",
+          "placeholder_count": 2
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "A remnant of Ashkar's power, not Ashkar in person. First divine-remnant kill; elements obtained via remnants/relics/memories is canon.",
+      "memory_id": "memory_ch5_ember_judgement"
+    },
+    {
+      "id": "boss_optional_vault_keeper",
+      "name": "Vault Keeper",
+      "name_status": "content_proposal",
+      "kind": "optional",
+      "chapter": 2,
+      "area_id": "area_west_capital_vaults",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 5,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "radiance",
+        "void"
+      ],
+      "resistances": [
+        "ember"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Sealed-vault guardian; environmental warnings (scavenger warnings, scoring on marble) precede arena."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 900
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 3
+        },
+        {
+          "type": "combo_finisher_variant_slot",
+          "note": "Optional-boss unique abilities slot in as combo-route finishers/major-ability variants, never a fourth skill button. Exact finisher is a proposal to author."
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "Can be encountered early; scales with +offset."
+    },
+    {
+      "id": "boss_optional_dungeon_warden",
+      "name": "Dungeon Warden (deepest room)",
+      "name_status": "content_proposal",
+      "kind": "optional_dungeon",
+      "chapter": 3,
+      "area_id": "area_west_coast_plains",
+      "scaling": {
+        "scales_with_player": true,
+        "placeholder_level_offset": 4,
+        "note": "Everything scales incl. optional bosses; danger from offset/mechanics/environment/warnings, never fixed level."
+      },
+      "weaknesses": [
+        "ember",
+        "void"
+      ],
+      "resistances": [
+        "stone"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "behaviour": "Guards deepest reward room; strength scales with dungeon depth band as well as player level."
+        }
+      ],
+      "rewards": [
+        {
+          "type": "xp",
+          "placeholder_amount": 600
+        },
+        {
+          "type": "material",
+          "material_id": "mat_crystal_shard_refined",
+          "placeholder_count": 2
+        }
+      ],
+      "defeat_persistence": "Defeated bosses stay defeated; resting/death never respawns them.",
+      "notes": "Unique/recurring dungeon boss slot; dungeon profiles are separate data."
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "chapters.json",
+  "purpose": "Arc I chapter beats per gdd-canon §22.6.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "chapters": [
+    {
+      "id": "chapter_1_ashes_of_the_west",
+      "number": 1,
+      "title": "Ashes of the West",
+      "title_status": "working_canon_proposal_§22.6",
+      "region": "west",
+      "theme": "Awakening; a weapon is given a person's name.",
+      "entry_condition": "New game.",
+      "exit_condition": "Chapter 1 boss defeated and village sanctuary reached.",
+      "areas": [
+        "area_west_battlefield",
+        "area_west_battlefield_edge",
+        "area_west_village_ruins"
+      ],
+      "sanctuaries_introduced": [
+        "sanct_west_battlefield_edge",
+        "sanct_west_village"
+      ],
+      "boss_id": "boss_ch1_battlefield_remnant",
+      "unlocks": [
+        "unlock_dawnbrand_arc"
+      ],
+      "beats": [
+        {
+          "id": "beat_ch1_01_awaken",
+          "kind": "cutscene",
+          "summary": "Elyra wakes on the ancient battlefield among thousands of dead soldiers; no memories; crystal system damaged and partially locked.",
+          "area_id": "area_west_battlefield",
+          "quest_id": "quest_ch1_01_awakening"
+        },
+        {
+          "id": "beat_ch1_02_first_shards",
+          "kind": "tutorial_combat",
+          "summary": "Instinctive crystal-shard melee vs Hollow Soldiers; dash and soft auto-aim taught in-world, no manual weapon switching.",
+          "area_id": "area_west_battlefield",
+          "quest_id": "quest_ch1_01_awakening"
+        },
+        {
+          "id": "beat_ch1_03_found_and_named",
+          "kind": "cutscene",
+          "summary": "Nia (brave, stubborn) and travelling healer Maren Holt find her. Nia names her Elyra — soft and human. Maren recognises the crystal system's divine connection and says little.",
+          "area_id": "area_west_battlefield_edge",
+          "quest_id": "quest_ch1_02_a_name"
+        },
+        {
+          "id": "beat_ch1_04_first_sanctuary",
+          "kind": "tutorial_system",
+          "summary": "First sanctuary: healing, crystal repair, saving, skill management; fast travel explained as discovered-sanctuary-only.",
+          "area_id": "area_west_battlefield_edge",
+          "quest_id": "quest_ch1_02_a_name"
+        },
+        {
+          "id": "beat_ch1_05_dawnbrand",
+          "kind": "unlock",
+          "summary": "Danger to Nia triggers Dawnbrand Arc (Radiance, crystal greatblade) — first fixed-element skill, own cooldown.",
+          "area_id": "area_west_village_ruins",
+          "quest_id": "quest_ch1_03_dawnbrand",
+          "unlock_id": "unlock_dawnbrand_arc"
+        },
+        {
+          "id": "beat_ch1_06_analysis",
+          "kind": "tutorial_system",
+          "summary": "Hit-to-reveal analysis introduced: attacking reveals weaknesses/resistances; bestiary opens only outside combat.",
+          "area_id": "area_west_village_ruins",
+          "quest_id": "quest_ch1_03_dawnbrand"
+        },
+        {
+          "id": "beat_ch1_07_boss",
+          "kind": "boss",
+          "summary": "Corrupted battlefield remnant rises from the dead field; first boss, scales with Elyra.",
+          "area_id": "area_west_battlefield",
+          "quest_id": "quest_ch1_04_remnant_of_the_field"
+        },
+        {
+          "id": "beat_ch1_08_minor_memory",
+          "kind": "memory",
+          "summary": "Minor memory fragment: a battlefield that is not this one; no answers. Battlefield's true history stays unknown.",
+          "area_id": "area_west_battlefield",
+          "quest_id": "quest_ch1_04_remnant_of_the_field"
+        }
+      ],
+      "withheld_reveals": [
+        "creator",
+        "original name Aurelith",
+        "original purpose",
+        "battlefield true history",
+        "Aevon",
+        "outside entity"
+      ],
+      "demo_slice": "west_slice.json is a bounded slice of this chapter."
+    },
+    {
+      "id": "chapter_2_the_marble_ruin",
+      "number": 2,
+      "title": "The Marble Ruin",
+      "title_status": "working_canon_proposal_§22.6",
+      "region": "west",
+      "theme": "A beautiful dead kingdom; protection learned, then loss.",
+      "entry_condition": "Chapter 1 complete.",
+      "exit_condition": "Nia's sacrifice, burial at Grave Hill; chapter closes on grief Elyra cannot name.",
+      "areas": [
+        "area_west_marble_capital",
+        "area_west_capital_vaults",
+        "area_west_grave_hill",
+        "area_west_village_ruins"
+      ],
+      "sanctuaries_introduced": [
+        "sanct_west_marble_capital"
+      ],
+      "boss_id": "boss_ch2_capital_warden",
+      "unlocks": [
+        "unlock_cinder_halo"
+      ],
+      "beats": [
+        {
+          "id": "beat_ch2_01_capital",
+          "kind": "exploration",
+          "summary": "Ruined marble capital: grand plazas, castles, scavengers/explorers hunting relics/materials/knowledge; mostly peaceful, dangerous pockets hidden throughout.",
+          "area_id": "area_west_marble_capital",
+          "quest_id": "quest_ch2_01_marble_ruin"
+        },
+        {
+          "id": "beat_ch2_02_scavengers",
+          "kind": "quest_hub",
+          "summary": "Scavenger camp: map fragment, side quests, first mention that the kingdom fell to corruption centuries ago.",
+          "area_id": "area_west_marble_capital",
+          "quest_id": "quest_ch2_01_marble_ruin"
+        },
+        {
+          "id": "beat_ch2_03_cinder_halo",
+          "kind": "unlock",
+          "summary": "Protecting Nia unlocks Cinder Halo (Ember, orbiting shard ring / shield-burst): defensive AoE that protects others, not only herself.",
+          "area_id": "area_west_marble_capital",
+          "quest_id": "quest_ch2_02_shield_of_embers",
+          "unlock_id": "unlock_cinder_halo"
+        },
+        {
+          "id": "beat_ch2_04_dangerous_pocket",
+          "kind": "combat",
+          "summary": "Dangerous pocket beneath the plaza; Marble Sentinels and Plaza Wraiths; combo route Cinder Halo -> Dawnbrand Arc (burning arc) hinted by visual cue.",
+          "area_id": "area_west_capital_vaults",
+          "quest_id": "quest_ch2_03_beneath_the_plaza"
+        },
+        {
+          "id": "beat_ch2_05_warden",
+          "kind": "boss",
+          "summary": "Capital Warden boss in the vault approach.",
+          "area_id": "area_west_capital_vaults",
+          "quest_id": "quest_ch2_03_beneath_the_plaza"
+        },
+        {
+          "id": "beat_ch2_06_sacrifice",
+          "kind": "cutscene",
+          "summary": "Collapse/corruption surge after the boss: Nia sacrifices herself to save Elyra. Fixed authored beat, no player choice, no save-scum branch.",
+          "area_id": "area_west_capital_vaults",
+          "quest_id": "quest_ch2_04_what_she_gave"
+        },
+        {
+          "id": "beat_ch2_07_destabilise",
+          "kind": "cutscene",
+          "summary": "Elyra understands the physical event, not its meaning; crystals destabilise and lash at nearby stone; Maren helps her carry Nia's body.",
+          "area_id": "area_west_marble_capital",
+          "quest_id": "quest_ch2_04_what_she_gave"
+        },
+        {
+          "id": "beat_ch2_08_grave",
+          "kind": "cutscene",
+          "summary": "Burial at Grave Hill. Grave becomes a revisitable quiet place for the rest of the game.",
+          "area_id": "area_west_grave_hill",
+          "quest_id": "quest_ch2_04_what_she_gave"
+        }
+      ],
+      "withheld_reveals": [
+        "creator",
+        "original name Aurelith",
+        "original purpose",
+        "why the capital fell in detail"
+      ],
+      "content_warning_note": "Child death by sacrifice is canon; stage it as authored tragedy, not gameplay failure — the player cannot prevent it and must not be made to feel they failed a QTE."
+    },
+    {
+      "id": "chapter_3_what_the_dead_leave",
+      "number": 3,
+      "title": "What the Dead Leave",
+      "title_status": "working_canon_proposal_§22.6",
+      "region": "west",
+      "theme": "Grief without a name for it; what her crystals can do to corruption, and its cost.",
+      "entry_condition": "Chapter 2 complete.",
+      "exit_condition": "Corrupted sanctuary cleansed; church scouts sighted; road south opens.",
+      "areas": [
+        "area_west_coast_plains",
+        "area_west_corrupted_shrine",
+        "area_west_grave_hill",
+        "area_west_marble_capital"
+      ],
+      "sanctuaries_introduced": [
+        "sanct_west_corrupted_shrine"
+      ],
+      "boss_id": "boss_ch3_shrine_warden",
+      "unlocks": [
+        "unlock_corruption_severance"
+      ],
+      "beats": [
+        {
+          "id": "beat_ch3_01_grave_visit",
+          "kind": "story",
+          "summary": "First grave revisit; Elyra leaves something she does not understand leaving.",
+          "area_id": "area_west_grave_hill",
+          "quest_id": "quest_ch3_01_what_the_dead_leave"
+        },
+        {
+          "id": "beat_ch3_02_forbidden_texts",
+          "kind": "revelation",
+          "summary": "Maren reveals her family's forbidden texts describe Elyra as an ultimate divine weapon. What it was made to kill is NOT yet said.",
+          "area_id": "area_west_marble_capital",
+          "quest_id": "quest_ch3_01_what_the_dead_leave"
+        },
+        {
+          "id": "beat_ch3_03_first_dungeon",
+          "kind": "dungeon",
+          "summary": "First optional procedural dungeon unlocked (handcrafted rooms, depth bands; rare variants deeper levels only). Death returns her to last sanctuary, dungeon progress lost.",
+          "area_id": "area_west_coast_plains",
+          "quest_id": "quest_side_west_first_depths"
+        },
+        {
+          "id": "beat_ch3_04_corrupted_sanctuary",
+          "kind": "exploration",
+          "summary": "Shrine Hollow sanctuary found corrupted; functions unavailable until cleansed.",
+          "area_id": "area_west_corrupted_shrine",
+          "quest_id": "quest_ch3_02_shrine_hollow"
+        },
+        {
+          "id": "beat_ch3_05_severance_memory",
+          "kind": "memory_unlock",
+          "summary": "Major memory: Corruption Severance — absorb/sever early corruption and cleanse sanctuaries at terrible cost; breaks corruption shields; never reverses full corruption.",
+          "area_id": "area_west_corrupted_shrine",
+          "quest_id": "quest_ch3_02_shrine_hollow",
+          "unlock_id": "unlock_corruption_severance"
+        },
+        {
+          "id": "beat_ch3_06_cleanse_and_warden",
+          "kind": "boss",
+          "summary": "Cleansing fight vs the Shrine Warden; sanctuary permanently restored as safe zone with all functions.",
+          "area_id": "area_west_corrupted_shrine",
+          "quest_id": "quest_ch3_03_severance"
+        },
+        {
+          "id": "beat_ch3_07_church_scouts",
+          "kind": "story",
+          "summary": "Church scouts appear at a distance and withdraw; the religious organisation now knows something walks in the West. No leader/successor reveal yet.",
+          "area_id": "area_west_coast_plains",
+          "quest_id": "quest_ch3_03_severance"
+        }
+      ],
+      "withheld_reveals": [
+        "creator",
+        "original name Aurelith",
+        "kill-a-god purpose",
+        "church leadership",
+        "outside entity nature"
+      ]
+    },
+    {
+      "id": "chapter_4_kingdom_of_dust",
+      "number": 4,
+      "title": "Kingdom of Dust",
+      "title_status": "working_canon_proposal_§22.6",
+      "region": "south",
+      "theme": "Leaving the West; other peoples, other losses; mercy has limits.",
+      "entry_condition": "Chapter 3 complete; ancient road south open.",
+      "exit_condition": "Umbral Lance unlocked; Maren departs to investigate divine ruins.",
+      "areas": [
+        "area_south_badlands",
+        "area_south_warm_forest",
+        "area_south_relic_ruin"
+      ],
+      "sanctuaries_introduced": [
+        "sanct_south_badlands",
+        "sanct_south_warm_forest"
+      ],
+      "boss_id": "boss_ch4_relic_guardian",
+      "unlocks": [
+        "unlock_umbral_lance"
+      ],
+      "beats": [
+        {
+          "id": "beat_ch4_01_road_south",
+          "kind": "travel",
+          "summary": "Ancient road West->South; badlands; map fragment from travellers; physical travel matters, fast travel is sanctuary-to-sanctuary only.",
+          "area_id": "area_south_badlands",
+          "quest_id": "quest_ch4_01_road_south"
+        },
+        {
+          "id": "beat_ch4_02_beastfolk",
+          "kind": "quest_hub",
+          "summary": "Beastfolk communities in the warm forest (tribal warriors as broad culture, individuals vary); Elyra is treated as a person first, a weapon second — new for her.",
+          "area_id": "area_south_warm_forest",
+          "quest_id": "quest_ch4_02_warm_forest"
+        },
+        {
+          "id": "beat_ch4_03_early_corruption",
+          "kind": "story",
+          "summary": "Early-stage corruption in a beastfolk elder/child (proposal): Elyra slows/stabilises it at cost. It is NOT reversed and the scene says so plainly.",
+          "area_id": "area_south_warm_forest",
+          "quest_id": "quest_ch4_02_warm_forest"
+        },
+        {
+          "id": "beat_ch4_04_relic",
+          "kind": "exploration",
+          "summary": "Divine relic ruin; Relic Wardens; Void-touched architecture distinct from corruption.",
+          "area_id": "area_south_relic_ruin",
+          "quest_id": "quest_ch4_03_relic_of_silence"
+        },
+        {
+          "id": "beat_ch4_05_umbral_lance",
+          "kind": "unlock",
+          "summary": "Relic + memory unlock Umbral Lance (Void, spear/bow): piercing line shot, marks targets for combo finishers. Third and final normal skill button.",
+          "area_id": "area_south_relic_ruin",
+          "quest_id": "quest_ch4_03_relic_of_silence",
+          "unlock_id": "unlock_umbral_lance"
+        },
+        {
+          "id": "beat_ch4_06_guardian",
+          "kind": "boss",
+          "summary": "Relic Guardian boss; teaches marked-target combo Dawnbrand Arc -> Umbral Lance finisher.",
+          "area_id": "area_south_relic_ruin",
+          "quest_id": "quest_ch4_03_relic_of_silence"
+        },
+        {
+          "id": "beat_ch4_07_maren_leaves",
+          "kind": "story",
+          "summary": "Maren leaves to investigate divine ruins and forbidden knowledge. Corruption is worse than she expected; she does not say how she knows.",
+          "area_id": "area_south_warm_forest",
+          "quest_id": "quest_ch4_04_parting"
+        }
+      ],
+      "withheld_reveals": [
+        "creator",
+        "original name Aurelith",
+        "Maren's destination/purpose in full",
+        "Aevon"
+      ]
+    },
+    {
+      "id": "chapter_5_the_ember_remnant",
+      "number": 5,
+      "title": "The Ember Remnant",
+      "title_status": "working_canon_proposal_§22.6",
+      "region": "south",
+      "theme": "A god's leavings; the first shape of her purpose.",
+      "entry_condition": "Chapter 4 complete.",
+      "exit_condition": "Ashkar remnant defeated; Stormstep gained; word that Maren joined the religious organisation; Arc I closes.",
+      "areas": [
+        "area_south_abandoned_kingdom",
+        "area_south_ember_shrine",
+        "area_south_storm_pass"
+      ],
+      "sanctuaries_introduced": [
+        "sanct_south_ember_approach"
+      ],
+      "boss_id": "boss_ch5_ember_remnant",
+      "unlocks": [
+        "unlock_stormstep"
+      ],
+      "beats": [
+        {
+          "id": "beat_ch5_01_southern_kingdom",
+          "kind": "exploration",
+          "summary": "Abandoned southern kingdom; Ember Acolyte remnants; Ashkar (Ember/judgement) named in shrine inscriptions — first lesser god named plainly.",
+          "area_id": "area_south_abandoned_kingdom",
+          "quest_id": "quest_ch5_01_ember_kingdom"
+        },
+        {
+          "id": "beat_ch5_02_judgement",
+          "kind": "story",
+          "summary": "Inscriptions make the Purist case in its own words: humanity flawed and dangerous. Neither faction is purely good or evil — let the text be sincere, not villainous.",
+          "area_id": "area_south_abandoned_kingdom",
+          "quest_id": "quest_ch5_01_ember_kingdom"
+        },
+        {
+          "id": "beat_ch5_03_ember_remnant",
+          "kind": "boss",
+          "summary": "Divine remnant of Ashkar: multi-phase boss; Ember resistance, Void/Tide/Frost weakness (Void answerable now via Umbral Lance).",
+          "area_id": "area_south_ember_shrine",
+          "quest_id": "quest_ch5_02_ember_remnant"
+        },
+        {
+          "id": "beat_ch5_04_stormstep",
+          "kind": "memory_unlock",
+          "summary": "Major memory from the remnant: Stormstep (Storm) — lightning dash-strike, extra dash charge, Storm echo through marked enemies.",
+          "area_id": "area_south_ember_shrine",
+          "quest_id": "quest_ch5_02_ember_remnant",
+          "unlock_id": "unlock_stormstep"
+        },
+        {
+          "id": "beat_ch5_05_word_of_maren",
+          "kind": "story",
+          "summary": "Word arrives: Maren has joined the religious organisation. No explanation. (Canon: she joins to gain forbidden knowledge; Arc I does not confirm her motive.)",
+          "area_id": "area_south_abandoned_kingdom",
+          "quest_id": "quest_ch5_03_word_from_the_church"
+        },
+        {
+          "id": "beat_ch5_06_arc_revelation",
+          "kind": "revelation",
+          "summary": "Arc revelation, exactly this far and no further: she was made to kill a god. Which god, by whom, and why remain unknown.",
+          "area_id": "area_south_storm_pass",
+          "quest_id": "quest_ch5_03_word_from_the_church"
+        },
+        {
+          "id": "beat_ch5_07_east_gate",
+          "kind": "travel_gate",
+          "summary": "Storm Pass gate toward the East (Chapter 6, outside this pack) shown, not opened.",
+          "area_id": "area_south_storm_pass",
+          "quest_id": "quest_ch5_03_word_from_the_church"
+        }
+      ],
+      "withheld_reveals": [
+        "creator",
+        "original name Aurelith",
+        "Supreme God Aevon as target (Ch.9)",
+        "Eclipse Requiem (Ch.9)",
+        "outside entity",
+        "Maren's fate"
+      ]
+    }
+  ]
+}

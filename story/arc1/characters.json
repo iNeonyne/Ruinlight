@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "ruinlight_arc1_chapters_1_5",
+  "file": "characters.json",
+  "purpose": "Arc I cast and per-chapter states.",
+  "canon_source": "~/workspace/ruinlight-design/gdd-canon.md (confirmed canon + §22 user-authorised working-canon proposals, 2026-12-25)",
+  "canon_status": "Names/beats from gdd-canon §22 are working-canon proposals revisable by Neonyne. New place/enemy/boss/NPC names in this pack are content_proposals, NOT canon, until approved.",
+  "tuning_status": "All numbers are placeholder tuning data, not final balance.",
+  "characters": [
+    {
+      "id": "npc_mira",
+      "name": "Elyra",
+      "name_status": "working_canon_proposal_§22.2 (kept name)",
+      "role": "Protagonist; android girl of unknown origin; designed to kill beings that normally cannot die; begins with no memories.",
+      "withheld": "Original name Aurelith and original purpose are withheld from player and Elyra in Arc I (Ch.9). Creator unknown; Aevon is NOT her creator.",
+      "arc1_states": {
+        "ch1": "Cold, reserved, instinctively protective; named by Nia.",
+        "ch2": "Learns protection (Cinder Halo), then loses Nia; grief uncomprehended.",
+        "ch3": "Acts on grief she cannot name; learns forbidden texts call her an ultimate divine weapon.",
+        "ch4": "Treated as a person by beastfolk; mercy with limits (stabilise, not reverse).",
+        "ch5": "Learns she was made to kill a god; keeps walking."
+      },
+      "appearance_ref": "~/workspace/ruinlight-design/main-character-locked.png (locked; black/purple/gold segmented armour-cloth, short white hair, red core/eyes, gold halo visor, floating crystal shards, no blue/teal)"
+    },
+    {
+      "id": "npc_nia",
+      "name": "Nia",
+      "name_status": "working_canon_proposal_§22.2",
+      "role": "Brave, stubborn young girl; finds Elyra with Maren; names her Elyra; travels with her early.",
+      "arc1_states": {
+        "ch1": "Names Elyra; tutorial companion presence.",
+        "ch2": "Dies sacrificing herself to save Elyra (fixed authored beat).",
+        "ch3_ch5": "Present only as grave, memory, and Elyra's changed behaviour. Periodic grave visits."
+      }
+    },
+    {
+      "id": "npc_maren_holt",
+      "name": "Maren Holt",
+      "name_status": "working_canon_proposal_§22.2",
+      "role": "Travelling healer; recognises crystal system's divine connection from forbidden texts preserved by her family for generations; mission tied to divine ruins and restoring the world.",
+      "arc1_states": {
+        "ch1": "Finds Elyra with Nia; conceals how much she recognises.",
+        "ch2": "Helps Elyra carry Nia's body; burial.",
+        "ch3": "Reveals the ultimate-divine-weapon texts.",
+        "ch4": "Leaves to investigate divine ruins; corruption worse than expected.",
+        "ch5": "Word arrives she has joined the religious organisation; motive unconfirmed in Arc I."
+      }
+    },
+    {
+      "id": "npc_scavenger_lead",
+      "name": "Scavenger Camp Lead (unnamed proposal)",
+      "name_status": "content_proposal",
+      "role": "Marble capital scavenger/explorer hub; map fragments, relic trade, side quests.",
+      "arc1_states": {
+        "ch2_ch3": "Quest hub in area_west_marble_capital."
+      }
+    },
+    {
+      "id": "npc_beastfolk_elder",
+      "name": "Beastfolk Elder (unnamed proposal)",
+      "name_status": "content_proposal",
+      "role": "Warm-forest community voice; early-corruption stabilisation beat subject or witness (final casting is a proposal).",
+      "arc1_states": {
+        "ch4": "Quest hub in area_south_warm_forest."
+      }
+    },
+    {
+      "id": "npc_church_scouts",
+      "name": "Church Scouts (unnamed)",
+      "name_status": "content_proposal",
+      "role": "Religious organisation presence at a distance in Ch.3; no leader/successor names or reveals in Arc I (names undecided in canon).",
+      "arc1_states": {
+        "ch3": "Sighted, withdraw.",
+        "ch5": "Organisation named as Maren's new allegiance."
+      }
+    }
+  ]
+}

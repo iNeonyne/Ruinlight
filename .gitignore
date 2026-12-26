@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+id_rsa*
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+*.csproj
+*.sln
+# Asset Store / paid / gitignored packages
+Assets/Plugins/Demigiant/
+Assets/AssetStore*/
+# Binaries / builds / apps
+*.apk
+*.aab
+*.AppImage
+*.exe
+*.dll
+# Logs / OS
+*.log
+.DS_Store
