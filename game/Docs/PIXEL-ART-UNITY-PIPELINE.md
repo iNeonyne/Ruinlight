@@ -17,10 +17,10 @@
 
 Use the current implementation in `GreyboxCamera` and `PixelPerfectCameraMath` as the runtime source of truth.
 
-- Camera output and snapping follow the 48 PPU gameplay tier. Do not independently snap actor transforms if that causes visible movement judder.
+- Camera output and snapping must be migrated and validated for the 256 PPU production tier; do not change camera math by assumption. Do not independently snap actor transforms if that causes visible movement judder.
 - The camera's current safe view-height band, clamp behaviour, resolution re-solve, and dynamic-resolution limitations remain in force. See `PIXEL-PERFECT-AND-ASSET-NAMING.md`.
 - Test at actual target aspect ratios. The POCO-class landscape view at 2712×1220 is a reference test resolution, not a claim that all devices render identically.
-- The HD 128 PPU prop exception can fall below one screen pixel per source texel at current camera scale. Do not hide this with smoothing. Inspect the resulting point-sampled image in Unity and re-QA the prop's edges and smallest details.
+- At 256 PPU, source texels may map to sub-screen-pixel sizes at the current camera scale. Do not hide this with smoothing. Measure the actual mapping and validate pixel stability, detail readability and memory on target Android hardware.
 - No camera or PPU changes may be smuggled into an art-quality fix. A density change requires a separate proposal with measured screenshots and a documented design decision.
 
 ## 3. Texture import contract
@@ -29,7 +29,7 @@ For new standard pixel sprites:
 
 - Texture Type: Sprite (2D and UI).
 - Sprite Mode: Single or Multiple as declared by its sheet metadata.
-- Pixels Per Unit: exact registered tier (48 for standard assets).
+- Pixels Per Unit: 256 for all newly authored production sprites. Legacy assets retain their existing import setting until individually migrated.
 - Mesh Type: Full Rect where stable cell geometry or sorting requires it.
 - Filter Mode: Point (no filter).
 - Compression: None on default and Android platform override.
@@ -40,7 +40,7 @@ For new standard pixel sprites:
 - Extrude/padding: enough atlas padding to prevent adjacent-cell bleed; current art bible uses 4–8 px minimum.
 - Do not allow NPOT scaling, automatic resize, bilinear filtering, JPEG conversion, or texture settings inherited from Unity defaults.
 
-For approved HD 128 PPU props, use the additional conditions in `docs/04_ART_ASSET_BIBLE.md` and the HD section of the QC rubric. The source remains a 2D image; HD is a documented resolution/density exception, not a 3D asset type.
+There is no new HD prop exception: all new production art is authored at 256 PPU. Existing 48/128 PPU assets are legacy and require explicit migration tracking, not blind resampling.
 
 ## 4. Sprite organization and sorting
 
